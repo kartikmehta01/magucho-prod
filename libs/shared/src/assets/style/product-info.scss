@@ -1,0 +1,250 @@
+.product-info {
+  background: #FFF;
+  box-shadow: 0px 4px 13px 0px rgba(143, 143, 143, 0.25);
+  padding: 24px;
+
+  p {
+    color: #000;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 28px;
+    margin-bottom: 8px;
+
+    span {
+      color: #404040;
+      font-weight: 400;
+    }
+  }
+
+  .divider {
+    background-image: linear-gradient(to right, rgba(196, 196, 196, 1) 50%, rgba(196, 196, 196, 0) 0%);
+    background-position: bottom;
+    background-size: 20px 1px;
+    background-repeat: repeat-x;
+    background-color: transparent;
+    margin-left: -24px;
+    margin-right: -24px;
+    width: calc(100% + 48px);
+    margin-bottom: 24px;
+  }
+
+  .inner-title {
+    margin-bottom: 24px;
+    color: #404040;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .row {
+    p {
+      margin-bottom: 24px;
+    }
+  }
+
+  .btn-container {
+    text-align: right;
+
+    .btn-outline-danger {
+      padding: 6px 16px;
+      border-radius: 5px;
+      border: 1px solid #C30000;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 23px;
+      /* 230% */
+      letter-spacing: 0.5px;
+      color: #C30000;
+
+      &:hover,
+      &:focus {
+        color: #C30000;
+        background: transparent;
+      }
+
+      img {
+        margin-right: 10px;
+      }
+    }
+  }
+
+  .text-end {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+.product-top-container {
+  margin-bottom: 24px;
+  display: flex;
+
+  .image-container,
+  .main-image {
+    width: 444px;
+    min-width: 444px;
+    height: 279px;
+    border-radius: 2px;
+    position: relative;
+    margin-right: 36px;
+
+    .product-image{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+
+      &.btn-outline-light {
+        padding: 6px 16px;
+        border-radius: 5px;
+        border: 1px solid #FFF;
+        background: rgba(0, 0, 0, 0.40);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        color: #FFF;
+        font-family: 'Poppins', sans-serif;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 23px;
+        /* 230% */
+        letter-spacing: 0.5px;
+
+        img {
+          margin-right: 5px;
+        }
+      }
+    }
+  }
+  .content-box {
+    flex: 1;
+  }
+  .header-with-btn {
+    margin-bottom: 16px;
+  }
+
+  .title {
+    color: #404040;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 23px;
+    /* 85.185% */
+    letter-spacing: 0.5px;
+  }
+}
+
+.document-box {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  span {
+    color: #000;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 28px;
+    /* 200% */
+  }
+
+  .image-container {
+    margin-left: 15px;
+
+    img {
+      margin-right: 7px;
+    }
+
+    span {
+      color: #0D80D4;
+    }
+  }
+}
+
+.location-box {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+
+  span {
+    color: #000;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 28px;
+    /* 200% */
+    min-width: 116px;
+  }
+
+  .image-container {
+    margin-left: 26px;
+    max-width: 280px;
+
+    span {
+      color: #000;
+      font-weight: 500;
+    }
+  }
+}
+
+.admin-section-title{
+  color: #404040;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.chip-card{
+  border-radius: 10px;
+  padding: 10px 10px;
+  background: #F6F6F6;
+  box-shadow: 2px 12px 20px 0px rgba(90, 117, 167, 0.04);
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  img{
+    margin-right: 10px;
+  }
+  .card-amount{
+    font-family: 'Work Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    @media screen and (min-width: 992px) {
+      font-size: 30px;
+    }
+  }
+  .card-title{
+    font-size: 12px;
+  }
+}
+.map-location-card {
+  margin-bottom: 20px;
+
+  .location {
+    color: #3e3e3e;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 25px;
+    display: inline-block;
+    margin: 0 0 0 auto;
+
+    span {
+      line-height: 1.4;
+    }
+
+    img {
+      filter: invert(1);
+      height: 20px;
+      width: 20px;
+      margin-right: 8px;
+    }
+
+  }
+}

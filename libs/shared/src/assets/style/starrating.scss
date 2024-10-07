@@ -1,0 +1,71 @@
+.star-rating {
+  display: flex;
+  align-items: center;
+}
+
+.star:hover {
+  transition: color 0.2s;
+}
+
+.rating-input {
+  display: none;
+}
+
+.star {
+  cursor: pointer;
+  font-size: 2rem;
+}
+.star-listing {
+  font-size: 1.5rem !important;
+}
+
+.review-rating-modal {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.rating-attribute-bars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.star-rating-cont {
+  display: flex;
+  flex-direction: column;
+}
+/* Styles for the reply container */
+.reply-container {
+  width: 95%;
+  background: #efefef;
+  margin-left: 15px;
+  padding: 10px;
+}
+
+/* Styles for the reply box */
+.reply-box {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Styles for the reply header */
+.reply-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Styles for the reply date */
+.reply-date {
+  font-size: small;
+  color: grey;
+}
+
+/* Styles for the reply content */
+.reply-content {
+  font-weight: bold;
+  font-size: small;
+  color: grey;
+  margin-top: 3px;
+}

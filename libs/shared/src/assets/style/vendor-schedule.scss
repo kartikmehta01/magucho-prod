@@ -1,0 +1,117 @@
+@import './variables.scss';
+
+.vendor-slot-table-schedule {
+    max-height: 390px;
+    overflow: auto;
+    position: relative;
+    .table-head {
+        position: sticky;
+        left: 0;
+        top: 0;
+        z-index: 99;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    .table-body{
+        .table-row{
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+    }
+}
+
+.sc-cal-button-container {
+    .btn.btn-primary {
+        height: 30px;
+        font-size: 12px;
+        padding: 0 20px;
+    }
+}
+
+.sc-cal-selected-date {
+    color: $selected-date-color;
+}
+
+.existing-schedule {
+    display: flex;
+    flex-wrap: wrap;
+    .heading{
+        margin-top: 2.5rem;
+        font-weight: 700;
+    }
+    .slot-time{
+        display: flex;
+        padding-left: 1rem;
+        width: calc(100% - 172px);
+        p{
+            width: 100%;
+            display: block;
+            &:not(:first-child){
+                margin-left: 1rem;
+            }
+            span{
+                display: block;
+                color: #1a4c8e;
+                font-size: 14px;
+                font-weight: 500;
+                margin-bottom: 9px;
+            }
+            .form-input{
+                height: 41px;
+                border-radius: 5px;
+                border: 1px solid #c6c6c6;
+                color: #1f1f1f;
+                background: rgba(233, 236, 239, 0.2);
+                font-size: 14px;
+                font-weight: 600;
+                padding: 8px 16px;
+                line-height: 1.5;
+                width: 100%;
+            }
+        }
+    }
+}
+.sc-cal-container{
+    .calender-left-container{
+        min-width: 575px;
+        width: 575px;
+        padding-right: 20px;
+    }
+    .calender-right-container{
+        flex: 1;
+        overflow: auto;
+        .btn-calender-actions{
+            display: flex;
+        }
+        .vendor-slot-table-schedule{
+            .th,
+            .td{
+              font-size: 12px;
+            }
+        }
+        .slot-table-scroll{
+            max-width: 100%;
+            overflow: auto;
+            .table-container{
+                min-width: 600px;
+            }
+        }
+    }
+}
+.editable-detail-top-section{
+    display: flex;
+    align-items: center;
+    .text{
+        padding-right: 1rem;
+        font-weight: bold;
+        min-width: calc(171px + 1rem);
+    }
+    .input-with-action-container{
+        + .input-with-action-container{
+            margin-left: 1rem;
+        }
+        .form-group{
+            margin-bottom: 20px;
+        }
+    }
+}

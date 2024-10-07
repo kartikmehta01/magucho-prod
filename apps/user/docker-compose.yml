@@ -1,0 +1,11 @@
+version: '3'
+services:
+  frontend:
+    build:
+      context: ../../
+      dockerfile: apps/user/Dockerfile
+    environment:
+      - PORT=3000
+      - NODE_ENV=development
+    ports:
+      - 3000:3000

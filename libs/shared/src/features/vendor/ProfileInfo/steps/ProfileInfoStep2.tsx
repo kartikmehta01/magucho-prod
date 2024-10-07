@@ -1,0 +1,186 @@
+import {
+  UpdateVendorDetailsBodyType,
+  UpdateVendorDetailsType,
+} from '@/features/VendorCreation/types';
+import { useAppDispatch, useAppSelector } from 'hooks/storeHook';
+import { useCallback, useEffect, useState } from 'react';
+
+import ConfirmationModal from '@/components/ConfirmationModal';
+import { PHONE_NUMBER_UPDATE_CONTENT } from 'constants/static';
+import { PROFILE_INFO_STEP_2 } from 'constants/vendor.validations';
+import { ProfileIfoStepPageProps } from '../types';
+import { ProfileInfoStepsProps } from './ProfileInfoStep1';
+import { ROLES } from '@/features/authentication/types';
+import StepperFooter from '@/components/StepperFooter';
+import VendorOnboardingFormStep2 from '@/components/VendorOnboardingForm/Step2';
+import { buttonTypes } from '@/features/vendor/types';
+import { filterEditableFields } from 'lib/helper/functional';
+import { findChangedProperties } from '../../constants';
+import { loginUser } from '@/segments/loggedInUser.Slice';
+import { useForm } from 'react-hook-form';
+import useResponse from 'hooks/useResponse';
+import { useUpdateVendorMutation } from '@/service/adminApiServices/vendorOnboarding';
+import { yupResolver } from '@hookform/resolvers/yup';
+
+export default function ProfileInfoStep2({
+  pre,
+  next,
+  vendorDetails,
+  setRefetch,
+  editableFeilds,
+  IsFooterDisabled = false,
+  setEdit,
+}: ProfileInfoStepsProps) {
+  useEffect(() => {
+    if (!setEdit) window.scrollTo(0, 0);
+  }, []);
+
+  const {
+    register,
+    setValue,
+    handleSubmit,
+    getValues,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(PROFILE_INFO_STEP_2),
+    shouldFocusError: true,
+  });
+  const { user } = useAppSelector((state) => state.loggedInUser);
+  const [updateVendorDetails, UpdateVendorResponse] = useUpdateVendorMutation();
+  const [body, setBody] = useState<UpdateVendorDetailsBodyType>();
+  const [show, setShow] = useState<boolean>(false);
+  const [isNameUpdated, setIsNameUpdated] = useState<boolean>(false);
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    if (vendorDetails?.id) {
+      setValue('firstName', vendorDetails?.firstName);
+      setValue('lastName', vendorDetails?.lastName);
+      setValue('contactNumber', vendorDetails?.contactNumber ?? '');
+      setValue('email', vendorDetails?.email);
+    }
+  }, [vendorDetails]);
+  const handleErrorCallback = useCallback(() => {
+    if (setEdit) setEdit(false);
+  }, [setEdit]);
+  const handleSubmitHandler = handleSubmit((bodyData) => {
+    const newbodyData = {
+      ...bodyData,
+      id: vendorDetails?.id,
+    };
+    if (
+      Object.keys(findChangedProperties(vendorDetails, bodyData)).length ===
+        0 &&
+      next
+    ) {
+      next();
+      return;
+    } else if (
+      Object.keys(findChangedProperties(vendorDetails, bodyData)).includes(
+        'firstName',
+      ) ||
+      Object.keys(findChangedProperties(vendorDetails, bodyData)).includes(
+        'lastName',
+      )
+    ) {
+      setIsNameUpdated(true);
+    }
+    if (vendorDetails?.id) {
+      const { email, id, ...newUpdateDetails } = newbodyData;
+      let newJsonData = {
+        id: vendorDetails?.id,
+        VendorDetails: findChangedProperties(vendorDetails, newUpdateDetails),
+      };
+      if (
+        !setEdit &&
+        user?.contactNumber !== bodyData?.contactNumber &&
+        user?.isPhoneVerified
+      ) {
+        setShow(true);
+        setBody(newJsonData as UpdateVendorDetailsBodyType);
+      } else {
+        if (
+          Object.keys(findChangedProperties(vendorDetails, bodyData)).length
+        ) {
+          if (newJsonData && editableFeilds && editableFeilds?.length) {
+            let newBodyData = filterEditableFields<UpdateVendorDetailsType>(
+              editableFeilds,
+              newJsonData?.VendorDetails as UpdateVendorDetailsType,
+            ) as any;
+            newJsonData = {
+              VendorDetails: newBodyData,
+              id: newJsonData?.id,
+            };
+            if (!Object.keys(newBodyData)?.length) {
+              return handleErrorCallback();
+            }
+          }
+          updateVendorDetails(newJsonData as UpdateVendorDetailsBodyType);
+        } else {
+          if (next) next();
+          if (editableFeilds && editableFeilds?.length) {
+            return handleErrorCallback();
+          }
+        }
+      }
+    }
+  });
+  const onYes = (body?: UpdateVendorDetailsBodyType) => {
+    if (body) {
+      updateVendorDetails(body);
+    }
+  };
+
+  const handleUpdateSuccessCallback = useCallback(() => {
+    if (isNameUpdated) {
+      dispatch(loginUser());
+    }
+    if (setRefetch) {
+      setRefetch(true);
+    }
+    if (setEdit) setEdit(false);
+    if (next) next();
+  }, [next, isNameUpdated, setEdit, setRefetch]);
+  useResponse({
+    response: UpdateVendorResponse,
+    ShowErrorToast: true,
+    ShowSuccessToast: true,
+    handleSuccessCallback: handleUpdateSuccessCallback,
+    handleErrorCallback: handleErrorCallback,
+  });
+
+  return (
+    <VendorOnboardingFormStep2
+      editableFeilds={editableFeilds}
+      scrollable={setEdit ? false : true}
+      handleSubmitHandler={handleSubmitHandler}
+      vendorDetails={vendorDetails}
+      register={register}
+      errors={errors}
+      disabled={IsFooterDisabled}
+      isVendor={true}
+      getValues={getValues}
+      role={ROLES.vendor}
+      schema={PROFILE_INFO_STEP_2}
+    >
+      {IsFooterDisabled ? (
+        <></>
+      ) : (
+        <>
+          <StepperFooter<ProfileIfoStepPageProps>
+            type={buttonTypes.submit}
+            is_submit={false}
+            pre={pre}
+          />
+          <ConfirmationModal
+            open={show}
+            onClose={() => setShow(false)}
+            onYes={() => onYes(body)}
+            title={PHONE_NUMBER_UPDATE_CONTENT.EDIT.title}
+            content={PHONE_NUMBER_UPDATE_CONTENT.EDIT.content}
+          />
+        </>
+      )}
+    </VendorOnboardingFormStep2>
+  );
+}

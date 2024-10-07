@@ -1,0 +1,244 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  background: #000;
+  height: 64px;
+
+  @media (min-width: $medium) {
+    height: 72px;
+  }
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: 100%;
+
+    @media (min-width: $medium) {
+      padding: 0;
+    }
+  }
+
+  .navbar-brand {
+    height: 24px;
+    padding: 0;
+    width: auto;
+    margin-top: 0;
+
+    @media (min-width: $medium) {
+      height: 40px;
+      max-width: 180px;
+      margin-right: 24px;
+    }
+
+    img {
+      height: 24px;
+      width: auto;
+      @media (min-width: $medium) {
+        height: 40px;
+      }
+    }
+  }
+
+  .right-content {
+    display: flex;
+    align-items: center;
+  }
+
+  .form-select {
+    max-width: 130px;
+    background-color: #000;
+    color: #fff;
+    border-color: transparent;
+    margin-right: 20px;
+    background-image: url('../images/arrow-drop-menu.svg');
+    background-size: 24px 24px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 23px;
+    letter-spacing: 0.5px;
+    margin-left: auto;
+    position: fixed;
+    left: 12px;
+    top: 42px;
+
+    @media (min-width: $medium) {
+      position: static;
+    }
+
+    &:focus,
+    &:focus-visible {
+      outline: 0;
+      box-shadow: none;
+    }
+  }
+
+  .btn {
+    margin-right: 10px;
+    margin-left: auto;
+
+    @media (min-width: $medium) {
+      margin-left: 0;
+      margin-right: 20px;
+    }
+
+    &.btn-light {
+      border-radius: 20px;
+      background: #fff;
+      padding: 3px 15px;
+      color: #000;
+      font-family: 'Work Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 23px;
+      letter-spacing: 0.5px;
+      height: 32px;
+      margin-left: 0;
+      @media (min-width: $medium) {
+        margin-left: auto;
+      }
+    }
+  }
+
+  .user-image {
+    width: 54px;
+    height: 54px;
+    background-color: #eff6ff;
+    border: 3px solid #1a4c8e;
+    border-radius: 50%;
+
+    .user-badge {
+      color: #1a4c8e;
+      font-family: 'Work Sans', sans-serif;
+      font-size: 19.636px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 14.727px;
+      height: 100%;
+      width: 100%;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    img {
+      height: 100%;
+      width: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+  }
+  .search-container{
+    max-width: 60%;
+    margin-right: 16px;
+    @media (min-width: $large) {
+      margin-right: auto;
+      margin-left: 0;
+    }
+    .search-input{
+      max-width: 353px;
+      .form-control{
+        border-color: rgba(255, 255, 255, 0.20);
+        border-radius: 37px;
+        height: 40px;
+        padding-left: 44px;
+      }
+    }
+  }
+}
+
+.subheader {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 58px;
+  background: #fff;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  @media (min-width: $medium) {
+    top: 72px;
+    height: 35px;
+  }
+  .nav {
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+  .nav-link {
+    color: #000;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 19px;
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    @media (min-width: $medium) {
+      flex-direction: row;
+      font-size: 12px;
+    }
+    &::after {
+      content: '';
+      width: 100%;
+      height: 4px;
+      background-color: #000;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      display: none;
+    }
+
+    img {
+      margin-right: 6px;
+      align-self: center;
+      height: 20px;
+      width: 20px;
+      @media (min-width: $medium) {
+        height: 16px;
+        height: 16px;
+      }
+    }
+
+    &.active {
+      &::after {
+        display: block;
+      }
+    }
+  }
+
+  .nav-item {
+    margin-top: 3px;
+    &:not(:first-child) {
+      margin-left: 1px;
+    }
+
+    .nav-link {
+      padding: 0.5rem 10px;
+
+      @media (min-width: $medium) {
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    &.active {
+      .nav-link {
+        font-size: 12px;
+        font-weight: 600;
+        height: 35px;
+        background: #f5f5f5;
+
+        img {
+          height: 20px;
+          width: 20px;
+        }
+      }
+    }
+  }
+}

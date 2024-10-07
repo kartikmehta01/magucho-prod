@@ -1,0 +1,335 @@
+import {
+  BookedAssetResp,
+  BookingActions,
+  BookingStatusChangeBody,
+  BookingStatusMasterData,
+} from '../types';
+import {
+  FilterPrefix,
+  PaginationWithoutArgs,
+  SortOrder,
+  TableFilterStoreType,
+  TableSortValueType,
+} from '@/types';
+import { getColumns, getIdFromStatus } from '../constant/static';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  useCancelBookingMutation,
+  useGetAllBookingsMutation,
+  useGetBookingMasterDataQuery,
+  useUpdateBookingStatusMutation,
+} from '@/service/bookingApi';
+
+import { APIS_ENDPOINTS } from 'constants/endpoints';
+import ActionModal from './Modals/ActionModal';
+import { ActionStateContext } from '@/components/Table/ActionContext';
+import { BOOKING_ACTIONS_MODAL_CONTENT } from '../constant/message';
+import { BookingListActionsContext } from './BookingActionContext';
+import { BookingListActionsContextAdmin } from './BookingActionContextAdmin';
+import { BookingTableHeaders } from './Column';
+import { BookingTableHeadersAdmin } from './ColumnAdmin';
+import CancelModalVendor from './Modals/CancelModalVendor';
+import { ConvertToFiltersType } from '@/components/Table/TableFilters';
+import PaginationList from '@/features/pagination/components/PaginationList';
+import { ROLES } from '@/features/authentication/types';
+import { Table } from '@/components/Table';
+import { showToast } from '@/toast';
+import { useCreateCertificateMutation } from '@/service/certificateApi';
+import usePagination from '@/features/pagination/hooks/usePagination';
+import useResponse from 'hooks/useResponse';
+import { useSearchParams } from 'next/navigation';
+
+interface IBookingTable {
+  role: ROLES;
+  assetId?: string;
+  removeHeaderKey?: string[];
+}
+
+const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
+  const [getAllBookings, response] = useGetAllBookingsMutation();
+  const [sortTableFilter, setSortTableFilter] = useState<TableSortValueType>(
+    {},
+  );
+  const [pendingAction, setPendingAction] = useState<BookingActions>(
+    BookingActions.NONE,
+  );
+  const [bookingItem, setBookingItem] = useState<BookedAssetResp>();
+  const [title, setTitle] = useState<string>('');
+  const [content, setContent] = useState<string>('');
+  const [filterValue, setFilterValue] = useState<TableFilterStoreType>({});
+  const params = useSearchParams();
+
+  const onSortChange = useCallback(
+    (name: keyof BookedAssetResp, order: SortOrder) => {
+      if (order === SortOrder.none) {
+        setSortTableFilter({});
+        return;
+      }
+      setSortTableFilter({ [name]: order });
+    },
+    [],
+  );
+
+  useEffect(() => {
+    let wheretoadd: any = {};
+    if (assetId) {
+      wheretoadd.assetId = assetId;
+    }
+    if (params.get('scheduleId')) {
+      wheretoadd.scheduleId = params.get('scheduleId');
+    }
+    if (params.get('slotId')) {
+      wheretoadd.slotId = params.get('slotId');
+    }
+    if (Object.keys(wheretoadd).length > 0) {
+      setFilterValue(wheretoadd);
+    } else {
+      setFilterValue({});
+    }
+  }, [assetId, params]);
+
+  const onFilterChange = useCallback(
+    (name: keyof BookedAssetResp, val: string) => {
+      setFilterValue((prevData) => {
+        const updatedData = { ...prevData };
+        if (
+          (val === FilterPrefix || val === '') &&
+          updatedData.hasOwnProperty(name)
+        ) {
+          delete updatedData[name];
+        } else if (val === 'true' || val === 'false') {
+          updatedData[name] = val === 'true' ? true : false;
+        } else {
+          updatedData[name] = val;
+        }
+
+        return updatedData;
+      });
+    },
+    [],
+  );
+  const filterArgs = useMemo(() => {
+    return {
+      url: APIS_ENDPOINTS.bookings,
+      wantDataOnly: false,
+      limit: 10,
+      page: 1,
+      ...(Object.keys(filterValue).length && {
+        where: JSON.stringify(filterValue),
+      }),
+      ...(Object.keys(sortTableFilter).length && {
+        sort: JSON.stringify([sortTableFilter]),
+      }),
+    };
+  }, [filterValue, sortTableFilter]);
+
+  const handleDetails = (action: string) => {
+    switch (action) {
+      case BookingActions.NONE:
+        break;
+      case BookingActions.STARTED:
+        setTitle(BOOKING_ACTIONS_MODAL_CONTENT.STARTED.title);
+        setContent(BOOKING_ACTIONS_MODAL_CONTENT.STARTED.content);
+        break;
+      case BookingActions.COMPLETED:
+        setTitle(BOOKING_ACTIONS_MODAL_CONTENT.COMPLETED.title);
+        setContent(BOOKING_ACTIONS_MODAL_CONTENT.COMPLETED.content);
+        break;
+      case BookingActions.CANCELLED:
+        setTitle(BOOKING_ACTIONS_MODAL_CONTENT.CANCELLED.title);
+        setContent(BOOKING_ACTIONS_MODAL_CONTENT.CANCELLED.content);
+        break;
+      case BookingActions.GENERATE_CERTIFICATE:
+        setTitle(BOOKING_ACTIONS_MODAL_CONTENT.GENERATE_CERTIFICATE.title);
+        setContent(BOOKING_ACTIONS_MODAL_CONTENT.GENERATE_CERTIFICATE.content);
+        break;
+      default:
+        break;
+    }
+  };
+  const { data: masterData } = useGetBookingMasterDataQuery({});
+
+  const [updateBookingStatus, responseUpdateBooking] =
+    useUpdateBookingStatusMutation();
+  const [cancelBooking, responseBookingCancel] = useCancelBookingMutation();
+
+  const [generateCertificate, responseCertificate] =
+    useCreateCertificateMutation();
+
+  const handleStatusUpdateCallback = useCallback(() => {
+    getAllBookings(filterArgs);
+    setPendingAction(BookingActions.NONE);
+  }, [filterArgs]);
+
+  const { isLoading: isLoadingUpdateBooking } = useResponse({
+    response: responseUpdateBooking,
+    ShowErrorToast: true,
+    ShowSuccessToast: true,
+    handleSuccessCallback: handleStatusUpdateCallback,
+  });
+
+  const { isLoading: isLoadingCancelBooking } = useResponse({
+    response: responseBookingCancel,
+    ShowErrorToast: true,
+    ShowSuccessToast: true,
+    handleSuccessCallback: handleStatusUpdateCallback,
+  });
+
+  const { isLoading: isLoadingGenerateCertifcate } = useResponse({
+    response: responseCertificate,
+    ShowErrorToast: true,
+    ShowSuccessToast: true,
+    handleSuccessCallback: handleStatusUpdateCallback,
+  });
+
+  const handlePendingAction = useCallback(
+    (bookingStatusBody: BookingStatusChangeBody): void => {
+      switch (pendingAction) {
+        case BookingActions.STARTED:
+          updateBookingStatus({
+            id: bookingItem?.id,
+            bookingStatusId: getIdFromStatus(
+              masterData as BookingStatusMasterData[],
+              pendingAction,
+            ),
+            remarks: bookingStatusBody?.remarks,
+            notify: bookingStatusBody?.notify ?? false,
+          });
+          break;
+        case BookingActions.COMPLETED:
+          updateBookingStatus({
+            id: bookingItem?.id,
+            bookingStatusId: getIdFromStatus(
+              masterData as BookingStatusMasterData[],
+              pendingAction,
+            ),
+            remarks: bookingStatusBody?.remarks,
+            notify: bookingStatusBody?.notify ?? false,
+          });
+          break;
+        case BookingActions.CANCELLED:
+          if (bookingStatusBody && bookingItem && bookingItem?.id)
+            cancelBooking({ ...bookingStatusBody, id: bookingItem.id });
+          break;
+        case BookingActions.GENERATE_CERTIFICATE:
+          if (bookingStatusBody && bookingItem && bookingItem?.id)
+            generateCertificate({
+              isPublic: true,
+              isDownloadable: true,
+              bookingId: bookingItem.id,
+              remarks: bookingStatusBody?.remarks,
+              fullName: bookingStatusBody?.fullName,
+            });
+          break;
+        default:
+          break;
+      }
+    },
+    [pendingAction],
+  );
+
+  const handleAction = useCallback(
+    (action: BookingActions, booking: BookedAssetResp): void => {
+      setPendingAction(action);
+      setBookingItem(booking);
+      handleDetails(action);
+    },
+    [],
+  );
+
+  const closeModal = useCallback(
+    (): void => setPendingAction(BookingActions.NONE),
+    [],
+  );
+
+  const { pageInfo, setPageInfo, setFuncArgs, jump, prev, next } =
+    usePagination<PaginationWithoutArgs>(getAllBookings, filterArgs);
+
+  useEffect(() => {
+    setFuncArgs(filterArgs);
+  }, [filterArgs]);
+
+  useEffect(() => {
+    if (response.isError) {
+      if ('data' in response.error) {
+        showToast(response.error.data.message, 'error');
+      }
+    }
+
+    if (response.isSuccess) {
+      setPageInfo(response.data.pageInfo);
+    }
+  }, [response]);
+
+  return (
+    <>
+      <ActionStateContext.Provider
+        value={
+          role === ROLES.admin
+            ? new BookingListActionsContextAdmin()
+            : new BookingListActionsContext()
+        }
+      >
+        <Table
+          onSortChange={onSortChange}
+          onFilterChange={onFilterChange}
+          sortFilter={sortTableFilter}
+          appliedfilters={ConvertToFiltersType(filterValue)}
+          columns={getColumns(
+            role,
+            removeHeaderKey,
+            BookingTableHeadersAdmin,
+            BookingTableHeaders,
+          )}
+          isLoading={response.isLoading}
+          rows={response?.data?.data as BookedAssetResp[]}
+          onAction={handleAction}
+        />
+      </ActionStateContext.Provider>
+
+      {pageInfo?.totalCount &&
+      pageInfo.currentPage &&
+      pageInfo.totalPage > 1 ? (
+        <PaginationList
+          totalCount={pageInfo?.totalCount}
+          limit={pageInfo?.limit}
+          siblingCount={1}
+          currentPage={pageInfo?.currentPage}
+          totalPage={pageInfo.totalPage}
+          onNext={next}
+          onPageChange={jump}
+          onPrev={prev}
+        />
+      ) : (
+        ''
+      )}
+      <CancelModalVendor
+        isLoading={isLoadingCancelBooking}
+        title={title}
+        content={content}
+        open={pendingAction === BookingActions.CANCELLED}
+        setBookingStatusBody={handlePendingAction}
+        closeModal={closeModal}
+        bookingAmount={bookingItem?.total}
+      />
+      <ActionModal
+        setBookingStatusBody={handlePendingAction}
+        isLoading={isLoadingUpdateBooking || isLoadingGenerateCertifcate}
+        title={title}
+        content={content}
+        pendingAction={pendingAction}
+        closeModal={closeModal}
+        open={
+          pendingAction === BookingActions.COMPLETED ||
+          pendingAction === BookingActions.STARTED ||
+          pendingAction === BookingActions.GENERATE_CERTIFICATE
+        }
+        isCertificateModal={
+          pendingAction === BookingActions.GENERATE_CERTIFICATE
+        }
+      />
+    </>
+  );
+};
+
+export default BookingTable;

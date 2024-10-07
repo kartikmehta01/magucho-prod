@@ -1,0 +1,37 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": "libs/shared/src",
+    "paths": {
+      "@/Modals/*": ["components/Modals/*"],
+      "@/React-Bootstrap": ["lib/React-Bootstrap/index"],
+      "@/assets/*": ["assets/*"],
+      "@/components/*": ["components/*"],
+      "@/View/*": ["view/*"],
+      "@/constants": ["constants/index"],
+      "@/segments/*": ["store/segments/*"],
+      "@/features/*": ["features/*"],
+      "@/hooks": ["hooks/index"],
+      "@/provider": ["provider/index"],
+      "@/service/*": ["store/apiServices/*"],
+      "@/store": ["store/index"],
+      "@/toast": ["lib/helper/toast"],
+      "@/Layouts/*": ["layout/*"],
+      "@/elements/*": ["elements/*"],
+      "@/types": ["types/index"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

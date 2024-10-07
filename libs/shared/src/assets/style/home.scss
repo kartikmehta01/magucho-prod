@@ -1,0 +1,132 @@
+.card {
+  border: transparent;
+  padding: 30px;
+  margin-bottom: 40px;
+  border-radius: 15px;
+  box-shadow:
+    0px 0px 0px 0px rgba(0, 0, 0, 0.04),
+    2px 7px 16px 0px rgba(0, 0, 0, 0.04),
+    10px 27px 29px 0px rgba(0, 0, 0, 0.03),
+    22px 61px 39px 0px rgba(0, 0, 0, 0.02),
+    39px 108px 46px 0px rgba(0, 0, 0, 0.01),
+    60px 170px 50px 0px rgba(0, 0, 0, 0);
+  flex-direction: row;
+  &.pink {
+    background: #fff3f3;
+  }
+  &.yellow {
+    background: #fff5dd;
+  }
+  &.blue {
+    background: #e3f4ff;
+  }
+  &.green {
+    background: #d1f9e2;
+  }
+  .card-image {
+    border-radius: 12px;
+    background: $white;
+    height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0px 0px 0px 0px rgba(0, 0, 0, 0.04),
+      2px 7px 16px 0px rgba(0, 0, 0, 0.04),
+      10px 27px 29px 0px rgba(0, 0, 0, 0.03),
+      22px 61px 39px 0px rgba(0, 0, 0, 0.02),
+      39px 108px 46px 0px rgba(0, 0, 0, 0.01),
+      60px 170px 50px 0px rgba(0, 0, 0, 0);
+    margin-right: 20px;
+  }
+  .card-content {
+    line-height: 1.5;
+    .card-title {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+    .card-des {
+      font-size: 16px;
+    }
+  }
+}
+.list-box {
+  background: #e2f7ff4d;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  padding-top: 12px;
+  margin-bottom: 30px;
+
+  .list-title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+    margin-bottom: 5px;
+    padding: 0 14px;
+  }
+  .list-sub-title {
+    font-size: 14px;
+    margin-bottom: 25px;
+    padding: 0 14px;
+  }
+  ul {
+    li {
+      padding: 13px 18px;
+      border-bottom: 1px solid #e3e3e3;
+      &:last-child {
+        border-bottom: 0;
+      }
+      &.main-text {
+        .text {
+          font-size: 13px;
+        }
+      }
+      .sr-number {
+        font-size: 13px;
+        font-weight: 500;
+        min-width: 65px;
+        display: inline-block;
+      }
+      .text {
+        font-size: 10px;
+        font-weight: 500;
+      }
+    }
+  }
+}
+.rating-card {
+  border-radius: 10px;
+  background: #222;
+  color: $white;
+  padding: 17px 21px 16px 16px;
+  margin-bottom: 30px;
+  .rating-title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.154px;
+    margin-bottom: 5px;
+  }
+  .chart-space {
+    display: flex;
+    align-items: flex-end;
+    .chart-title {
+      color: #e2f7ff;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: normal;
+      margin-bottom: 3px;
+    }
+    .chart-sub-title {
+      color: #87888c;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: normal;
+    }
+    .chart-container {
+      min-height: 88px;
+    }
+  }
+}

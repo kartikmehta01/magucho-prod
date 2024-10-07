@@ -1,0 +1,42 @@
+.multi-input {
+  width: 100%;
+  border: 1px solid rgb(220, 216, 216);
+  border-radius: 5px;
+  padding: 5px;
+  min-height: 50px;
+}
+
+.input-pills {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-block;
+  background-color: #f0f0f0;
+  color: #333;
+  border-radius: 20px;
+  padding: 5px 10px;
+  margin: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.pill span {
+  margin-right: 5px;
+}
+
+.pill button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.input-field {
+  border: none;
+  outline: none;
+  padding: 5px;
+  border-radius: 5px;
+  margin-top: 5px;
+}

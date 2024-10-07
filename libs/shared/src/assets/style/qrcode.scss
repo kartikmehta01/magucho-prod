@@ -1,0 +1,30 @@
+.qr-code-outer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  .close-btn {
+    top: 10px;
+    right: 15px;
+    color: #fff;
+    opacity: 1;
+    background: url('../images/close-white.svg') no-repeat center;
+    position: fixed;
+    z-index: 10;
+  }
+}
+
+.scan-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba( #000000, 0.7);
+  height: 100%;
+  width: 100%;
+  z-index: 9;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+}

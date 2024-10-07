@@ -1,0 +1,73 @@
+/* Styles for the header section */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+  margin: auto;
+  margin-top: 50px;
+  margin-bottom: 30px;
+}
+
+.wishlist-container {
+  padding: 30px 0;
+  .product-card-container{
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+  }
+  .top-content{
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    .page-title{
+      margin-bottom: 0;
+    }
+    .container-title{
+      display: flex;
+      align-items: center;
+      .form-group {
+        margin-bottom: 0;
+        margin-left: 12px;
+        .label-meta-container{
+          display: none;
+        }
+      }
+      &.wish-filter{
+        .title-text{
+          font-size: 12px;
+          @media (min-width: $medium) {
+            font-size: 14px;
+          }
+        }
+        .form-select{
+          font-size: 12px;
+          @media (min-width: $medium) {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+  .scrollbar{
+    overflow-y: auto;
+  }
+  .row{
+    margin-left: 0;
+    margin-right: 0;
+    .row{
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
+/* Media Query for header section */
+@media (max-width: 768px) {
+  .header-section {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

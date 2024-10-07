@@ -1,0 +1,238 @@
+.no-certificate-found-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  min-height: calc(100vh - 472px);
+}
+.affiliate-logo {
+  height: 70px;
+  width: 70px;
+  margin-left: 20px;
+}
+
+.custom-modal-width {
+  width: 500px;
+}
+.no-certificate-found-title {
+  margin-top: 40px;
+  color: #2f2d2d;
+}
+
+.no-certificate-found-message {
+  color: #333;
+  margin: 10px 0 20px;
+}
+.certificate-container {
+  margin: 20px auto;
+  .big {
+    position: relative;
+    z-index: 9;
+    background: #000;
+    width: 40px;
+    height: 40px;
+    padding: 4px 0 0;
+    border-radius: 0;
+  }
+  .header-with-btn {
+    justify-content: center;
+    &:has(.btn) {
+      justify-content: space-between;
+    }
+  }
+}
+.certificate-container-outer {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.certificate-bottom {
+  margin: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  .certificate-bottom-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: right;
+  }
+}
+.cursive {
+  font-family: 'Pinyon Script', cursive;
+}
+
+.sans {
+  font-family: 'Open Sans', sans-serif;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.block {
+  display: block;
+}
+
+.underline {
+  border-bottom: 1px solid #777;
+  padding: 5px;
+  margin-bottom: 15px;
+}
+
+.margin-0 {
+  margin: 0;
+}
+
+.padding-0 {
+  padding: 0;
+}
+
+.pm-empty-space {
+  height: 40px;
+  width: 100%;
+}
+.certficate-btn {
+  z-index: 99;
+}
+.pm-certificate-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  height: 500px;
+  background-color: #618597;
+  padding: 30px;
+  color: #333;
+  font-family: 'Open Sans', sans-serif;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  @media screen and (min-width: 768px) {
+    height: 540px;
+  }
+
+  .outer-border {
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    border: 2px solid #fff;
+  }
+
+  .inner-border {
+    width: calc(100% - 70px);
+    height: calc(100% - 70px);
+    position: absolute;
+    left: 35px;
+    top: 35px;
+    border: 2px solid #fff;
+  }
+
+  .pm-certificate-border {
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    margin: 10px 0 0 10px;
+    padding: 0;
+    border: 1px solid #e1e5f0;
+    background-color: rgb(255, 255, 255);
+    background-image: none;
+
+    .pm-certificate-block {
+      width: calc(100% - 40px);
+      height: calc(100% - 40px);
+      margin: 20px 0 0 20px;
+      @media screen and (min-width: 768px) {
+        width: calc(100% - 80px);
+        height: calc(100% - 80px);
+        margin: 40px 0 0 40px;
+      }
+    }
+
+    .pm-certificate-header {
+      margin-bottom: 10px;
+    }
+
+    .pm-certificate-title {
+      position: relative;
+      top: 40px;
+
+      h2 {
+        font-size: 28px;
+        @media screen and (min-width: 768px) {
+          font-size: 34px;
+        }
+      }
+    }
+
+    .pm-certificate-body {
+      padding: 20px;
+
+      .pm-name-text {
+        font-size: 18px;
+        @media screen and (min-width: 768px) {
+          font-size: 20px;
+        }
+      }
+    }
+
+    .pm-earned {
+      margin: 10px 0 25px;
+      .pm-earned-text {
+        font-size: 18px;
+        @media screen and (min-width: 768px) {
+          font-size: 20px;
+        }
+      }
+      .pm-credits-text {
+        font-size: 14px;
+        @media screen and (min-width: 768px) {
+          font-size: 16px;
+        }
+      }
+    }
+
+    .pm-course-title {
+      .pm-earned-text {
+        font-size: 18px;
+        @media screen and (min-width: 768px) {
+          font-size: 20px;
+        }
+      }
+      .pm-credits-text {
+        font-size: 14px;
+        @media screen and (min-width: 768px) {
+          font-size: 16px;
+        }
+      }
+    }
+
+    .pm-certified {
+      font-size: 12px;
+
+      .underline {
+        margin-bottom: 5px;
+      }
+    }
+    .pm-certificate-footer {
+      width: 100%;
+      position: absolute;
+      bottom: 60px;
+      left: 0;
+    }
+  }
+}
+
+.download-spinner {
+  background: #fff;
+  border-radius: 100%;
+  .spinner-border {
+    height: 20px;
+    width: 20px;
+    color: #000;
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,98 @@
+import { CAMERA, TIME } from '@/assets/images';
+import {
+  generateLabel,
+  getFormattedTimeForView,
+  statusLabels,
+} from '@/features/Booking/constant/static';
+
+import { APPLICATION_ENDPOINTS } from 'constants/endpoints';
+import { BookedAssetResp } from '@/features/Booking/types';
+import { CALANDERTODAY } from '@/assets/images';
+import ImageWithPlaceholder from '@/elements/ImageWithPlaceholder';
+import Link from 'next/link';
+import { ROLES } from '@/features/authentication/types';
+import { TableStatusText } from '@/components/Table/TableStatusText';
+import { getStatusLabel } from 'lib/helper/functional';
+
+export default function BookedAsset({
+  item,
+  role = ROLES.vendor,
+}: {
+  item: BookedAssetResp;
+  role?: ROLES;
+}) {
+  if (!item) return null;
+
+  const statusAction = getStatusLabel(statusLabels, item.status);
+
+  return (
+    <Link
+      className="list"
+      href={`${
+        role === ROLES.user
+          ? APPLICATION_ENDPOINTS.BOOKINGS
+          : APPLICATION_ENDPOINTS.VENDOR_MOBILE_BOOKINGS
+      }/${item.bookingNumber}`}
+    >
+      <div className="list-image">
+        <ImageWithPlaceholder
+          src={item?.assetImage ?? CAMERA}
+          alt="Camera"
+          width={item?.assetImage ? 100 : 24}
+          height={item?.assetImage ? 100 : 24}
+        />
+      </div>
+      <div className="content">
+        <p>{item.assetName}</p>
+        <p>
+          Guest - {item.billingFirstName}{' '}
+          {item.billingLastName && item.billingLastName}
+        </p>
+        {item?.options?.map((one) => {
+          return (
+            <p key={one.name}>
+              {one.quantity} X ({one.name})
+            </p>
+          );
+        })}
+        <p className="time mb-2">
+          <ImageWithPlaceholder
+            src={CALANDERTODAY}
+            alt="Time"
+            width={16}
+            height={16}
+          />
+          {item?.schedule?.startDate &&
+            (item?.schedule?.startDate !== item?.schedule?.endDate ? (
+              <>
+                {generateLabel(item?.schedule?.startDate)} to{' '}
+                {generateLabel(item?.schedule?.endDate)}
+              </>
+            ) : (
+              <>{generateLabel(item?.schedule?.startDate)}</>
+            ))}
+        </p>
+        <p className="time">
+          {item?.schedule?.startTime && (
+            <ImageWithPlaceholder
+              src={TIME}
+              alt="Time"
+              width={16}
+              height={16}
+            />
+          )}
+          {item?.schedule?.startTime &&
+            getFormattedTimeForView(
+              item.schedule.startTime,
+              item.schedule.endTime,
+            )}
+          <TableStatusText
+            backgroundColor={statusAction.backgroundColor}
+            color={statusAction.color}
+            label={statusAction.label}
+          />
+        </p>
+      </div>
+    </Link>
+  );
+}

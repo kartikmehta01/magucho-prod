@@ -1,0 +1,37 @@
+.pagination {
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.pagination-item {
+  padding: 5px 10px;
+  margin: 0 3px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  &.active{
+    background-color: #000;
+    color: #fff;
+    border: 1px solid #000;
+  }
+  &:hover{
+    background-color: #f8f9fa;
+    color: #000;
+  }
+  &.dots {
+    cursor: default;
+  }
+  .arrow{
+    margin: 0;
+    padding: 0;
+    &.left {
+      border-color: transparent #000 transparent transparent;
+    }
+    &.right {
+      border-color: transparent transparent transparent #000;
+    }
+  }
+}

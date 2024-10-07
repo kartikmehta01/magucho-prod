@@ -1,0 +1,91 @@
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 79px;
+  padding: 0 30px;
+  z-index: 8;
+  border-bottom: 0.5px solid #C8CBD9;
+  background-color: #F5F5F5;
+  .container-fluid {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0;
+    height: 100%;
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+
+    .nav-link {
+      margin-right: 20px;
+      position: relative;
+    }
+    .notification-badge{
+      position: absolute;
+      top: 2px;
+      right: 0;
+      width: 6px;
+      height: 6px;
+      background: #EC5252;
+      border-radius: 50%;
+      border: 1px solid #fff;
+    }
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+  }
+
+  .user-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 13px;
+    /* 108.333% */
+    letter-spacing: 0.5px;
+    margin-left: 12px;
+  }
+
+  .profile-pic {
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+  }
+
+  .user-dropdown {
+    display: flex;
+    align-items: center;
+    margin-right: 32px;
+
+    .profile-menu-btn {
+      cursor: pointer;
+      position: relative;
+      z-index: 103;
+      padding: 0;
+      height: auto;
+      min-width: 20px;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    .dropdown-menu {
+      border-radius: 2px;
+      border: 1px solid rgba(238, 238, 238, 0.93);
+      background: #fff;
+      box-shadow: 0px 4px 10px 0px rgba(197, 197, 197, 0.25);
+
+      .dropdown-item {
+        font-size: 14px;
+      }
+    }
+  }
+}

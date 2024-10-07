@@ -1,0 +1,233 @@
+.table-container {
+  width: 100%;
+  position: relative;
+
+  .product-image {
+    width: 75px;
+    height: 47px;
+    object-fit: cover;
+  }
+  .link {
+    color: #0d80d4;
+    text-decoration: underline;
+  }
+  .badge{
+    white-space: break-spaces;
+    font-size: 12px;
+  }
+}
+
+.table-head {
+  background: #fafafa;
+  border: 1px solid #eee;
+  display: flex;
+  padding: 15px 20px 16px;
+  border-bottom: 0;
+  .table-row {
+    .th {
+      &:last-child {
+        justify-content: center;
+      }
+    }
+  }
+}
+
+.table-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.th {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 600;
+  color: #616161;
+}
+
+.table-body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: auto;
+  min-height: 300px;
+  &.scroll {
+    overflow-y: auto !important;
+    max-height: 150px !important;
+  }
+  .table-row {
+    min-height: 76px;
+    border-radius: 0;
+    background-color: #ffffff;
+    border: 1px solid #ececec;
+    border-top: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+    position: relative;
+    flex-wrap: wrap;
+    cursor: pointer;
+
+    &.inactive {
+      background-color: #ececec;
+    }
+
+    .td {
+      min-height: 76px;
+      &:last-child {
+        justify-content: center;
+      }
+    }
+  }
+}
+
+.td {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  color: #616161;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 22px;
+  word-break: break-word;
+  & > .text-two-line {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+
+// .product-table {
+//   .table-row {
+
+//     .th,
+//     .td {
+//       &:nth-child(1) {
+//         flex: 0 0 15%;
+//         max-width: 15%;
+//       }
+
+//       &:nth-child(2) {
+//         flex: 0 0 12%;
+//         max-width: 12%;
+//       }
+
+//       &:nth-child(3) {
+//         flex: 0 0 20%;
+//         max-width: 20%;
+//       }
+
+//       &:nth-child(4) {
+//         flex: 0 0 15%;
+//         max-width: 15%;
+//       }
+
+//       &:nth-child(5) {
+//         flex: 0 0 15%;
+//         max-width: 15%;
+//       }
+
+//       &:nth-child(6) {
+//         flex: 0 0 15%;
+//         max-width: 15%;
+//       }
+
+//       &:nth-child(7) {
+//         flex: 0 0 8%;
+//         max-width: 8%;
+//       }
+//     }
+//   }
+// }
+
+// .training-table {
+//   .table-row {
+
+//     .th,
+//     .td {
+//       &:nth-child(1) {
+//         flex: 0 0 20%;
+//         max-width: 20%;
+//       }
+
+//       &:nth-child(2) {
+//         flex: 0 0 40%;
+//         max-width: 40%;
+//       }
+
+//       &:nth-child(3) {
+//         flex: 0 0 40%;
+//         max-width: 40%;
+//       }
+//     }
+//   }
+// }
+
+.table-footer {
+  padding: 13px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  .footer-info {
+    color: #212121;
+    text-align: right;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 12.759px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 21.264px;
+    /* 166.667% */
+    margin-right: 12px;
+  }
+}
+
+.pagination {
+  border: 0;
+  background: transparent;
+
+  .page-link {
+    height: 25px;
+    width: 25px;
+    border: 0;
+    padding: 0;
+    background-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.no-shadow-table {
+  box-shadow: none !important;
+  .table-body {
+    min-height: 200px !important;
+  }
+}
+.admin-payout-table{
+  .table-row {
+    .th, .td {
+      &:first-child {
+        display: flex;
+        align-items: center;
+        .form-group{
+          margin-bottom: 0;
+          margin-top: -20px;
+          label{
+            margin-bottom: 0;
+          }
+          .form-check{
+            padding-left: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+}

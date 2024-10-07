@@ -1,0 +1,76 @@
+.explore-container {
+  .top-carousal {
+    padding: 0;
+  }
+
+  .cat-list {
+    padding: 40px 0;
+    .section-sub-title {
+      font-size: 0.75rem;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.7;
+      /* 178.571% */
+      margin-bottom: 20px;
+
+      @media (min-width: $medium) {
+        margin-bottom: 40px;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .cat-margin {
+    @media (min-width: $large) {
+      margin-bottom: 50px;
+    }
+  }
+}
+
+.react-multi-carousel-list {
+  .react-multi-carousel-item {
+    overflow: hidden;
+    position: relative;
+
+    @media (min-width: $medium) {
+      padding: 0 5px;
+    }
+
+    &::after {
+      content: '';
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.70);
+      backdrop-filter: blur(2px);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: none;
+    }
+
+    &.active {
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  .carousal-list {
+    height: 240px;
+    width: 100%;
+
+    @media (min-width: $medium) {
+      height: 377px;
+      width: 604px;
+    }
+
+    img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+  .custom-dot-list-style{
+    bottom: 10px;
+  }
+}

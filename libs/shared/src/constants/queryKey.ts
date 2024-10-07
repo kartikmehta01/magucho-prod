@@ -1,0 +1,12 @@
+export const BOOKING_DETAILS = 'BookingDetails';
+export const BOOKING_GET_REFUND_BY_ID = 'BookingRefundById';
+export const BOOKING_GET_REFUND_DETAILS = 'BookingRefundDetails';
+export const BOOKING_REQUEST_HISTORY_TABLE = 'BookingRequestHistoryTable';
+export const BOOKING_DATE_RANGE_QUERY = 'BookingDateRangeQuery';
+export const TAG_QUERY_REFETCH_DATA = 'TagAssetFiltersQuery';
+export const USER_ADDRESS_QUERY = 'UserAddressQuery';
+export const ASSET_SCHEDULE = 'AssetSchedule';
+export const REFUND_POLICY = 'RefundPolicy';
+export const DOCUMENTS_VERIFIED_LIST = 'DocumentVerifiedList';
+export const ALL_BOOKING_REFUNDS = 'AllBookingRefunds';
+export const GET_ALL_CERTIFICATES = 'AllCertificates';

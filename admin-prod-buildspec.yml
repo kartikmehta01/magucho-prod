@@ -1,0 +1,52 @@
+version: 0.2
+
+env:
+  secrets-manager:
+    NODE_ENV: env-prod-frontend:NODE_ENV
+    NEXT_PUBLIC_API_BASE_URL: env-prod-frontend:NEXT_PUBLIC_API_BASE_URL
+    NEXT_PUBLIC_BACKEND_BASE: env-prod-frontend:NEXT_PUBLIC_BACKEND_BASE
+    NEXT_PUBLIC_GA_ID: env-prod-frontend:NEXT_PUBLIC_GA_ID
+    NEXT_PUBLIC_GOOGLE_CLIENT_ID: env-prod-frontend:NEXT_PUBLIC_GOOGLE_CLIENT_ID
+    NEXT_PUBLIC_FACEBOOK_APP_ID: env-prod-frontend:NEXT_PUBLIC_FACEBOOK_APP_ID
+    NEXT_PUBLIC_APP_SITE_KEY: env-prod-frontend:NEXT_PUBLIC_APP_SITE_KEY
+    NEXT_PUBLIC_RAZORPAY_KEY: env-prod-frontend:NEXT_PUBLIC_RAZORPAY_KEY
+    NEXT_PUBLIC_APP_URL: env-prod-frontend:NEXT_PUBLIC_APP_URL
+    NEXT_PUBLIC_ASSET_BASE_URL: env-prod-frontend:NEXT_PUBLIC_ASSET_BASE_URL
+    NEXT_PUBLIC_ASSET_PUBLIC_BUCKET_HOST: env-prod-frontend:NEXT_PUBLIC_ASSET_PUBLIC_BUCKET_HOST
+    NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST: env-prod-frontend:NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST
+    NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY: env-prod-frontend:NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws --version
+      - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 053893976040.dkr.ecr.ap-south-1.amazonaws.com
+      - REPOSITORY_URI=053893976040.dkr.ecr.ap-south-1.amazonaws.com/magucho-prod-admin-frontend
+      - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
+      - IMAGE_TAG=${COMMIT_HASH:=latest}
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo $CODEBUILD_SRC_DIR
+      - cd $CODEBUILD_SRC_DIR/apps/admin
+      - echo $CODEBUILD_SRC_DIR/apps/admin
+      - env > .env
+      - cat .env
+      - ls -lrtha
+      - cd ../../
+      - echo Building the Docker image...
+      - docker build -f apps/admin/Dockerfile -t $REPOSITORY_URI:latest .
+      - docker tag $REPOSITORY_URI:latest $REPOSITORY_URI:$IMAGE_TAG
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo Pushing the Docker images...
+      - docker image ls -a
+      - docker push $REPOSITORY_URI:$IMAGE_TAG
+      - echo Writing image definitions file...
+      - printf '[{"imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG > imageDetail.json
+      - printf '[{"name":"magucho-prod-admin-frontend","imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG  > imagedefinitions.json
+      - pwd
+artifacts:
+  files:
+    - imagedefinitions.json

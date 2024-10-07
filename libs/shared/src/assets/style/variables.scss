@@ -1,0 +1,79 @@
+/*=============================================
+*   screen width
+=============================================*/
+
+$small: 576px;
+$medium: 768px;
+$large: 992px;
+$extra-large: 1200px;
+$extra-extra-large: 1400px;
+
+$sidebar-width: 283px;
+
+//-----------Custom variables will goes here
+$white:                                         #FFFFFF;
+$black:                                         #000000;
+$grey :                                         #707070;
+
+$theme-color:                                   #1570EF !default;
+$theme-secondary-color:                         #0F5D99 !default;
+$theme-text:                                    #000 !default;
+$theme-secondary-text:                          #000000 !default;
+$secondary-para-text:                           #828282 !default;
+$theme-main-background:                         #f5f6fa !default;
+
+$link-color:                                    #0F5D99 !default;
+$main-border-color:                             #e1e1e1 !default;
+
+// Button
+$primary-button-background:                      #000 !default;
+$primary-button-text:                            #FFFFFF !default;
+$danger-button-background:                      rgba(#DA3939, 0.10) !default;
+$danger-button-text:                            #DA3939 !default;
+$btn-link-background:                            #FFFFFF !default;
+$btn-link-text:                                  #000 !default;
+$btn-link-border:                                #000 !default;
+
+// Form
+$input-background:                              #FFFFFF;
+$input-border-color:                            #C6C6C6;
+$input-border-active-color:                     #000;
+$input-placeholder:                             #858585;
+$input-text:                                    #000000;
+$input-label-color:                             #222;
+$error-color:                                   #F65B5B;
+$input-focus-border-color:                      $theme-color;
+$email-color: 									                #5e5f63;
+$selected-date-color: 							            $theme-color !default;
+
+
+// Modal
+$modal-header-background:                       #F6F6F6;
+
+
+// Checkbox and radio
+$checkbox-background:                           #fff;
+$checkbox-checked-background:                   #0F5D99;
+$big-radio-border:                              #e9e9e9;
+$terms-check-label-color:                       #828282;
+$breadcrumb-seprator-color:                     #131b42;
+
+
+// dashboard
+$left-nav-background:                            linear-gradient(180deg, #DFF6FF 0%, rgba(223, 246, 255, 0.00) 100%);
+$left-nav-active-background:                     #47B5FF;
+$left-nav-icons-color:                           #98A2B3;
+$nav-icons-color:                                #101828;
+$nav-icons-active-color:                         #2F80ED;
+
+$card-dropdown-icon:                             #d0d1d7;
+
+
+
+// Pages
+$nav-icon-color:                $left-nav-icons-color;
+$nav-active-bg:                 $left-nav-active-background;
+
+
+// Calendar
+$calendar-active-color:             $theme-color;

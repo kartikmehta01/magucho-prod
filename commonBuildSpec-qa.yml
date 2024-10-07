@@ -1,0 +1,85 @@
+version: 0.2
+
+env:
+  secrets-manager:
+    NODE_ENV: env-qa-frontend:NODE_ENV
+    NEXT_PUBLIC_API_BASE_URL: env-qa-frontend:NEXT_PUBLIC_API_BASE_URL
+    NEXT_PUBLIC_BACKEND_BASE: env-qa-frontend:NEXT_PUBLIC_BACKEND_BASE
+    NEXT_PUBLIC_GA_ID: env-qa-frontend:NEXT_PUBLIC_GA_ID
+    NEXT_PUBLIC_GOOGLE_CLIENT_ID: env-qa-frontend:NEXT_PUBLIC_GOOGLE_CLIENT_ID
+    NEXT_PUBLIC_FACEBOOK_APP_ID: env-qa-frontend:NEXT_PUBLIC_FACEBOOK_APP_ID
+    NEXT_PUBLIC_APP_SITE_KEY: env-qa-frontend:NEXT_PUBLIC_APP_SITE_KEY
+    NEXT_PUBLIC_RAZORPAY_KEY: env-qa-frontend:NEXT_PUBLIC_RAZORPAY_KEY
+    NEXT_PUBLIC_APP_URL: env-qa-frontend:NEXT_PUBLIC_APP_URL
+    NEXT_PUBLIC_ASSET_BASE_URL: env-qa-frontend:NEXT_PUBLIC_ASSET_BASE_URL
+    NEXT_PUBLIC_ASSET_PUBLIC_BUCKET_HOST: env-qa-frontend:NEXT_PUBLIC_ASSET_PUBLIC_BUCKET_HOST
+    NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST: env-qa-frontend:NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST
+    NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY: env-qa-frontend:NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws --version
+      - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 053893976040.dkr.ecr.ap-south-1.amazonaws.com
+      - REPOSITORY_URI=053893976040.dkr.ecr.ap-south-1.amazonaws.com/magucho-qa-frontend
+      - REPOSITORY_URI_VENDOR=053893976040.dkr.ecr.ap-south-1.amazonaws.com/magucho-vendor-qa-frontend
+      - REPOSITORY_URI_ADMIN=053893976040.dkr.ecr.ap-south-1.amazonaws.com/magucho-admin-qa-frontend
+      - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
+      - IMAGE_TAG=${COMMIT_HASH:=latest}
+      - IMAGE_TAG_VENDOR=${COMMIT_HASH:=latest}
+      - IMAGE_TAG_ADMIN=${COMMIT_HASH:=latest}
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo $CODEBUILD_SRC_DIR
+      - cd $CODEBUILD_SRC_DIR/apps/user
+      - echo $CODEBUILD_SRC_DIR/apps/user
+      - env > .env
+      - cat .env
+      - ls -lrtha
+      - cd ../../
+      - echo Building the Docker image...
+      - docker build -f apps/user/Dockerfile -t $REPOSITORY_URI:latest .
+      - docker tag $REPOSITORY_URI:latest $REPOSITORY_URI:$IMAGE_TAG
+      - echo Vendor Build started on `date`
+      - echo $CODEBUILD_SRC_DIR
+      - cd $CODEBUILD_SRC_DIR/apps/vendor
+      - echo $CODEBUILD_SRC_DIR/apps/vendor
+      - env > .env
+      - cat .env
+      - ls -lrtha
+      - cd ../../
+      - echo Building the Docker image...
+      - docker build -f apps/vendor/Dockerfile -t $REPOSITORY_URI_VENDOR:latest .
+      - docker tag $REPOSITORY_URI_VENDOR:latest $REPOSITORY_URI_VENDOR:$IMAGE_TAG_VENDOR
+      - echo Admin Build started on `date`
+      - echo $CODEBUILD_SRC_DIR
+      - cd $CODEBUILD_SRC_DIR/apps/admin
+      - echo $CODEBUILD_SRC_DIR/apps/admin
+      - env > .env
+      - cat .env
+      - ls -lrtha
+      - cd ../../
+      - echo Building the Docker image...
+      - docker build -f apps/admin/Dockerfile -t $REPOSITORY_URI_ADMIN:latest .
+      - docker tag $REPOSITORY_URI_ADMIN:latest $REPOSITORY_URI_ADMIN:$IMAGE_TAG_ADMIN
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo Pushing the Docker images...
+      - docker image ls -a
+      - docker push $REPOSITORY_URI:$IMAGE_TAG
+      - echo Vendor Build completed on `date`
+      - echo Pushing the Docker images...
+      - docker push $REPOSITORY_URI_VENDOR:$IMAGE_TAG_VENDOR
+      - echo Build completed on `date`
+      - echo Pushing the Docker images...
+      - docker image ls -a
+      - docker push $REPOSITORY_URI_ADMIN:$IMAGE_TAG_ADMIN
+      - echo Writing image definitions file...
+      - printf '[{"imageUri":"%s"}, {"imageUri":"%s"}, {"imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG $IMAGE_TAG_VENDOR:$IMAGE_TAG_VENDOR $REPOSITORY_URI_ADMIN:$IMAGE_TAG_ADMIN > imageDetail.json
+      - printf '[{"name":"magucho-qa-frontend","imageUri":"%s"}, {"name":"magucho-vendor-qa-frontend","imageUri":"%s"}, {"name":"magucho-admin-qa-frontend","imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG $REPOSITORY_URI_VENDOR:$IMAGE_TAG_VENDOR $REPOSITORY_URI_ADMIN:$IMAGE_TAG_ADMIN > imagedefinitions.json
+      - pwd
+artifacts:
+  files:
+    - imagedefinitions.json

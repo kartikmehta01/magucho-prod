@@ -1,0 +1,86 @@
+.show-uploadImage {
+  max-width: 600px;
+  text-align: center;
+}
+
+.show-uploadImage img {
+  max-width: 100%;
+  max-height: 500px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.image-upload-modal {
+  .modal-dialog {
+    max-width: 542px;
+  }
+  .error-message {
+    font-size: 12px;
+    margin-left: 10px;
+  }
+  .modal-inner-title{
+    margin-bottom: 0;
+  }
+
+  .divToUploadImage {
+    position: relative;
+    height: 250px;
+    width: 100%;
+    text-align: center;
+    background: #979393;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 10px;
+    label{
+      margin-bottom: 0;
+      text-align: center;
+      font-size: 12px;
+      span {
+        font-size: 0.6rem;
+        display: block;
+        margin-top: 5px;
+      }
+    }
+    input {
+      z-index: 1111;
+      height: 100%;
+      opacity: 0;
+      width: 100%;
+      cursor: pointer;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  }
+  .cropper-parent-this {
+    height: 250;
+    width: '100%';
+  }
+
+  .btn-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 20px;
+    .btn{
+      height: 48px;
+      font-size: 15.682px;
+      min-width: 142px;
+      padding-top: 10px;
+      &:not(:first-child){
+        margin-left: 12px;
+      }
+    }
+  }
+  .sub-heading {
+    font-size: 12px;
+    margin-top: 10px;
+    font-weight: 600;
+    font-style: italic;
+  }
+}

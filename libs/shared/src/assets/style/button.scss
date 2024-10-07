@@ -1,0 +1,239 @@
+.btn {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 15.682px;
+  font-weight: 500;
+  border-radius: 37.623px;
+  border-radius: 58px;
+  height: 48px;
+  padding: 10px 28px 10px;
+  text-transform: capitalize;
+  &.rem-text-dec {
+    text-transform: none !important;
+  }
+  @media (min-width: $medium) {
+    border-radius: 58px;
+    font-size: 20px;
+    height: 64px;
+    padding: 14px 28px 13px;
+  }
+  cursor: pointer;
+  &.btn-sm {
+    border-radius: 0;
+    height: auto;
+    padding: 5px;
+  }
+  &.big {
+    height: 50px;
+    width: 200px;
+    padding: 15px 0;
+  }
+  &.btn-block {
+    width: 100%;
+  }
+  &.medium {
+    width: 190px;
+  }
+  &.w-260 {
+    width: 260px;
+  }
+
+  &.btn-primary {
+    color: $white !important;
+    border-color: transparent;
+    @extend %all-animation;
+    background: $primary-button-background;
+
+    &:hover,
+    &:focus,
+    &:active {
+      color: $white;
+      border-color: transparent;
+      background: $primary-button-background;
+    }
+    &.disabled,
+    &:disabled {
+      opacity: 0.5;
+      border-color: transparent;
+      background: $primary-button-background;
+    }
+  }
+  &.btn-white {
+    color: $primary-button-background !important;
+    border-color: transparent;
+    @extend %all-animation;
+    background: $white;
+    &:hover,
+    &:focus,
+    &:active {
+      color: $white !important;
+      border-color: transparent;
+      background: $primary-button-background;
+    }
+    &.disabled,
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+  &.btn-outline-primary {
+    font-size: 13px;
+    font-weight: 600;
+    color: $btn-link-text;
+    border: solid 1px $btn-link-border;
+    background-color: $white;
+    @extend %all-animation;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 58px;
+    img {
+      margin-right: 5px;
+    }
+    &:hover,
+    &:focus,
+    &:active {
+      border-color: $btn-link-text !important;
+      color: $btn-link-text !important;
+      background-color: $white !important;
+    }
+    &.disabled,
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+  &.btn-link {
+    color: $btn-link-text;
+    @extend %all-animation;
+    text-decoration: none;
+    padding: 12px 17px;
+    &:hover,
+    &:focus,
+    &:active {
+      color: $btn-link-text;
+    }
+    &.disabled,
+    &:disabled {
+      color: rgba($btn-link-text, 0.5);
+      background: $btn-link-background;
+      border-color: $btn-link-border;
+    }
+  }
+  &.disabled,
+  &:disabled {
+    opacity: 1;
+  }
+  &.edit-btn {
+    height: auto;
+    padding: 0;
+    color: #0093ff;
+    font-size: 14px;
+    &:hover {
+      color: #0093ff;
+      text-decoration: underline;
+    }
+  }
+  &.btn-danger {
+    color: $danger-button-text;
+    border-color: transparent;
+    @extend %all-animation;
+    background: $danger-button-background;
+
+    &:hover,
+    &:focus,
+    &:active {
+      color: $danger-button-text;
+      border-color: transparent;
+      background: darken($danger-button-background, 10);
+    }
+    &.disabled,
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+  &.comment-btn {
+    color: #0d80d4 !important;
+    padding: 0 !important;
+    font-size: 14px;
+    height: auto;
+  }
+  &.float-left {
+    float: left;
+  }
+  &.float-right {
+    float: right;
+  }
+}
+.btn-with-no-style {
+  background: transparent !important;
+  padding: 0;
+}
+
+.modal-btn {
+  padding: 10px 24px;
+  height: 39px;
+  border-radius: 43.077px;
+  line-height: 1;
+  font-size: 16px;
+  font-weight: 500;
+  margin-right: 32px;
+  &:last-child {
+    margin-right: 0;
+  }
+  &.btn-link-danger {
+    color: #da3939;
+  }
+}
+.absolute-btn {
+  position: absolute;
+  right: 10px;
+  top: -70px;
+  z-index: 1;
+  &.small {
+    border-radius: 35px;
+    height: 40px;
+    padding: 3px 20px;
+    font-size: 16px;
+  }
+}
+.rate-info-btn {
+  margin: 30px 0 0;
+  text-align: right;
+  .btn-primary {
+    height: 56px;
+    min-width: 240px;
+  }
+}
+
+.notification-dot {
+  width: 10px;
+  height: 10px;
+  background-color: red;
+  border-radius: 50%;
+  display: inline-block;
+}
+.qr-download-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: #fff !important;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  width: 30px !important;
+  height: 30px !important;
+  flex-shrink: 0;
+  border-radius: 50% !important;
+  text-align: center !important;
+  padding-top: 2px !important;
+  cursor: pointer !important;
+}
+.btn-calender-actions {
+  .btn {
+    &.btn-primary {
+      padding: 4px 8px;
+      height: auto;
+      font-size: 12px;
+      &:not(:last-child) {
+        margin-right: 8px;
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+.about-page {
+  .bg-lite {
+    background: #F5F5F5;
+  }
+}
+
+.about-hero {
+  padding: 60px 0;
+  background: url('../images/bg-about-small.png') no-repeat center center;
+  background-attachment: fixed;
+  color: #fff;
+  background-size: cover;
+  
+  @media (min-width: $medium) {
+    background: url('../images/bg-about.png') no-repeat center;
+    font-size: 50px;
+    padding: 100px 0 94px;
+  }
+
+  .page-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+
+    @media (min-width: $medium) {
+      font-size: 50px;
+    }
+  }
+
+  p {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .btn-primary {
+    border-radius: 10px;
+    margin-top: 40px;
+    min-width: 180px;
+  }
+}
+
+.common-about-section {
+  padding: 50px 0;
+
+  @media (min-width: $medium) {
+    padding: 60px 0;
+  }
+
+  .section-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-align: left;
+
+    @media (min-width: $medium) {
+      font-size: 45px;
+      margin-bottom: 24px;
+    }
+  }
+
+  ul {
+    padding-left: 20px;
+
+    li {
+      list-style-type: disc;
+    }
+  }
+
+  p,
+  li {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    line-height: 1.5;
+
+    @media (min-width: $medium) {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+  }
+
+  .btn-primary {
+    border-radius: 10px;
+    margin-top: 30px;
+    min-width: 180px;
+  }
+}
+
+.about-us-contact {
+  padding: 0;
+  @media (min-width: $medium) {
+    display: flex;
+  }
+  .section-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    text-align: left;
+
+    @media (min-width: $medium) {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+  }
+
+  .map-block {
+    width: 100%;
+    height: 290px;
+    @media (min-width: $medium) {
+      width: 45%;
+      height: 455px;
+    }
+    @media (min-width: $large) {
+      width: 48%;
+    }
+    .map-outer-container {
+      height: 100%;
+      .map-title {
+        display: none;
+      }
+    }
+  }
+
+  .contact-block {
+    padding: 40px 0.75rem;
+    @media (min-width: $medium) {
+      width: 55%;
+      padding-left: 5%;
+    }
+    @media (min-width: $large) {
+      width: 52%;
+      padding-left: 4%;
+    }
+
+    p {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      line-height: 1.5;
+
+      @media (min-width: $medium) {
+        font-size: 18px;
+      }
+      &.more-margin{
+        margin-bottom: 40px;
+      }
+    }
+    a{
+      color: inherit;
+    }
+  }
+  .bottom-link{
+    a{
+      display: inline-block;
+      &:not(:first-child){
+        margin-left: 15px;
+      }
+      img{
+        height: 40px;
+        width: 40px;
+      }
+    }
+  }
+}
