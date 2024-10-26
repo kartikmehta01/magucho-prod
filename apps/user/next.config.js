@@ -20,7 +20,7 @@ const cspHeader = `
     ${process.env.NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST} *.gstatic.com *.googleapis.com;
     font-src 'self' fonts.gstatic.com;
     object-src 'none';
-    media-src 'self';
+    media-src 'self' https://d26o1mly6i4gjg.cloudfront.net;
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
