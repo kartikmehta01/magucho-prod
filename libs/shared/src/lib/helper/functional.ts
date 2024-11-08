@@ -110,7 +110,7 @@ export const handleDownload = async (
   }
 };
 export function CalculateTDS(amount: number) {
-  const TDSAmount = (amount * 1) / 100;
+  const TDSAmount = (amount * 0.1) / 100;
   return TDSAmount
     ? Number(TDSAmount.toFixed(2)) < 0
       ? 0
