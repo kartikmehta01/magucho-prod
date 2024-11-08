@@ -291,14 +291,14 @@ const SummerySectionPayout = ({
         <p>
           <strong>Deductions -</strong> This includes Commision charged by the
           platform on Base Price of the Booking, tax on Commision, Payment
-          Gateway Fee (excluding taxes) and TCS- 1% charged on Base Price of the
+          Gateway Fee (excluding taxes) and TCS- 0.5% charged on Base Price of the
           Booking (In case the Vendor is GST Registered).
         </p>
         <p>
           <strong>Vendor Due -</strong> Sub Total + Tax Collected - Deductions
         </p>
         <p>
-          <strong>TDS -</strong> 1% of Total Vendor Due (If Total Vendor Due is
+          <strong>TDS -</strong> 0.1% of Total Vendor Due (If Total Vendor Due is
           greater than 0 otherwise, 0).
         </p>
         <p>
