@@ -314,7 +314,7 @@ export const ASSET_CREATEION_STEPPER = {
     [AssestTypes.PRODUCT]: {
       STEP1: {
         name: 'Basic Information',
-        description: `Embark on a journey of knowledge-sharing and empowerment as you create your training sessions. With simplified and essential details, captivate potential users on our platform and inspire them to embark on their learning adventure.`,
+        description: `Add your product details here. Add a title, description, and price for your product.`,
       },
       STEP2: {
         name: 'Additional Sections',

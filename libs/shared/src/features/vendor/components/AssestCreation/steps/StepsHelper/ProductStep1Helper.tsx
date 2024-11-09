@@ -11,6 +11,7 @@ import {
   GetFormatedDate,
   StatusValidator,
   hasValidationRules,
+  removePreviewBeforeUploadCall,
 } from 'lib/helper/functional';
 import Select, { OptionsProps } from '@/elements/Select';
 import {
@@ -83,11 +84,16 @@ export default function ProductStep1Helper({
   const serachParams = useSearchParams();
   const onSubmitHandler = handleSubmit(
     (bodyData: CreateProductStep1Request) => {
-      if (bodyData.startDate) {
-        bodyData.startDate = moment(bodyData.startDate).format('YYYY-MM-DD');
+      
+      if (bodyData.images) {
+        const updatedImages = [...bodyData.images].map((item) => {
+          const updateItem = { ...item };
+          return removePreviewBeforeUploadCall(updateItem);
+        });
+        bodyData = { ...bodyData, images: updatedImages };
       }
-      if (bodyData.endDate) {
-        bodyData.endDate = moment(bodyData.endDate).format('YYYY-MM-DD');
+      if(bodyData.locations == undefined){
+        bodyData.locations = [];
       }
       const slug = serachParams.get('assetId');
       if (slug && assetDetails?.name) {
@@ -146,27 +152,27 @@ export default function ProductStep1Helper({
       setTagsPlaceholder(assetDetails?.tags.join(', '));
       setValue('basePrice', assetDetails?.basePrice);
       setValue('actualPrice', assetDetails?.actualPrice);
-      setValue('minDays', assetDetails?.minDays ?? 0);
-      setValue('maxDays', assetDetails?.maxDays ?? 0);
-      setValue('turnAround', assetDetails?.turnAround ?? 0);
-      setValue(
-        'endDate',
-        GetFormatedDate(assetDetails?.endDate.toString(), true) as Date,
-      );
-      setValue(
-        'startDate',
-        GetFormatedDate(assetDetails?.startDate.toString(), true) as Date,
-      );
-      if (
-        assetDetails?.serviceLocations &&
-        assetDetails.serviceLocations.length > 0 &&
-        assetDetails.serviceLocations[0].id
-      ) {
-        const allLocation = assetDetails?.serviceLocations
-          .filter((ele) => ele.id) // Filter out elements with no 'id'
-          .map((ele) => ele.id);
-        setValue('locations', allLocation as string[]);
-      }
+      // setValue('minDays', assetDetails?.minDays ?? 0);
+      // setValue('maxDays', assetDetails?.maxDays ?? 0);
+      // setValue('turnAround', assetDetails?.turnAround ?? 0);
+      // setValue(
+      //   'endDate',
+      //   GetFormatedDate(assetDetails?.endDate.toString(), true) as Date,
+      // );
+      // setValue(
+      //   'startDate',
+      //   GetFormatedDate(assetDetails?.startDate.toString(), true) as Date,
+      // );
+      // if (
+      //   assetDetails?.serviceLocations &&
+      //   assetDetails.serviceLocations.length > 0 &&
+      //   assetDetails.serviceLocations[0].id
+      // ) {
+      //   const allLocation = assetDetails?.serviceLocations
+      //     .filter((ele) => ele.id) // Filter out elements with no 'id'
+      //     .map((ele) => ele.id);
+      //   setValue('locations', allLocation as string[]);
+      // }
     }
   }, [assetDetails]);
 
@@ -330,7 +336,7 @@ export default function ProductStep1Helper({
             required={hasValidationRules('actualPrice', CREATE_PRODUCT_STEP_1)}
           />
         </Col>
-        <Col md={4}>
+        {/* <Col md={4}>
           <Input
             label="Min Days"
             name="minDays"
@@ -345,8 +351,8 @@ export default function ProductStep1Helper({
             disabled={isDisabled}
             required={hasValidationRules('minDays', CREATE_PRODUCT_STEP_1)}
           />
-        </Col>
-        <Col md={4}>
+        </Col> */}
+        {/* <Col md={4}>
           <Input
             label="Max Days"
             name="maxDays"
@@ -361,8 +367,8 @@ export default function ProductStep1Helper({
             )}
             disabled={isDisabled}
           />
-        </Col>
-        <Col md={4}>
+        </Col> */}
+        {/* <Col md={4}>
           <Input
             label="Turn Around Time"
             name="turnAround"
@@ -377,8 +383,8 @@ export default function ProductStep1Helper({
             disabled={isDisabled}
             required={hasValidationRules('turnAround', CREATE_PRODUCT_STEP_1)}
           />
-        </Col>
-        <Col md={4}>
+        </Col> */}
+        {/* <Col md={4}>
           <Input
             label="Start Date"
             name="startDate"
@@ -411,9 +417,9 @@ export default function ProductStep1Helper({
             disabled={isDisabled}
             required={hasValidationRules('endDate', CREATE_PRODUCT_STEP_1)}
           />
-        </Col>
+        </Col> */}
 
-        <Col md={8}>
+        {/* <Col md={8}>
           <MultipleServiceLocation
             assetDetails={assetDetails}
             typeOfAssest={typeOfAssest}
@@ -422,7 +428,7 @@ export default function ProductStep1Helper({
             register={register}
             errors={errors}
           />
-        </Col>
+        </Col> */}
         <Col md={4}>
           <Select
             label="Select a Tax Slab"

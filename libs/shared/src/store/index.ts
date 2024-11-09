@@ -50,6 +50,7 @@ import { vendorRegistrationStepsApi } from './apiServices/adminApiServices/vendo
 import { waitlistAPI } from './apiServices/waitlistApi';
 import { wishlistAPI } from './apiServices/wishlistApi';
 import { HeroSectionManagementApi } from './apiServices/adminApiServices/heroSectionManagement';
+import { VendorInventoryAPI } from './apiServices/vendorInventoryApi';
 
 const rootReducer = combineReducers({
   loggedInUser,
@@ -79,6 +80,7 @@ const rootReducer = combineReducers({
   [vendorRegistrationStepsApi.reducerPath]: vendorRegistrationStepsApi.reducer,
   [experienceAPI.reducerPath]: experienceAPI.reducer,
   [VendorAPI.reducerPath]: VendorAPI.reducer,
+  [VendorInventoryAPI.reducerPath]: VendorInventoryAPI.reducer,
   [productDetailsApi.reducerPath]: productDetailsApi.reducer,
   [wishlistAPI.reducerPath]: wishlistAPI.reducer,
   [companyAddressApi.reducerPath]: companyAddressApi.reducer,
@@ -197,7 +199,8 @@ export const setupStore = () => {
         .concat([slotOptionApi.middleware])
         .concat([bookingAPI.middleware])
         .concat([payoutAPI.middleware])
-        .concat([userAddressAPI.middleware]),
+        .concat([userAddressAPI.middleware])
+        .concat(VendorInventoryAPI.middleware),
   });
 };
 

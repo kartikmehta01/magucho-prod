@@ -111,9 +111,9 @@ export interface CreateAssetStep1ApiRequest extends AssetRegistraionStep1Base {
 export interface CreateProductStep1Request extends CommonAssetStep1Base {
   basePrice: number;
   actualPrice?: number | null;
-  minDays: number;
-  maxDays: number;
-  turnAround: number;
+  // minDays: number;
+  // maxDays: number;
+  // turnAround: number;
   locations?: string[];
 }
 

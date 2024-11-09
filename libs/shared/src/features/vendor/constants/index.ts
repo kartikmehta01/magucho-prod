@@ -202,9 +202,6 @@ export function checkChangesProduct(
         changes[key] = currentBody[key];
       }
     } else if (
-      key === 'turnAround' ||
-      key === 'maxDays' ||
-      key === 'minDays' ||
       key === 'actualPrice' ||
       key === 'basePrice'
     ) {

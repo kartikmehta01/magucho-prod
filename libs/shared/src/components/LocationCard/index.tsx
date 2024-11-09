@@ -105,7 +105,9 @@ export default function LocationCard({
     <div className="text-start">
       <a
         href={`https://www.google.com/maps/search/?api=1&query=${
-          location?.lat ? location?.lat + ',' + location.long : location.address
+          location?.lat
+            ? location?.lat + ',' + location.long
+            : location?.address || ''
         }`}
         target="_blank"
         className="location"
@@ -118,7 +120,7 @@ export default function LocationCard({
           height={30}
           className="icon"
         />
-        <span>{isFullText ? location.address : location.name}</span>
+        <span>{isFullText ? location?.address : location?.name}</span>
       </a>
     </div>
   );

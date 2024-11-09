@@ -353,6 +353,7 @@ export const APIS_ENDPOINTS = {
   aws: {
     getAssetUrl: '/aws/get-s3-signed-url',
   },
+  vendorInventory: '/vendor-inventory',
 };
 
 export const REFUND_URLS: RefundUrlsProps = {
