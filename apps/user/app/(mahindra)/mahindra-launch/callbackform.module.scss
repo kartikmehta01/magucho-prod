@@ -1,0 +1,122 @@
+.formContainer {
+  width: 475px;
+  height: 443px;
+  position: relative;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  background: rgba(217, 217, 217, 0.23);
+  backdrop-filter: blur(82.5px);
+  border: 1px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+
+  @media (max-width: 768px) {
+    width: 100%;
+    height: 372px;
+    min-height: unset;
+    padding: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem;
+    height: 372px;
+  }
+}
+
+.heading {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+
+  @media (max-width: 480px) {
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex-grow: 1;
+
+  @media (max-width: 480px) {
+    gap: 1rem;
+  }
+}
+
+.input {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 0.875rem;
+  height: 48px;
+  padding: 0 1rem;
+  width: 100%;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  @media (max-width: 480px) {
+    height: 40px;
+    font-size: 0.8125rem;
+  }
+}
+
+.button {
+  font-family: var(--font-oxanium);
+  background-color: #a92518;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  height: 48px;
+  margin-top: auto;
+  padding: 0 1rem;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #a92518;
+  }
+
+  @media (max-width: 480px) {
+    height: 40px;
+    font-size: 0.8125rem;
+    padding: 0 0.75rem;
+  }
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  margin-left: 0.5rem;
+
+  @media (max-width: 480px) {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.arrow_icon {
+  width: 16px;
+  height: 16px;
+  margin-left: 0.5rem;
+
+  @media (max-width: 480px) {
+    width: 14px;
+    height: 14px;
+  }
+}

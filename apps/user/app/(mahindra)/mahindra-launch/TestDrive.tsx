@@ -1,0 +1,259 @@
+import React from "react";
+import styles from "./TestDrive.module.scss";
+
+// Placeholder images and icons
+import topImage from "../../../assets/topImage.png";
+import bottomImage1 from "../../../assets/bottomImage1.png";
+import bottomImage2 from "../../../assets/bottomImage2.png";
+import icon1 from "../../../assets/icon1.png";
+import icon2 from "../../../assets/icon2.png";
+import icon3 from "../../../assets/icon3.png";
+import { motion } from "framer-motion";
+import { useState } from "react";
+
+const TestDriveComponent = () => {
+  const [isInView, setIsInView] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  return (
+    <div className={styles.maindiv}>
+      <div className={styles.container}>
+        {/* The first Image */}
+        <div className={styles.topImageStyles}>
+          <motion.img
+            src={topImage.src}
+            alt="The top image"
+            initial={{ width: "916px", height: "434px", y: 0 }}
+            whileInView={{
+              width: "755px",
+              height: "358px",
+              y: 100, // Move down when reducing size
+            }}
+            whileHover={{
+              width: "755px",
+              height: "358px",
+              y: 100,
+            }}
+            transition={{
+              duration: 1.3,
+              ease: "easeInOut",
+              width: { duration: 1.3, ease: "easeInOut" },
+              height: { duration: 1.3, ease: "easeInOut" },
+              y: { duration: 1.3, ease: "easeInOut" },
+            }}
+          />
+        </div>
+
+        {/* Features List */}
+        <div className={styles.featuresList}>
+          {/* The heading and the subheading */}
+          <motion.div
+            className={styles.mainHeading}
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            viewport={{ once: false, margin: "-50px" }}
+          >
+            <h1>Your Exclusive Test Drive Awaits</h1>
+          </motion.div>
+          <motion.div
+            className={styles.mainSubheading}
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            viewport={{ once: false, margin: "-50px" }}
+          >
+            <p>
+              Be among the first to experience our electric vehicles with a
+              personalized test drive and expert insights. Seize this exclusive
+              opportunity!
+            </p>
+          </motion.div>
+
+          <div className={styles.features}>
+            <div className={styles.featuresContainer}>
+              {/* Here comes the Image */}
+              <img src={icon1.src} alt="Diamond icon" className={styles.icon} />
+              {/* here comes the text */}
+              <div className={styles.featuresText}>
+                <h1>Unique and Exclusive Invitation</h1>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                  do eiusmod tempor
+                </p>
+              </div>
+            </div>
+
+            {/* Icon2 */}
+            <div className={styles.featuresContainer}>
+              {/* Here comes the Image */}
+              <img src={icon2.src} alt="Diamond icon" className={styles.icon} />
+              {/* here comes the text */}
+              <div className={styles.featuresText}>
+                <h1>Unique and Exclusive Invitation</h1>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                  do eiusmod tempor
+                </p>
+              </div>
+            </div>
+
+            {/* Icon3 */}
+            <div className={styles.featuresContainer}>
+              {/* Here comes the Image */}
+              <img src={icon3.src} alt="Diamond icon" className={styles.icon} />
+              {/* here comes the text */}
+              <div className={styles.featuresText}>
+                <h1>Expert Assistance at Every Turn</h1>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                  do eiusmod tempor
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.buttonContainer}>
+            <button
+              className={styles.button}
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              aria-label="Reserve button"
+            >
+              <div className={styles.buttonBackground} />
+              <motion.div
+                className={styles.buttonBackgroundRed}
+                initial={{ y: 0 }}
+                animate={{ y: isHovered ? "100%" : 0 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+              />
+              {/* Top-left border */}
+              <motion.div
+                className={styles.topBorderLeft}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: isHovered ? 1 : 0 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+                style={{
+                  position: "absolute",
+                  left: "0",
+                  top: 0,
+                  height: "2px",
+                  backgroundColor: "#a92518",
+                  transformOrigin: "right center",
+                  width: "45%",
+                }}
+              />
+              {/* Top-right border */}
+              <motion.div
+                className={styles.topBorderRight}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: isHovered ? 1 : 0 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+                style={{
+                  position: "absolute",
+                  right: "0",
+                  top: 0,
+                  height: "2px",
+                  backgroundColor: "#a92518",
+                  transformOrigin: "left center",
+                  width: "45%",
+                }}
+              />
+              {/* Left border */}
+              <motion.div
+                className={styles.leftBorder}
+                initial={{ scaleY: 0 }}
+                animate={{ scaleY: isHovered ? 1 : 0 }}
+                transition={{
+                  duration: 0.2,
+                  ease: "easeInOut",
+                  delay: isHovered ? 0.3 : 0,
+                }}
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  width: "2px",
+                  height: "100%",
+                  backgroundColor: "#a92518",
+                  transformOrigin: "top",
+                }}
+              />
+              {/* Right border */}
+              <motion.div
+                className={styles.rightBorder}
+                initial={{ scaleY: 0 }}
+                animate={{ scaleY: isHovered ? 1 : 0 }}
+                transition={{
+                  duration: 0.2,
+                  ease: "easeInOut",
+                  delay: isHovered ? 0.3 : 0,
+                }}
+                style={{
+                  position: "absolute",
+                  right: 0,
+                  top: 0,
+                  width: "2px",
+                  height: "100%",
+                  backgroundColor: "#a92518",
+                  transformOrigin: "top",
+                }}
+              />
+              <span className={styles.buttonText}>
+                Reserve Your Exclusive Experience
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.bottomImage2}>
+          {" "}
+          <motion.img
+            src={bottomImage2.src}
+            alt="Bottom image 2"
+            initial={{
+              width: "491px",
+              height: "276px",
+              y: 100,
+              opacity: 0,
+            }}
+            whileInView={{
+              width: "591px",
+              height: "332px",
+              y: 0,
+              opacity: 1,
+              transition: {
+                duration: 1.3,
+                ease: "easeOut",
+              },
+            }}
+            viewport={{ once: false }}
+          />
+        </div>
+
+        <div className={styles.bottomImage1}>
+          <motion.img
+            src={bottomImage1.src}
+            alt="Bottom image 2"
+            initial={{
+              width: "491px",
+              height: "276px",
+              x: 100, // Start from right
+            }}
+            whileInView={{
+              width: "591px",
+              height: "332px",
+              x: 0,
+              transition: {
+                duration: 1.3,
+                ease: "easeOut",
+              },
+            }}
+            viewport={{ once: false }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default TestDriveComponent;

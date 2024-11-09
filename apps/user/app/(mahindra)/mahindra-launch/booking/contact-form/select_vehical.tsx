@@ -1,0 +1,164 @@
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
+import car1 from "../../../../../assets/selectCar1.png";
+import car2 from "../../../../../assets/selectCar2.png";
+import styles from "./select_vehical.module.scss";
+import { useState } from "react";
+
+interface Vehicle {
+  id: string;
+  name: string;
+  image: string;
+  range: string;
+  description: string;
+  count: number;
+}
+
+const SelectVehical = () => {
+  const [vehicles, setVehicles] = useState<Vehicle[]>([
+    {
+      id: "be05",
+      name: "BE.05",
+      image: "/placeholder.svg?height=200&width=300",
+      range: "Up to 440 mi",
+      description: "For those who live to break boundaries",
+      count: 0,
+    },
+    {
+      id: "xuv-e9",
+      name: "XUV.e9",
+      image: "/placeholder.svg?height=200&width=300",
+      range: "Up to 440 mi",
+      description: "For those who live to break boundaries",
+      count: 0,
+    },
+  ]);
+
+  const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
+
+  const handleVehicleSelect = (id: string) => {
+    setSelectedVehicle(id);
+  };
+
+  const updateCount = (id: string, increment: boolean) => {
+    setVehicles(
+      vehicles.map((vehicle) => {
+        if (vehicle.id === id) {
+          const newCount = increment
+            ? vehicle.count + 1
+            : Math.max(0, vehicle.count - 1);
+          return { ...vehicle, count: newCount };
+        }
+        return vehicle;
+      })
+    );
+  };
+
+  return (
+    <div className={styles.mainDiv}>
+      <div className={styles.container}>
+        {/* back button */}
+        <div className={styles.backButton}>
+          <IoIosArrowBack />
+        </div>
+
+        {/* tite of the page */}
+        <div className={styles.title}>
+          <h1>Select the vehicle you want to test drive</h1>
+          <p>
+            Choose your preferred models and book multiple test drives. Share
+            this exclusive experience with your friends and family, so they can
+            feel the excitement too!
+          </p>
+        </div>
+
+        {/* here are the cars */}
+        <div className={styles.carsContainer}>
+          {vehicles.map((vehicle) => (
+            <div
+              key={vehicle.id}
+              className={styles.car1}
+              style={{
+                border:
+                  selectedVehicle === vehicle.id
+                    ? "1px solid rgba(168, 37, 25, 1)"
+                    : "0.3px solid rgba(140, 155, 169, 1)",
+              }}
+              onClick={() => handleVehicleSelect(vehicle.id)}
+            >
+              <img
+                src={vehicle.id === "be05" ? car1.src : car2.src}
+                alt="car"
+                className={styles.car_image}
+              />
+
+              <div className={styles.car_text}>
+                <h1>{vehicle.name}</h1>
+                <p style={{ marginTop: "-0.5rem" }}>{vehicle.description}</p>
+                <p style={{ color: "#808080", marginTop: "-0.5rem" }}>
+                  PROJECTED RANGE
+                </p>
+                <h1 style={{ marginTop: "-1rem" }}>{vehicle.range}</h1>
+                {selectedVehicle === vehicle.id ? (
+                  <div
+                    className={styles.button}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      padding: "0 1rem",
+                    }}
+                  >
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        updateCount(vehicle.id, false);
+                      }}
+                      style={{
+                        background: "none",
+                        border: "none",
+                        color: "white",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <AiOutlineMinus />
+                    </button>
+                    <span>{vehicle.count}</span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        updateCount(vehicle.id, true);
+                      }}
+                      style={{
+                        background: "none",
+                        border: "none",
+                        color: "white",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <AiOutlinePlus />
+                    </button>
+                  </div>
+                ) : (
+                  <button className={styles.button}>
+                    RESERVE{" "}
+                    <IoIosArrowForward
+                      style={{ marginLeft: "0.5rem", marginTop: "-0.2rem" }}
+                    />
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+        {/* Next button */}
+        <div className={styles.nextButton}>
+          <h1 style={{ marginTop: "0.5rem" }}>Next</h1>
+          <IoIosArrowForward />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SelectVehical;

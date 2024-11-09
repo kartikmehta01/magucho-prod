@@ -1,0 +1,94 @@
+.container {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../../../../../assets/background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.mainDiv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: black;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.contactUsSection {
+  width: 100%;
+  height: 48px;
+
+  .phoneNo {
+    width: 521px;
+    height: 48px;
+    background: rgb(163, 0, 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-left: auto;
+    cursor: pointer;
+
+    h1 {
+      font-family: var(--font-oxanium);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      color: rgb(255, 255, 255);
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      line-height: 48px;
+    }
+  }
+}
+
+.formContainer {
+  width: 100%;
+  height: 100%;
+  padding-left: 111px;
+  padding-right: 111px;
+}
+
+.rectangleAndGoBackButton {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.rectangleContainer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  .rectangle {
+    width: 141px;
+    height: 4px;
+    border-radius: 10px;
+  }
+}
+
+.goBackButton {
+  cursor: pointer;
+  h1 {
+    font-family: var(--font-oxanium);
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: center;
+    color: #da726e;
+    display: flex;
+  }
+}
