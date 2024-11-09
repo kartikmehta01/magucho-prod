@@ -27,7 +27,7 @@ export default function Inventory({ role, assetId, assetName }: InventoryProps) 
   const { data: rawInventoryItems, isLoading } = useGetAllInventoryItemsQuery(assetId);
   const [deleteInventoryItem] = useDeleteInventoryItemMutation();
 
-  const inventoryItems: readonly InventoryItem[] = Array.isArray(rawInventoryItems?.data) 
+  const inventoryItems: readonly InventoryItem[] = rawInventoryItems && Array.isArray(rawInventoryItems?.data)
     ? rawInventoryItems.data.map(item => ({
         ...item,
         name: assetName,

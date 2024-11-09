@@ -102,6 +102,13 @@ export const APIS_ENDPOINTS = {
     HOME: '/experiences',
     HOME_FIND: '/experiences/find',
   },
+  productExperienceApiEndpoints: {
+    GET_COMPANY_PRODUCTS: '/product-experiences/company-products',
+    UPDATE_PRODUCT_EXPERIENCE: '/product-experiences/:experienceId/pincodes',
+    ADD_PRODUCT_TO_EXPERIENCE: '/product-experiences/:experienceId/add-product',
+    REMOVE_PRODUCT_FROM_EXPERIENCE: '/product-experiences/:experienceId/remove-product',
+    GET_EXPERIENCE_PRODUCT: '/product-experiences/:experienceId/product',
+  },
   wishlistApiEndpoints: {
     MASTERDATA: '/revandrat/masterdata',
     ATTRIBUTES: '/review/attributes',

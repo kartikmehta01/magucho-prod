@@ -18,6 +18,7 @@ import TabberWithTitles from '../TabberWithTitles';
 import VendorSchedule from '@/features/ui_v2/Schedule/VendorSchedule';
 import { useGetAssetDetailsQuery } from '@/service/vendorApiServices/assetActionsManagement';
 import Inventory from '@/features/AssetDetails/components/Inventory';
+import ProductExperience from '@/features/AssetDetails/components/ProductExperience';
 
 interface IAssetInformationProps {
   name: string;
@@ -197,6 +198,15 @@ const AssetInformation = ({
             role={role}
           />
         );
+      },
+    },
+    // products section for only asset type experience
+    {
+      label: 'Product Experience',
+      id: AssetTabsType.product_experience,
+      isVisible: assetType === AssestTypes.EXPERIENCE,
+      render: (): React.ReactNode => {
+        return <ProductExperience experienceId={assetData?.id as string} typeOfAsset={assetType} slug={slug} role={role} />;
       },
     },
     {

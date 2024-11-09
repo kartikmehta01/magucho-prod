@@ -14,6 +14,7 @@ export enum AssetTabsType {
   certificate = 'certificate',
   refundPolicy = 'refundPolicy',
   inventory = 'inventory',
+  product_experience = "product_experience",
 }
 export enum HeroSectionTabsType {
   HOME = 'home',
