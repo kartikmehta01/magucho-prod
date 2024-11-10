@@ -1,102 +1,289 @@
-'use client';
+"use client";
 
-import 'assets/style/styles';
-import { MAHINDRA_LANDING_VIDEO, MAHINDRA_LOGO } from '../../../assets';
-import { useRouter } from 'next/navigation';
+import "assets/style/styles";
+import { MAHINDRA_LANDING_VIDEO } from "../../../assets";
+import logo from "../../../assets/logo.png";
+import carIcon from "../../../assets/car.png";
+import { useRouter } from "next/navigation";
+import { motion, useAnimation } from "framer-motion";
 
-import { useEffect, useRef, useState } from 'react';
-import styles from './mahindra-launch.module.scss';
+import { useEffect, useRef, useState } from "react";
+import styles from "./mahindra-launch.module.scss";
+import ExplorerShowcase from "./ExplorerShowcase";
+import Carousel from "./Carousel";
+import VideoCarousel from "./video_carousel";
+import TestDriveComponent from "./TestDrive";
+import SpecsComponent from "./SpecsComponent";
+import ContactUsMahindra from "./ContactUs";
+import MahindraLaunchFooter from "./Footer";
+import { position } from "html2canvas/dist/types/css/property-descriptors/position";
+import { IoIosArrowForward } from "react-icons/io";
 
 const MahindraLaunchPage = () => {
   const router = useRouter();
-  const videoSectionRef = useRef<HTMLElement>(null);
-  const [videoExpansion, setVideoExpansion] = useState(0);
+  const controls = useAnimation();
+  const [isInView, setIsInView] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const topBorderDuration = 0.3;
+  const sideBorderDuration = 0.2;
+  const gapPercentage = 20; // Gap size as a percentage of button width
 
   useEffect(() => {
-    let rafId: number;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.5 }
+    );
 
-    const handleScroll = () => {
-      rafId = requestAnimationFrame(() => {
-        if (videoSectionRef.current) {
-          const rect = videoSectionRef.current.getBoundingClientRect();
-          const viewportHeight = window.innerHeight;
-          const scrollProgress = 1 - (rect.top / viewportHeight);
-          setVideoExpansion(Math.max(0, Math.min(0.8, (scrollProgress - 0.3) / 0.7))); // Start at 30% and end at 100%
-        }
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Call once to set initial state
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      cancelAnimationFrame(rafId);
+      if (videoRef.current) {
+        observer.unobserve(videoRef.current);
+      }
     };
   }, []);
 
-  const scale = 0.8 + (videoExpansion * 0.2); // Scale from 70% to 100%
-  const borderRadius = 20;
+  useEffect(() => {
+    if (isInView) {
+      controls.start({
+        width: 1278,
+        height: 763,
+        transition: { duration: 1.2, ease: "easeInOut" },
+      });
+    } else {
+      controls.start({
+        width: 850,
+        height: 508,
+        transition: { duration: 1.2, ease: "easeInOut" },
+      });
+    }
+  }, [isInView, controls]);
+
+  const fadeInFromBottom = {
+    initial: { opacity: 0, y: 30 }, // Start below and transparent
+    animate: { opacity: 1, y: 0 }, // End at normal position and fully visible
+    transition: {
+      duration: 1,
+      ease: "easeOut",
+      delay: 0.2,
+    },
+  };
 
   const handleReserveClick = () => {
-    router.push('/mahindra-launch/booking/contact-form');
+    router.push("/mahindra-launch/booking/contact-form");
   };
 
   return (
-    <div className={styles.pageContainer}>
-      <section className={styles.topSection}>
-        <div className={styles.contentContainer}>
-            <img src={MAHINDRA_LOGO} alt="Logo" className={styles.logo} />
-            <h1>Introducing</h1>
-            <h2>Wonder on Wheels</h2>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-            </p>
-            <button className={styles.reserveButton} onClick={handleReserveClick}>
-              Reserve Your Exclusive Experience
-            </button>
+    <div
+      style={{ backgroundColor: "#000", overflowX: "hidden" }}
+      className={styles.maindiv}
+    >
+      <div className={styles.pageContainer}>
+        <div
+          className={styles.bookDriveContainer}
+          style={{
+            display: "flex",
+            justifyContent: "flex-end",
+            width: "100",
+          }}
+        >
+          {/* Book Drive */}
+          <div className={styles.bookDrive}>
+            <h3 className="text-sm">Book Drive</h3>
+            <img src={carIcon.src} alt="car" />
+          </div>
         </div>
-      </section>
+        <motion.section
+          className={styles.topSection}
+          {...fadeInFromBottom}
+          key="section"
+        >
+          <div className={styles.contentContainer}>
+            <motion.img
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 1.7,
+                ease: "easeOut",
+                delay: 0.2,
+              }}
+              src={logo.src}
+              alt="Logo"
+              className={styles.logo}
+            />
+            <h1>INTRODUCING</h1>
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 1.7,
+                ease: "easeOut",
+                delay: 0.2,
+              }}
+              className={styles.heading}
+            >
+              Wonder on Wheels
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 1.7,
+                ease: "easeOut",
+                delay: 0.2,
+              }}
+            >
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut <br /> labore et dolore magna aliqua.
+            </motion.p>
+            <div
+              className={styles.buttonContainer}
+              onClick={handleReserveClick}
+            >
+              <button
+                className={styles.button}
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+                aria-label="Reserve button"
+              >
+                <div className={styles.buttonBackground} />
+                <motion.div
+                  className={styles.buttonBackgroundRed}
+                  initial={{ y: 0 }}
+                  animate={{ y: isHovered ? "100%" : 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                />
+                {/* Top-left border */}
+                <motion.div
+                  className={styles.topBorderLeft}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: isHovered ? 1 : 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  style={{
+                    position: "absolute",
+                    left: "0",
+                    top: 0,
+                    height: "2px",
+                    backgroundColor: "#a92518",
+                    transformOrigin: "right center",
+                    width: "45%",
+                  }}
+                />
+                {/* Top-right border */}
+                <motion.div
+                  className={styles.topBorderRight}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: isHovered ? 1 : 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  style={{
+                    position: "absolute",
+                    right: "0",
+                    top: 0,
+                    height: "2px",
+                    backgroundColor: "#a92518",
+                    transformOrigin: "left center",
+                    width: "45%",
+                  }}
+                />
+                {/* Left border */}
+                <motion.div
+                  className={styles.leftBorder}
+                  initial={{ scaleY: 0 }}
+                  animate={{ scaleY: isHovered ? 1 : 0 }}
+                  transition={{
+                    duration: 0.2,
+                    ease: "easeInOut",
+                    delay: isHovered ? 0.3 : 0,
+                  }}
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    width: "2px",
+                    height: "100%",
+                    backgroundColor: "#a92518",
+                    transformOrigin: "top",
+                  }}
+                />
+                {/* Right border */}
+                <motion.div
+                  className={styles.rightBorder}
+                  initial={{ scaleY: 0 }}
+                  animate={{ scaleY: isHovered ? 1 : 0 }}
+                  transition={{
+                    duration: 0.2,
+                    ease: "easeInOut",
+                    delay: isHovered ? 0.3 : 0,
+                  }}
+                  style={{
+                    position: "absolute",
+                    right: 0,
+                    top: 0,
+                    width: "2px",
+                    height: "100%",
+                    backgroundColor: "#a92518",
+                    transformOrigin: "top",
+                  }}
+                />
+                <span className={styles.buttonText}>
+                  Reserve Your Exclusive Experience
+                  <IoIosArrowForward style={{ marginLeft: "10px" }} />
+                </span>
+              </button>
+            </div>
+          </div>
+        </motion.section>
 
-      <section ref={videoSectionRef} className={styles.videoSection}>
-        <div className={styles.videoContainer}>
-          <video
-            className={styles.video}
+        <motion.section
+          className={styles.videoSection}
+          style={{ color: "red" }}
+        >
+          <motion.div
+            className={styles.videoContainer}
+            initial={{ width: "850px", height: "508px" }}
+            animate={controls}
             style={{
-              transform: `scale(${scale})`,
-              borderRadius: `${borderRadius}px`,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              margin: "0 auto",
+              overflow: "hidden",
+              borderRadius: "24px",
+              maxWidth: "100%",
             }}
-            autoPlay
-            loop
-            muted
-            playsInline
           >
-            <source src={MAHINDRA_LANDING_VIDEO} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        </div>
-      </section>
-
-    <section className={styles.exclusiveSection}>
-      <div className={styles.exclusiveContainer}>
-        <h3 className={styles.exclusiveHeading}>Exclusively For You</h3>
-        <h2 className={styles.exclusiveSubheading}>Wonder on Wheels</h2>
-        <div className={styles.cardContainer}>
-          <div className={styles.card}>
-            <h4>Unparalleled Comfort</h4>
-            <p>Experience luxury like never before with our state-of-the-art interiors and ergonomic design.</p>
-          </div>
-          <div className={styles.card}>
-            <h4>Powerful Performance</h4>
-            <p>Unleash the beast within with our high-performance engine and advanced drivetrain technology.</p>
-          </div>
-          <div className={styles.card}>
-            <h4>Cutting-edge Technology</h4>
-            <p>Stay connected and in control with our intuitive infotainment system and smart features.</p>
-          </div>
-        </div>
+            <video
+              ref={videoRef}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: "24px",
+              }}
+              autoPlay
+              loop
+              muted
+              playsInline
+            >
+              <source src={MAHINDRA_LANDING_VIDEO} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </motion.div>
+        </motion.section>
       </div>
-    </section>
+      <ExplorerShowcase />
+      <Carousel />
+      <VideoCarousel />
+      <TestDriveComponent />
+      <SpecsComponent />
+      <ContactUsMahindra />
+      <MahindraLaunchFooter />
     </div>
   );
 };
