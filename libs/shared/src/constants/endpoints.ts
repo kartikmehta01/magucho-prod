@@ -361,6 +361,12 @@ export const APIS_ENDPOINTS = {
     getAssetUrl: '/aws/get-s3-signed-url',
   },
   vendorInventory: '/vendor-inventory',
+  MENTOR: {
+    GET_ALL: '/mentors',
+    CREATE: '/mentors',
+    UPDATE: '/mentors/:id',
+    DELETE: '/mentors/:id',
+  },
 };
 
 export const REFUND_URLS: RefundUrlsProps = {
@@ -467,7 +473,9 @@ export const VENDOR_ENDPOINTS = {
       certificate: `/asset-managment/training/:slug?activeTab=${AssetTabsType.certificate}`,
     },
   },
-
+  MENTORS: {
+    HOME: '/mentors',
+  },
   BOOKINGS: '/bookings',
   BANKING_DETAILS: '/banking-details',
   REFERRALS: '/referrals',
@@ -508,6 +516,7 @@ export const ADMIN_ENDPOINTS = {
     INFO: `/vendor-management/info`,
   },
   CONCIERGE: `/concierge`,
+  MENTORS: `/mentors`,
   USERS_MANAGEMENT: {
     HOME: '/users-management',
     USERS: `/users-management?activeTab=${UsersTabsType.Users}`,

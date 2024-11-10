@@ -12,6 +12,7 @@ import {
   DASHBOARD,
   FAQMANAGEMENT,
   MASTERDATA,
+  MENTORMANAGE,
   MONEY,
   NETWORK,
   RATINGMANGE,
@@ -378,6 +379,11 @@ export const VENDOR_SIDE_BAR_DATA = [
     href: VENDOR_ENDPOINTS.REFUND_REQUESTS,
     title: 'Refunds & Disputes',
     img: REFUND,
+  },
+  {
+    href: VENDOR_ENDPOINTS.MENTORS.HOME,
+    title: 'Mentors',
+    img: MENTORMANAGE,
   },
 ];
 export const ADMIN_SIDE_BAR_DATA = [

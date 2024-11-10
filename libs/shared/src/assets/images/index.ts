@@ -95,6 +95,7 @@ export const HOW_IT_WORKS = `${process.env.NEXT_PUBLIC_ASSET_BASE_URL}/static/im
 export const ASSIGNMENT = `${process.env.NEXT_PUBLIC_ASSET_BASE_URL}/static/images/vendor/assignment.svg?noparse=true`;
 export const CATMANGEMENT = `${process.env.NEXT_PUBLIC_ASSET_BASE_URL}/static/images/vendor/category-management.svg?noparse=true`;
 export const CONCIERGEMANAGE = `${process.env.NEXT_PUBLIC_ASSET_BASE_URL}/static/images/vendor/concierge-management.svg?noparse=true`;
+export const MENTORMANAGE = `${process.env.NEXT_PUBLIC_ASSET_BASE_URL}/static/images/vendor/concierge-management.svg?noparse=true`;
 export const SECTION = `${process.env.NEXT_PUBLIC_ASSET_BASE_URL}/static/images/section.svg?noparse=true`;
 export const DASHBOARD = `${process.env.NEXT_PUBLIC_ASSET_BASE_URL}/static/images/vendor/dashboard.svg?noparse=true`;
 export const FAQMANAGEMENT = `${process.env.NEXT_PUBLIC_ASSET_BASE_URL}/static/images/vendor/faq-management.svg?noparse=true`;

@@ -52,6 +52,7 @@ import { wishlistAPI } from './apiServices/wishlistApi';
 import { HeroSectionManagementApi } from './apiServices/adminApiServices/heroSectionManagement';
 import { VendorInventoryAPI } from './apiServices/vendorInventoryApi';
 import { productExperienceAPI } from './apiServices/productExperienceApi';
+import { mentorApi } from './apiServices/mentorApi';
 
 const rootReducer = combineReducers({
   loggedInUser,
@@ -101,6 +102,7 @@ const rootReducer = combineReducers({
   [bookingAPI.reducerPath]: bookingAPI.reducer,
   [payoutAPI.reducerPath]: payoutAPI.reducer,
   [userAddressAPI.reducerPath]: userAddressAPI.reducer,
+  [mentorApi.reducerPath]: mentorApi.reducer,
 });
 
 const persistConfig = {
@@ -203,7 +205,8 @@ export const setupStore = () => {
         .concat([payoutAPI.middleware])
         .concat([userAddressAPI.middleware])
         .concat(VendorInventoryAPI.middleware)
-        .concat(productExperienceAPI.middleware),
+        .concat(productExperienceAPI.middleware)
+        .concat(mentorApi.middleware),
   });
 };
 
