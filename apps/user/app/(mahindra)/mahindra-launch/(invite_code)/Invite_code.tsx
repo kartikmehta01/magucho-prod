@@ -1,0 +1,108 @@
+import { useState } from "react";
+import { IoIosArrowForward } from "react-icons/io";
+import styles from "./invite_code.module.scss";
+import logo from "../../../../assets/logo.png";
+
+interface InviteCodeProps {
+  onValidCode: () => void;
+}
+
+export default function InviteCode({ onValidCode }: InviteCodeProps) {
+  const [code, setCode] = useState<string[]>(["", "", "", "", "", ""]);
+  const [message, setMessage] = useState<string>("");
+
+  //Fetch data from the local storage
+  const getStoredData = () => {
+    const storedData = localStorage.getItem("codeValidationData");
+    if (storedData) {
+      const parsedData = JSON.parse(storedData);
+      const currentTime = new Date().getTime();
+      // If the data is expired (more than 30 minutes), remove it
+      if (currentTime - parsedData.timestamp > 60 * 60 * 1000) {
+        localStorage.removeItem("codeValidationData");
+        return null;
+      }
+      return parsedData.data;
+    }
+    return null;
+  };
+
+  // Helper function to store data in localStorage with expiration time
+  const storeData = (data: any) => {
+    const currentTime = new Date().getTime();
+    const dataToStore = {
+      data,
+      timestamp: currentTime,
+    };
+    localStorage.setItem("codeValidationData", JSON.stringify(dataToStore));
+  };
+
+  const handleInputChange = (value: string, index: number) => {
+    if (/^[a-zA-Z0-9]*$/.test(value)) {
+      const newCode = [...code];
+      newCode[index] = value.toUpperCase(); // Ensuring uppercase
+      setCode(newCode);
+
+      // Auto-focus next input if not the last
+      if (value && index < 5) {
+        document.getElementById(`input-${index + 1}`)?.focus();
+      }
+      // Auto-focus previous input on backspace if empty
+      else if (!value && index > 0) {
+        document.getElementById(`input-${index - 1}`)?.focus();
+      }
+    }
+  };
+
+  const validateCode = async () => {
+    const codeString = code.join("");
+    if (codeString.length !== 6) {
+      setMessage("Please enter a 6-character code.");
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `http://localhost:3002/api/v1/campaigns/validate-code/${codeString}`
+      );
+      const result = await response.json();
+      console.log(result);
+
+      if (result.data?.status === "valid") {
+        setMessage("Code is valid. Proceeding...");
+        onValidCode(); // Call the passed function when code is valid
+      } else {
+        setMessage("Invalid code. Please try again.");
+      }
+    } catch (error) {
+      setMessage("An error occurred. Please try again later.");
+    }
+  };
+
+  return (
+    <div className={styles.mainDiv}>
+      <img src={logo.src} alt="logo" className={styles.logo} />
+      <div className={styles.title}>Wonder on Wheels</div>
+      <div className={styles.inputContainer}>
+        <p className={styles.prompt}>Enter the invite code to continue</p>
+        {message && <p className={styles.message}>{message}</p>}
+        <div className={styles.codeInput}>
+          {code.map((char, index) => (
+            <input
+              key={index}
+              id={`input-${index}`}
+              type="text"
+              maxLength={1}
+              className={styles.inputBox}
+              value={char}
+              onChange={(e) => handleInputChange(e.target.value, index)}
+            />
+          ))}
+        </div>
+        <button className={styles.continueButton} onClick={validateCode}>
+          Continue <IoIosArrowForward />
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { persistReducer, persistStore } from 'redux-persist';
@@ -54,6 +54,7 @@ import { VendorInventoryAPI } from './apiServices/vendorInventoryApi';
 import { productExperienceAPI } from './apiServices/productExperienceApi';
 import { mentorApi } from './apiServices/mentorApi';
 
+
 const rootReducer = combineReducers({
   loggedInUser,
   loadingSlice,
@@ -106,7 +107,7 @@ const rootReducer = combineReducers({
 });
 
 const persistConfig = {
-  key: 'root',
+  key: "root",
   timeout: 2000,
   storage,
   blacklist: [
@@ -159,7 +160,7 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const setupStore = () => {
   return configureStore({
     reducer: persistedReducer,
-    devTools: process.env.NODE_ENV !== 'production',
+    devTools: process.env.NODE_ENV !== "production",
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         serializableCheck: false,

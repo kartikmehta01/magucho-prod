@@ -73,3 +73,71 @@
     text-align: left;
   }
 }
+
+.avlaibleCars {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-top: 1rem;
+  padding: 5px;
+  width: 125px;
+  height: 79px;
+  background: rgba(33, 42, 50, 1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+}
+
+.xuv700 {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 120px;
+  height: 25.44px;
+}
+
+.image {
+  width: 24.14px;
+  height: 24.51px;
+  border-radius: 50%;
+}
+
+.carTitle {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+}
+
+.number {
+  width: 18px;
+  height: 17px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  background-color: green;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nextButton {
+  width: 401px;
+  height: 48px;
+  margin-top: 3rem;
+  background-color: #a92518;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  h1 {
+    font-family: var(--font-oxanium);
+    font-weight: 500;
+    font-size: 15px;
+    text-align: center;
+  }
+}
