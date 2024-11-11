@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { IoIosArrowForward } from "react-icons/io";
+import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import styles from "./invite_code.module.scss";
 import logo from "../../../../assets/logo.png";
 
 interface InviteCodeProps {
-  onValidCode: () => void;
+  onValidation: () => void;
 }
 
-export default function InviteCode({ onValidCode }: InviteCodeProps) {
+export default function InviteCode({ onValidation }: InviteCodeProps) {
   const [code, setCode] = useState<string[]>(["", "", "", "", "", ""]);
   const [message, setMessage] = useState<string>("");
+  const [isLoading, setIsLoading] = useState(false);
 
   //Fetch data from the local storage
   const getStoredData = () => {
@@ -61,21 +63,38 @@ export default function InviteCode({ onValidCode }: InviteCodeProps) {
       return;
     }
 
+    setIsLoading(true); // Start loading
+
+    // Check if we have valid cached data
+    const cachedData = getStoredData();
+    if (cachedData) {
+      if (cachedData.status === "valid") {
+        setMessage("Code is valid. Proceeding...");
+        onValidation();
+      } else {
+        setMessage("Invalid code. Please try again.");
+      }
+      setIsLoading(false); // Stop loading
+      return;
+    }
+
     try {
       const response = await fetch(
         `http://localhost:3002/api/v1/campaigns/validate-code/${codeString}`
       );
       const result = await response.json();
-      console.log(result);
 
       if (result.data?.status === "valid") {
         setMessage("Code is valid. Proceeding...");
-        onValidCode(); // Call the passed function when code is valid
+        storeData(result.data);
+        onValidation();
       } else {
         setMessage("Invalid code. Please try again.");
       }
     } catch (error) {
       setMessage("An error occurred. Please try again later.");
+    } finally {
+      setIsLoading(false); // Stop loading
     }
   };
 
@@ -99,8 +118,18 @@ export default function InviteCode({ onValidCode }: InviteCodeProps) {
             />
           ))}
         </div>
-        <button className={styles.continueButton} onClick={validateCode}>
-          Continue <IoIosArrowForward />
+        <button
+          className={styles.continueButton}
+          onClick={validateCode}
+          disabled={isLoading}
+        >
+          {isLoading ? (
+            <AiOutlineLoading3Quarters className={styles.spinner} />
+          ) : (
+            <>
+              Continue <IoIosArrowForward />
+            </>
+          )}
         </button>
       </div>
     </div>

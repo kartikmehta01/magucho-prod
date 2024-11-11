@@ -14,7 +14,7 @@ interface Vehicle {
   count: number;
 }
 
-const SelectVehical = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
+const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([
     {
       id: "be05",
@@ -40,13 +40,13 @@ const SelectVehical = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     setSelectedVehicle(id);
   };
 
-  const updateCount = (id: string, increment: boolean) => {
+  const updateVehicleCount = (id: string, increment: boolean) => {
     setVehicles(
       vehicles.map((vehicle) => {
         if (vehicle.id === id) {
           const newCount = increment
             ? vehicle.count + 1
-            : Math.max(0, vehicle.count - 1);
+            : Math.max(1, vehicle.count - 1);
           return { ...vehicle, count: newCount };
         }
         return vehicle;
@@ -112,7 +112,7 @@ const SelectVehical = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        updateCount(vehicle.id, false);
+                        updateVehicleCount(vehicle.id, false);
                       }}
                       style={{
                         background: "none",
@@ -127,7 +127,7 @@ const SelectVehical = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        updateCount(vehicle.id, true);
+                        updateVehicleCount(vehicle.id, true);
                       }}
                       style={{
                         background: "none",
@@ -161,4 +161,4 @@ const SelectVehical = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   );
 };
 
-export default SelectVehical;
+export default SelectVehicle;

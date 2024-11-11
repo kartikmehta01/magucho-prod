@@ -8,8 +8,13 @@ import SelectVehical from "./select_vehical";
 import AvlaibleCars from "./AvlalaibleCars";
 import SelectLocation from "./SelectLocation";
 import { useRouter } from "next/navigation";
+import NotAllowed from "./NotAllowed";
 
 const TotalSteps = 4;
+
+const storedData = localStorage.getItem("codeValidationData");
+const parsedData = storedData ? JSON.parse(storedData) : null;
+const validationStatus = parsedData?.data?.status || null;
 
 const ContactPage = () => {
   const router = useRouter();
@@ -38,7 +43,9 @@ const ContactPage = () => {
     }
   };
 
-  return (
+  return validationStatus !== "valid" ? (
+    <NotAllowed />
+  ) : (
     <div className={styles.mainDiv}>
       <div className={styles.container}>
         {/* here comes the contact us section */}

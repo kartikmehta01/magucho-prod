@@ -15,7 +15,6 @@ import TestDriveComponent from "./TestDrive";
 import SpecsComponent from "./SpecsComponent";
 import ContactUsMahindra from "./ContactUs";
 import MahindraLaunchFooter from "./Footer";
-import { position } from "html2canvas/dist/types/css/property-descriptors/position";
 import { IoIosArrowForward } from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
 
@@ -24,8 +23,17 @@ const MahindraLaunchPage = () => {
   const controls = useAnimation();
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const [inviteCode, setInviteCode] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isValidated, setIsValidated] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      const storedData = localStorage.getItem("codeValidationData");
+      const parsedData = storedData ? JSON.parse(storedData) : null;
+      return parsedData?.data?.status === "valid";
+    }
+    return false;
+  });
+
+  // localStorage.removeItem("codeValidationData");
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -76,8 +84,8 @@ const MahindraLaunchPage = () => {
     router.push("/mahindra-launch/booking/contact-form");
   };
 
-  if (!inviteCode) {
-    return <Invite_code onValidCode={() => setInviteCode(true)} />;
+  if (!isValidated) {
+    return <Invite_code onValidation={() => setIsValidated(true)} />;
   } else {
     return (
       <div
@@ -249,6 +257,7 @@ const MahindraLaunchPage = () => {
               className={styles.videoContainer}
               initial={{ width: "850px", height: "508px" }}
               animate={controls}
+              transition={{ duration: 1, ease: "easeInOut" }}
               style={{
                 display: "flex",
                 justifyContent: "center",
