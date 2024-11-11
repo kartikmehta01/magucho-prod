@@ -2,12 +2,17 @@ import { useState } from "react";
 import { MAHINDRA_NEW_CAR_IMAGE } from "../../../../../assets";
 import styles from "./contact-form.module.scss";
 
+const data = localStorage.getItem("codeValidationData");
+const parsedData = data ? JSON.parse(data) : null;
+const assignedUser = parsedData?.data?.assignedUser;
+console.log(assignedUser);
+
 const ContactForm = ({ onNext }: { onNext: any }) => {
   const [formData, setFormData] = useState({
-    firstName: "",
-    mobilePrimary: "",
+    firstName: assignedUser?.firstname || "",
+    mobilePrimary: assignedUser?.phone || "",
     mobileSecondary: "",
-    email: "",
+    email: assignedUser?.email || "",
     pincode: "",
   });
 
@@ -23,8 +28,6 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     onNext();
   };
 
-  console.log("Styles object:", styles);
-
   return (
     <div className={styles.mainDiv}>
       <div className={styles.container}>
@@ -36,32 +39,37 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
             <input
               type="text"
               name="firstName"
+              value={formData.firstName}
               onChange={handleChange}
               placeholder="First Name *"
             />
             <input
               type="text"
-              name="firstName"
+              name="mobilePrimary"
+              value={formData.mobilePrimary}
               onChange={handleChange}
               placeholder="Mobile (primary) *"
             />
             <input
               type="text"
-              name="firstName"
+              name="mobileSecondary"
+              value={formData.mobileSecondary}
               onChange={handleChange}
               placeholder="Mobile (secondary)"
             />
             <input
               type="text"
-              name="firstName"
+              name="email"
+              value={formData.email}
               onChange={handleChange}
               placeholder="Email *"
             />
             <input
               type="text"
-              name="firstName"
+              name="pincode"
+              value={formData.pincode}
               onChange={handleChange}
-              placeholder="Pincode *    "
+              placeholder="Pincode *"
             />
             <button className={styles.submitButton} type="submit">
               Submit
