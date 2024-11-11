@@ -20,7 +20,7 @@ const center = {
   lng: -122.4194, // Example: longitude for San Francisco
 };
 
-const SelectLocation: React.FC = () => {
+const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const { isLoaded, loadError } = useLoadScript({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string, // Replace with your actual API key
     libraries, // Include the 'places' library
@@ -65,7 +65,7 @@ const SelectLocation: React.FC = () => {
   return (
     <div className={styles.mainDiv}>
       <div className={styles.container}>
-        <div className={styles.backButton}>
+        <div className={styles.backButton} onClick={onPrev}>
           <IoIosArrowBack />
         </div>
 

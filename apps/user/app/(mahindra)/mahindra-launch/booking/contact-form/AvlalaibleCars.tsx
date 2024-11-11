@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import styles from "./AvlaibleCars.module.scss";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import xuv from "../../../../../assets/Xuv_icon2.png";
+import be05 from "../../../../../assets/be05_icon2.png";
 
-const AvlaibleCars: React.FC = () => {
+const AvlaibleCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedOption, setSelectedOption] = useState<"3hr" | "2day">("3hr");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>("");
@@ -11,7 +13,7 @@ const AvlaibleCars: React.FC = () => {
     <div className={styles.mainDiv}>
       <div className={styles.container}>
         {/* back button */}
-        <div className={styles.backButton}>
+        <div className={styles.backButton} onClick={onPrev}>
           <IoIosArrowBack />
         </div>
 
@@ -103,19 +105,54 @@ const AvlaibleCars: React.FC = () => {
               return (
                 <div
                   key={index}
-                  className={styles.day}
-                  onClick={() => setSelectedDate(date)}
                   style={{
-                    cursor: "pointer",
-                    backgroundColor: isCurrentDate ? "transparent" : undefined,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
                   }}
                 >
-                  <div>{dayNum}</div>
-                  <div>{dayName}</div>
+                  <div
+                    className={styles.day}
+                    onClick={() => setSelectedDate(date)}
+                    style={{
+                      cursor: "pointer",
+                      backgroundColor: isCurrentDate
+                        ? "transparent"
+                        : undefined,
+                    }}
+                  >
+                    <div>{dayNum}</div>
+                    <div>{dayName}</div>
+                  </div>
+                  <div className={styles.avlaibleCars}>
+                    <div className={styles.xuv700}>
+                      <img
+                        src={xuv.src}
+                        alt="xuv700"
+                        className={styles.image}
+                      />
+                      <div className={styles.carTitle}>XUV.ev9</div>
+                      <div className={styles.number}>2</div>
+                    </div>
+
+                    <div className={styles.xuv700}>
+                      <img
+                        src={be05.src}
+                        alt="xuv700"
+                        className={styles.image}
+                      />
+                      <div className={styles.carTitle}>BE.05</div>
+                      <div className={styles.number}>2</div>
+                    </div>
+                  </div>
                 </div>
               );
             })}
           </div>
+        </div>
+        <div className={styles.nextButton} onClick={onNext}>
+          <h1 style={{ marginTop: "0.5rem" }}>Next</h1>
+          <IoIosArrowForward />
         </div>
       </div>
     </div>

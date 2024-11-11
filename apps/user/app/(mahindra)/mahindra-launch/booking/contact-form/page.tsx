@@ -7,29 +7,37 @@ import { IoIosArrowForward } from "react-icons/io";
 import SelectVehical from "./select_vehical";
 import AvlaibleCars from "./AvlalaibleCars";
 import SelectLocation from "./SelectLocation";
+import { useRouter } from "next/navigation";
 
 const TotalSteps = 4;
 
 const ContactPage = () => {
-  const [currentStep, setCurrentStep] = React.useState(3);
-  const handleNext = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (currentStep < TotalSteps) {
-      setCurrentStep(currentStep + 1);
-    }
+  const router = useRouter();
+  const [currentStep, setCurrentStep] = React.useState(1);
+
+  const handleNext = () => {
+    setCurrentStep(currentStep + 1);
   };
+
+  const handlePrev = () => {
+    setCurrentStep(currentStep - 1);
+  };
+
   const renderSteps = () => {
     switch (currentStep) {
       case 1:
-        return <ContactForm />;
+        return <ContactForm onNext={handleNext} />;
       case 2:
-        return <SelectVehical />;
+        return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
       case 3:
-        return <AvlaibleCars />;
+        return <AvlaibleCars onNext={handleNext} onPrev={handlePrev} />;
       case 4:
-        return <SelectLocation />;
+        return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
+      default:
+        return null;
     }
   };
+
   return (
     <div className={styles.mainDiv}>
       <div className={styles.container}>
@@ -65,7 +73,10 @@ const ContactPage = () => {
               ))}
             </div>
             {/* the go back button */}
-            <div className={styles.goBackButton}>
+            <div
+              className={styles.goBackButton}
+              onClick={() => router.push("/mahindra-launch")}
+            >
               <h1>
                 BACK TO HOME <IoIosArrowForward />
               </h1>

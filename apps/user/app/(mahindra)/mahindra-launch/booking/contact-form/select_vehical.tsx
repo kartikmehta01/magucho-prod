@@ -14,7 +14,7 @@ interface Vehicle {
   count: number;
 }
 
-const SelectVehical = () => {
+const SelectVehical = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([
     {
       id: "be05",
@@ -22,7 +22,7 @@ const SelectVehical = () => {
       image: "/placeholder.svg?height=200&width=300",
       range: "Up to 440 mi",
       description: "For those who live to break boundaries",
-      count: 0,
+      count: 1,
     },
     {
       id: "xuv-e9",
@@ -30,7 +30,7 @@ const SelectVehical = () => {
       image: "/placeholder.svg?height=200&width=300",
       range: "Up to 440 mi",
       description: "For those who live to break boundaries",
-      count: 0,
+      count: 1,
     },
   ]);
 
@@ -58,7 +58,7 @@ const SelectVehical = () => {
     <div className={styles.mainDiv}>
       <div className={styles.container}>
         {/* back button */}
-        <div className={styles.backButton}>
+        <div className={styles.backButton} onClick={onPrev}>
           <IoIosArrowBack />
         </div>
 
@@ -152,7 +152,7 @@ const SelectVehical = () => {
           ))}
         </div>
         {/* Next button */}
-        <div className={styles.nextButton}>
+        <div className={styles.nextButton} onClick={onNext}>
           <h1 style={{ marginTop: "0.5rem" }}>Next</h1>
           <IoIosArrowForward />
         </div>

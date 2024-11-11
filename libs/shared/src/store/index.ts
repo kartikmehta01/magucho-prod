@@ -1,55 +1,54 @@
-'use client';
+"use client";
 
-import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { persistReducer, persistStore } from 'redux-persist';
-
-import BusinessIndustrySlice from './segments/businessIndustry.slice';
-import { CertificateApi } from './apiServices/certificateApi';
-import { ConciergeManagementApi } from './apiServices/adminApiServices/conciergeManagement';
-import { UsersManagementApi } from './apiServices/adminApiServices/usersManagement';
-import { VendorAPI } from './apiServices/vendorApi';
-import { VendorManagementApi } from './apiServices/adminApiServices/vendorManagement';
-import VendorSlice from './segments/vendor.Slice';
-import { assetActionsManagemntApi } from './apiServices/vendorApiServices/assetActionsManagement';
-import { assetManagementVendor } from './apiServices/vendorApiServices/assestManagement';
-import { assetScheduleAPI } from './apiServices/assetScheduleApi';
-import { assetSearchAPI } from './apiServices/assetSearchApi';
-import { authApi } from '@/features/authentication/services/authApi';
-import { bookingAPI } from './apiServices/bookingApi';
-import bookingSlice from './segments/booking.slice';
-import { categoryAPI } from './apiServices/categoryApi';
-import { companyAddressApi } from './apiServices/vendorApiServices/companyAddress';
-import { companyContactsApi } from './apiServices/vendorApiServices/companyContacts';
-import { dashboardAPI } from './apiServices/dashboardApi';
-import { experienceAPI } from './apiServices/experienceApi';
-import { faqApi } from './apiServices/faqApi';
-import { kycManagementApi } from './apiServices/vendorApiServices/kycManagement';
-import loadingSlice from './segments/loading.Slice';
-import locationSlice from './segments/location.Slice';
-import loggedInUser from './segments/loggedInUser.Slice';
-import modalSlice from './segments/modal.Slice';
-import { payoutAPI } from './apiServices/payoutApi';
-import { priceOptionApi } from './apiServices/priceOptionApi';
-import { productAPI } from './apiServices/productApi';
-import { productDetailsApi } from './apiServices/productDetailsApiServices';
-import { ratingAPI } from './apiServices/ratingApi';
-import { referralAPI } from './apiServices/referralApi';
-import { refundPolicyApi } from './apiServices/vendorApiServices/assetRefundPoilcy';
-import { serviceLocationApi } from './apiServices/serviceLocationApi';
-import { setupListeners } from '@reduxjs/toolkit/dist/query';
-import { slotOptionApi } from './apiServices/slotsApi';
-import storage from './storage/redux-persist-storage';
-import { supportAPI } from './apiServices/supportApi';
-import { tagsApi } from './apiServices/tagsApi';
-import { trainingAPI } from './apiServices/trainingApi';
-import { transactionManagementApi } from './apiServices/adminApiServices/transactionsManagement';
-import { userAddressAPI } from './apiServices/userAddressApi';
-import { userApi } from './apiServices/userApi';
-import { vendorCompanies } from './apiServices/vendorApiServices/vendorCompanies';
-import { vendorRegistrationStepsApi } from './apiServices/adminApiServices/vendorOnboarding';
-import { waitlistAPI } from './apiServices/waitlistApi';
-import { wishlistAPI } from './apiServices/wishlistApi';
-import { HeroSectionManagementApi } from './apiServices/adminApiServices/heroSectionManagement';
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
+import { persistReducer, persistStore } from "redux-persist";
+import BusinessIndustrySlice from "./segments/businessIndustry.slice";
+import { CertificateApi } from "./apiServices/certificateApi";
+import { ConciergeManagementApi } from "./apiServices/adminApiServices/conciergeManagement";
+import { UsersManagementApi } from "./apiServices/adminApiServices/usersManagement";
+import { VendorAPI } from "./apiServices/vendorApi";
+import { VendorManagementApi } from "./apiServices/adminApiServices/vendorManagement";
+import VendorSlice from "./segments/vendor.Slice";
+import { assetActionsManagemntApi } from "./apiServices/vendorApiServices/assetActionsManagement";
+import { assetManagementVendor } from "./apiServices/vendorApiServices/assestManagement";
+import { assetScheduleAPI } from "./apiServices/assetScheduleApi";
+import { assetSearchAPI } from "./apiServices/assetSearchApi";
+import { authApi } from "@/features/authentication/services/authApi";
+import { bookingAPI } from "./apiServices/bookingApi";
+import bookingSlice from "./segments/booking.slice";
+import { categoryAPI } from "./apiServices/categoryApi";
+import { companyAddressApi } from "./apiServices/vendorApiServices/companyAddress";
+import { companyContactsApi } from "./apiServices/vendorApiServices/companyContacts";
+import { dashboardAPI } from "./apiServices/dashboardApi";
+import { experienceAPI } from "./apiServices/experienceApi";
+import { faqApi } from "./apiServices/faqApi";
+import { kycManagementApi } from "./apiServices/vendorApiServices/kycManagement";
+import loadingSlice from "./segments/loading.Slice";
+import locationSlice from "./segments/location.Slice";
+import loggedInUser from "./segments/loggedInUser.Slice";
+import modalSlice from "./segments/modal.Slice";
+import { payoutAPI } from "./apiServices/payoutApi";
+import { priceOptionApi } from "./apiServices/priceOptionApi";
+import { productAPI } from "./apiServices/productApi";
+import { productDetailsApi } from "./apiServices/productDetailsApiServices";
+import { ratingAPI } from "./apiServices/ratingApi";
+import { referralAPI } from "./apiServices/referralApi";
+import { refundPolicyApi } from "./apiServices/vendorApiServices/assetRefundPoilcy";
+import { serviceLocationApi } from "./apiServices/serviceLocationApi";
+import { setupListeners } from "@reduxjs/toolkit/dist/query";
+import { slotOptionApi } from "./apiServices/slotsApi";
+import storage from "./storage/redux-persist-storage";
+import { supportAPI } from "./apiServices/supportApi";
+import { tagsApi } from "./apiServices/tagsApi";
+import { trainingAPI } from "./apiServices/trainingApi";
+import { transactionManagementApi } from "./apiServices/adminApiServices/transactionsManagement";
+import { userAddressAPI } from "./apiServices/userAddressApi";
+import { userApi } from "./apiServices/userApi";
+import { vendorCompanies } from "./apiServices/vendorApiServices/vendorCompanies";
+import { vendorRegistrationStepsApi } from "./apiServices/adminApiServices/vendorOnboarding";
+import { waitlistAPI } from "./apiServices/waitlistApi";
+import { wishlistAPI } from "./apiServices/wishlistApi";
+import { HeroSectionManagementApi } from "./apiServices/adminApiServices/heroSectionManagement";
 
 const rootReducer = combineReducers({
   loggedInUser,
@@ -100,7 +99,7 @@ const rootReducer = combineReducers({
 });
 
 const persistConfig = {
-  key: 'root',
+  key: "root",
   timeout: 2000,
   storage,
   blacklist: [
@@ -153,7 +152,7 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const setupStore = () => {
   return configureStore({
     reducer: persistedReducer,
-    devTools: process.env.NODE_ENV !== 'production',
+    devTools: process.env.NODE_ENV !== "production",
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         serializableCheck: false,

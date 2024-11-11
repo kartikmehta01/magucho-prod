@@ -2,7 +2,7 @@ import { useState } from "react";
 import { MAHINDRA_NEW_CAR_IMAGE } from "../../../../../assets";
 import styles from "./contact-form.module.scss";
 
-const ContactForm = () => {
+const ContactForm = ({ onNext }: { onNext: any }) => {
   const [formData, setFormData] = useState({
     firstName: "",
     mobilePrimary: "",
@@ -18,6 +18,9 @@ const ContactForm = () => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log("Form submitted:", formData);
+    // The form submission isn't working because the submit button is outside the form
+    // and not properly connected. Let's add the handler to the button click instead
+    onNext();
   };
 
   console.log("Styles object:", styles);
@@ -60,10 +63,10 @@ const ContactForm = () => {
               onChange={handleChange}
               placeholder="Pincode *    "
             />
+            <button className={styles.submitButton} type="submit">
+              Submit
+            </button>
           </form>
-          <button className={styles.submitButton} type="submit">
-            Submit
-          </button>
         </div>
 
         <div className={styles.imageContainer}>
