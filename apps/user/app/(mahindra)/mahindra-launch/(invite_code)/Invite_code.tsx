@@ -65,6 +65,9 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
 
     setIsLoading(true); // Start loading
 
+    // Store the codeString in localStorage with the name "campainCode"
+    localStorage.setItem("campainCode", codeString);
+
     // Check if we have valid cached data
     const cachedData = getStoredData();
     if (cachedData) {

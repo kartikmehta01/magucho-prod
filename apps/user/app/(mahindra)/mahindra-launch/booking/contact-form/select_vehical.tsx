@@ -3,9 +3,10 @@ import { AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
 import car1 from "../../../../../assets/selectCar1.png";
 import car2 from "../../../../../assets/selectCar2.png";
 import styles from "./select_vehical.module.scss";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface Vehicle {
+  productId: string;
   slug: string;
   name: string;
   image: string;
@@ -14,34 +15,78 @@ interface Vehicle {
   count: number;
 }
 
-const data = localStorage.getItem("FormData");
-const parsedData = data ? JSON.parse(data) : null;
-console.log(parsedData);
+const FormData = localStorage.getItem("FormData");
+const campainCode = localStorage.getItem("campainCode");
+const parsedFormData = FormData ? JSON.parse(FormData) : null;
+console.log(parsedFormData);
+console.log(campainCode);
+
+//fetching products from the api
+const fetchData = async (
+  campainCode: string | null,
+  pincode: string | undefined
+) => {
+  try {
+    const response = await fetch(
+      `http://localhost:3002/api/v1/product-experiences/campaign/${campainCode}/products?pincode=${pincode}`
+    );
+    const data = await response.json();
+    console.log(data);
+    return data;
+  } catch (error) {
+    console.error("Error fetching data:", error);
+    return null;
+  }
+};
 
 const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
-  const [vehicles, setVehicles] = useState<Vehicle[]>([
-    {
-      slug: "be05",
-      name: "BE.05",
-      image: "/placeholder.svg?height=200&width=300",
-      range: "Up to 440 mi",
-      description: "For those who live to break boundaries",
-      count: 1,
-    },
-    {
-      slug: "xuv-e9",
-      name: "XUV.e9",
-      image: "/placeholder.svg?height=200&width=300",
-      range: "Up to 440 mi",
-      description: "For those who live to break boundaries",
-      count: 1,
-    },
-  ]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [data, setData] = useState<any>(null);
+  const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
+    new Set()
+  );
 
-  const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
+  useEffect(() => {
+    const fetchDataAsync = async () => {
+      const fetchedData = await fetchData(campainCode, parsedFormData?.pincode);
+      setData(fetchedData);
+      if (fetchedData && fetchedData.data) {
+        setVehicles([
+          {
+            productId: fetchedData.data[0]?.id,
+            slug: "be05",
+            name: fetchedData.data[0]?.name,
+            image: "/placeholder.svg?height=200&width=300",
+            range: "Up to 440 mi",
+            description: "For those who live to break boundaries",
+            count: 1,
+          },
+          {
+            productId: fetchedData.data[1]?.id,
+            slug: "xuv-e9",
+            name: fetchedData.data[1]?.name,
+            image: "/placeholder.svg?height=200&width=300",
+            range: "Up to 440 mi",
+            description: "For those who live to break boundaries",
+            count: 1,
+          },
+        ]);
+      }
+    };
+
+    fetchDataAsync();
+  }, []);
 
   const handleVehicleSelect = (slug: string) => {
-    setSelectedVehicle(slug);
+    setSelectedVehicles((prevSelected) => {
+      const newSelected = new Set(prevSelected);
+      if (newSelected.has(slug)) {
+        newSelected.delete(slug);
+      } else {
+        newSelected.add(slug);
+      }
+      return newSelected;
+    });
   };
 
   const updateVehicleCount = (slug: string, increment: boolean) => {
@@ -58,6 +103,33 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     );
   };
 
+  const handleNext = () => {
+    if (selectedVehicles.size === 0) {
+      alert("Please select at least one vehicle.");
+      return;
+    }
+
+    const selectedVehicleData = Array.from(selectedVehicles).map((slug) => {
+      const vehicle = vehicles.find((v) => v.slug === slug);
+      return {
+        id: vehicle?.productId,
+        name: vehicle?.name,
+        count: vehicle?.count,
+      };
+    });
+
+    console.log(selectedVehicleData);
+
+    const existingData = localStorage.getItem("selectedVehicles");
+    if (!existingData) {
+      localStorage.setItem(
+        "selectedVehicles",
+        JSON.stringify(selectedVehicleData)
+      );
+    }
+    onNext();
+  };
+
   return (
     <div className={styles.mainDiv}>
       <div className={styles.container}>
@@ -66,9 +138,9 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           <IoIosArrowBack />
         </div>
 
-        {/* tite of the page */}
+        {/* title of the page */}
         <div className={styles.title}>
-          <h1>Select the vehicle you want to test drive</h1>
+          <h1>Select the vehicles you want to test drive</h1>
           <p>
             Choose your preferred models and book multiple test drives. Share
             this exclusive experience with your friends and family, so they can
@@ -83,10 +155,9 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               key={vehicle.slug}
               className={styles.car1}
               style={{
-                border:
-                  selectedVehicle === vehicle.slug
-                    ? "1px solid rgba(168, 37, 25, 1)"
-                    : "0.3px solid rgba(140, 155, 169, 1)",
+                border: selectedVehicles.has(vehicle.slug)
+                  ? "1px solid rgba(168, 37, 25, 1)"
+                  : "0.3px solid rgba(140, 155, 169, 1)",
               }}
               onClick={() => handleVehicleSelect(vehicle.slug)}
             >
@@ -103,7 +174,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   PROJECTED RANGE
                 </p>
                 <h1 style={{ marginTop: "-1rem" }}>{vehicle.range}</h1>
-                {selectedVehicle === vehicle.slug ? (
+                {selectedVehicles.has(vehicle.slug) ? (
                   <div
                     className={styles.button}
                     style={{
@@ -156,7 +227,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           ))}
         </div>
         {/* Next button */}
-        <div className={styles.nextButton} onClick={onNext}>
+        <div className={styles.nextButton} onClick={handleNext}>
           <h1 style={{ marginTop: "0.5rem" }}>Next</h1>
           <IoIosArrowForward />
         </div>

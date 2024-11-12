@@ -34,6 +34,9 @@ const MahindraLaunchPage = () => {
   });
 
   // localStorage.removeItem("codeValidationData");
+  // localStorage.removeItem("FormData");
+
+  console.log(localStorage.getItem("campainCode"));
 
   useEffect(() => {
     const observer = new IntersectionObserver(
