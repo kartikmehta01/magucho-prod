@@ -9,7 +9,14 @@ const ContactUsMahindra = () => {
       <div className={styles.container}>
         {/* This is the text container */}
         <div className={styles.textContainer}>
-          <h1>Got Questions? We're Here to Help!</h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            Got Questions? We're Here to Help!
+          </motion.h1>
           <p>
             Have any doubts about the new cars or want to skip the forms and
             book a test ride directly? We're just a call away!

@@ -6,7 +6,7 @@ import styles from "./select_vehical.module.scss";
 import { useState } from "react";
 
 interface Vehicle {
-  id: string;
+  slug: string;
   name: string;
   image: string;
   range: string;
@@ -14,10 +14,14 @@ interface Vehicle {
   count: number;
 }
 
+const data = localStorage.getItem("FormData");
+const parsedData = data ? JSON.parse(data) : null;
+console.log(parsedData);
+
 const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([
     {
-      id: "be05",
+      slug: "be05",
       name: "BE.05",
       image: "/placeholder.svg?height=200&width=300",
       range: "Up to 440 mi",
@@ -25,7 +29,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       count: 1,
     },
     {
-      id: "xuv-e9",
+      slug: "xuv-e9",
       name: "XUV.e9",
       image: "/placeholder.svg?height=200&width=300",
       range: "Up to 440 mi",
@@ -36,14 +40,14 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
 
-  const handleVehicleSelect = (id: string) => {
-    setSelectedVehicle(id);
+  const handleVehicleSelect = (slug: string) => {
+    setSelectedVehicle(slug);
   };
 
-  const updateVehicleCount = (id: string, increment: boolean) => {
+  const updateVehicleCount = (slug: string, increment: boolean) => {
     setVehicles(
       vehicles.map((vehicle) => {
-        if (vehicle.id === id) {
+        if (vehicle.slug === slug) {
           const newCount = increment
             ? vehicle.count + 1
             : Math.max(1, vehicle.count - 1);
@@ -76,18 +80,18 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         <div className={styles.carsContainer}>
           {vehicles.map((vehicle) => (
             <div
-              key={vehicle.id}
+              key={vehicle.slug}
               className={styles.car1}
               style={{
                 border:
-                  selectedVehicle === vehicle.id
+                  selectedVehicle === vehicle.slug
                     ? "1px solid rgba(168, 37, 25, 1)"
                     : "0.3px solid rgba(140, 155, 169, 1)",
               }}
-              onClick={() => handleVehicleSelect(vehicle.id)}
+              onClick={() => handleVehicleSelect(vehicle.slug)}
             >
               <img
-                src={vehicle.id === "be05" ? car1.src : car2.src}
+                src={vehicle.slug === "be05" ? car1.src : car2.src}
                 alt="car"
                 className={styles.car_image}
               />
@@ -99,7 +103,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   PROJECTED RANGE
                 </p>
                 <h1 style={{ marginTop: "-1rem" }}>{vehicle.range}</h1>
-                {selectedVehicle === vehicle.id ? (
+                {selectedVehicle === vehicle.slug ? (
                   <div
                     className={styles.button}
                     style={{
@@ -112,7 +116,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        updateVehicleCount(vehicle.id, false);
+                        updateVehicleCount(vehicle.slug, false);
                       }}
                       style={{
                         background: "none",
@@ -127,7 +131,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        updateVehicleCount(vehicle.id, true);
+                        updateVehicleCount(vehicle.slug, true);
                       }}
                       style={{
                         background: "none",

@@ -71,34 +71,6 @@
   }
 }
 
-.button {
-  font-family: var(--font-oxanium);
-  background-color: #a92518;
-  color: #ffffff;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.875rem;
-  font-weight: 500;
-  height: 48px;
-  margin-top: auto;
-  padding: 0 1rem;
-  transition: background-color 0.2s;
-
-  &:hover {
-    background-color: #a92518;
-  }
-
-  @media (max-width: 480px) {
-    height: 40px;
-    font-size: 0.8125rem;
-    padding: 0 0.75rem;
-  }
-}
-
 .icon {
   width: 20px;
   height: 20px;
@@ -119,4 +91,44 @@
     width: 14px;
     height: 14px;
   }
+}
+
+.button {
+  font-family: var(--font-oxanium);
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 1.5rem;
+  color: white;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+
+  @media (max-width: 480px) {
+    height: 40px;
+    font-size: 0.8125rem;
+    padding: 0 0.75rem;
+  }
+}
+
+.buttonBackground {
+  position: absolute;
+  inset: 0;
+  background-color: black;
+}
+
+.buttonBackgroundRed {
+  position: absolute;
+  inset: 0;
+  background-color: #a92518;
+}
+
+.buttonText {
+  position: relative;
+  z-index: 10;
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
 }
