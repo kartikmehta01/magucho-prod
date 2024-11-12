@@ -12,6 +12,21 @@ const AvlaibleCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [endDate, setEndDate] = useState<Date>(new Date());
   const [data, setData] = useState<any[]>([]);
 
+  //Data from local storage
+  const FormData = localStorage.getItem("FormData");
+  const campainCode = localStorage.getItem("campainCode");
+  const selectedVehicles = localStorage.getItem("selectedVehicles");
+  const parsedFormData = FormData ? JSON.parse(FormData) : null;
+  const parsedSelectedVehicles = selectedVehicles
+    ? JSON.parse(selectedVehicles)
+    : null;
+  console.log(parsedFormData);
+  console.log(campainCode);
+  console.log(parsedSelectedVehicles);
+
+  const productIds = parsedSelectedVehicles.map((vehicle: any) => vehicle.id);
+  console.log(productIds);
+
   useEffect(() => {
     const start = selectedDate || new Date();
     const end = new Date(start);
@@ -24,10 +39,21 @@ const AvlaibleCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     setEndDate(end);
   }, [selectedDate]);
 
+  console.log(startDate.toISOString().split("T")[0]);
+  console.log(endDate.toISOString().split("T")[0]);
   const fetchAvailableSlots = async () => {
     try {
       const response = await fetch(
-        `http://localhost:3002/api/v1/product-experiences/products/available-slots?pincode=560102&campaignCode=YAX3QN&startDate=${startDate.toISOString()}&endDate=${endDate.toISOString()}`
+        `http://localhost:3002/api/v1/product-experiences/products/available-slots?pincode=560102&campaignCode=${campainCode}&startDate=${startDate.toISOString().split("T")[0]}&endDate=${endDate.toISOString().split("T")[0]}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            productIds: productIds, // Use dynamic productIds
+          }),
+        }
       );
 
       if (!response.ok) {

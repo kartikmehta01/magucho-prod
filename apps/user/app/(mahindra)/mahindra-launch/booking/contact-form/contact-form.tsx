@@ -58,15 +58,18 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     // Set expiry time to 60 minutes from now
     const expiryTime = new Date().getTime() + 60 * 60 * 1000;
     localStorage.setItem("FormDataExpiry", expiryTime.toString());
-
-    setTimeout(
-      () => {
-        localStorage.removeItem("FormData");
-        localStorage.removeItem("FormDataExpiry");
-      },
-      60 * 60 * 1000
-    );
   };
+
+  const checkAndRemoveExpiredData = () => {
+    const expiryTime = localStorage.getItem("FormDataExpiry");
+    if (expiryTime && new Date().getTime() > parseInt(expiryTime)) {
+      localStorage.removeItem("FormData");
+      localStorage.removeItem("FormDataExpiry");
+    }
+  };
+
+  // Check and remove expired data every minute
+  setInterval(checkAndRemoveExpiredData, 60 * 1000);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
