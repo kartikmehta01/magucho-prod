@@ -1,13 +1,76 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import styles from "./AvlaibleCars.module.scss";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import xuv from "../../../../../assets/Xuv_icon2.png";
 import be05 from "../../../../../assets/be05_icon2.png";
+import availableCarsData from "./AvlaibleCar.json";
 
 const AvlaibleCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedOption, setSelectedOption] = useState<"3hr" | "2day">("3hr");
-  const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>("");
+  const [startDate, setStartDate] = useState<Date>(new Date());
+  const [endDate, setEndDate] = useState<Date>(new Date());
+  const [data, setData] = useState<any[]>([]);
+
+  useEffect(() => {
+    const start = selectedDate || new Date();
+    const end = new Date(start);
+    end.setDate(start.getDate() + 5);
+
+    console.log("Start date:", start.toISOString());
+    console.log("End date:", end.toISOString());
+
+    setStartDate(start);
+    setEndDate(end);
+  }, [selectedDate]);
+
+  const fetchAvailableSlots = async () => {
+    try {
+      const response = await fetch(
+        `http://localhost:3002/api/v1/product-experiences/products/available-slots?pincode=560102&campaignCode=YAX3QN&startDate=${startDate.toISOString()}&endDate=${endDate.toISOString()}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch available slots");
+      }
+
+      const data = await response.json();
+      setData(data);
+    } catch (error) {
+      console.error("Error fetching available slots:", error);
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    const getSlots = async () => {
+      const slotsData = await fetchAvailableSlots();
+      if (slotsData) {
+        // Handle the fetched data here
+        console.log("Fetched slots data:", slotsData);
+      }
+    };
+
+    getSlots();
+  }, [startDate, endDate]);
+
+  // const data = availableCarsData.data.filter((item) => {
+  //   if (selectedOption === "2day") {
+  //     return item.isMultiDay === true;
+  //   }
+  //   return item.isMultiDay === false;
+  // });
+
+  const getAvailableCountForDate = (date: Date, slots: any[]) => {
+    const dateString = date.toISOString().split("T")[0];
+    const availableSlots = slots.filter((slot) => {
+      const slotDate = new Date(slot.start).toISOString().split("T")[0];
+      return slotDate === dateString;
+    });
+
+    if (availableSlots.length === 0) return 0;
+    return Math.min(...availableSlots.map((slot) => slot.availableCount));
+  };
 
   return (
     <div className={styles.mainDiv}>
@@ -47,8 +110,6 @@ const AvlaibleCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         </div>
 
         <div className={styles.avlaibleCarsContainer}>
-          <div className={styles.slots}></div>
-
           <div className={styles.dates}>
             <h1 style={{ fontSize: "20px" }}>
               {selectedDate
@@ -70,6 +131,7 @@ const AvlaibleCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     ? new Date(selectedDate)
                     : new Date();
                   newDate.setDate(newDate.getDate() - 6);
+                  console.log("Previous date:", newDate);
                   setSelectedDate(newDate);
                 }}
               >
@@ -82,6 +144,7 @@ const AvlaibleCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     ? new Date(selectedDate)
                     : new Date();
                   newDate.setDate(newDate.getDate() + 6);
+                  console.log("Next date:", newDate);
                   setSelectedDate(newDate);
                 }}
               >
@@ -124,27 +187,112 @@ const AvlaibleCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     <div>{dayNum}</div>
                     <div>{dayName}</div>
                   </div>
-                  <div className={styles.avlaibleCars}>
-                    <div className={styles.xuv700}>
-                      <img
-                        src={xuv.src}
-                        alt="xuv700"
-                        className={styles.image}
-                      />
-                      <div className={styles.carTitle}>XUV.ev9</div>
-                      <div className={styles.number}>2</div>
+                  {selectedOption !== "3hr" ? (
+                    <div className={styles.avlaibleCars}>
+                      <div className={styles.xuv700}>
+                        <img
+                          src={be05.src}
+                          alt="BE.05"
+                          className={styles.image}
+                        />
+                        <div className={styles.carTitle}>BE.05</div>
+                        <div className={styles.number}>
+                          {getAvailableCountForDate(
+                            date,
+                            data.find((v) => v.experienceName.includes("BE.05"))
+                              ?.slots || []
+                          )}
+                        </div>
+                      </div>
+                      <div className={styles.xuv700}>
+                        <img
+                          src={xuv.src}
+                          alt="XUV.ev9"
+                          className={styles.image}
+                        />
+                        <div className={styles.carTitle}>XUV.ev9</div>
+                        <div className={styles.number}>
+                          {getAvailableCountForDate(
+                            date,
+                            data.find((v) => v.experienceName.includes("XUV"))
+                              ?.slots || []
+                          )}
+                        </div>
+                      </div>
                     </div>
+                  ) : (
+                    <>
+                      <div className={styles.avlaibleCars}>
+                        {/* morning slot */}
+                        <div className={styles.xuv700}>
+                          <img
+                            src={be05.src}
+                            alt="BE.05"
+                            className={styles.image}
+                          />
+                          <div className={styles.carTitle}>BE.05</div>
+                          <div className={styles.number}>
+                            {getAvailableCountForDate(
+                              date,
+                              data.find((v) =>
+                                v.experienceName.includes("BE.05")
+                              )?.slots || []
+                            )}
+                          </div>
+                        </div>
+                        <div className={styles.xuv700}>
+                          <img
+                            src={xuv.src}
+                            alt="XUV.ev9"
+                            className={styles.image}
+                          />
+                          <div className={styles.carTitle}>XUV.ev9</div>
+                          <div className={styles.number}>
+                            {getAvailableCountForDate(
+                              date,
+                              data.find((v) => v.experienceName.includes("XUV"))
+                                ?.slots || []
+                            )}
+                          </div>
+                        </div>
+                      </div>
 
-                    <div className={styles.xuv700}>
-                      <img
-                        src={be05.src}
-                        alt="xuv700"
-                        className={styles.image}
-                      />
-                      <div className={styles.carTitle}>BE.05</div>
-                      <div className={styles.number}>2</div>
-                    </div>
-                  </div>
+                      <div className={styles.avlaibleCars}>
+                        {/* Afternoon slot */}
+                        <div className={styles.xuv700}>
+                          <img
+                            src={be05.src}
+                            alt="BE.05"
+                            className={styles.image}
+                          />
+                          <div className={styles.carTitle}>BE.05</div>
+                          <div className={styles.number}>
+                            {getAvailableCountForDate(
+                              date,
+                              data.find((v) =>
+                                v.experienceName.includes("BE.05")
+                              )?.slots || []
+                            )}
+                          </div>
+                        </div>
+                        <div className={styles.xuv700}>
+                          <img
+                            src={xuv.src}
+                            alt="XUV.ev9"
+                            className={styles.image}
+                          />
+                          <div className={styles.carTitle}>XUV.ev9</div>
+                          <div className={styles.number}>
+                            {getAvailableCountForDate(
+                              date,
+                              data.find((v) => v.experienceName.includes("XUV"))
+                                ?.slots || []
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </div>
               );
             })}

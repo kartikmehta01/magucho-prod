@@ -1,31 +1,98 @@
 import { useState } from "react";
 import { MAHINDRA_NEW_CAR_IMAGE } from "../../../../../assets";
 import styles from "./contact-form.module.scss";
+import * as yup from "yup";
 
 const data = localStorage.getItem("codeValidationData");
 const parsedData = data ? JSON.parse(data) : null;
 const assignedUser = parsedData?.data?.assignedUser;
-console.log(assignedUser);
+
+const validationSchema = yup.object().shape({
+  name: yup.string().required("Name is required"),
+  mobilePrimary: yup
+    .string()
+    .matches(/^[0-9]{10}$/, "Mobile number must be 10 digits")
+    .required("Primary mobile is required"),
+  mobileSecondary: yup
+    .string()
+    .test(
+      "mobile-secondary-validation",
+      "Mobile number must be 10 digits",
+      function (value) {
+        // If value is an empty string, it's valid.
+        if (value === "") return true;
+        // Otherwise, check if it's exactly 10 digits.
+        return /^[0-9]{10}$/.test(value || "");
+      }
+    ),
+
+  email: yup.string().email("Invalid email").required("Email is required"),
+  pincode: yup
+    .string()
+    .matches(/^[0-9]{6}$/, "Pincode must be 6 digits")
+    .required("Pincode is required"),
+});
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
   const [formData, setFormData] = useState({
-    firstName: assignedUser?.firstname || "",
+    name: assignedUser?.firstName || "",
     mobilePrimary: assignedUser?.phone || "",
     mobileSecondary: "",
     email: assignedUser?.email || "",
     pincode: "",
   });
 
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+    // Clear error when user starts typing
+    if (errors[name]) {
+      setErrors({ ...errors, [name]: "" });
+    }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const addUserDataToLocalStorage = (data: any) => {
+    localStorage.setItem("FormData", JSON.stringify(data));
+    // Set expiry time to 60 minutes from now
+    const expiryTime = new Date().getTime() + 60 * 60 * 1000;
+    localStorage.setItem("FormDataExpiry", expiryTime.toString());
+
+    setTimeout(
+      () => {
+        localStorage.removeItem("FormData");
+        localStorage.removeItem("FormDataExpiry");
+      },
+      60 * 60 * 1000
+    );
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    // The form submission isn't working because the submit button is outside the form
-    // and not properly connected. Let's add the handler to the button click instead
-    onNext();
+    try {
+      await validationSchema.validate(formData, { abortEarly: false });
+      console.log("Form submitted:", formData);
+
+      // Check if form data already exists in localStorage
+      const existingData = localStorage.getItem("FormData");
+      if (!existingData) {
+        // Only add to localStorage if data doesn't exist
+        addUserDataToLocalStorage(formData);
+      }
+
+      onNext();
+    } catch (err) {
+      if (err instanceof yup.ValidationError) {
+        const validationErrors: Record<string, string> = {};
+        err.inner.forEach((error) => {
+          if (error.path) {
+            validationErrors[error.path] = error.message;
+          }
+        });
+        setErrors(validationErrors);
+      }
+    }
   };
 
   return (
@@ -38,11 +105,18 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
           <form onSubmit={handleSubmit}>
             <input
               type="text"
-              name="firstName"
-              value={formData.firstName}
+              name="name"
+              value={formData.name}
               onChange={handleChange}
-              placeholder="First Name *"
+              placeholder="Name *"
             />
+            {errors.name && (
+              <span
+                style={{ color: "red", fontSize: "14px", marginTop: "-20px" }}
+              >
+                {errors.name}
+              </span>
+            )}
             <input
               type="text"
               name="mobilePrimary"
@@ -50,6 +124,13 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               onChange={handleChange}
               placeholder="Mobile (primary) *"
             />
+            {errors.mobilePrimary && (
+              <span
+                style={{ color: "red", fontSize: "14px", marginTop: "-20px" }}
+              >
+                {errors.mobilePrimary}
+              </span>
+            )}
             <input
               type="text"
               name="mobileSecondary"
@@ -57,6 +138,13 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               onChange={handleChange}
               placeholder="Mobile (secondary)"
             />
+            {errors.mobileSecondary && (
+              <span
+                style={{ color: "red", fontSize: "14px", marginTop: "-20px" }}
+              >
+                {errors.mobileSecondary}
+              </span>
+            )}
             <input
               type="text"
               name="email"
@@ -64,6 +152,13 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               onChange={handleChange}
               placeholder="Email *"
             />
+            {errors.email && (
+              <span
+                style={{ color: "red", fontSize: "14px", marginTop: "-20px" }}
+              >
+                {errors.email}
+              </span>
+            )}
             <input
               type="text"
               name="pincode"
@@ -71,6 +166,13 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               onChange={handleChange}
               placeholder="Pincode *"
             />
+            {errors.pincode && (
+              <span
+                style={{ color: "red", fontSize: "14px", marginTop: "-20px" }}
+              >
+                {errors.pincode}
+              </span>
+            )}
             <button className={styles.submitButton} type="submit">
               Submit
             </button>

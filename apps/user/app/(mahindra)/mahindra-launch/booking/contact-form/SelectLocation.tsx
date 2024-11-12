@@ -7,6 +7,7 @@ import {
 } from "@react-google-maps/api";
 import styles from "./SelectLocation.module.scss";
 import { IoIosArrowBack } from "react-icons/io";
+import { darkModeStyles } from "./mapsDarkStyles";
 
 const libraries: "places"[] = ["places"]; // Specify the libraries array
 
@@ -22,7 +23,8 @@ const center = {
 
 const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const { isLoaded, loadError } = useLoadScript({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string, // Replace with your actual API key
+    googleMapsApiKey: process.env
+      .NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY as string, // Replace with your actual API key
     libraries, // Include the 'places' library
   });
 
@@ -97,7 +99,40 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               center={selectedLocation}
               zoom={10}
               onClick={handleMapClick}
+              options={{
+                mapTypeControl: false,
+                zoomControl: false, // Remove the plus minus icons for zoom
+                styles: darkModeStyles,
+              }}
             >
+              {/* Locate Me button positioned inside the map */}
+              <button
+                className={styles.locateMeButton}
+                onClick={() => {
+                  if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                      (position) => {
+                        const newLocation = {
+                          lat: position.coords.latitude,
+                          lng: position.coords.longitude,
+                        };
+                        setSelectedLocation(newLocation);
+                        console.log("User located at:", newLocation);
+                      },
+                      (error) => {
+                        console.error("Error locating user:", error);
+                      }
+                    );
+                  } else {
+                    console.error(
+                      "Geolocation is not supported by this browser."
+                    );
+                  }
+                }}
+              >
+                📍
+              </button>
+
               {/* Search bar positioned inside the map */}
               <div className={styles.searchBarContainer}>
                 <Autocomplete
