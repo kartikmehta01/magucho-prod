@@ -350,12 +350,13 @@ export enum InventoryManagementAction {
 export interface InventoryItem {
   id: string;
   productId: string;
+  name: string;
   identifier: string;
   availableFrom: Date;
   availableTo: Date;
   metadata?: Record<string, any>;
   status: VendorInventoryItemStatus;
-  bookings: number;
+  bookingCount: number;
 }
 
 export enum VendorInventoryItemStatus {

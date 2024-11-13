@@ -48,7 +48,7 @@ export const InventoryTableHeaders: ReadonlyArray<ColumnDefinition<InventoryItem
     type: ColumnType.text,
   },
   {
-    name: 'bookings',
+    name: 'bookingCount',
     label: 'No. of bookings',
     width: '15%',
     type: ColumnType.numeric,

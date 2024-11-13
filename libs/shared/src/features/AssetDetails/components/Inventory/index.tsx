@@ -32,7 +32,8 @@ export default function Inventory({ role, assetId, assetName }: InventoryProps) 
         ...item,
         name: assetName,
         createdAt: new Date(item.createdAt),
-        updatedAt: new Date(item.updatedAt)
+        updatedAt: new Date(item.updatedAt),
+        bookingCount: item.bookingCount,
       }))
     : [];
 

@@ -5,14 +5,14 @@ import styles from "./page_styles.module.scss";
 import { MdOutlinePhone } from "react-icons/md";
 import { IoIosArrowForward } from "react-icons/io";
 import SelectVehical from "./select_vehical";
-import AvlaibleCars from "./AvlalaibleCars";
+import AvlaibleCars from "./SelectSlot/AvailableCars";
 import SelectLocation from "./SelectLocation";
 import { useRouter } from "next/navigation";
 import NotAllowed from "./NotAllowed";
 
 const TotalSteps = 4;
 
-const storedData = localStorage.getItem("codeValidationData");
+const storedData = typeof window !== 'undefined' ? localStorage.getItem("codeValidationData") : null;
 const parsedData = storedData ? JSON.parse(storedData) : null;
 const validationStatus = parsedData?.data?.status || null;
 

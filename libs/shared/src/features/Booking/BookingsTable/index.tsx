@@ -38,6 +38,8 @@ import { useCreateCertificateMutation } from '@/service/certificateApi';
 import usePagination from '@/features/pagination/hooks/usePagination';
 import useResponse from 'hooks/useResponse';
 import { useSearchParams } from 'next/navigation';
+import CustomerFeedbackModal from './Modals/CustomerFeedbackModal';
+import BookingNotCompletedReasonModal from './Modals/BookingNotCompletedReasonModal';
 
 interface IBookingTable {
   role: ROLES;
@@ -58,6 +60,10 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
   const [content, setContent] = useState<string>('');
   const [filterValue, setFilterValue] = useState<TableFilterStoreType>({});
   const params = useSearchParams();
+
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [feedbackBookingId, setFeedbackBookingId] = useState('');
+  const [isCompletedFeedback, setIsCompletedFeedback] = useState(true);
 
   const onSortChange = useCallback(
     (name: keyof BookedAssetResp, order: SortOrder) => {
@@ -230,12 +236,33 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
 
   const handleAction = useCallback(
     (action: BookingActions, booking: BookedAssetResp): void => {
-      setPendingAction(action);
-      setBookingItem(booking);
-      handleDetails(action);
+      if (action === BookingActions.MARK_AS_COMPLETED || 
+        action === BookingActions.MARK_AS_NOT_COMPLETED) {
+        setFeedbackBookingId(booking.id);
+        setIsCompletedFeedback(action === BookingActions.MARK_AS_COMPLETED);
+        setShowFeedbackModal(true);
+      } else {
+        setPendingAction(action);
+        setBookingItem(booking);
+        handleDetails(action);
+      }
     },
     [],
   );
+
+  const handleFeedbackSubmit = async (data: any) => {
+    // Handle the feedback submission here
+    // You'll need to create an API endpoint and mutation for this
+    try {
+      // Submit feedback
+      // Update booking status
+      setShowFeedbackModal(false);
+      // Refresh table
+      getAllBookings(filterArgs);
+    } catch (error) {
+      // Handle error
+    }
+  };
 
   const closeModal = useCallback(
     (): void => setPendingAction(BookingActions.NONE),
@@ -327,6 +354,19 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
         isCertificateModal={
           pendingAction === BookingActions.GENERATE_CERTIFICATE
         }
+      />
+       <CustomerFeedbackModal
+        show={showFeedbackModal && isCompletedFeedback}
+        onHide={() => setShowFeedbackModal(false)}
+        bookingId={feedbackBookingId}
+        isCompleted={isCompletedFeedback}
+        updateRefetch={handleStatusUpdateCallback}
+      />
+      <BookingNotCompletedReasonModal
+        show={showFeedbackModal && !isCompletedFeedback}
+        onHide={() => setShowFeedbackModal(false)}
+        bookingId={feedbackBookingId}
+        updateRefetch={handleStatusUpdateCallback}
       />
     </>
   );

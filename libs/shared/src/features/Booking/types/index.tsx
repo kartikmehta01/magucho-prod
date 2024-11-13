@@ -118,11 +118,13 @@ export interface RefundRequestDetailsBody extends BasicRequestParmsWithId {
 
 export enum BookingActions {
   VIEW = 'VIEW_DETAILS',
+  MARK_AS_COMPLETED = 'MARK_AS_COMPLETED',
   STARTED = 'STARTED',
   COMPLETED = 'COMPLETED',
   CANCELLED = 'CANCELLED',
   GENERATE_CERTIFICATE = 'GENERATE_CERTIFICATE',
   NONE = 'NONE',
+  MARK_AS_NOT_COMPLETED = 'MARK_AS_NOT_COMPLETED'
 }
 
 // REQUESTED = 'REQUESTED',  to ISSUE_RAISED = 'ISSUE_RAISED',
@@ -523,4 +525,31 @@ export interface IGetAllBookingsRequestParams {
   scheduleDateRange?: string;
   scheduleStartDate?: string;
   scheduleEndDate?: string;
+}
+
+export interface SubmitProductExperienceFeedbackBody {
+  bookingId: string;
+  remarks: string;
+  individualFeedback: {
+    question: string;
+    rating: number;
+  }[];
+  questions: {
+    question: string;
+    answer: string;
+  }[];
+  images: {
+    assetId: string;
+    uploadUrl: string;
+  }[] | null,
+  videos: {
+    assetId: string;
+    uploadUrl: string;
+  }[] | null;
+}
+
+export interface CancelProductExperienceFeedbackBody {
+  bookingId: string;
+  remarks: string;
+  reason: string;
 }

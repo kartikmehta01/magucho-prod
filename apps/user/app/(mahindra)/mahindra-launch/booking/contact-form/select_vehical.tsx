@@ -15,8 +15,8 @@ interface Vehicle {
   count: number;
 }
 
-const FormData = localStorage.getItem("FormData");
-const campainCode = localStorage.getItem("campainCode");
+const FormData = typeof window !== 'undefined' ? localStorage.getItem("FormData") : null;
+const campainCode = typeof window !== 'undefined' ? localStorage.getItem("campainCode") : null;
 const parsedFormData = FormData ? JSON.parse(FormData) : null;
 console.log(parsedFormData);
 console.log(campainCode);
@@ -28,7 +28,7 @@ const fetchData = async (
 ) => {
   try {
     const response = await fetch(
-      `http://localhost:3002/api/v1/product-experiences/campaign/${campainCode}/products?pincode=${pincode}`
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/campaign/${campainCode}/products?pincode=${pincode}`
     );
     const data = await response.json();
     console.log(data);
@@ -45,6 +45,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
     new Set()
   );
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   useEffect(() => {
     const fetchDataAsync = async () => {
@@ -53,20 +54,20 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       if (fetchedData && fetchedData.data) {
         setVehicles([
           {
-            productId: fetchedData.data[0]?.id,
-            slug: "be05",
-            name: fetchedData.data[0]?.name,
+            productId: fetchedData.data.find((product: any) => product.slug === "be-05")?.id,
+            slug: "be-05",
+            name: fetchedData.data.find((product: any) => product.slug === "be-05")?.name,
             image: "/placeholder.svg?height=200&width=300",
             range: "Up to 440 mi",
             description: "For those who live to break boundaries",
             count: 1,
           },
           {
-            productId: fetchedData.data[1]?.id,
+            productId: fetchedData.data.find((product: any) => product.slug === "xuv-e9")?.id,
             slug: "xuv-e9",
-            name: fetchedData.data[1]?.name,
+            name: fetchedData.data.find((product: any) => product.slug === "xuv-e9")?.name,
             image: "/placeholder.svg?height=200&width=300",
-            range: "Up to 440 mi",
+            range: "Up to 340 mi",
             description: "For those who live to break boundaries",
             count: 1,
           },
@@ -90,6 +91,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   };
 
   const updateVehicleCount = (slug: string, increment: boolean) => {
+    setErrorMessage("");
     setVehicles(
       vehicles.map((vehicle) => {
         if (vehicle.slug === slug) {
@@ -105,10 +107,11 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   const handleNext = () => {
     if (selectedVehicles.size === 0) {
-      alert("Please select at least one vehicle.");
+      setErrorMessage("Please select at least one vehicle.");
       return;
     }
 
+    setErrorMessage("");
     const selectedVehicleData = Array.from(selectedVehicles).map((slug) => {
       const vehicle = vehicles.find((v) => v.slug === slug);
       return {
@@ -120,7 +123,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
     console.log(selectedVehicleData);
 
-    const existingData = localStorage.getItem("selectedVehicles");
+    const existingData = typeof window !== 'undefined' ? localStorage.getItem("selectedVehicles") : null;
     if (!existingData) {
       localStorage.setItem(
         "selectedVehicles",
@@ -226,6 +229,25 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             </div>
           ))}
         </div>
+        {/* Add error message above next button */}
+        {errorMessage && (
+          <div style={{ 
+            color: "#a92518", 
+            textAlign: "left", 
+            marginBottom: "1rem",
+            fontSize: "1rem",
+            paddingLeft: "1rem",
+            paddingTop: "1rem",
+          }}>
+            {errorMessage}
+          </div>
+        )}
+        {
+          errorMessage === "" && (
+            // keep space for error message
+            <div style={{ height: "1rem" }}></div>
+          )
+        }
         {/* Next button */}
         <div className={styles.nextButton} onClick={handleNext}>
           <h1 style={{ marginTop: "0.5rem" }}>Next</h1>

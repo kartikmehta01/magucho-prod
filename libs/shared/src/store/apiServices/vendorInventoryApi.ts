@@ -10,7 +10,7 @@ interface InventoryItem {
   availableTo: Date;
   metadata?: Record<string, any>;
   status: VendorInventoryItemStatus;
-  bookings: number;
+  bookingCount: number;
   createdAt: Date;
   updatedAt: Date;
 }

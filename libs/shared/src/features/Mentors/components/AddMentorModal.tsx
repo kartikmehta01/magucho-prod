@@ -1,22 +1,63 @@
 import { Button, Modal, Form } from '@/React-Bootstrap';
-import { memo, useCallback, useState } from 'react';
+import { memo, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as yup from 'yup';
 import useResponse from 'hooks/useResponse';
 import Input from '@/elements/Input';
-import { useCreateMentorMutation } from '@/service/mentorApi';
+import { useCreateMentorMutation, useUpdateMentorMutation } from '@/service/mentorApi';
+import { MentorResp } from '../types/index';
 
 type AddMentorModalProps = {
   show: boolean;
   onHide: () => void;
   updateRefetch?: (val: boolean) => void;
+  mentor?: MentorResp | null;
 };
 
-const AddMentorModal = memo(({ show, onHide, updateRefetch }: AddMentorModalProps) => {
-  const [addMentor, response] = useCreateMentorMutation();
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    dealership: ''
+const validationSchema = yup.object().shape({
+  firstName: yup.string().required('First name is required'),
+  lastName: yup.string(),
+  contactNumber: yup.string().required('Phone number is required'),
+  email: yup.string().email('Invalid email').when('$isEdit', {
+    is: true,
+    then: (schema) => schema.notRequired(),
+    otherwise: (schema) => schema.required('Email is required'),
+  }),
+});
+
+const AddMentorModal = memo(({ show, onHide, updateRefetch, mentor }: AddMentorModalProps) => {
+  const [addMentor, addResponse] = useCreateMentorMutation();
+  const [updateMentor, updateResponse] = useUpdateMentorMutation();
+
+  const response = mentor ? updateResponse : addResponse;
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors }
+  } = useForm({
+    resolver: yupResolver(validationSchema),
+    context: { isEdit: !!mentor },
+    defaultValues: {
+      firstName: mentor?.fullName?.split(' ')[0] || '',
+      lastName: mentor?.fullName?.split(' ')[1] || '',
+      contactNumber: mentor?.phoneNumber || '',
+      email: mentor?.email || ''
+    }
   });
+
+  useEffect(() => {
+    if (mentor) {
+      reset({
+        firstName: mentor.fullName?.split(' ')[0] || '',
+        lastName: mentor.fullName?.split(' ')[1] || '',
+        contactNumber: mentor.phoneNumber || '',
+        email: mentor.email || ''
+      });
+    }
+  }, [mentor, reset]);
 
   useResponse({
     response: response,
@@ -25,27 +66,18 @@ const AddMentorModal = memo(({ show, onHide, updateRefetch }: AddMentorModalProp
     handleSuccessCallback: () => {
       onHide();
       updateRefetch?.(true);
+      reset();
     },
   });
 
-  const handleSubmit = useCallback(() => {
-    addMentor(formData);
-  }, [formData, addMentor]);
-
-  const handleChange = useCallback((value: string | number | Date, name?: string) => {
-    setFormData(prev => ({
-      ...prev,
-      [name || '']: value
-    }));
-  }, []);
-
-  const handleSelectChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  }, []);
+  const onSubmit = handleSubmit((data) => {
+    if (mentor) {
+      const { email, ...updateData } = data;
+      updateMentor({ id: mentor.id, mentor: updateData });
+    } else {
+      addMentor(data);
+    }
+  });
 
   return (
     <Modal
@@ -55,7 +87,7 @@ const AddMentorModal = memo(({ show, onHide, updateRefetch }: AddMentorModalProp
       className="mentor-modal"
     >
       <Modal.Header closeButton>
-        <Modal.Title>Add Mentor</Modal.Title>
+        <Modal.Title>{mentor ? 'Edit Mentor' : 'Add Mentor'}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -64,11 +96,23 @@ const AddMentorModal = memo(({ show, onHide, updateRefetch }: AddMentorModalProp
             <span className="text-danger">*</span>
             <Input
               type="text"
-              name="name"
+              name="firstName"
               placeholder="Enter mentor name"
-              defaultValue={formData.name}
-              onChange={handleChange}
+              register={register}
+              errors={errors}
               required
+            />
+          </Form.Group>
+
+          <Form.Group className="form-group" controlId="mentorLastName">
+            <Form.Label>Last Name</Form.Label>
+            <Input
+              required
+              type="text"
+              name="lastName"
+              placeholder="Enter mentor last name"
+              register={register}
+              errors={errors}
             />
           </Form.Group>
 
@@ -77,28 +121,28 @@ const AddMentorModal = memo(({ show, onHide, updateRefetch }: AddMentorModalProp
             <span className="text-danger">*</span>
             <Input
               type="tel"
-              name="phone"
+              name="contactNumber"
               placeholder="Enter mentor phone number"
-              defaultValue={formData.phone}
-              onChange={handleChange}
+              register={register}
+              errors={errors}
               required
             />
           </Form.Group>
 
-          <Form.Group className="form-group" controlId="mentorCenter">
-            <Form.Label>Experience Center</Form.Label>
-            <span className="text-danger">*</span>
-            <Form.Select
-              className="form-control"
-              name="dealership"
-              defaultValue={formData.dealership}
-              onChange={handleSelectChange}
-              required
-            >
-              <option value="">Select experience center</option>
-              <option value="HSR Layout">HSR Layout</option>
-            </Form.Select>
-          </Form.Group>
+          {!mentor && (
+            <Form.Group className="form-group" controlId="mentorEmail">
+              <Form.Label>Email</Form.Label>
+              <span className="text-danger">*</span>
+              <Input
+                type="email"
+                name="email"
+                placeholder="Enter mentor email"
+                register={register}
+                errors={errors}
+                required
+              />
+            </Form.Group>
+          )}
         </Form>
       </Modal.Body>
       <Modal.Footer>
@@ -112,7 +156,7 @@ const AddMentorModal = memo(({ show, onHide, updateRefetch }: AddMentorModalProp
         <Button
           className="modal-btn"
           variant="primary"
-          onClick={handleSubmit}
+          onClick={onSubmit}
           disabled={response.isLoading}
         >
           {response.isLoading ? 'Adding...' : 'Confirm'}

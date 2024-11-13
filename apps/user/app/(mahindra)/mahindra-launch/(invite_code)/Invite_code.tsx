@@ -15,13 +15,15 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
 
   //Fetch data from the local storage
   const getStoredData = () => {
-    const storedData = localStorage.getItem("codeValidationData");
+    const storedData = typeof window !== 'undefined' ? localStorage.getItem("codeValidationData") : null;
     if (storedData) {
       const parsedData = JSON.parse(storedData);
       const currentTime = new Date().getTime();
       // If the data is expired (more than 30 minutes), remove it
       if (currentTime - parsedData.timestamp > 60 * 60 * 1000) {
-        localStorage.removeItem("codeValidationData");
+        if (typeof window !== 'undefined') {
+          localStorage.removeItem("codeValidationData");
+        }
         return null;
       }
       return parsedData.data;
@@ -36,7 +38,9 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
       data,
       timestamp: currentTime,
     };
-    localStorage.setItem("codeValidationData", JSON.stringify(dataToStore));
+    if (typeof window !== 'undefined') {
+      localStorage.setItem("codeValidationData", JSON.stringify(dataToStore));
+    }
   };
 
   const handleInputChange = (value: string, index: number) => {
@@ -66,7 +70,9 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
     setIsLoading(true); // Start loading
 
     // Store the codeString in localStorage with the name "campainCode"
-    localStorage.setItem("campainCode", codeString);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem("campainCode", codeString);
+    }
 
     // Check if we have valid cached data
     const cachedData = getStoredData();
@@ -83,7 +89,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
 
     try {
       const response = await fetch(
-        `http://localhost:3002/api/v1/campaigns/validate-code/${codeString}`
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/campaigns/validate-code/${codeString}`
       );
       const result = await response.json();
 

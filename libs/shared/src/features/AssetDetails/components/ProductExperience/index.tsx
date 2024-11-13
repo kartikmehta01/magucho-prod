@@ -11,6 +11,8 @@ import {
   useUpdateProductExperienceMutation,
   ProductExperienceResponse
 } from '../../../../store/apiServices/productExperienceApi';
+import Link from 'next/link';
+import { VENDOR_ENDPOINTS } from 'constants/endpoints';
 
 type ProductExperienceProps = {
   typeOfAsset: AssestTypes;
@@ -88,7 +90,7 @@ const ProductExperience = ({
     <div>
       <Container fluid className="product-table form-card">
         <div className="header-with-btn mb-4">
-          <h2 className="admin-section-title">Product Experience</h2>
+          <h2 className="admin-section-title">Product</h2>
           {role !== ROLES.admin && !selectedProduct && (
             <Button
               variant="primary"
@@ -106,11 +108,20 @@ const ProductExperience = ({
           <Row>
             <Col lg={12}>
               <div className="product-details">
-                <h3>{selectedProduct?.product?.name}</h3>
-                <p>{selectedProduct?.product?.description}</p>
-                
+                <Row>
+                  <Col md={3} className="d-flex" style={{ alignItems: 'center', paddingLeft: 30, paddingRight: 20 }}>
+                    <img style={{ borderRadius: 10 }} width={200} src={selectedProduct?.product.images[0]?.publicUrl} alt={selectedProduct?.product?.name} className="product-image" />
+                  </Col>
+                  <Col md={9} style={{ paddingLeft: 20, paddingRight: 20 }}>
+                    <Link href={ VENDOR_ENDPOINTS.ASSET_MANAGMENT.PRODUCT.info.replace(':slug', selectedProduct?.product?.slug)} target="_blank">
+                      <h3>{selectedProduct?.product?.name}</h3>
+                    </Link>
+                    <p>{selectedProduct?.product?.shortDescription}</p>
+                  </Col>
+                </Row>
                 <div className="mt-4">
-                  <h3>Delivery Locations</h3>
+                  <h2 className="admin-section-title">Delivery Locations</h2>
+                  <br />
                   <Row className="g-3">
                     <Col md={6}>
                       <label className="form-label">Primary Pincodes (comma-separated)</label>
@@ -137,6 +148,7 @@ const ProductExperience = ({
                         variant="primary" 
                         onClick={handleUpdatePincodes}
                         disabled={isUpdating}
+                        className="modal-btn"
                       >
                         {isUpdating ? 'Updating...' : 'Update Pincodes'}
                       </Button>

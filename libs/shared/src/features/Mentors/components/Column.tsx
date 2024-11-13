@@ -1,19 +1,19 @@
 import { ColumnDefinition, ColumnType, TableFilterType } from '@/types';
 import { ADMIN_ENDPOINTS } from '@/constants';
 import Link from 'next/link';
-import { IMentorResp } from '../types/index';
+import { MentorResp } from '../types/index';
 import { MentorActionMenu } from './MentorActionMenu';
 
-export const MentorTableHeaders: ReadonlyArray<ColumnDefinition<IMentorResp>> = [
+export const MentorTableHeaders: ReadonlyArray<ColumnDefinition<MentorResp>> = [
   {
-    name: 'name',
+    name: 'fullName',
     label: 'Name',
     width: '25%',
     type: ColumnType.custom,
-    render: (item: IMentorResp): React.ReactNode => {
+    render: (item: MentorResp): React.ReactNode => {
       return (
         <Link href={`${ADMIN_ENDPOINTS.MENTORS}/${item.id}`}>
-          {item.name}
+          {item.fullName}
         </Link>
       );
     },
@@ -29,15 +29,17 @@ export const MentorTableHeaders: ReadonlyArray<ColumnDefinition<IMentorResp>> = 
     name: 'bookingsCount',
     label: 'Bookings Count',
     width: '30%',
-    type: ColumnType.numeric,
-    precision: 0,
+    type: ColumnType.custom,
+    render: (item: MentorResp): React.ReactNode => {
+      return item.bookingsCount ? item.bookingsCount : 0;
+    },
   },
   {
     name: 'id',
     label: 'Actions',
-    width: '10%',
+    width: '15%',
     type: ColumnType.custom,
-    render: (item: IMentorResp): React.ReactNode => {
+    render: (item: MentorResp): React.ReactNode => {
       return <MentorActionMenu mentor={item} onEdit={() => {}} />;
     },
   },

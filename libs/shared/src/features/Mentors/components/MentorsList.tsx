@@ -3,33 +3,63 @@
 import { useState, useEffect, useCallback } from 'react';
 import { MentorTableHeaders } from './Column';
 import { Table } from '../../../components/Table';
-import { IMentorResp } from '../types/index';
+import { MentorResp } from '../types/index';
 import { Button } from 'react-bootstrap';
 import AddMentorModal from './AddMentorModal';
-import { useGetMentorsQuery } from '../../../store/apiServices/mentorApi';
+import { Response } from '@/types';
+import { useGetMentorsMutation } from '../../../store/apiServices/mentorApi';
+import { MentorActionMenu } from './MentorActionMenu';
 
 export default function MentorsList() {
   const [showModal, setShowModal] = useState<boolean>(false);
   const [refetch, setRefetch] = useState(false);
+  const [selectedMentor, setSelectedMentor] = useState<MentorResp | null>(null);
   
-  // Use RTK Query hook to fetch mentors
-  const { data: mentors = [], isLoading, refetch: refetchMentors } = useGetMentorsQuery();
+  const [getMentors, { data, isLoading, error }] = useGetMentorsMutation();
 
-  // Refetch when refetch state changes
   useEffect(() => {
-    if (refetch) {
-      refetchMentors();
+    getMentors({
+      page: 1,
+      limit: 10
+    }).then((response) => {
+      if ('data' in response) {
+        console.log('Mentors response:', response.data?.data);
+      }
       setRefetch(false);
-    }
-  }, [refetch, refetchMentors]);
+    }).catch((err) => {
+      console.error('Error fetching mentors:', err);
+    });
+  }, [getMentors, refetch]);
 
-  const handleShowModal = useCallback(() => {
+  const handleShowModal = useCallback((mentor?: MentorResp) => {
+    if (mentor) {
+      setSelectedMentor(mentor);
+    } else {
+      setSelectedMentor(null);
+    }
     setShowModal(true);
   }, []);
 
   const handleCloseModal = useCallback(() => {
     setShowModal(false);
+    setSelectedMentor(null);
   }, []);
+
+  const handleEdit = useCallback((mentor: MentorResp) => {
+    handleShowModal(mentor);
+  }, [handleShowModal]);
+
+  const columns = MentorTableHeaders.map(col => {
+    if (col.name === 'id') {
+      return {
+        ...col,
+        render: (item: MentorResp): React.ReactNode => {
+          return <MentorActionMenu mentor={item} onEdit={handleEdit} />;
+        },
+      };
+    }
+    return col;
+  });
 
   return (
     <div className="position-relative">
@@ -38,15 +68,17 @@ export default function MentorsList() {
           variant="primary"
           type="button"
           className="me-2 absolute-btn"
-          onClick={handleShowModal}
+          onClick={() => handleShowModal()}
         >
           Add mentor
         </Button>
       </div>
       
+      {error && <div className="alert alert-danger">Error loading mentors</div>}
+      
       <Table
-        columns={MentorTableHeaders}
-        rows={mentors}
+        columns={columns}
+        rows={Array.isArray(data?.data) ? data.data : []}
         isLoading={isLoading}
       />
 
@@ -54,6 +86,7 @@ export default function MentorsList() {
         show={showModal}
         onHide={handleCloseModal}
         updateRefetch={setRefetch}
+        mentor={selectedMentor}
       />
     </div>
   );

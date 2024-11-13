@@ -15,6 +15,8 @@ export class BookingListActionsContextAdmin
       case BookingActions.CANCELLED:
       case BookingActions.GENERATE_CERTIFICATE:
         return false;
+      case BookingActions.MARK_AS_COMPLETED:
+        return true; //isProductExperience(booking);
       case BookingActions.NONE:
         return false;
       default:

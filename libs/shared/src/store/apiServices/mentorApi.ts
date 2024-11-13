@@ -1,22 +1,39 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { IMentor, IMentorResponse } from '@/types';
+import { createApi } from '@reduxjs/toolkit/query/react';
+import { AddMentorFormData, MentorResp } from './../../features/Mentors/types/index';
 import { APIS_ENDPOINTS } from 'constants/endpoints';
+import { baseQuery } from '.';
+import { buildUrlWithFilters } from 'lib/helper/functional';
+import { BaseFilter } from 'types/asset';
+import { Response } from '@/types';
+import { TableSortValueType } from 'types/table';
 
 export const mentorApi = createApi({
   reducerPath: 'mentorApi',
-  baseQuery: fetchBaseQuery({ 
-    baseUrl: process.env.NEXT_PUBLIC_API_URL,
-    credentials: 'include',
-  }),
+  baseQuery: baseQuery,
   tagTypes: ['Mentor'],
   endpoints: (builder) => ({
     // Get all mentors
-    getMentors: builder.query<IMentorResponse[], void>({
-      query: () => ({
-        url: APIS_ENDPOINTS.MENTOR.GET_ALL,
+    getMentors: builder.mutation<
+    Response<MentorResp[]>, {
+        search?: string;
+        page?: number;
+        limit?: number;
+        where?: BaseFilter;
+        sort?: TableSortValueType;
+    }>({
+      query: ({ search, page, limit, where, sort }) => ({
+        url: `${APIS_ENDPOINTS.MENTOR.GET_ALL}?${buildUrlWithFilters({
+          search,
+          page,
+          limit,
+          where,
+          sort,
+        })}`,
         method: 'GET',
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
       }),
-      providesTags: ['Mentor'],
     }),
 
     // Get single mentor
@@ -29,7 +46,7 @@ export const mentorApi = createApi({
     // }),
 
     // Create mentor
-    createMentor: builder.mutation<IMentorResponse, IMentor>({
+    createMentor: builder.mutation<MentorResp, AddMentorFormData>({
       query: (mentor) => ({
         url: APIS_ENDPOINTS.MENTOR.CREATE,
         method: 'POST',
@@ -39,7 +56,7 @@ export const mentorApi = createApi({
     }),
 
     // Update mentor
-    updateMentor: builder.mutation<IMentorResponse, { id: string; mentor: Partial<IMentor> }>({
+    updateMentor: builder.mutation<MentorResp, { id: string; mentor: Omit<AddMentorFormData, 'email'> }>({
       query: ({ id, mentor }) => ({
         url: APIS_ENDPOINTS.MENTOR.UPDATE.replace(':id', id),
         method: 'PUT',
@@ -60,7 +77,7 @@ export const mentorApi = createApi({
 });
 
 export const {
-  useGetMentorsQuery,
+  useGetMentorsMutation,
 //   useGetMentorQuery,
   useCreateMentorMutation,
   useUpdateMentorMutation,

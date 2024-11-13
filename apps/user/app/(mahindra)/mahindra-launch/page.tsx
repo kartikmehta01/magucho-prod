@@ -26,7 +26,7 @@ const MahindraLaunchPage = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isValidated, setIsValidated] = useState<boolean>(() => {
     if (typeof window !== "undefined") {
-      const storedData = localStorage.getItem("codeValidationData");
+      const storedData = typeof window !== 'undefined' ? localStorage.getItem("codeValidationData") : null;
       const parsedData = storedData ? JSON.parse(storedData) : null;
       return parsedData?.data?.status === "valid";
     }
@@ -36,7 +36,7 @@ const MahindraLaunchPage = () => {
   // localStorage.removeItem("codeValidationData");
   // localStorage.removeItem("FormData");
 
-  console.log(localStorage.getItem("campainCode"));
+  console.log(typeof window !== 'undefined' ? localStorage.getItem("campainCode") : null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
