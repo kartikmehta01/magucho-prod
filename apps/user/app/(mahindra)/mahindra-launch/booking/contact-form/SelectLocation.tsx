@@ -10,9 +10,11 @@ import styles from "./SelectLocation.module.scss";
 import { IoIosArrowBack } from "react-icons/io";
 import { darkModeStyles } from "./mapsDarkStyles";
 import { MdGpsFixed } from "react-icons/md";
-import debounce from 'lodash/debounce';
+import debounce from "lodash/debounce";
 
-const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = ["places"];
+const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = [
+  "places",
+];
 
 const mapContainerStyle = {
   width: "100%",
@@ -20,7 +22,7 @@ const mapContainerStyle = {
 };
 
 const center = {
-  lat: 19.0760, // Example: latitude for Mumbai
+  lat: 19.076, // Example: latitude for Mumbai
   lng: 72.8777, // Example: longitude for Mumbai
 };
 
@@ -33,10 +35,13 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   const [selectedLocation, setSelectedLocation] = useState(center);
   const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
-  const [nearbyAddresses, setNearbyAddresses] = useState<google.maps.places.PlaceResult[]>([]);
+  const [nearbyAddresses, setNearbyAddresses] = useState<
+    google.maps.places.PlaceResult[]
+  >([]);
   const [isLoadingLocations, setIsLoadingLocations] = useState(true);
   const mapRef = useRef<google.maps.Map | null>(null);
-  const [selectedAddress, setSelectedAddress] = useState<google.maps.places.PlaceResult | null>(null);
+  const [selectedAddress, setSelectedAddress] =
+    useState<google.maps.places.PlaceResult | null>(null);
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const [zoom, setZoom] = useState(16);
 
@@ -51,97 +56,103 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
         setSelectedLocation(newLocation);
         setZoom(18);
-        
+
         if (mapRef.current) {
           mapRef.current.panTo(newLocation);
           mapRef.current.setZoom(18);
         }
-        
+
         fetchNearbyPlaces(newLocation);
       }
     }
   };
 
-  const fetchNearbyPlaces = useCallback((location: { lat: number; lng: number }) => {
-    if (!isLoaded) return;
-    
-    setIsLoadingLocations(true);
-    const geocoder = new google.maps.Geocoder();
-    
-    geocoder.geocode(
-      {
-        location: new google.maps.LatLng(location.lat, location.lng),
-      },
-      (results, status) => {
-        setIsLoadingLocations(false);
-        if (status === 'OK' && results) {
-          const filteredResults = results
-            .filter(result => {
-              const types = result.types || [];
-              return (
-                (types.includes('street_address') ||
-                types.includes('premise') ||
-                types.includes('route') ||
-                types.includes('subpremise')) &&
-                !types.includes('postal_code')
-              );
-            })
-            .map(result => ({
-              ...result,
-              name: result.formatted_address?.split(',')[0],
-              vicinity: result.formatted_address?.split(',')[0],
-              formatted_address: result.formatted_address
-            }));
+  const fetchNearbyPlaces = useCallback(
+    (location: { lat: number; lng: number }) => {
+      if (!isLoaded) return;
 
-          setNearbyAddresses(filteredResults.slice(0, 5));
-          setSelectedAddress(null);
-        } else {
-          setNearbyAddresses([]);
-          setSelectedAddress(null);
+      setIsLoadingLocations(true);
+      const geocoder = new google.maps.Geocoder();
+
+      geocoder.geocode(
+        {
+          location: new google.maps.LatLng(location.lat, location.lng),
+        },
+        (results, status) => {
+          setIsLoadingLocations(false);
+          if (status === "OK" && results) {
+            const filteredResults = results
+              .filter((result) => {
+                const types = result.types || [];
+                return (
+                  (types.includes("street_address") ||
+                    types.includes("premise") ||
+                    types.includes("route") ||
+                    types.includes("subpremise")) &&
+                  !types.includes("postal_code")
+                );
+              })
+              .map((result) => ({
+                ...result,
+                name: result.formatted_address?.split(",")[0],
+                vicinity: result.formatted_address?.split(",")[0],
+                formatted_address: result.formatted_address,
+              }));
+
+            setNearbyAddresses(filteredResults.slice(0, 5));
+            setSelectedAddress(null);
+          } else {
+            setNearbyAddresses([]);
+            setSelectedAddress(null);
+          }
         }
-      }
-    );
-  }, [isLoaded]);
+      );
+    },
+    [isLoaded]
+  );
 
-  const fetchNearbyPlacesWithGeocoder = useCallback((location: { lat: number; lng: number }) => {
-    if (!isLoaded) return;
-    
-    setIsLoadingLocations(true);
-    const geocoder = new google.maps.Geocoder();
-    
-    geocoder.geocode(
-      {
-        location: new google.maps.LatLng(location.lat, location.lng),
-      },
-      (results, status) => {
-        setIsLoadingLocations(false);
-        setIsInitialLoad(false);
-        
-        if (status === 'OK' && results) {
-          const filteredResults = results
-            .filter(result => {
-              const types = result.types || [];
-              return (
-                types.includes('street_address') ||
-                types.includes('premise') ||
-                types.includes('route')
-              ) &&
-              !types.includes('locality') &&
-              !types.includes('postal_code');
-            })
-            .map(result => ({
-              ...result,
-              vicinity: result.formatted_address?.split(',')[0],
-              formatted_address: result.formatted_address
-            }));
+  const fetchNearbyPlacesWithGeocoder = useCallback(
+    (location: { lat: number; lng: number }) => {
+      if (!isLoaded) return;
 
-          setNearbyAddresses(filteredResults.slice(0, 5));
-        } else {
-          setNearbyAddresses([]);
+      setIsLoadingLocations(true);
+      const geocoder = new google.maps.Geocoder();
+
+      geocoder.geocode(
+        {
+          location: new google.maps.LatLng(location.lat, location.lng),
+        },
+        (results, status) => {
+          setIsLoadingLocations(false);
+          setIsInitialLoad(false);
+
+          if (status === "OK" && results) {
+            const filteredResults = results
+              .filter((result) => {
+                const types = result.types || [];
+                return (
+                  (types.includes("street_address") ||
+                    types.includes("premise") ||
+                    types.includes("route")) &&
+                  !types.includes("locality") &&
+                  !types.includes("postal_code")
+                );
+              })
+              .map((result) => ({
+                ...result,
+                vicinity: result.formatted_address?.split(",")[0],
+                formatted_address: result.formatted_address,
+              }));
+
+            setNearbyAddresses(filteredResults.slice(0, 5));
+          } else {
+            setNearbyAddresses([]);
+          }
         }
-      }
-    );
-  }, [isLoaded]);
+      );
+    },
+    [isLoaded]
+  );
 
   const debouncedFetchPlaces = useCallback(
     debounce((location: { lat: number; lng: number }) => {
@@ -174,11 +185,11 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           };
           setSelectedLocation(newLocation);
           setZoom(18);
-          
+
           if (mapRef.current) {
             mapRef.current.panTo(newLocation);
           }
-          
+
           fetchNearbyPlaces(newLocation);
         },
         (error) => {
@@ -213,7 +224,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // Simplified bounds calculation (approximately 5km radius)
   const getSearchBounds = useCallback(() => {
     if (!selectedLocation) return undefined;
-    
+
     return new google.maps.LatLngBounds(
       new google.maps.LatLng(
         selectedLocation.lat - 0.05,
@@ -226,7 +237,9 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     );
   }, [selectedLocation]);
 
-  const handleSubmit = async (selectedAddress: google.maps.places.PlaceResult) => {
+  const handleSubmit = async (
+    selectedAddress: google.maps.places.PlaceResult
+  ) => {
     // Get form data from localStorage
     const formData = localStorage.getItem("FormData");
     const parsedFormData = formData ? JSON.parse(formData) : null;
@@ -236,7 +249,9 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
     // Get selected slots from localStorage (assuming it's stored there)
     const selectedSlotsData = localStorage.getItem("selectedSlots");
-    const parsedSlots = selectedSlotsData ? JSON.parse(selectedSlotsData) : null;
+    const parsedSlots = selectedSlotsData
+      ? JSON.parse(selectedSlotsData)
+      : null;
 
     if (!parsedFormData || !campaignCode || !parsedSlots) {
       console.error("Missing required data");
@@ -244,8 +259,10 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
 
     // Extract address components
-    let city = "", state = "", country = "";
-    selectedAddress.address_components?.forEach(component => {
+    let city = "",
+      state = "",
+      country = "";
+    selectedAddress.address_components?.forEach((component) => {
       if (component.types.includes("locality")) {
         city = component.long_name;
       }
@@ -262,7 +279,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         productExperienceId: slot.productExperienceId,
         quantity: slot.quantity,
         scheduleId: slot.scheduleId,
-        slotId: slot.slotId
+        slotId: slot.slotId,
       })),
       scheduledFrom: parsedSlots[0].start,
       scheduledTo: parsedSlots[0].end,
@@ -271,7 +288,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         email: parsedFormData.email,
         phone: parsedFormData.mobilePrimary,
         pincode: parsedFormData.pincode,
-        alternatePhone: parsedFormData.mobileSecondary || undefined
+        alternatePhone: parsedFormData.mobileSecondary || undefined,
       },
       deliveryLocation: {
         city,
@@ -280,30 +297,33 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         address: selectedAddress.formatted_address,
         pincode: parsedFormData.pincode,
         latitude: selectedLocation.lat,
-        longitude: selectedLocation.lng
+        longitude: selectedLocation.lng,
       },
       userFormIdForInterestInProductExperience: "form-id-123", // You might want to generate this dynamically
-      campaignCode
+      campaignCode,
     };
 
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload)
-      });
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        }
+      );
 
       if (!response.ok) {
-        throw new Error('Booking failed');
+        throw new Error("Booking failed");
       }
 
       const data = await response.json();
-      console.log('Booking successful:', data);
+      console.log("Booking successful:", data);
       onNext(data); // Pass the response data to the next step
     } catch (error) {
-      console.error('Error making booking:', error);
+      console.error("Error making booking:", error);
       // Handle error appropriately
     }
   };
@@ -331,33 +351,36 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 </div>
               ) : nearbyAddresses.length > 0 ? (
                 nearbyAddresses.map((place, index) => (
-                  <div 
-                    key={index} 
-                    className={`${styles.selectedLocation} ${selectedAddress === place ? styles.selected : ''}`}
+                  <div
+                    key={index}
+                    className={`${styles.selectedLocation} ${selectedAddress === place ? styles.selected : ""}`}
                     onClick={() => setSelectedAddress(place)}
                   >
                     <div className={styles.addressText}>
                       <div className={styles.primaryText}>
-                        {place.formatted_address?.split(',')[0]}
+                        {place.formatted_address?.split(",")[0]}
                       </div>
                       <div className={styles.secondaryText}>
-                        {place.formatted_address?.split(',').slice(1).join(',')}
+                        {place.formatted_address?.split(",").slice(1).join(",")}
                       </div>
                     </div>
                   </div>
                 ))
               ) : (
                 <div className={styles.noLocations}>
-                  No addresses found in this area. Try moving the map or searching for a specific location.
+                  No addresses found in this area. Try moving the map or
+                  searching for a specific location.
                 </div>
               )}
             </div>
-            
-            <button 
-              className={styles.submitButton} 
+
+            <button
+              className={styles.submitButton}
               type="submit"
               disabled={!selectedAddress}
-              onClick={() => selectedAddress && handleSubmit(selectedAddress)}
+              onClick={() => {
+                selectedAddress && handleSubmit(selectedAddress);
+              }}
             >
               CONFIRM & PROCEED
             </button>
@@ -387,7 +410,9 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             >
               <button
                 className={styles.locateMeButton}
-                onClick={handleLocateMe}
+                onClick={() => {
+                  handleLocateMe();
+                }}
               >
                 <MdGpsFixed size={20} />
               </button>
@@ -398,10 +423,15 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     autocompleteRef.current = autocomplete;
                     autocomplete.setOptions({
                       bounds: getSearchBounds(),
-                      componentRestrictions: { country: 'IN' },
-                      fields: ['address_components', 'geometry', 'name', 'formatted_address'],
+                      componentRestrictions: { country: "IN" },
+                      fields: [
+                        "address_components",
+                        "geometry",
+                        "name",
+                        "formatted_address",
+                      ],
                       strictBounds: false,
-                      types: []
+                      types: [],
                     });
                   }}
                   onPlaceChanged={onPlaceChanged}
