@@ -1,0 +1,366 @@
+.maindiv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.pageContainer {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../../../assets/background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  width: 100%;
+  height: 1498px; // Increased from 100vh to 120vh
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+
+  @media (max-width: 768px) {
+    background-position: top center;
+    height: auto;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem 0.5rem;
+  }
+}
+
+.bookDrive {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 150px;
+  height: 48px;
+  background: #a92518;
+
+  h3 {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 480px) {
+    width: 120px;
+    height: 40px;
+    h3 {
+      font-size: 12px;
+    }
+  }
+}
+
+.buttonContainer {
+  width: 100%;
+  margin-left: auto;
+  font-size: 1.3rem;
+  font-family: var(--font-oxanium);
+  position: relative;
+
+  @media (max-width: 480px) {
+    position: static;
+    text-align: center;
+    margin-top: 1rem;
+  }
+}
+
+.topSection {
+  padding: 5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 490px;
+  flex-direction: column;
+
+  @media (max-width: 480px) {
+    padding: 2rem 0;
+    height: auto;
+  }
+}
+
+.contentContainer {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+
+  h1 {
+    font-family: var(--font-poppins);
+    font-size: clamp(18px, 4vw, 36px);
+    font-weight: 300;
+    line-height: clamp(27px, 6vw, 54px);
+    text-align: center;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 1),
+      rgba(255, 255, 255, 0.41)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  h2 {
+    font-family: var(--font-oxanium);
+    font-size: clamp(40px, 8vw, 96px);
+    line-height: clamp(50px, 10vw, 120px);
+    font-weight: 600;
+    text-align: center;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 1),
+      rgba(255, 255, 255, 0.41)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    @media (max-width: 880px) {
+      margin-bottom: 1rem;
+    }
+  }
+
+  p {
+    font-family: var(--font-poppins);
+    font-size: var(--fontsizingbodyp2size);
+    font-weight: 400;
+    line-height: var(--fontsizingbodyp2lineheight);
+    text-align: center;
+    margin-bottom: 2rem;
+
+    @media (max-width: 880px) {
+      display: none;
+    }
+  }
+}
+
+.logo {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 1rem;
+  width: 7.48rem;
+  height: 5.06rem;
+
+  @media (max-width: 480px) {
+    width: 3rem;
+    height: auto;
+    margin-bottom: 0;
+  }
+}
+
+.buttonContainer {
+  margin-top: 2rem;
+}
+
+.videoSection {
+  position: relative;
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    height: auto;
+  }
+}
+
+.videoContainer {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  height: 100%;
+
+  @media (max-width: 768px) {
+    width: 325px;
+    height: 391px;
+    gap: 0px;
+    border-radius: 20px 0px 0px 0px;
+  }
+}
+
+.video {
+  width: 80%; /* Default for larger screens */
+  height: auto;
+  object-fit: contain;
+  will-change: transform, border-radius;
+
+  @media (max-width: 768px) {
+    width: 325px; /* Exact dimensions for small screens */
+    height: 391px;
+    border-radius: 20px 0px 0px 0px;
+  }
+
+  @media (max-width: 480px) {
+    width: 325px;
+    height: 391px;
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: black;
+  opacity: 0.3;
+}
+
+.textOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.textContent {
+  padding: 1.25rem;
+  font-size: 1.5rem;
+  color: white;
+  background-color: rgba(168, 85, 247, 0.5);
+  border-radius: 0.75rem;
+
+  h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+}
+
+.explorerText {
+  display: block;
+  font-family: sans-serif;
+  font-size: 3rem;
+  letter-spacing: 0.05em;
+  color: white;
+
+  @media (max-width: 480px) {
+    font-size: 2rem;
+  }
+}
+
+.modelText {
+  display: block;
+  font-family: serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: white;
+
+  @media (max-width: 480px) {
+    font-size: 3rem;
+  }
+}
+
+.exclusiveSection {
+  padding: 4rem 2rem;
+  background-color: black;
+
+  @media (max-width: 480px) {
+    padding: 2rem 1rem;
+  }
+}
+
+.exclusiveContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.exclusiveHeading {
+  font-size: 1.5rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+
+  @media (max-width: 480px) {
+    font-size: 1.2rem;
+  }
+}
+
+.exclusiveSubheading {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 2rem;
+
+  @media (max-width: 480px) {
+    font-size: 1.8rem;
+  }
+}
+
+.cardContainer {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 2rem;
+
+  @media (max-width: 480px) {
+    gap: 1rem;
+  }
+}
+
+.card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  flex-basis: calc(33.333% - 2rem);
+  transition: transform 0.3s ease-in-out;
+
+  &:hover {
+    transform: translateY(-10px);
+  }
+
+  h4 {
+    font-size: 1.25rem;
+    color: #333;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1rem;
+    color: #666;
+  }
+
+  @media (max-width: 768px) {
+    flex-basis: calc(50% - 1rem);
+  }
+
+  @media (max-width: 480px) {
+    flex-basis: 100%;
+    padding: 1rem;
+  }
+}
+
+.button {
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 1.5rem;
+  color: white;
+  border: none;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.buttonBackground {
+  position: absolute;
+  inset: 0;
+  background-color: black;
+}
+
+.buttonBackgroundRed {
+  position: absolute;
+  inset: 0;
+  background-color: #a92518;
+}
+
+.buttonText {
+  position: relative;
+  z-index: 10;
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}

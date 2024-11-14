@@ -1,0 +1,255 @@
+.mainDiv {
+  width: 100%;
+  height: 100%;
+}
+
+.selectLocationContainer {
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+}
+
+.mapContainer {
+  width: 70%;
+  height: 415px;
+  margin: 20px auto;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.locationDetails {
+  margin-top: 3px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.selectLocation {
+  width: 40%;
+  margin-top: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 1rem;
+  width: 64px;
+  height: 48px;
+  background-color: transparent;
+  border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+}
+
+.title {
+  margin-top: 1.5rem;
+  h1 {
+    margin-top: 0.5rem;
+    font-family: var(--font-oxanium);
+    color: rgba(173, 184, 203, 1);
+    font-weight: 400;
+    font-size: 48px;
+  }
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+}
+
+.locationDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.selectedLocation {
+  cursor: pointer;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  // background: #fff;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border: 1px solid #666;
+  }
+
+  &.selected {
+    border: 1px solid #ddd;
+    border-color: #a82519;
+  }
+}
+
+.addressText {
+  .primaryText {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--foreground-secondary);
+    margin-bottom: 4px;
+  }
+
+  .secondaryText {
+    font-size: 12px;
+    color: var(--foreground-secondary);
+  }
+}
+
+.submitButton {
+  background-color: #a92518;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  font-size: 16px;
+  font-family: var(--font-oxanium);
+  font-weight: 500;
+}
+
+.searchBarContainer {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px); // Full width with some padding
+  max-width: 600px; // Optional: limit the width for better aesthetics
+  z-index: 1;
+}
+
+.searchBox {
+  width: 100%;
+  height: 50px; /* Adjust to match your design */
+  border-radius: 10px; /* Rounded corners */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Light border */
+  background-color: rgba(17, 17, 17, 0.9); /* Dark background */
+  color: #fff; /* White text */
+  padding: 10px 15px; /* Padding inside the input */
+  font-size: 16px; /* Adjust for font size */
+  // box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); /* Subtle shadow */
+  outline: none; /* Remove default outline */
+}
+
+.locateMeButton {
+  position: absolute;
+  bottom: 30px;
+  left: 10px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  &:hover {
+    background: #f5f5f5;
+  }
+}
+
+.noLocations {
+  padding: 16px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.mapContainer {
+  position: relative;
+}
+
+.centerMarker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+
+.centerMarkerPin {
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  border: 2px solid #000;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid #000;
+  }
+}
+// don't need to see scrollbar
+.mapListArea {
+  padding: 16px;
+  height: 325px;
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.avlaibleCars {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-top: 1rem;
+  padding: 5px;
+  width: 125px;
+  height: 79px;
+  background: rgba(33, 42, 50, 1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  &.selected {
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    
+    &:hover {
+      border-color: transparent;
+    }
+  }
+}
+
+.xuv700 {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px;
+}
+
+

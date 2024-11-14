@@ -5,7 +5,7 @@ import 'assets/style/vendor-styles';
 import { ADMIN_ENDPOINTS } from 'constants/endpoints';
 import { AssestTypes } from '@/types';
 import ExperienceTableListing from '@/features/experience/components/ExperienceTableListing';
-// import ProductTableListing from '@/features/product/components/ProductTableListing';
+import ProductTableListing from '@/features/product/components/ProductTableListing';
 import { ROLES } from '@/features/authentication/types';
 import TabberWithTitles from '@/components/TabberWithTitles';
 import TrainingTableListing from '@/features/training/components/TrainingTableListing';
@@ -36,13 +36,13 @@ export default function AssetManagment() {
         );
       },
     },
-    // {
-    //   label: AssestTypes.PRODUCT,
-    //   id: AssestTypes.PRODUCT,
-    //   render: (): React.ReactNode => {
-    //     return <ProductTableListing role={ROLES.admin} />;
-    //   },
-    // },
+    {
+      label: AssestTypes.PRODUCT,
+      id: AssestTypes.PRODUCT,
+      render: (): React.ReactNode => {
+        return <ProductTableListing role={ROLES.admin} />;
+      },
+    },
     {
       label: AssestTypes.TRAINING,
       id: AssestTypes.TRAINING,

@@ -7,6 +7,7 @@ export enum UploadCategory {
   CERTIFICATE_LOGO = 'CERTIFICATE_LOGO',
   CATEGORY_IMAGE = 'CATEGORY_IMAGE',
   HERO_SECTION_IMAGE = 'HERO_SECTION_IMAGE',
+  CUSTOMER_FEEDBACK = 'CUSTOMER_FEEDBACK',
 }
 export enum OperationType {
   GET_OBJECT = 'getObject',

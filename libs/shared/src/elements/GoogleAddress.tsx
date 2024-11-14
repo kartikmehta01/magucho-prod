@@ -63,6 +63,7 @@ export default function GoogleAddress({
   } = usePlacesService({
     apiKey: String(process.env.NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY),
     options: {
+      input: '',
       types: ['geocode'],
       componentRestrictions: { country: 'in' },
     },

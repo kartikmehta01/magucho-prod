@@ -9,7 +9,9 @@ export type Signup = {
 };
 
 export type LoginForm = {
-  email: string;
+  email?: string;
+  contactNumber?: string;
+  countryCode?: string;
   password: string;
   role?: string;
   extendExpiry?: boolean;
@@ -28,6 +30,7 @@ export enum ROLES {
   user = 'USER',
   vendor = 'VENDOR',
   admin = 'ADMIN',
+  mentor = 'MENTOR',
 }
 
 export interface Company {

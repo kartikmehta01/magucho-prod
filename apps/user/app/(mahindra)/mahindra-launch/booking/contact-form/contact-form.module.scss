@@ -1,0 +1,93 @@
+.mainDiv {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.formContainer {
+  width: 40%;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+
+  h1 {
+    font-family: var(--font-oxanium);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 60px;
+    text-align: left;
+  }
+
+  form {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 35px;
+
+    input {
+      border: 1px solid #8c9ba9;
+      background-color: transparent;
+      max-width: 401px;
+      width: 100%;
+      height: 50px;
+      padding: 1rem;
+      border-radius: 3px;
+      color: white;
+
+      &::placeholder {
+        color: #8c9ba9;
+        font-family: var(--font-oxanium);
+        font-size: 16px;
+        font-weight: 400;
+      }
+    }
+  }
+}
+
+.imageContainer {
+  width: 60%;
+  height: 100%;
+  position: relative;
+  border-radius: 20px 0 0 0;
+  display: flex; /* Add display flex */
+  align-items: center;
+  justify-content: center;
+
+  .img {
+    max-width: 675px;
+    max-height: 486px;
+    width: 100%;
+    height: auto; /* Change to auto */
+    object-fit: contain; /* Change to contain */
+    border-radius: 20px 0 0 0;
+    position: relative; /* Change to relative */
+  }
+}
+
+.submitButton {
+  background-color: #a92518;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 401px;
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  font-size: 16px;
+  font-family: var(--font-oxanium);
+  font-weight: 500;
+}

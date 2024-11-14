@@ -121,12 +121,21 @@ export const SIGNUP_VALIDATION_SCHEMA = Yup.object().shape(
 
 export const LOGIN_VALIDATION_SCHEMA = Yup.object({
   email: Yup.string()
-    .matches(VALIDATIONS.EMAIL.REGEX, 'Invalid Email')
+    .test('required-or-valid', function(value) {
+      if (!value || value.trim() === '') {
+        return this.createError({ message: 'Email or Phone is required' });
+      }
+      const emailRegex = VALIDATIONS.EMAIL.REGEX;
+      const phoneRegex = /^\d{10}$/; // Assumes 10-digit phone number
+      if (!emailRegex.test(value) && !phoneRegex.test(value)) {
+        return this.createError({ message: 'Invalid email or phone number' });
+      }
+      return true;
+    })
     .max(
       VALIDATIONS.EMAIL.MAX,
       MessageProvider({ maxValue: VALIDATIONS.EMAIL.MAX }),
-    )
-    .required(MessageProvider({ required: true, key: 'Email' })),
+    ),
   password: Yup.string()
     .required(MessageProvider({ required: true, key: 'Password' }))
     .max(

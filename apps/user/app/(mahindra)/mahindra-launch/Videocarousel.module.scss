@@ -1,0 +1,124 @@
+.maindiv {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 808px;
+  gap: 0px;
+  opacity: 1;
+}
+
+.maincontainer {
+  height: 100%;
+  background-color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: column;
+  gap: 25px;
+
+  @media screen and (max-width: 1039px) {
+    padding: 0 20px;
+  }
+}
+
+.videoContainer {
+  width: 100%;
+  max-width: 1085px;
+  height: auto;
+  max-height: 418px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 30px;
+  overflow: hidden;
+  aspect-ratio: 1085/418;
+
+  @media screen and (max-width: 1039px) {
+    height: 402px;
+    max-height: 402px;
+    aspect-ratio: auto;
+    border-radius: 30px;
+  }
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 30px;
+
+  @media screen and (max-width: 1039px) {
+    width: 100%;
+    height: 408px;
+    object-fit: cover;
+    border-radius: 30px;
+  }
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 100%;
+  border: 2px solid #ffffff;
+  display: inline-block;
+  margin: 5px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.dotFilled {
+  width: 18px;
+  height: 18px;
+  border-radius: 100%;
+  display: inline-block;
+  background-color: white;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.dotsContainer {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.textContainer {
+  text-align: left;
+  color: #ffffff;
+}
+
+.h1 {
+  font-family: var(--font-oxanium);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  @media screen and (max-width: 1039px) {
+    font-size: 1.5rem;
+  }
+}
+
+.textContainer p {
+  font-size: 1rem;
+  color: #b0b0b0;
+  margin-top: 20px;
+  max-width: 500px;
+  line-height: 1.5;
+
+  @media screen and (max-width: 1039px) {
+    font-size: 0.875rem;
+    max-width: 400px;
+  }
+}
+
+.p {
+  font-family: var(--font-poppins);
+}

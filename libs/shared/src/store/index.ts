@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { persistReducer, persistStore } from 'redux-persist';
@@ -50,6 +50,10 @@ import { vendorRegistrationStepsApi } from './apiServices/adminApiServices/vendo
 import { waitlistAPI } from './apiServices/waitlistApi';
 import { wishlistAPI } from './apiServices/wishlistApi';
 import { HeroSectionManagementApi } from './apiServices/adminApiServices/heroSectionManagement';
+import { VendorInventoryAPI } from './apiServices/vendorInventoryApi';
+import { productExperienceAPI } from './apiServices/productExperienceApi';
+import { mentorApi } from './apiServices/mentorApi';
+
 
 const rootReducer = combineReducers({
   loggedInUser,
@@ -79,6 +83,8 @@ const rootReducer = combineReducers({
   [vendorRegistrationStepsApi.reducerPath]: vendorRegistrationStepsApi.reducer,
   [experienceAPI.reducerPath]: experienceAPI.reducer,
   [VendorAPI.reducerPath]: VendorAPI.reducer,
+  [VendorInventoryAPI.reducerPath]: VendorInventoryAPI.reducer,
+  [productExperienceAPI.reducerPath]: productExperienceAPI.reducer,
   [productDetailsApi.reducerPath]: productDetailsApi.reducer,
   [wishlistAPI.reducerPath]: wishlistAPI.reducer,
   [companyAddressApi.reducerPath]: companyAddressApi.reducer,
@@ -97,10 +103,11 @@ const rootReducer = combineReducers({
   [bookingAPI.reducerPath]: bookingAPI.reducer,
   [payoutAPI.reducerPath]: payoutAPI.reducer,
   [userAddressAPI.reducerPath]: userAddressAPI.reducer,
+  [mentorApi.reducerPath]: mentorApi.reducer,
 });
 
 const persistConfig = {
-  key: 'root',
+  key: "root",
   timeout: 2000,
   storage,
   blacklist: [
@@ -153,7 +160,7 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const setupStore = () => {
   return configureStore({
     reducer: persistedReducer,
-    devTools: process.env.NODE_ENV !== 'production',
+    devTools: process.env.NODE_ENV !== "production",
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         serializableCheck: false,
@@ -197,7 +204,10 @@ export const setupStore = () => {
         .concat([slotOptionApi.middleware])
         .concat([bookingAPI.middleware])
         .concat([payoutAPI.middleware])
-        .concat([userAddressAPI.middleware]),
+        .concat([userAddressAPI.middleware])
+        .concat(VendorInventoryAPI.middleware)
+        .concat(productExperienceAPI.middleware)
+        .concat(mentorApi.middleware),
   });
 };
 

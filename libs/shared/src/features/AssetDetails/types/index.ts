@@ -340,3 +340,26 @@ export const SlotOptionPathEditAndDelete: { [key: string]: string } = {
   experience: APIS_ENDPOINTS.slot.withSlotId.experience,
   training: APIS_ENDPOINTS.slot.withSlotId.training,
 };
+
+export enum InventoryManagementAction {
+  UPDATE = 'UPDATE',
+  DELETE = 'DELETE',
+  NONE = 'NONE'
+}
+
+export interface InventoryItem {
+  id: string;
+  productId: string;
+  name: string;
+  identifier: string;
+  availableFrom: Date;
+  availableTo: Date;
+  metadata?: Record<string, any>;
+  status: VendorInventoryItemStatus;
+  bookingCount: number;
+}
+
+export enum VendorInventoryItemStatus {
+  AVAILABLE = 'AVAILABLE',
+  UNAVAILABLE = 'UNAVAILABLE',
+} 
