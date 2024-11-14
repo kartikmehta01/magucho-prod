@@ -253,6 +253,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       ? JSON.parse(selectedSlotsData)
       : null;
 
+    console.log(parsedSlots);
     if (!parsedFormData || !campaignCode || !parsedSlots) {
       console.error("Missing required data");
       return;
@@ -303,29 +304,8 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       campaignCode,
     };
 
-    try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Booking failed");
-      }
-
-      const data = await response.json();
-      console.log("Booking successful:", data);
-      onNext(data); // Pass the response data to the next step
-    } catch (error) {
-      console.error("Error making booking:", error);
-      // Handle error appropriately
-    }
+    console.log("Payload:", payload);
+    return payload;
   };
 
   if (loadError) return <div>Error loading maps</div>;
@@ -378,8 +358,12 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               className={styles.submitButton}
               type="submit"
               disabled={!selectedAddress}
-              onClick={() => {
-                selectedAddress && handleSubmit(selectedAddress);
+              onClick={async () => {
+                if (selectedAddress) {
+                  const payload = await handleSubmit(selectedAddress);
+                  console.log("Payload to be returned:", payload);
+                  onNext(payload);
+                }
               }}
             >
               CONFIRM & PROCEED

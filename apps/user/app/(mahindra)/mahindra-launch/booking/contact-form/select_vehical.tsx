@@ -63,7 +63,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             name: fetchedData.data.find(
               (product: any) => product.slug === "be-05"
             )?.name,
-            image: car1.src,
+            image: "/placeholder.svg?height=200&width=300",
             range: "Up to 440 mi",
             description: "For those who live to break boundaries",
             count: 1,
@@ -76,7 +76,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             name: fetchedData.data.find(
               (product: any) => product.slug === "xuv-e9"
             )?.name,
-            image: car2.src,
+            image: "/placeholder.svg?height=200&width=300",
             range: "Up to 340 mi",
             description: "For those who live to break boundaries",
             count: 1,
@@ -95,32 +95,14 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         newSelected.delete(slug);
       } else {
         newSelected.add(slug);
-        const vehicle = vehicles.find((v) => v.slug === slug);
-        if (vehicle) {
-          const selectedVehicleData = {
-            id: vehicle.productId,
-            name: vehicle.name,
-            count: 1,
-          };
-          localStorage.setItem(
-            `selectedVehicle_${slug}`,
-            JSON.stringify(selectedVehicleData)
-          );
-        }
       }
       return newSelected;
     });
-  };
 
-  const updateVehicleCount = (slug: string, increment: boolean) => {
-    setErrorMessage("");
     setVehicles(
       vehicles.map((vehicle) => {
         if (vehicle.slug === slug) {
-          const newCount = increment
-            ? vehicle.count + 1
-            : Math.max(1, vehicle.count - 1);
-          return { ...vehicle, count: newCount };
+          return { ...vehicle, count: 1 };
         }
         return vehicle;
       })
@@ -139,22 +121,22 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       return {
         id: vehicle?.productId,
         name: vehicle?.name,
-        count: vehicle?.count,
+        count: 1,
       };
     });
 
     console.log(selectedVehicleData);
 
-    const existingData =
-      typeof window !== "undefined"
-        ? localStorage.getItem("selectedVehicles")
-        : null;
-    if (!existingData) {
-      localStorage.setItem(
-        "selectedVehicles",
-        JSON.stringify(selectedVehicleData)
-      );
+    // Check if data is already present in localStorage
+    const existingData = localStorage.getItem("selectedVehicles");
+    if (existingData) {
+      localStorage.removeItem("selectedVehicles");
     }
+
+    localStorage.setItem(
+      "selectedVehicles",
+      JSON.stringify(selectedVehicleData)
+    );
     onNext();
   };
 
@@ -193,7 +175,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 onClick={() => handleVehicleSelect(vehicle.slug)}
               >
                 <img
-                  src={vehicle.image}
+                  src={vehicle.slug === "be05" ? car1.src : car2.src}
                   alt="car"
                   className={styles.car_image}
                 />
@@ -204,7 +186,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     PROJECTED RANGE
                   </p>
                   <h1 style={{ marginTop: "-1rem" }}>{vehicle.range}</h1>
-                  {selectedVehicles.has(vehicle.slug) && (
+                  {selectedVehicles.has(vehicle.slug) ? (
                     <div
                       className={styles.button}
                       style={{
@@ -217,13 +199,12 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          updateVehicleCount(vehicle.slug, false);
                         }}
                         style={{
                           background: "none",
                           border: "none",
                           color: "white",
-                          cursor: "pointer",
+                          cursor: "not-allowed",
                         }}
                       >
                         <AiOutlineMinus />
@@ -232,18 +213,24 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          updateVehicleCount(vehicle.slug, true);
                         }}
                         style={{
                           background: "none",
                           border: "none",
                           color: "white",
-                          cursor: "pointer",
+                          cursor: "not-allowed",
                         }}
                       >
                         <AiOutlinePlus />
                       </button>
                     </div>
+                  ) : (
+                    <button className={styles.button}>
+                      RESERVE{" "}
+                      <IoIosArrowForward
+                        style={{ marginLeft: "0.5rem", marginTop: "-0.2rem" }}
+                      />
+                    </button>
                   )}
                 </div>
               </div>

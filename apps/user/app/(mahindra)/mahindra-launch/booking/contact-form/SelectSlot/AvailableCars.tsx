@@ -31,6 +31,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   >([]);
   const [selectedSlots, setSelectedSlots] = useState<{
     [key: string]: {
+      productId: string;
       productExperienceId: string;
       quantity: number;
       scheduleId: string;
@@ -63,16 +64,18 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   //fetching the start and end date
   useEffect(() => {
-    const start = selectedDate || new Date();
+    const baseDate = selectedDate || new Date();
+    const start = new Date(baseDate);
+    start.setDate(start.getDate() + 1); // Add 1 to start date
     const end = new Date(start);
-    end.setDate(start.getDate() + 5);
+    end.setDate(start.getDate() + 5 + 1); // Add 1 to end date
 
     console.log("Start date:", start.toISOString());
     console.log("End date:", end.toISOString());
 
     setStartDate(start);
     setEndDate(end);
-  }, [selectedDate]);
+  }, [selectedDate, onNext]);
 
   console.log(startDate.toISOString().split("T")[0]);
   console.log(endDate.toISOString().split("T")[0]);
@@ -234,7 +237,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     slot: "morning" | "evening"
   ) => {
     const targetDateString = new Date(date).toISOString().split("T")[0];
-    console.log(date);
     const currentDateSlots = displayData[0].slots.find(
       (slot) =>
         new Date(slot.date).toISOString().split("T")[0] === targetDateString
@@ -301,51 +303,51 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     getSlots();
   }, [startDate, endDate]);
 
-  const handleSlotSelection = (
-    date: Date,
-    slots: SlotInfo[],
-    products: ProductExperience[]
-  ) => {
-    setSelectedSlots((prev) => {
-      const dateKey = date.toISOString().split("T")[0];
-      const newSlots = { ...prev };
-      const key = `${dateKey}`;
+  // const handleSlotSelection = (
+  //   date: Date,
+  //   slots: SlotInfo[],
+  //   products: ProductExperience[]
+  // ) => {
+  //   setSelectedSlots((prev) => {
+  //     const dateKey = date.toISOString().split("T")[0];
+  //     const newSlots = { ...prev };
+  //     const key = `${dateKey}`;
 
-      if (newSlots[key]) {
-        // If slot is already selected, unselect it
-        delete newSlots[key];
-      } else {
-        // Add new slot selections for both vehicles
-        products.forEach((product) => {
-          const productSlot = slots.find(
-            (slot) =>
-              slot.productId === product.productId &&
-              new Date(slot.start).toISOString().split("T")[0] === dateKey
-          );
+  //     if (newSlots[key]) {
+  //       // If slot is already selected, unselect it
+  //       delete newSlots[key];
+  //     } else {
+  //       // Add new slot selections for both vehicles
+  //       products.forEach((product) => {
+  //         const productSlot = slots.find(
+  //           (slot) =>
+  //             slot.productId === product.productId &&
+  //             new Date(slot.start).toISOString().split("T")[0] === dateKey
+  //         );
 
-          if (productSlot) {
-            newSlots[`${product.productId}-${dateKey}`] = {
-              productExperienceId: product.productExperienceId,
-              quantity: Math.min(
-                productSlot.availableCount,
-                parsedFormData.quantity
-              ),
-              scheduleId: productSlot.scheduleId,
-              slotId: productSlot.slotId,
-              start: new Date(productSlot.start).toISOString(),
-              end: new Date(productSlot.end).toISOString(),
-            };
-          }
-        });
-      }
+  //         if (productSlot) {
+  //           newSlots[`${product.productId}-${dateKey}`] = {
+  //             productExperienceId: product.productExperienceId,
+  //             quantity: Math.min(
+  //               productSlot.availableCount,
+  //               parsedFormData.quantity
+  //             ),
+  //             scheduleId: productSlot.scheduleId,
+  //             slotId: productSlot.slotId,
+  //             start: new Date(productSlot.start).toISOString(),
+  //             end: new Date(productSlot.end).toISOString(),
+  //           };
+  //         }
+  //       });
+  //     }
 
-      localStorage.setItem(
-        "selectedSlots",
-        JSON.stringify(Object.values(newSlots))
-      );
-      return newSlots;
-    });
-  };
+  //     localStorage.setItem(
+  //       "selectedSlots",
+  //       JSON.stringify(Object.values(newSlots))
+  //     );
+  //     return newSlots;
+  //   });
+  // };
 
   const onNextHandler = () => {
     const selectedSlotsArray = Object.values(selectedSlots);
@@ -488,22 +490,44 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               : ""
                           }`}
                           onClick={() => {
-                            const transformedSlots = data.flatMap((product) =>
-                              product.slots.map((slot) => ({
-                                ...slot,
-                                dateKey: new Date(slot.start)
-                                  .toISOString()
-                                  .split("T")[0],
-                                timeKey: new Date(slot.start)
-                                  .toISOString()
-                                  .split("T")[1],
-                                startDate: new Date(slot.start),
-                                productId: product.productId,
-                                productName: product.experienceName,
-                              }))
+                            const multiDayData = data.filter(
+                              (product) => product.isMultiDay
                             );
 
-                            handleSlotSelection(date, transformedSlots, data);
+                            const extractSlotData = (
+                              product: ProductExperience
+                            ) => {
+                              const slot = product.slots.find(
+                                (slot) =>
+                                  new Date(slot.start).toDateString() ===
+                                  date.toDateString()
+                              );
+                              return {
+                                productExperienceId:
+                                  product.productExperienceId,
+                                quantity: slot?.availableCount || 0,
+                                scheduleId: slot?.scheduleId,
+                                slotId: slot?.slotId,
+                                start: slot?.start,
+                                end: slot?.end,
+                              };
+                            };
+
+                            const slotDataArray =
+                              multiDayData.map(extractSlotData);
+                            console.log(slotDataArray);
+
+                            // Update the selectedSlots state
+                            setSelectedSlots((prev) => {
+                              const newSlots = {};
+                              slotDataArray.forEach((slotData) => {
+                                if (slotData.productExperienceId) {
+                                  newSlots[slotData.productExperienceId] =
+                                    slotData;
+                                }
+                              });
+                              return newSlots;
+                            });
                           }}
                         >
                           <div className={styles.xuv700}>
@@ -531,7 +555,63 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                         </div>
                       ) : (
                         <>
-                          <div className={styles.avlaibleCars}>
+                          <div
+                            className={styles.avlaibleCars}
+                            onClick={() => {
+                              const multiDayData = data.filter(
+                                (product) => product.isMultiDay
+                              );
+                              console.log(data);
+                              console.log(multiDayData);
+                              const extractSlotData = (
+                                product: ProductExperience
+                              ) => {
+                                const slot = product.slots?.find(
+                                  (slot) =>
+                                    new Date(slot.start).toDateString() ===
+                                    date.toDateString()
+                                );
+                                return {
+                                  productExperienceId:
+                                    product.productExperienceId,
+                                  quantity: slot?.availableCount || 0,
+                                  scheduleId: slot?.scheduleId,
+                                  slotId: slot?.slotId,
+                                  start: slot?.start,
+                                  end: slot?.end,
+                                };
+                              };
+
+                              const slotDataArray =
+                                multiDayData.map(extractSlotData);
+                              console.log(slotDataArray);
+
+                              // Update the selectedSlots state
+                              setSelectedSlots((prev) => {
+                                if (Object.keys(prev).length === 0) {
+                                  // If the state is empty, add the data right away
+                                  const newSlots = {};
+                                  slotDataArray.forEach((slotData) => {
+                                    if (slotData.productExperienceId) {
+                                      newSlots[slotData.productExperienceId] =
+                                        slotData;
+                                    }
+                                  });
+                                  return newSlots;
+                                } else {
+                                  // If the state is not empty, replace the data
+                                  const newSlots = {};
+                                  slotDataArray.forEach((slotData) => {
+                                    if (slotData.productExperienceId) {
+                                      newSlots[slotData.productExperienceId] =
+                                        slotData;
+                                    }
+                                  });
+                                  return newSlots;
+                                }
+                              });
+                            }}
+                          >
                             {/* morning slot */}
                             <div className={styles.xuv700}>
                               <img
@@ -565,7 +645,63 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                             </div>
                           </div>
 
-                          <div className={styles.avlaibleCars}>
+                          <div
+                            className={styles.avlaibleCars}
+                            onClick={() => {
+                              const multiDayData = data.filter(
+                                (product) => product.isMultiDay
+                              );
+                              console.log(data);
+                              console.log(multiDayData);
+                              const extractSlotData = (
+                                product: ProductExperience
+                              ) => {
+                                const slot = product.slots?.find(
+                                  (slot) =>
+                                    new Date(slot.start).toDateString() ===
+                                    date.toDateString()
+                                );
+                                return {
+                                  productExperienceId:
+                                    product.productExperienceId,
+                                  quantity: slot?.availableCount || 0,
+                                  scheduleId: slot?.scheduleId,
+                                  slotId: slot?.slotId,
+                                  start: slot?.start,
+                                  end: slot?.end,
+                                };
+                              };
+
+                              const slotDataArray =
+                                multiDayData.map(extractSlotData);
+                              console.log(slotDataArray);
+
+                              // Update the selectedSlots state
+                              setSelectedSlots((prev) => {
+                                if (Object.keys(prev).length === 0) {
+                                  // If the state is empty, add the data right away
+                                  const newSlots = {};
+                                  slotDataArray.forEach((slotData) => {
+                                    if (slotData.productExperienceId) {
+                                      newSlots[slotData.productExperienceId] =
+                                        slotData;
+                                    }
+                                  });
+                                  return newSlots;
+                                } else {
+                                  // If the state is not empty, replace the data
+                                  const newSlots = {};
+                                  slotDataArray.forEach((slotData) => {
+                                    if (slotData.productExperienceId) {
+                                      newSlots[slotData.productExperienceId] =
+                                        slotData;
+                                    }
+                                  });
+                                  return newSlots;
+                                }
+                              });
+                            }}
+                          >
                             {/* Afternoon slot */}
                             <div className={styles.xuv700}>
                               <img
@@ -614,8 +750,23 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           )
         }
         {errorMessage === "" && <div style={{ height: "1rem" }}></div>}
-
-        <div className={styles.nextButton} onClick={onNext}>
+        <div
+          className={styles.nextButton}
+          onClick={() => {
+            if (Object.keys(selectedSlots).length > 0) {
+              localStorage.setItem(
+                "selectedSlots",
+                JSON.stringify(selectedSlots)
+              );
+              onNext();
+            }
+          }}
+          style={{
+            pointerEvents:
+              Object.keys(selectedSlots).length > 0 ? "auto" : "none",
+            opacity: Object.keys(selectedSlots).length > 0 ? 1 : 0.5,
+          }}
+        >
           <h1 style={{ marginTop: "0.5rem" }}>Next</h1>
           <IoIosArrowForward />
         </div>
