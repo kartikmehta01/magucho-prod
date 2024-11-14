@@ -247,7 +247,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       // console.error("No slots found for the given date.");
       return 0;
     }
-    const be05Slots =
+    const be05Slots: any =
       name === "XUV.e9"
         ? currentDateSlots?.products["XUV.e9 Test Drive Experience (3 Hours)"]
         : currentDateSlots?.products["BE.05 Test Drive Experience (3 Hours)"];
@@ -272,7 +272,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       // console.error("No slots found for the given date.");
       return 0;
     }
-    const vehical =
+    const vehical: any =
       name === "XUV.e9"
         ? currentDateSlots?.products[
             "XUV.e9 Extended Test Drive Experience (2 Days)"
@@ -311,7 +311,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   ) => {
     setSelectedSlots((prev) => {
       const dateKey = date.toISOString().split("T")[0];
-      const newSlots = {};  // Start with empty object to ensure only one slot is selected
+      const newSlots: { [key: string]: { productExperienceId: string; quantity: number; scheduleId: string; slotId: string; start: string; end: string; } } = {};  // Start with empty object to ensure only one slot is selected
       
       // Check if we're clicking on an already selected slot
       const isDeselecting = Object.keys(prev).some(key => 
@@ -336,7 +336,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             ? `${product.productId}-${dateKey}-${timeOfDay}`
             : `${product.productId}-${dateKey}`;
 
-          newSlots[slotKey] = {
+          newSlots[slotKey as string] = {
             productExperienceId: product.productExperienceId,
             quantity: Math.min(
               productSlot.availableCount,
