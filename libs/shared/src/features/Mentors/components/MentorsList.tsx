@@ -78,7 +78,7 @@ export default function MentorsList() {
       
       <Table
         columns={columns}
-        rows={Array.isArray(data?.data) ? data.data : []}
+        rows={data?.data || []}
         isLoading={isLoading}
       />
 
