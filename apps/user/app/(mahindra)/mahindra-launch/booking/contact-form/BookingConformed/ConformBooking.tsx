@@ -3,7 +3,6 @@ import styles from "./conformBooking.module.scss";
 import successIcon from "../../../../../../assets/success.png";
 import { IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
-import { format } from "date-fns";
 
 interface BookingProps {
   onPrev: () => void;
@@ -30,9 +29,9 @@ interface BookingProps {
 const ConformBooking: React.FC<BookingProps> = ({ onPrev, bookingData }) => {
   const router = useRouter();
 
-  const formatDate = (dateString: string) => {
-    return format(new Date(dateString), "dd MMM yyyy, hh:mm a");
-  };
+  // const formatDate = (dateString: string) => {
+  //   return moment(new Date(dateString)).format("DD MMM YYYY, hh:mm A");
+  // };
 
   return (
     <div className={styles.mainDiv}>
