@@ -340,6 +340,15 @@ export const bookingAPI = createApi({
         },
       }),
     }),
+    assignBookingToMentor: builder.mutation<Response<BookedAssetHistory[]>, { bookingId: string; mentorId: string }>({
+      query: ({ bookingId, mentorId }) => ({
+        url: `${APIS_ENDPOINTS.assignBookingToMentor.replace(':id', bookingId)}?mentorId=${mentorId}`,
+        method: 'PATCH',
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+    }),
   }),
 });
 
@@ -365,4 +374,5 @@ export const {
   useRefundedPercentageQuery,
   useSubmitProductExperienceFeedbackMutation,
   useCancelProductExperienceFeedbackMutation,
+  useAssignBookingToMentorMutation,
 } = bookingAPI;

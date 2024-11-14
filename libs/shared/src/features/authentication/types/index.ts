@@ -30,6 +30,7 @@ export enum ROLES {
   user = 'USER',
   vendor = 'VENDOR',
   admin = 'ADMIN',
+  mentor = 'MENTOR',
 }
 
 export interface Company {

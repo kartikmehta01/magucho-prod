@@ -9,6 +9,7 @@ interface Slot {
 
 interface ProductExperience {
   productId: string;
+  productName: string;
   experienceId: string;
   productExperienceId: string;
   experienceName: string;
@@ -39,6 +40,7 @@ interface SlotInfo extends Slot {
   dateKey: string;
   timeKey: string;
   startDate: Date;
+  productExperienceId: string;
   productId: string;
   productName: string;
 }

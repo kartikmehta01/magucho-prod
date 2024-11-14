@@ -363,11 +363,13 @@ export const APIS_ENDPOINTS = {
   vendorInventory: '/vendor-inventory',
   submitProductExperienceFeedback: '/order/product-experience-feedback',
   cancelProductExperienceFeedback: '/order/product-experience-booking/:id/cancel',
+  assignBookingToMentor: '/bookings/:id/assign-mentor',
   MENTOR: {
     GET_ALL: 'users/mentors',
     CREATE: 'users/mentors',
     UPDATE: 'users/mentors/:id',
     DELETE: 'users/mentors/:id',
+    // GET_BOOKINGS: 'bookings/mentors/:id/bookings',
   },
 };
 

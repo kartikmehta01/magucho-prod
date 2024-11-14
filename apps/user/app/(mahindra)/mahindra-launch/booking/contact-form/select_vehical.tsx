@@ -30,7 +30,7 @@ const fetchData = async (
 ) => {
   try {
     const response = await fetch(
-      `http://localhost:3002/api/v1/product-experiences/campaign/${campainCode}/products?pincode=${pincode}`
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/campaign/${campainCode}/products?pincode=${pincode}`
     );
     const data = await response.json();
     console.log(data);

@@ -352,7 +352,32 @@ export interface BookedAssetResp extends Identifiable {
   refundRemarks: string;
   isGstRegisteredVendor: boolean;
   phoneNumber?: string;
+  feedback?: BookingFeedback;
+  failureRemarks?: string;
+  failureReason?: string;
 }
+
+export interface BookingFeedback {
+  remarks: string;
+  individualFeedback: {
+    question: string;
+    rating: number;
+  }[];
+  questions: {
+    question: string;
+    answer: string;
+  }[];
+  images: {
+    assetId: string;
+    uploadUrl: string;
+  }[] | null;
+  videos: {
+    assetId: string;
+    uploadUrl: string;
+  }[] | null;
+}
+
+
 export interface CertificateItem {
   id: string;
   certificateNumber: string;

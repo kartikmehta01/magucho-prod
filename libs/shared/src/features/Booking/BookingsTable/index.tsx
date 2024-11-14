@@ -37,7 +37,7 @@ import { showToast } from '@/toast';
 import { useCreateCertificateMutation } from '@/service/certificateApi';
 import usePagination from '@/features/pagination/hooks/usePagination';
 import useResponse from 'hooks/useResponse';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import CustomerFeedbackModal from './Modals/CustomerFeedbackModal';
 import BookingNotCompletedReasonModal from './Modals/BookingNotCompletedReasonModal';
 
@@ -60,6 +60,7 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
   const [content, setContent] = useState<string>('');
   const [filterValue, setFilterValue] = useState<TableFilterStoreType>({});
   const params = useSearchParams();
+  const currentUrl = usePathname();
 
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [feedbackBookingId, setFeedbackBookingId] = useState('');
@@ -86,6 +87,12 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
     }
     if (params.get('slotId')) {
       wheretoadd.slotId = params.get('slotId');
+    }
+    if (currentUrl.includes('products')) {
+      wheretoadd.productId = assetId;
+    }
+    if (role === ROLES.mentor) {
+      wheretoadd.mentorId = assetId;
     }
     if (Object.keys(wheretoadd).length > 0) {
       setFilterValue(wheretoadd);
