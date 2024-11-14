@@ -23,7 +23,7 @@ const validationStatus = parsedData?.data?.status || null;
 const ContactPage = () => {
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
-  const [bookingData, setBookingData] = useState(null);
+  const [bookingData, setBookingData] = useState<any>(null);
 
   const handleNext = (data = null) => {
     if (data) {
@@ -46,6 +46,8 @@ const ContactPage = () => {
         return <AvailableCars onNext={handleNext} onPrev={handlePrev} />; // Corrected spelling
       case 4:
         return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
+      case 5:
+        return <ConformBooking onPrev={handlePrev} bookingData={bookingData} />;
       default:
         return null;
     }
@@ -57,7 +59,7 @@ const ContactPage = () => {
     <div className={styles.mainDiv}>
       <div className={styles.container}>
         {/* here comes the contact us section */}
-        {bookingData ? (
+        {currentStep === 5 ? (
           <ConformBooking onPrev={handlePrev} bookingData={bookingData} />
         ) : (
           <>

@@ -83,6 +83,7 @@ const VendorInfo = ({ role }: { role: ROLES }) => {
         '&vendorId=' +
         vendorId,
     USER: '',
+    MENTOR: '',
   });
   const refetchCompany = useCallback(() => {
     if (compId || companyDetails?.id)
@@ -111,6 +112,7 @@ const VendorInfo = ({ role }: { role: ROLES }) => {
           '&vendorId=' +
           vendorId,
       USER: '',
+      MENTOR: '',
     };
   };
 
