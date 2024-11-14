@@ -285,7 +285,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       console.error(`No slots found for ${name}`);
       return 0;
     }
-    return vehical.availableCount;
+    return vehical.availableCount ;
   };
 
   useEffect(() => {
@@ -509,6 +509,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 startDate: new Date(slot.start),
                                 productId: product.productId,
                                 productName: product.experienceName,
+                                productExperienceId: product.productExperienceId,
                               }))
                             );
 

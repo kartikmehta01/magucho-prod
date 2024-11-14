@@ -22,10 +22,14 @@ const validationStatus = parsedData?.data?.status || null;
 
 const ContactPage = () => {
   const router = useRouter();
-  const [currentStep, setCurrentStep] = useState(1); // Removed React. prefix
+  const [currentStep, setCurrentStep] = useState(1);
+  const [bookingData, setBookingData] = useState(null);
 
-  const handleNext = () => {
-    setCurrentStep((prevStep) => prevStep + 1); // Use functional update
+  const handleNext = (data = null) => {
+    if (data) {
+      setBookingData(data);
+    }
+    setCurrentStep((prevStep) => prevStep + 1);
   };
 
   const handlePrev = () => {
@@ -47,16 +51,14 @@ const ContactPage = () => {
     }
   };
 
-  const bookingConformed = false;
-
   return validationStatus !== "valid" ? (
     <NotAllowed />
   ) : (
     <div className={styles.mainDiv}>
       <div className={styles.container}>
         {/* here comes the contact us section */}
-        {bookingConformed ? (
-          <ConformBooking onPrev={handlePrev} />
+        {bookingData ? (
+          <ConformBooking onPrev={handlePrev} bookingData={bookingData} />
         ) : (
           <>
             <div className={styles.contactUsSection}>

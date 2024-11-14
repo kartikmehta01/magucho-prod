@@ -2,18 +2,37 @@ import React from "react";
 import styles from "./conformBooking.module.scss";
 import successIcon from "../../../../../../assets/success.png";
 import { IoIosArrowForward } from "react-icons/io";
-import router from "next/router";
+import { useRouter } from "next/navigation";
+import { format } from "date-fns";
 
-// Import any necessary components or hooks
-// import { SomeComponent } from 'path/to/component';
-// import { useSomeHook } from 'path/to/hook';
+interface BookingProps {
+  onPrev: () => void;
+  bookingData: {
+    scheduledFrom: string;
+    scheduledTo: string;
+    userDetails: {
+      firstName: string;
+      email: string;
+      phone: string;
+    };
+    deliveryLocation: {
+      address: string;
+      city: string;
+      state: string;
+    };
+    experienceAndQuantity: Array<{
+      quantity: number;
+      scheduleId: string;
+    }>;
+  };
+}
 
-const ConformBooking: React.FC<{ onPrev: any }> = ({ onPrev }) => {
-  // Define any state or hooks here
-  // const [state, setState] = useState(initialState);
+const ConformBooking: React.FC<BookingProps> = ({ onPrev, bookingData }) => {
+  const router = useRouter();
 
-  // Define any functions or handlers here
-  // const handleEvent = () => { ... };
+  const formatDate = (dateString: string) => {
+    return format(new Date(dateString), "dd MMM yyyy, hh:mm a");
+  };
 
   return (
     <div className={styles.mainDiv}>
