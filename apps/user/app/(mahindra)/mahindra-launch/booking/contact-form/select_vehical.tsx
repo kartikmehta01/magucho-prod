@@ -1,5 +1,9 @@
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import { AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
+import {
+  AiOutlinePlus,
+  AiOutlineMinus,
+  AiOutlineLoading3Quarters,
+} from "react-icons/ai";
 import car1 from "../../../../../assets/selectCar1.png";
 import car2 from "../../../../../assets/selectCar2.png";
 import styles from "./select_vehical.module.scss";
@@ -164,7 +168,11 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
         {/* here are the cars */}
         <div className={styles.carsContainer}>
-          {vehicles.length === 0 && <p>No vehicles available</p>}
+          {vehicles.length === 0 && (
+            <div className={styles.loader}>
+              <AiOutlineLoading3Quarters className={styles.spinner} />
+            </div>
+          )}
           {vehicles.map((vehicle) => {
             console.log("Rendering vehicle:", vehicle);
             return (
@@ -200,12 +208,13 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
+                              handleVehicleSelect(vehicle.slug);
                             }}
                             style={{
                               background: "none",
                               border: "none",
                               color: "white",
-                              cursor: "not-allowed",
+                              cursor: "pointer",
                             }}
                           >
                             <AiOutlineMinus />
@@ -230,6 +239,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                           style={{
                             display: "flex",
                             alignItems: "center",
+                            justifyContent: "center",
                             width: "100%",
                           }}
                         >
@@ -253,6 +263,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
+                          handleVehicleSelect(vehicle.slug);
                         }}
                         style={{
                           background: "none",
@@ -283,6 +294,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       style={{
                         display: "flex",
                         alignItems: "center",
+                        justifyContent: "center",
                         width: "100%",
                       }}
                     >
