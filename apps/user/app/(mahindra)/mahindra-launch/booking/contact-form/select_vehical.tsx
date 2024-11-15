@@ -194,15 +194,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       <h1>{vehicle.range}</h1>
                     </div>
 
-                    <div
-                      className={styles.button}
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        padding: "0 1rem",
-                      }}
-                    >
+                    <div className={styles.button}>
                       {selectedVehicles.has(vehicle.slug) ? (
                         <>
                           <button
@@ -238,7 +230,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                           style={{
                             display: "flex",
                             alignItems: "center",
-                            justifyContent: "center",
+                            width: "100%",
                           }}
                         >
                           {" "}
@@ -253,6 +245,57 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       )}
                     </div>
                   </div>
+                </div>
+
+                <div className={styles.button2}>
+                  {selectedVehicles.has(vehicle.slug) ? (
+                    <>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                        }}
+                        style={{
+                          background: "none",
+                          border: "none",
+                          color: "white",
+                          cursor: "not-allowed",
+                        }}
+                      >
+                        <AiOutlineMinus />
+                      </button>
+                      <span>{vehicle.count}</span>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                        }}
+                        style={{
+                          background: "none",
+                          border: "none",
+                          color: "white",
+                          cursor: "not-allowed",
+                        }}
+                      >
+                        <AiOutlinePlus />
+                      </button>
+                    </>
+                  ) : (
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        width: "100%",
+                      }}
+                    >
+                      {" "}
+                      RESERVE{" "}
+                      <IoIosArrowForward
+                        style={{
+                          marginLeft: "0.5rem",
+                          marginTop: "-0.2rem",
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             );

@@ -83,7 +83,7 @@ const ContactPage = () => {
             {/* all the forms*/}
             <div
               className={styles.formContainer}
-              style={{ maxWidth: "1500px", width: "100%", margin: "0 auto" }}
+              style={{ maxWidth: "1200px", width: "100%", margin: "0 auto" }}
             >
               {/* the rectangles and go back button */}
               <div className={styles.rectangleAndGoBackButton}>
