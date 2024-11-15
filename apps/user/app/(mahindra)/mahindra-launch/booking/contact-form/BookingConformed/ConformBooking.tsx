@@ -45,14 +45,14 @@ const ConformBooking: React.FC<BookingProps> = ({ onPrev, bookingData }) => {
         because <br /> the thrill of driving is even better when shared.
       </p>
       <div className={styles.buttonContainer}>
-        <div onClick={onPrev} className={styles.inviteButton}>
+        <div onClick={() => {}} className={styles.inviteButton}>
           INVITE FRIENDS
           <IoIosArrowForward />
         </div>
-        <div onClick={onPrev} className={styles.viewButton}>
+        {/* <div onClick={onPrev} className={styles.viewButton}>
           VIEW BOOKING DETAILS
           <IoIosArrowForward />
-        </div>
+        </div> */}
       </div>
 
       <div

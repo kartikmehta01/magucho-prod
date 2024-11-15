@@ -13,33 +13,8 @@ interface Vehicle {
   range: string;
   description: string;
   count: number;
+  projectedRangeText: string;
 }
-
-const FormData =
-  typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
-const campainCode =
-  typeof window !== "undefined" ? localStorage.getItem("campainCode") : null;
-const parsedFormData = FormData ? JSON.parse(FormData) : null;
-console.log(parsedFormData);
-console.log(campainCode);
-
-//fetching products from the api
-const fetchData = async (
-  campainCode: string | null,
-  pincode: string | undefined
-) => {
-  try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/campaign/${campainCode}/products?pincode=${pincode}`
-    );
-    const data = await response.json();
-    console.log(data);
-    return data;
-  } catch (error) {
-    console.error("Error fetching data:", error);
-    return null;
-  }
-};
 
 const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
@@ -49,7 +24,33 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   );
   const [errorMessage, setErrorMessage] = useState<string>("");
 
+
+  const fetchData = async (
+    campainCode: string | null,
+    pincode: string | undefined
+  ) => {
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/campaign/${campainCode}/products?pincode=${pincode}`
+      );
+      const data = await response.json();
+      console.log(data);
+      return data;
+    } catch (error) {
+      console.error("Error fetching data:", error);
+      return null;
+    }
+  };
+
   useEffect(() => {
+    const FormData =
+      typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
+    const campainCode =
+      typeof window !== "undefined" ? localStorage.getItem("campainCode") : null;
+    const parsedFormData = FormData ? JSON.parse(FormData) : null;
+    console.log("parsedFormData", parsedFormData);
+    console.log("campainCode", campainCode);
+
     const fetchDataAsync = async () => {
       const fetchedData = await fetchData(campainCode, parsedFormData?.pincode);
       setData(fetchedData);
@@ -62,11 +63,12 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             slug: "be-05",
             name: fetchedData.data.find(
               (product: any) => product.slug === "be-05"
-            )?.name,
+            )?.name || "BE.05",
             image: "/placeholder.svg?height=200&width=300",
             range: "Up to 440 mi",
             description: "For those who live to break boundaries",
             count: 1,
+            projectedRangeText: "PROJECTED RANGE",
           },
           {
             productId: fetchedData.data.find(
@@ -75,11 +77,12 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             slug: "xuv-e9",
             name: fetchedData.data.find(
               (product: any) => product.slug === "xuv-e9"
-            )?.name,
+            )?.name || "XUV.e9",
             image: "/placeholder.svg?height=200&width=300",
             range: "Up to 340 mi",
             description: "For those who live to break boundaries",
             count: 1,
+            projectedRangeText: "PROJECTED RANGE",
           },
         ]);
       }
@@ -180,12 +183,14 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   className={styles.car_image}
                 />
                 <div className={styles.car_text}>
-                  <h1>{vehicle.name}</h1>
-                  <p style={{ marginTop: "-0.5rem" }}>{vehicle.description}</p>
-                  <p style={{ color: "#808080", marginTop: "-0.5rem" }}>
-                    PROJECTED RANGE
-                  </p>
-                  <h1 style={{ marginTop: "-1rem" }}>{vehicle.range}</h1>
+                  <div className={styles.car_text_top}>
+                    <h1>{vehicle.name}</h1>
+                    <p>{vehicle.description}</p>
+                    <p style={{ color: "#808080" }}>
+                      {vehicle.projectedRangeText}
+                    </p>
+                    <h1>{vehicle.range}</h1>
+                  </div>
                   {selectedVehicles.has(vehicle.slug) ? (
                     <div
                       className={styles.button}
@@ -258,7 +263,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         )}
         {/* Next button */}
         <div className={styles.nextButton} onClick={handleNext}>
-          <h1 style={{ marginTop: "0.5rem" }}>Next</h1>
+          <h1 style={{ margin: "0px" }}>Next</h1>
           <IoIosArrowForward />
         </div>
       </div>

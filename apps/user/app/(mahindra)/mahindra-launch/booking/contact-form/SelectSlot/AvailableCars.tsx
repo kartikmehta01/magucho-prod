@@ -47,26 +47,33 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     };
   }>({});
 
-  //Data from local storage
-  const FormData =
-    typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
-  const campainCode =
-    typeof window !== "undefined" ? localStorage.getItem("campainCode") : null;
-  const selectedVehicles =
-    typeof window !== "undefined"
-      ? localStorage.getItem("selectedVehicles")
-      : null;
-  const parsedFormData = FormData ? JSON.parse(FormData) : null;
-  const parsedSelectedVehicles = selectedVehicles
-    ? JSON.parse(selectedVehicles)
-    : null;
-  console.log(parsedFormData);
-  console.log(campainCode);
-  console.log(parsedSelectedVehicles);
+  
+  const [selectedVehiclesAndQuantity, setSelectedVehiclesAndQuantity] = useState<{
+    productId: string;
+    quantity: number;
+    name: string;
+  }[]>([]);
 
-  //fetching the product ids of the selected vehicles
-  const productIds = parsedSelectedVehicles.map((vehicle: any) => vehicle.id);
-  console.log(productIds);
+  const [campaignCode, setCampaignCode] = useState<string | null>(null);
+  const [pincode, setPincode] = useState<string | null>(null);
+  const [productIds, setProductIds] = useState<string[]>([]);
+
+  //Data from local storage
+  // const FormData =
+  //   typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
+  // const campainCode =
+  //   typeof window !== "undefined" ? localStorage.getItem("campainCode") : null;
+  // const selectedVehicles =
+  //   typeof window !== "undefined"
+  //     ? localStorage.getItem("selectedVehicles")
+  //     : null;
+  // // const parsedFormData = FormData ? JSON.parse(FormData) : null;
+  // const parsedSelectedVehicles = selectedVehicles
+  //   ? JSON.parse(selectedVehicles)
+  //   : null;
+
+  // console.log(campainCode);
+  // console.log(parsedSelectedVehicles);
 
   //fetching the start and end date
   useEffect(() => {
@@ -81,18 +88,42 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     setEndDate(end);
   }, [selectedDate]);
 
+  useEffect(() => {
+    console.log("window defined", typeof window !== "undefined");
+    const FormData = typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
+    const campain_code = typeof window !== "undefined" ? localStorage.getItem("campainCode") : null;
+    const selectedVehicles =
+    typeof window !== "undefined"
+      ? localStorage.getItem("selectedVehicles")
+      : null;
+
+    const parsedSelectedVehicles = selectedVehicles
+      ? JSON.parse(selectedVehicles)
+      : null;
+
+    const parsedFormData = FormData ? JSON.parse(FormData) : null;
+
+    setPincode(parsedFormData?.pincode);
+    setCampaignCode(campain_code);
+    setSelectedVehiclesAndQuantity(parsedSelectedVehicles);
+    setProductIds(parsedSelectedVehicles.map((vehicle: any) => vehicle.id));
+    console.log("selectedVehiclesAndQuantity", parsedSelectedVehicles);
+    console.log("productIds", parsedSelectedVehicles.map((vehicle: any) => vehicle.id));
+    console.log("campaignCode", campain_code);
+    console.log("pincode", parsedFormData?.pincode);
+  }, []);
+
   console.log(startDate.toISOString().split("T")[0]);
   console.log(endDate.toISOString().split("T")[0]);
 
   //fetching the available slots
   const fetchAvailableSlots = async () => {
     try {
-      const pincode = parsedFormData.pincode;
       console.log(pincode);
 
       setIsLoading(true);
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/products/available-slots?pincode=${pincode}&campaignCode=${campainCode}&startDate=${startDate.toISOString().split("T")[0]}&endDate=${endDate.toISOString().split("T")[0]}`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/products/available-slots?pincode=${pincode}&campaignCode=${campaignCode}&startDate=${startDate.toISOString().split("T")[0]}&endDate=${endDate.toISOString().split("T")[0]}`,
         {
           method: "POST",
           headers: {
@@ -260,7 +291,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       console.error(`No ${slot} slots available for ${name}`);
       return 0;
     }
-    return selectedSlotArray[0].availableCount;
+    return Math.min(selectedSlotArray[0].availableCount, selectedVehiclesAndQuantity?.find((vehicle: any) => vehicle.name === name)?.quantity || 1);
   };
 
   //display the car avalaiblity for long test drive
@@ -285,23 +316,22 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       console.error(`No slots found for ${name}`);
       return 0;
     }
-    return vehical.availableCount ;
+    return Math.min(vehical.availableCount, selectedVehiclesAndQuantity?.find((vehicle: any) => vehicle.name === name)?.quantity || 1);
   };
 
+  const getSlots = async () => {
+    const slotsData = await fetchAvailableSlots();
+    if (slotsData) {
+      setData(slotsData);
+      const processedData = processSlots(slotsData);
+      setTabData(processedData);
+      setAvailableTabs(processedData.map((d) => d.slotType));
+      console.log("Processed slots data:", processedData);
+    }
+  };
   useEffect(() => {
-    const getSlots = async () => {
-      const slotsData = await fetchAvailableSlots();
-      if (slotsData) {
-        setData(slotsData);
-        const processedData = processSlots(slotsData);
-        setTabData(processedData);
-        setAvailableTabs(processedData.map((d) => d.slotType));
-        console.log("Processed slots data:", processedData);
-      }
-    };
-
     getSlots();
-  }, [startDate, endDate]);
+  }, [startDate, endDate, pincode, campaignCode]);
 
   const handleSlotSelection = (
     date: Date,
@@ -340,7 +370,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             productExperienceId: product.productExperienceId,
             quantity: Math.min(
               productSlot.availableCount,
-              parsedFormData.quantity
+              selectedVehiclesAndQuantity?.find((vehicle: any) => vehicle.id === product.productId)?.quantity || 0
             ),
             scheduleId: productSlot.scheduleId,
             slotId: productSlot.slotId,
@@ -357,6 +387,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       return newSlots;
     });
   };
+
+  const isVehicleSelected = (name: string) => {
+    return selectedVehiclesAndQuantity?.some((item) => item.name === name);
+  }
 
   const onNextHandler = () => {
     const selectedSlotsArray = Object.values(selectedSlots);
@@ -399,6 +433,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             <div className={styles.buttons}>
               {availableTabs.map((tab) => (
                 <div
+                  key={tab}
                   className={styles.button}
                   onClick={() => setSelectedTab(tab)}
                   style={{
@@ -516,28 +551,34 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                             handleSlotSelection(date, transformedSlots, data);
                           }}
                         >
-                          <div className={styles.xuv700}>
-                            <img
-                              src={be05.src}
-                              alt="BE.05"
-                              className={styles.image}
-                            />
+                          {
+                            isVehicleSelected("BE.05") && (
+                            <div className={styles.xuv700}>
+                              <img
+                                src={be05.src}
+                                alt="BE.05"
+                                className={styles.image}
+                              />
                             <div className={styles.carTitle}>BE.05</div>
-                            <div className={styles.number}>
+                            <div className={long_test_drive_count(date, "BE.05") === 0 ? styles.numberNotAvailable : styles.number}>
                               {long_test_drive_count(date, "BE.05")}
                             </div>
-                          </div>
-                          <div className={styles.xuv700}>
-                            <img
+                            </div>
+                          )}
+                          {
+                            isVehicleSelected("XUV.e9") && (
+                            <div className={styles.xuv700}>
+                              <img
                               src={xuv.src}
                               alt="XUV.e9"
                               className={styles.image}
                             />
                             <div className={styles.carTitle}>XUV.e9</div>
-                            <div className={styles.number}>
+                            <div className={long_test_drive_count(date, "XUV.e9") === 0 ? styles.numberNotAvailable : styles.number}>
                               {long_test_drive_count(date, "XUV.e9")}
+                              </div>
                             </div>
-                          </div>
+                          )}
                         </div>
                       ) : (
                         <>
@@ -568,36 +609,43 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                             }}
                           >
                             {/* morning slot */}
-                            <div className={styles.xuv700}>
-                              <img
-                                src={be05.src}
-                                alt="BE.05"
-                                className={styles.image}
-                              />
-                              <div className={styles.carTitle}>BE.05</div>
-                              <div className={styles.number}>
-                                {short_test_drive_count(
-                                  date,
-                                  "BE.05",
-                                  "morning"
-                                )}
+                            {
+                              isVehicleSelected("BE.05") && (
+                              <div className={styles.xuv700}>
+                                <img
+                                  src={be05.src}
+                                  alt="BE.05"
+                                  className={styles.image}
+                                />
+                                <div className={styles.carTitle}>BE.05</div>
+                                <div className={short_test_drive_count(date, "BE.05", "morning") === 0 ? styles.numberNotAvailable : styles.number}>
+                                  {short_test_drive_count(
+                                    date,
+                                    "BE.05",
+                                    "morning"
+                                  )}
+                                  </div>
                               </div>
-                            </div>
-                            <div className={styles.xuv700}>
+                            )}
+                            {
+                              isVehicleSelected("XUV.e9") && (
+                              <div className={styles.xuv700}>
                               <img
                                 src={xuv.src}
                                 alt="XUV.ev9"
                                 className={styles.image}
                               />
                               <div className={styles.carTitle}>XUV.e9</div>
-                              <div className={styles.number}>
+                              <div className={short_test_drive_count(date, "XUV.e9", "morning") === 0 ? styles.numberNotAvailable : styles.number}>
                                 {short_test_drive_count(
                                   date,
                                   "XUV.e9",
                                   "morning"
                                 )}
+                                </div>
                               </div>
-                            </div>
+                              )
+                            }
                           </div>
 
                           <div 
@@ -627,6 +675,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                             }}
                           >
                             {/* evening slot */}
+                            {
+                              isVehicleSelected("BE.05") && (
                             <div className={styles.xuv700}>
                               <img
                                 src={be05.src}
@@ -634,7 +684,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 className={styles.image}
                               />
                               <div className={styles.carTitle}>BE.05</div>
-                              <div className={styles.number}>
+                              <div className={short_test_drive_count(date, "BE.05", "evening") === 0 ? styles.numberNotAvailable : styles.number}>
                                 {short_test_drive_count(
                                   date,
                                   "BE.05",
@@ -642,6 +692,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 )}
                               </div>
                             </div>
+                            )}
+                            {
+                              isVehicleSelected("XUV.e9") && (
                             <div className={styles.xuv700}>
                               <img
                                 src={xuv.src}
@@ -649,7 +702,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 className={styles.image}
                               />
                               <div className={styles.carTitle}>XUV.ev9</div>
-                              <div className={styles.number}>
+                              <div className={short_test_drive_count(date, "XUV.e9", "evening") === 0 ? styles.numberNotAvailable : styles.number}>
                                 {short_test_drive_count(
                                   date,
                                   "XUV.e9",
@@ -657,6 +710,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 )}
                               </div>
                             </div>
+                            )}
                           </div>
                         </>
                       )}
