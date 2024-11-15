@@ -113,6 +113,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     setPincode(parsedFormData?.pincode);
     setCampaignCode(campain_code);
     setSelectedVehiclesAndQuantity(parsedSelectedVehicles);
+    console.log(parsedSelectedVehicles);
     setProductIds(parsedSelectedVehicles.map((vehicle: any) => vehicle.id));
     console.log("selectedVehiclesAndQuantity", parsedSelectedVehicles);
     console.log(
@@ -128,6 +129,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   //fetching the available slots
   const fetchAvailableSlots = async () => {
+    setIsLoading(true);
     try {
       console.log(pincode);
 
@@ -391,6 +393,13 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         );
 
         if (productSlot) {
+          console.log(productSlot.availableCount);
+          console.log(
+            selectedVehiclesAndQuantity?.find(
+              (vehicle: any) => vehicle.id === product.productId
+            )?.quantity
+          );
+          console.log(selectedVehiclesAndQuantity);
           const slotKey = timeOfDay
             ? `${product.productId}-${dateKey}-${timeOfDay}`
             : `${product.productId}-${dateKey}`;
@@ -410,7 +419,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           };
         }
       });
-      console.log("newSlots", newSlots);
       localStorage.setItem(
         "selectedSlots",
         JSON.stringify(Object.values(newSlots))

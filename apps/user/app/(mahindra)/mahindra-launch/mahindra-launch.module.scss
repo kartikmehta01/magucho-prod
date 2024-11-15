@@ -106,7 +106,7 @@
 
   h2 {
     font-family: var(--font-oxanium);
-    font-size: clamp(40px, 8vw, 96px);
+    font-size: clamp(40px, 8vw, 80px);
     line-height: clamp(50px, 10vw, 120px);
     font-weight: 600;
     text-align: center;
@@ -133,7 +133,7 @@
     margin-bottom: 2rem;
 
     @media (max-width: 880px) {
-      display: none;
+      font-size: 12px;
     }
   }
 }
@@ -146,9 +146,9 @@
   height: 5.06rem;
 
   @media (max-width: 480px) {
-    width: 3rem;
+    width: 5rem;
     height: auto;
-    margin-bottom: 0;
+    margin-bottom: 10px;
   }
 }
 
@@ -176,7 +176,7 @@
 
   @media (max-width: 768px) {
     width: 325px;
-    height: 391px;
+    height: 300px; /* Reduced height for smaller screens */
     gap: 0px;
     border-radius: 20px 0px 0px 0px;
   }
@@ -184,19 +184,16 @@
 
 .video {
   width: 80%; /* Default for larger screens */
-  height: auto;
   object-fit: contain;
   will-change: transform, border-radius;
 
   @media (max-width: 768px) {
-    width: 325px; /* Exact dimensions for small screens */
-    height: 391px;
+    height: 300px; /* Reduced height for smaller screens */
     border-radius: 20px 0px 0px 0px;
   }
 
   @media (max-width: 480px) {
-    width: 325px;
-    height: 391px;
+    height: 250px; /* Further reduced height for even smaller screens */
   }
 }
 
@@ -360,6 +357,10 @@
 .buttonText {
   position: relative;
   z-index: 10;
+
+  @media (max-width: 480px) {
+    font-size: 15px;
+  }
 }
 
 .buttonContainer {
