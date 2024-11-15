@@ -193,52 +193,65 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       </p>
                       <h1>{vehicle.range}</h1>
                     </div>
-                    {selectedVehicles.has(vehicle.slug) ? (
-                      <div
-                        className={styles.button}
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          padding: "0 1rem",
-                        }}
-                      >
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                          }}
+
+                    <div
+                      className={styles.button}
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        padding: "0 1rem",
+                      }}
+                    >
+                      {selectedVehicles.has(vehicle.slug) ? (
+                        <>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                            }}
+                            style={{
+                              background: "none",
+                              border: "none",
+                              color: "white",
+                              cursor: "not-allowed",
+                            }}
+                          >
+                            <AiOutlineMinus />
+                          </button>
+                          <span>{vehicle.count}</span>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                            }}
+                            style={{
+                              background: "none",
+                              border: "none",
+                              color: "white",
+                              cursor: "not-allowed",
+                            }}
+                          >
+                            <AiOutlinePlus />
+                          </button>
+                        </>
+                      ) : (
+                        <div
                           style={{
-                            background: "none",
-                            border: "none",
-                            color: "white",
-                            cursor: "not-allowed",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
                           }}
                         >
-                          <AiOutlineMinus />
-                        </button>
-                        <span>{vehicle.count}</span>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                          }}
-                          style={{
-                            background: "none",
-                            border: "none",
-                            color: "white",
-                            cursor: "not-allowed",
-                          }}
-                        >
-                          <AiOutlinePlus />
-                        </button>
-                      </div>
-                    ) : (
-                      <button className={styles.button}>
-                        RESERVE{" "}
-                        <IoIosArrowForward
-                          style={{ marginLeft: "0.5rem", marginTop: "-0.2rem" }}
-                        />
-                      </button>
-                    )}
+                          {" "}
+                          RESERVE{" "}
+                          <IoIosArrowForward
+                            style={{
+                              marginLeft: "0.5rem",
+                              marginTop: "-0.2rem",
+                            }}
+                          />
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

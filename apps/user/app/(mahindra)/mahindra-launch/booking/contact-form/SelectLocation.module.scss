@@ -15,7 +15,7 @@
 
 .mapContainer {
   width: 70%;
-  height: 415px;
+  height: 400px;
   margin: 20px auto;
   border: 1px solid #ccc;
   border-radius: 8px;
@@ -25,6 +25,7 @@
   @media (max-width: 768px) {
     width: 100%;
     order: 1;
+    height: 300px;
   }
 }
 
@@ -44,6 +45,7 @@
   @media (max-width: 768px) {
     width: 100%;
     order: 2;
+    margin-top: 0;
   }
 }
 
@@ -127,6 +129,12 @@
   font-size: 16px;
   font-family: var(--font-oxanium);
   font-weight: 500;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+    position: sticky;
+    bottom: 0;
+  }
 }
 
 .searchBarContainer {
@@ -212,7 +220,7 @@
 }
 // don't need to see scrollbar
 .mapListArea {
-  padding: 16px;
+  padding: 10px;
   height: 325px;
   overflow-y: auto;
   -ms-overflow-style: none;
@@ -220,6 +228,10 @@
 
   &::-webkit-scrollbar {
     display: none;
+  }
+
+  @media (max-width: 768px) {
+    padding: 2px;
   }
 }
 

@@ -36,7 +36,7 @@ export default function MahindraLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${oxanium.variable} ${poppins.variable}`}>
+      <body className={`${oxanium.variable} ${poppins.variable} no-scrollbar`}>
         <Script
           strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
