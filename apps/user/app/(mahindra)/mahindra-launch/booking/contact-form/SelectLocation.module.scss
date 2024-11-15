@@ -6,7 +6,7 @@
 .selectLocationContainer {
   width: 100%;
   display: flex;
-  gap: 1rem;
+  gap: 40px;
 
   @media (max-width: 768px) {
     flex-direction: column;
@@ -15,7 +15,7 @@
 
 .mapContainer {
   width: 70%;
-  height: 400px;
+  // height: 400px;
   margin: 20px auto;
   border: 1px solid #ccc;
   border-radius: 8px;
