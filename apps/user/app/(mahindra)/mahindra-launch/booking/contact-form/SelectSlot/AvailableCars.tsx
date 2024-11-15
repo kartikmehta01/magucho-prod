@@ -13,6 +13,7 @@ import {
   SlotInfo,
   TabDataGroup,
 } from "./schedule.model";
+import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // date state
@@ -337,6 +338,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   };
 
   const getSlots = async () => {
+    setIsLoading(true);
     const slotsData = await fetchAvailableSlots();
     if (slotsData) {
       setData(slotsData);
@@ -345,6 +347,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       setAvailableTabs(processedData.map((d) => d.slotType));
       console.log("Processed slots data:", processedData);
     }
+    setIsLoading(false);
   };
   useEffect(() => {
     getSlots();
@@ -437,13 +440,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       )
     );
 
-    if (!allVehiclesHaveSlots) {
-      setErrorMessage("Please select slots for all selected vehicles");
-      return;
-    }
-
     onNext();
   };
+
+  console.log(isLoading);
 
   return (
     <div className={styles.mainDiv}>
@@ -490,18 +490,22 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 </h1>
 
                 <div className={styles.moveButtons}>
-                  <div
-                    className={styles.moveButton}
-                    onClick={() => {
-                      const newDate = selectedDate
-                        ? new Date(selectedDate)
-                        : new Date();
-                      newDate.setDate(newDate.getDate() - 6);
-                      setSelectedDate(newDate);
-                    }}
-                  >
-                    <IoIosArrowBack />
-                  </div>
+                  {selectedDate &&
+                    selectedDate.toDateString() !==
+                      new Date().toDateString() && (
+                      <div
+                        className={styles.moveButton}
+                        onClick={() => {
+                          const newDate = selectedDate
+                            ? new Date(selectedDate)
+                            : new Date();
+                          newDate.setDate(newDate.getDate() - 6);
+                          setSelectedDate(newDate);
+                        }}
+                      >
+                        <IoIosArrowBack />
+                      </div>
+                    )}
                   <div
                     className={styles.moveButton}
                     onClick={() => {
@@ -516,7 +520,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   </div>
                 </div>
               </div>
-
               <div className={styles.daysOfWeek}>
                 {[...Array(6)].map((_, index) => {
                   const baseDate = selectedDate || new Date();
@@ -538,18 +541,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                         alignItems: "center",
                       }}
                     >
-                      <div
-                        className={styles.day}
-                        // style={{
-                        //   cursor: "pointer",
-                        //   backgroundColor: isCurrentDate
-                        //     ? "transparent"
-                        //     : undefined,
-                        // }}
-                      >
+                      <div className={styles.day}>
                         <div>{dayNum}</div>
                         <div>{dayName}</div>
                       </div>
+
                       {selectedTab === "multi-day" ? (
                         <div
                           className={`${styles.avlaibleCars} ${
@@ -833,7 +829,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         }
         {errorMessage === "" && <div style={{ height: "1rem" }}></div>}
 
-        <div className={styles.nextButton} onClick={onNext}>
+        <div className={styles.nextButton} onClick={onNextHandler}>
           <h1 style={{ marginTop: "0.5rem" }}>Next</h1>
           <IoIosArrowForward />
         </div>

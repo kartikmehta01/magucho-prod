@@ -7,12 +7,10 @@
   margin-top: clamp(5px, 1vw, 10px);
   width: 100%;
   background-color: rgb(9, 9, 9);
-
   @media (max-width: 768px) {
     padding: 20px;
   }
 }
-
 // Showcase area background and dimensions
 .showcase {
   width: 100%;
@@ -21,36 +19,42 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
-
   @media (max-width: 768px) {
     min-height: auto;
     gap: 1rem;
   }
 }
-
 // Styling for each car section
 .explorerSection {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  // padding: 20px;
-
+  padding: 20px;
+  @media (min-width: 700px) {
+    align-items: center;
+  }
   // Car image styling (on the left)
   .carImage {
-    width: clamp(400px, 50vw, 654px);
-    height: clamp(250px, 30vw, 381px);
+    display: flex;
+    width: 50%;
+    height: auto;
     object-fit: contain;
+    @media (max-width: 550px) {
+      width: 100%;
+    }
   }
-
   .textContainer1 {
     color: white;
     display: flex;
     flex-direction: column;
     justify-content: center;
     width: 50%;
-
+    @media (max-width: 550px) {
+      width: 100%;
+    }
     // Title styling
     .title {
       font-family: var(--font-oxanium);
@@ -60,16 +64,18 @@
       text-align: left;
       margin-bottom: clamp(3px, 0.5vw, 5px);
     }
-
     // Description styling
     .description {
       font-family: var(--font-poppins);
       color: rgba(173, 184, 193, 1);
       font-size: clamp(11px, 1.2vw, 13px);
       margin-top: clamp(8px, 1vw, 10px);
-      width: clamp(300px, 40vw, 413px);
     }
   }
+}
+.textContainer1_inner {
+  display: flex;
+  flex-direction: column;
 }
 
 .textContainer2 {
@@ -77,81 +83,70 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-
-  @media (max-width: 1231px) {
-    width: 50%;
+  width: 50%;
+  @media (max-width: 550px) {
+    width: 100%;
+    margin-right: 10%;
   }
-
   // Title styling
   .title {
     font-family: var(--font-oxanium);
-    font-size: 48px;
+    font-size: clamp(32px, 4vw, 48px);
     font-weight: 200;
-    line-height: 60px;
+    line-height: clamp(40px, 5vw, 60px);
     text-align: left;
-    margin-bottom: 5px;
+    margin-bottom: clamp(3px, 0.5vw, 5px);
   }
-
   // Description styling
   .description {
     font-family: var(--font-poppins);
     color: rgba(173, 184, 193, 1);
-    font-size: 13px; /* or any suitable size */
-    margin-top: 10px;
-    width: 413px;
+    font-size: clamp(11px, 1.2vw, 13px);
+    margin-top: clamp(8px, 1vw, 10px);
   }
 }
 
 .gray_car_container {
-  position: relative;
+  width: 100%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-
-  width: clamp(300px, 40vw, 600px);
-  height: clamp(200px, 30vw, 400px);
-
-  @media (max-width: 1231px) {
-    width: 50%;
+  gap: 10%;
+  @media (max-width: 550px) {
+    flex-direction: column;
   }
 }
-
 .blue_car_container {
-  position: relative;
+  width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-
-  width: clamp(300px, 40vw, 600px);
-  height: clamp(200px, 30vw, 400px);
-
-  @media (max-width: 1231px) {
-    width: 50%;
+  justify-content: space-between;
+  gap: 10%;
+  @media (max-width: 550px) {
+    flex-direction: column;
   }
 }
-
 .arrow1 {
   position: absolute;
-  top: 20px;
-  left: 100%;
-  transform: translateX(-50%);
-  width: 600px;
-
-  @media (max-width: 1231px) {
+  display: flex;
+  width: 35%;
+  transform: translateY(20%);
+  z-index: 100;
+  @media (max-width: 550px) {
+    display: none;
   }
 }
-
 .be_text {
-  width: clamp(300px, 30vw, 366px);
-  height: clamp(50px, 6vw, 66px);
-  margin-top: clamp(8px, 1vw, 10px);
-  margin-bottom: clamp(8px, 1vw, 10px);
+  max-width: 336px;
+  width: 100%;
 }
 
 .arrow2 {
   position: absolute;
-  top: 300px;
-  left: 10%;
-  width: 447px;
-  transform: rotate(180deg) translateX(400px);
+  display: flex;
+  width: 35%;
+  transform: rotate(180deg) translateY(-330px);
+  top: 0;
+  right: 40%;
+  @media (max-width: 550px) {
+    display: none;
+  }
 }

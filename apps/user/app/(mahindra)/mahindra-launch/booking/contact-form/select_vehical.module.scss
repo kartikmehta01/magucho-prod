@@ -28,6 +28,9 @@
     color: rgba(173, 184, 203, 1);
     font-weight: 400;
     font-size: 48px;
+    @media (max-width: 600px) {
+      font-size: 28px;
+    }
   }
 
   p {
@@ -35,6 +38,9 @@
     color: var(--foreground-secondary, rgba(173, 184, 193, 1));
     font-weight: 400;
     font-size: 1rem;
+    @media (max-width: 600px) {
+      font-size: 12px;
+    }
   }
 }
 
@@ -158,6 +164,12 @@
     font-size: 15px;
     text-align: center;
   }
+
+  @media (max-width: 444px) {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+  }
 }
 
 .car_container {
@@ -187,4 +199,26 @@
   .button2 {
     display: none;
   }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  width: 5%;
+  height: 5%;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
 }

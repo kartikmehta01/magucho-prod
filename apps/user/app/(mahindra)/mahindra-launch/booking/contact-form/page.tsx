@@ -60,26 +60,27 @@ const ContactPage = () => {
   }
   return (
     <div className={styles.mainDiv}>
+      {currentStep !== 5 && (
+        <div className={styles.contactUsSection}>
+          <div className={styles.phoneNo}>
+            <h1>
+              <span className={styles.contactText}>
+                Contact us at +91 987654321 to directly book the test drive
+              </span>
+              <span className={styles.smallContact}>Contact us</span>
+              <MdOutlinePhone
+                style={{ fontSize: "1.5rem", marginLeft: "0.5rem" }}
+              />
+            </h1>
+          </div>
+        </div>
+      )}
       <div className={styles.container}>
         {/* here comes the contact us section */}
         {currentStep === 5 ? (
           <ConformBooking onPrev={handlePrev} bookingData={bookingData} />
         ) : (
           <>
-            <div className={styles.contactUsSection}>
-              <div className={styles.phoneNo}>
-                <h1>
-                  <span className={styles.contactText}>
-                    Contact us at +91 987654321 to directly book the test drive
-                  </span>
-                  <span className={styles.smallContact}>Contact us</span>
-                  <MdOutlinePhone
-                    style={{ fontSize: "1.5rem", marginLeft: "0.5rem" }}
-                  />
-                </h1>
-              </div>
-            </div>
-
             {/* all the forms*/}
             <div
               className={styles.formContainer}
