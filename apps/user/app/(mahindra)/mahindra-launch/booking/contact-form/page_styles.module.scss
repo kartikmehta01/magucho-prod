@@ -125,7 +125,7 @@
 
 .goBackButton {
   cursor: pointer;
-  visibility: visible;
+  width: 200px;
 
   @media (max-width: 953px) {
     visibility: hidden;
