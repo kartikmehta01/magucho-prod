@@ -435,6 +435,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     });
                   }}
                   onPlaceChanged={onPlaceChanged}
+                  className={styles.autocomplete}
                 >
                   <input
                     type="text"
