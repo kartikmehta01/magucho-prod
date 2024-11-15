@@ -20,14 +20,40 @@
   border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
 }
 
+.moveButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 1rem;
+  width: 64px;
+  height: 48px;
+  background-color: transparent;
+  border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+
+  @media (max-width: 822px) {
+    width: 40px;
+    height: 30px;
+  }
+}
+
 .title {
   margin-top: 1.5rem;
+  margin-bottom: 1rem;
 
   h1 {
     font-family: var(--font-oxanium);
     color: rgba(173, 184, 203, 1);
     font-weight: 400;
     font-size: 48px;
+  }
+
+  @media (max-width: 822px) {
+    h1 {
+      margin-top: 1rem;
+      font-size: 30px;
+      font-weight: 300;
+    }
   }
 }
 
@@ -42,6 +68,13 @@
     border-radius: 4px;
     background-color: #3e515e;
   }
+
+  @media (max-width: 822px) {
+    .button {
+      font-size: 12px;
+      margin-bottom: 1rem;
+    }
+  }
 }
 
 .avlaibleCarsContainer {
@@ -51,6 +84,10 @@
   border: 1px solid rgba(140, 155, 169, 1);
   border-radius: 5px;
   padding: 1rem;
+  @media (max-width: 822px) {
+    border: none;
+    padding: 0;
+  }
 }
 
 .dates {
@@ -71,6 +108,10 @@
 
   .day {
     text-align: left;
+  }
+
+  @media (max-width: 822px) {
+    overflow-x: scroll;
   }
 }
 
@@ -95,17 +136,22 @@
   }
 
   &.selected {
-    border: 1px solid #FFFFFF;
+    border: 1px solid #ffffff;
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
   }
 
   &.disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    
+
     &:hover {
       border-color: transparent;
     }
+  }
+
+  @media (max-width: 822px) {
+    width: 100px;
+    height: 60px;
   }
 }
 
@@ -115,12 +161,20 @@
   align-items: center;
   justify-content: space-between;
   padding: 5px;
+
+  @media (max-width: 822px) {
+    padding: 1px;
+  }
 }
 
 .image {
   width: 24.14px;
   height: 24.51px;
   border-radius: 50%;
+
+  @media (max-width: 822px) {
+    display: none;
+  }
 }
 
 .carTitle {
@@ -138,7 +192,7 @@
   font-weight: 400;
   line-height: 18px;
   text-align: center;
-  background-color: #19A825;
+  background-color: #19a825;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -155,7 +209,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #C9C9C9;
+  background-color: #c9c9c9;
   color: #666666;
 }
 
@@ -174,6 +228,11 @@
     font-weight: 500;
     font-size: 15px;
     text-align: center;
+  }
+  @media (max-width: 822px) {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
   }
 }
 // .selected {

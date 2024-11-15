@@ -3,7 +3,10 @@ import { MAHINDRA_NEW_CAR_IMAGE } from "../../../../../assets";
 import styles from "./contact-form.module.scss";
 import * as yup from "yup";
 
-const data = typeof window !== 'undefined' ? localStorage.getItem("codeValidationData") : null;
+const data =
+  typeof window !== "undefined"
+    ? localStorage.getItem("codeValidationData")
+    : null;
 const parsedData = data ? JSON.parse(data) : null;
 const assignedUser = parsedData?.data?.assignedUser;
 
@@ -54,7 +57,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
   };
 
   const addUserDataToLocalStorage = (data: any) => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       localStorage.setItem("FormData", JSON.stringify(data));
       // Set expiry time to 60 minutes from now
       const expiryTime = new Date().getTime() + 60 * 60 * 1000;
@@ -83,7 +86,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       // Check if form data already exists in localStorage
       // const existingData = typeof window !== 'undefined' ? localStorage.getItem("FormData") : null;
       // if (!existingData) {
-        // Only add to localStorage if data doesn't exist
+      // Only add to localStorage if data doesn't exist
       addUserDataToLocalStorage(formData);
       // }
 

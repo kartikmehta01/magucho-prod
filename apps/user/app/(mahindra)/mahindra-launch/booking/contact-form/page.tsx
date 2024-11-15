@@ -8,7 +8,6 @@ import SelectVehical from "./select_vehical";
 import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
 import SelectLocation from "./SelectLocation";
 import { useRouter } from "next/navigation";
-import NotAllowed from "./NotAllowed";
 import ConformBooking from "./BookingConformed/ConformBooking";
 
 const TotalSteps = 4;
@@ -53,9 +52,13 @@ const ContactPage = () => {
     }
   };
 
-  return validationStatus !== "valid" ? (
-    <NotAllowed />
-  ) : (
+  if (validationStatus !== "valid") {
+    if (typeof window !== "undefined") {
+      window.location.href = "/mahindra-launch";
+    }
+    return null;
+  }
+  return (
     <div className={styles.mainDiv}>
       <div className={styles.container}>
         {/* here comes the contact us section */}
@@ -66,7 +69,10 @@ const ContactPage = () => {
             <div className={styles.contactUsSection}>
               <div className={styles.phoneNo}>
                 <h1>
-                  Contact us at +91 987654321 to directly book the test drive{" "}
+                  <span className={styles.contactText}>
+                    Contact us at +91 987654321 to directly book the test drive
+                  </span>
+                  <span className={styles.smallContact}>Contact us</span>
                   <MdOutlinePhone
                     style={{ fontSize: "1.5rem", marginLeft: "0.5rem" }}
                   />

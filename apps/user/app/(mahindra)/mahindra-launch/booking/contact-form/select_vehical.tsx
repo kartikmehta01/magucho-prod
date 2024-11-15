@@ -24,7 +24,6 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   );
   const [errorMessage, setErrorMessage] = useState<string>("");
 
-
   const fetchData = async (
     campainCode: string | null,
     pincode: string | undefined
@@ -46,7 +45,9 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const FormData =
       typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
     const campainCode =
-      typeof window !== "undefined" ? localStorage.getItem("campainCode") : null;
+      typeof window !== "undefined"
+        ? localStorage.getItem("campainCode")
+        : null;
     const parsedFormData = FormData ? JSON.parse(FormData) : null;
     console.log("parsedFormData", parsedFormData);
     console.log("campainCode", campainCode);
@@ -61,10 +62,10 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               (product: any) => product.slug === "be-05"
             )?.id,
             slug: "be-05",
-            name: fetchedData.data.find(
-              (product: any) => product.slug === "be-05"
-            )?.name || "BE.05",
-            image: "/placeholder.svg?height=200&width=300",
+            name:
+              fetchedData.data.find((product: any) => product.slug === "be-05")
+                ?.name || "BE.05",
+            image: car1.src,
             range: "Up to 440 mi",
             description: "For those who live to break boundaries",
             count: 1,
@@ -75,10 +76,10 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               (product: any) => product.slug === "xuv-e9"
             )?.id,
             slug: "xuv-e9",
-            name: fetchedData.data.find(
-              (product: any) => product.slug === "xuv-e9"
-            )?.name || "XUV.e9",
-            image: "/placeholder.svg?height=200&width=300",
+            name:
+              fetchedData.data.find((product: any) => product.slug === "xuv-e9")
+                ?.name || "XUV.e9",
+            image: car2.src,
             range: "Up to 340 mi",
             description: "For those who live to break boundaries",
             count: 1,
@@ -177,66 +178,68 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 }}
                 onClick={() => handleVehicleSelect(vehicle.slug)}
               >
-                <img
-                  src={vehicle.slug === "be05" ? car1.src : car2.src}
-                  alt="car"
-                  className={styles.car_image}
-                />
-                <div className={styles.car_text}>
-                  <div className={styles.car_text_top}>
-                    <h1>{vehicle.name}</h1>
-                    <p>{vehicle.description}</p>
-                    <p style={{ color: "#808080" }}>
-                      {vehicle.projectedRangeText}
-                    </p>
-                    <h1>{vehicle.range}</h1>
-                  </div>
-                  {selectedVehicles.has(vehicle.slug) ? (
-                    <div
-                      className={styles.button}
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        padding: "0 1rem",
-                      }}
-                    >
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                        }}
-                        style={{
-                          background: "none",
-                          border: "none",
-                          color: "white",
-                          cursor: "not-allowed",
-                        }}
-                      >
-                        <AiOutlineMinus />
-                      </button>
-                      <span>{vehicle.count}</span>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                        }}
-                        style={{
-                          background: "none",
-                          border: "none",
-                          color: "white",
-                          cursor: "not-allowed",
-                        }}
-                      >
-                        <AiOutlinePlus />
-                      </button>
+                <div className={styles.car_container}>
+                  <img
+                    src={vehicle.image}
+                    alt="car"
+                    className={styles.car_image}
+                  />
+                  <div className={styles.car_text}>
+                    <div className={styles.car_text_top}>
+                      <h1>{vehicle.name}</h1>
+                      <p>{vehicle.description}</p>
+                      <p style={{ color: "#808080" }}>
+                        {vehicle.projectedRangeText}
+                      </p>
+                      <h1>{vehicle.range}</h1>
                     </div>
-                  ) : (
-                    <button className={styles.button}>
-                      RESERVE{" "}
-                      <IoIosArrowForward
-                        style={{ marginLeft: "0.5rem", marginTop: "-0.2rem" }}
-                      />
-                    </button>
-                  )}
+                    {selectedVehicles.has(vehicle.slug) ? (
+                      <div
+                        className={styles.button}
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          padding: "0 1rem",
+                        }}
+                      >
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                          }}
+                          style={{
+                            background: "none",
+                            border: "none",
+                            color: "white",
+                            cursor: "not-allowed",
+                          }}
+                        >
+                          <AiOutlineMinus />
+                        </button>
+                        <span>{vehicle.count}</span>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                          }}
+                          style={{
+                            background: "none",
+                            border: "none",
+                            color: "white",
+                            cursor: "not-allowed",
+                          }}
+                        >
+                          <AiOutlinePlus />
+                        </button>
+                      </div>
+                    ) : (
+                      <button className={styles.button}>
+                        RESERVE{" "}
+                        <IoIosArrowForward
+                          style={{ marginLeft: "0.5rem", marginTop: "-0.2rem" }}
+                        />
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             );
