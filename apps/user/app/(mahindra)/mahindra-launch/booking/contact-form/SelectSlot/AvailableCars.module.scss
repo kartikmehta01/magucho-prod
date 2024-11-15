@@ -138,10 +138,25 @@
   font-weight: 400;
   line-height: 18px;
   text-align: center;
-  background-color: green;
+  background-color: #19A825;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.numberNotAvailable {
+  border-radius: 50%;
+  width: 18px;
+  height: 17px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #C9C9C9;
+  color: #666666;
 }
 
 .nextButton {

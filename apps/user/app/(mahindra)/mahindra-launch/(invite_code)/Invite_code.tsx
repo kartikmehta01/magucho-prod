@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IoIosArrowForward } from "react-icons/io";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import styles from "./invite_code.module.scss";
 import logo from "../../../../assets/logo.png";
+import { useSearchParams } from "next/dist/client/components/navigation";
 
 interface InviteCodeProps {
   onValidation: () => void;
@@ -12,6 +13,15 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
   const [code, setCode] = useState<string[]>(["", "", "", "", "", ""]);
   const [message, setMessage] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+  // populate the code from request params if any
+    const codeFromParams = searchParams.get("code");
+    if (codeFromParams) {
+      setCode(codeFromParams.split(""));
+    }
+  }, []);
 
   //Fetch data from the local storage
   const getStoredData = () => {

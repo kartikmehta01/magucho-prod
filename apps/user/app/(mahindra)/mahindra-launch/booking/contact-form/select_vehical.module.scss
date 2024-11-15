@@ -82,12 +82,23 @@
         font-family: var(--font-oxanium);
         font-weight: 500;
         font-size: 30px;
+        margin: 0;
       }
 
       p {
         font-family: var(--font-poppins);
         font-weight: 200;
         font-size: 12px;
+        margin: 0;
+      }
+
+      .car_text_top {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding-top: 0px;
+        padding-bottom: 8px;
+        margin: 0;
       }
 
       .button {

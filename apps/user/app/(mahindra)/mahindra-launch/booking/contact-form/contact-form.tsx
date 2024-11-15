@@ -62,17 +62,17 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     }
   };
 
-  const checkAndRemoveExpiredData = () => {
-    if (typeof window === 'undefined') return;
-    const expiryTime = localStorage.getItem("FormDataExpiry");
-    if (expiryTime && new Date().getTime() > parseInt(expiryTime)) {
-      localStorage.removeItem("FormData");
-      localStorage.removeItem("FormDataExpiry");
-    }
-  };
+  // const checkAndRemoveExpiredData = () => {
+  //   if (typeof window === 'undefined') return;
+  //   const expiryTime = localStorage.getItem("FormDataExpiry");
+  //   if (expiryTime && new Date().getTime() > parseInt(expiryTime)) {
+  //     localStorage.removeItem("FormData");
+  //     localStorage.removeItem("FormDataExpiry");
+  //   }
+  // };
 
-  // Check and remove expired data every minute
-  setInterval(checkAndRemoveExpiredData, 60 * 1000);
+  // // Check and remove expired data every minute
+  // setInterval(checkAndRemoveExpiredData, 60 * 1000);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -81,11 +81,11 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       console.log("Form submitted:", formData);
 
       // Check if form data already exists in localStorage
-      const existingData = typeof window !== 'undefined' ? localStorage.getItem("FormData") : null;
-      if (!existingData) {
+      // const existingData = typeof window !== 'undefined' ? localStorage.getItem("FormData") : null;
+      // if (!existingData) {
         // Only add to localStorage if data doesn't exist
-        addUserDataToLocalStorage(formData);
-      }
+      addUserDataToLocalStorage(formData);
+      // }
 
       onNext();
     } catch (err) {
