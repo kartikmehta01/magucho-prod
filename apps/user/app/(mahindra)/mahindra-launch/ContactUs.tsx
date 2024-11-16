@@ -5,6 +5,8 @@ import FormComponent from "./Form";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import whatsappIcon from "../../../assets/whatsapp_icon.png";
+import phoneCallIcon from "../../../assets/phone-call.png";
+
 const ContactUsMahindra = () => {
   return (
     <div className={styles.mainDiv}>
@@ -24,13 +26,17 @@ const ContactUsMahindra = () => {
             spot
           </p>
           <div className={styles.contactContainer}>
-            <div className={styles.callIcon}>
-              <MdCall />
-              Call us at +91 987654321
-            </div>
+            <Link href="tel:+9118002664002" className={styles.callIcon}>
+              <img
+                src={phoneCallIcon.src}
+                alt="call"
+                className={styles.whatsappIcon}
+              />
+              Call us <span className={styles.callNumber}>at 18002664002</span>
+            </Link>
 
             <Link
-              href="https://wa.me/987654321"
+              href="https://wa.me/9987133405"
               className={styles.whatsappLink}
               target="_blank"
             >

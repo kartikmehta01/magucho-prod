@@ -70,12 +70,14 @@ const VideoCarousel = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               viewport={{ once: true }}
             >
-              {currentVideo === 1 ? "LOREM IPSUM DOLOR" : "SECOND VIDEO TITLE"}
-            </motion.h1>
-            <p className={styles.p}>
               {currentVideo === 1
-                ? "Introducing the game-changing feature that will revolutionize your driving experience - Superfast Charging!"
-                : "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."}
+                ? "SNEAK PEAK of our Electric Origin SUVs"
+                : "SNEAK PEAK of our Electric Origin SUVs"}
+            </motion.h1>
+            <p>
+              {currentVideo === 1
+                ? "Be among the first to experience the next Indian icons"
+                : "Be among the first to experience the next Indian icons"}
             </p>
           </div>
         </div>
