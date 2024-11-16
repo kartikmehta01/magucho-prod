@@ -366,11 +366,14 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       const newSlots: {
         [key: string]: {
           productExperienceId: string;
+          productId: string;
           quantity: number;
           scheduleId: string;
           slotId: string;
           start: string;
           end: string;
+          isMultiDay: boolean;
+          slotType: "multi-day" | "time-slot";
         };
       } = {}; // Start with empty object to ensure only one slot is selected
 
@@ -405,6 +408,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             : `${product.productId}-${dateKey}`;
 
           newSlots[slotKey as string] = {
+            productId: product.productId,
             productExperienceId: product.productExperienceId,
             quantity: Math.min(
               productSlot.availableCount,
@@ -416,6 +420,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             slotId: productSlot.slotId,
             start: new Date(productSlot.start).toISOString(),
             end: new Date(productSlot.end).toISOString(),
+            isMultiDay: product.isMultiDay,
+            slotType: product.isMultiDay ? "multi-day" : "time-slot",
           };
         }
       });

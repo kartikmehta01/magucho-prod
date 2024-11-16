@@ -49,11 +49,11 @@
 }
 
 .textContainer {
-  width: 50%;
+  width: 70%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 20px;
   padding: 1rem;
   text-align: left;
   align-items: flex-start;
@@ -99,9 +99,9 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  text-align: left;
 
   @media (max-width: 1039px) {
-    align-self: flex-start;
     font-size: 1rem;
   }
 
@@ -110,9 +110,61 @@
     background-color: #fff;
     padding: 3px;
     border-radius: 50%;
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    width: 30px;
+    height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
+}
+
+.contactContainer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: white;
+
+  @media (max-width: 561px) {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+}
+
+.whatsappLink {
+  color: white;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-family: var(--font-poppins);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &:hover {
+    color: white;
+    text-decoration: underline !important;
+    text-underline-offset: 5px;
+    text-decoration-color: white;
+  }
+
+  @media (max-width: 1039px) {
+    font-size: 1rem;
+  }
+}
+
+.whatsappIcon {
+  min-width: 30px;
+  width: 30px;
+  min-height: 30px;
+  height: 30px;
+
+  svg {
+    width: 30px;
+    height: 30px;
+    padding: 3px;
+  }
+}
+
+.whatsappText {
+  font-size: 1rem;
+  font-family: var(--font-poppins);
 }

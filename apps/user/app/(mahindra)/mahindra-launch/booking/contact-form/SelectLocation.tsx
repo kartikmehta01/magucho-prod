@@ -290,10 +290,13 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const payload = {
       experienceAndQuantity: parsedSlots.map((slot: any) => ({
         productExperienceId: slot.productExperienceId,
+        productId: slot.productId,
         quantity: slot.quantity,
         scheduleId: slot.scheduleId,
         slotId: slot.slotId,
       })),
+      isMultiDay: parsedSlots[0].isMultiDay,
+      slotType: parsedSlots[0].slotType,
       scheduledFrom: parsedSlots[0].start,
       scheduledTo: parsedSlots[0].end,
       userDetails: {

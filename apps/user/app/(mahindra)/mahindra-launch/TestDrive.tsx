@@ -81,10 +81,10 @@ const TestDriveComponent = () => {
                 />
                 {/* here comes the text */}
                 <div className={styles.featuresText}>
-                  <h1>Unique and Exclusive Invitation</h1>
+                  <h1>Exclusive Invitation</h1>
                   <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                    do eiusmod tempor
+                    Limited and by invite only exclusive experiential drives
+                    hand-picked for those who move the world.
                   </p>
                 </div>
               </div>
@@ -98,10 +98,11 @@ const TestDriveComponent = () => {
                 />
                 {/* here comes the text */}
                 <div className={styles.featuresText}>
-                  <h1>Unique and Exclusive Invitation</h1>
+                  <h1>At your doorstep, on your schedule</h1>
                   <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                    do eiusmod tempor
+                    Experience these Wonders at the location and time of your
+                    choice - during weekends or even during your daily drive to
+                    work.
                   </p>
                 </div>
               </div>
@@ -115,10 +116,11 @@ const TestDriveComponent = () => {
                 />
                 {/* here comes the text */}
                 <div className={styles.featuresText}>
-                  <h1>Expert Assistance at Every Turn</h1>
+                  <h1>Immersive product experience</h1>
                   <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                    do eiusmod tempor
+                    A 90 minute long unique & immersive experience delivered by
+                    a product expert that can be also be customized to your
+                    preference.
                   </p>
                 </div>
               </div>

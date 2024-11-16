@@ -17,6 +17,7 @@ import ContactUsMahindra from "./ContactUs";
 import MahindraLaunchFooter from "./Footer";
 import { IoIosArrowForward } from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
+import first_image from "../../../assets/1_image.png";
 
 const MahindraLaunchPage = () => {
   const router = useRouter();
@@ -149,9 +150,9 @@ const MahindraLaunchPage = () => {
                   delay: 0.2,
                 }}
               >
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-                eiusmod tempor incididunt ut <br /> labore et dolore magna
-                aliqua.
+                Exclusive by-invite only experiential drives of Mahindra’s{" "}
+                Electric Origin SUVs - crafted <br />
+                for those who move the world!
               </motion.p>
               <div
                 className={styles.buttonContainer}
@@ -243,7 +244,7 @@ const MahindraLaunchPage = () => {
                     }}
                   />
                   <span className={styles.buttonText}>
-                    Reserve Your Exclusive Experience
+                    RESERVE YOUR SPOT NOW
                     <IoIosArrowForward style={{ marginLeft: "10px" }} />
                   </span>
                 </button>
@@ -251,49 +252,21 @@ const MahindraLaunchPage = () => {
             </div>
           </motion.section>
 
-          <motion.section
-            className={styles.videoSection}
-            style={{ color: "red" }}
-          >
-            <motion.div
-              className={styles.videoContainer}
-              initial={{ width: "850px", height: "508px" }}
-              animate={controls}
-              transition={{ duration: 1, ease: "easeInOut" }}
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                margin: "0 auto",
-                overflow: "hidden",
-                borderRadius: "24px",
-                maxWidth: "100%",
-              }}
-            >
-              <video
-                ref={videoRef}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  borderRadius: "24px",
-                }}
-                autoPlay
-                loop
-                muted
-                playsInline
-              >
-                <source src={MAHINDRA_LANDING_VIDEO} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </motion.div>
-          </motion.section>
+          <div className={styles.firstImageContainer}>
+            <motion.img
+              src={first_image.src}
+              alt="Mahindra Landing"
+              initial={{ scale: 1 }}
+              animate={{ scale: isInView ? 1.2 : 1 }}
+              transition={{ duration: 0.8, ease: "easeInOut" }}
+            />
+          </div>
         </div>
         <ExplorerShowcase />
-        <Carousel />
+        {/* <Carousel /> */}
         <VideoCarousel />
         <TestDriveComponent />
-        <SpecsComponent />
+        {/* <SpecsComponent /> */}
         <ContactUsMahindra />
         <MahindraLaunchFooter />
       </div>
