@@ -44,6 +44,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     useState<google.maps.places.PlaceResult | null>(null);
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const [zoom, setZoom] = useState(16);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const onPlaceChanged = () => {
     if (autocompleteRef.current) {
@@ -254,14 +255,15 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       : null;
 
     if (!parsedFormData || !campaignCode || !parsedSlots) {
-      console.error("Missing required data");
+      setErrorMessage("Missing required data");
       return;
     }
 
     // Extract address components
     let city = "",
       state = "",
-      country = "";
+      country = "",
+      pin_code = "";
     selectedAddress.address_components?.forEach((component) => {
       if (component.types.includes("locality")) {
         city = component.long_name;
@@ -272,7 +274,18 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       if (component.types.includes("country")) {
         country = component.long_name;
       }
+      if (component.types.includes("postal_code")) {
+        pin_code = component.long_name;
+      }
     });
+
+    if (
+      pin_code !== parsedFormData.pincode ||
+      !selectedAddress?.formatted_address?.includes(parsedFormData.pincode)
+    ) {
+      setErrorMessage("Pin code mismatch");
+      return;
+    }
 
     const payload = {
       experienceAndQuantity: parsedSlots.map((slot: any) => ({
@@ -320,6 +333,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       }
 
       const data = await response.json();
+      localStorage.removeItem("campainCode");
       console.log("Booking successful:", data);
       onNext(data); // Pass the response data to the next step
     } catch (error) {
@@ -374,16 +388,21 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               )}
             </div>
 
-            <button
-              className={styles.submitButton}
-              type="submit"
-              disabled={!selectedAddress}
-              onClick={() => {
-                selectedAddress && handleSubmit(selectedAddress);
-              }}
-            >
-              CONFIRM & PROCEED
-            </button>
+            <div>
+              {errorMessage && (
+                <div style={{ color: "red" }}>{errorMessage}</div>
+              )}
+              <button
+                className={styles.submitButton}
+                type="submit"
+                disabled={!selectedAddress}
+                onClick={() => {
+                  selectedAddress && handleSubmit(selectedAddress);
+                }}
+              >
+                CONFIRM & PROCEED
+              </button>
+            </div>
           </div>
 
           <div className={styles.mapContainer}>

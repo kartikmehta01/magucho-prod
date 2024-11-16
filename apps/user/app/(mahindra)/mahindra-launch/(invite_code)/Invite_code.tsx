@@ -16,7 +16,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-  // populate the code from request params if any
+    // populate the code from request params if any
     const codeFromParams = searchParams.get("code");
     if (codeFromParams) {
       setCode(codeFromParams.split(""));
@@ -25,13 +25,16 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
 
   //Fetch data from the local storage
   const getStoredData = () => {
-    const storedData = typeof window !== 'undefined' ? localStorage.getItem("codeValidationData") : null;
+    const storedData =
+      typeof window !== "undefined"
+        ? localStorage.getItem("codeValidationData")
+        : null;
     if (storedData) {
       const parsedData = JSON.parse(storedData);
       const currentTime = new Date().getTime();
       // If the data is expired (more than 30 minutes), remove it
       if (currentTime - parsedData.timestamp > 60 * 60 * 1000) {
-        if (typeof window !== 'undefined') {
+        if (typeof window !== "undefined") {
           localStorage.removeItem("codeValidationData");
         }
         return null;
@@ -48,8 +51,28 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
       data,
       timestamp: currentTime,
     };
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       localStorage.setItem("codeValidationData", JSON.stringify(dataToStore));
+    }
+  };
+
+  const handlePaste = (event: React.ClipboardEvent<HTMLInputElement>) => {
+    const pasteData = event.clipboardData.getData("Text");
+    if (/^[a-zA-Z0-9]*$/.test(pasteData)) {
+      const pastedCode = pasteData.slice(0, 6).toUpperCase().split("");
+      setCode(pastedCode);
+      event.preventDefault(); // Prevent the default paste behavior
+    }
+  };
+
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLInputElement>,
+    index: number
+  ) => {
+    if (event.key === "Backspace" && code[index] === "") {
+      if (index > 0) {
+        document.getElementById(`input-${index - 1}`)?.focus();
+      }
     }
   };
 
@@ -62,10 +85,6 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
       // Auto-focus next input if not the last
       if (value && index < 5) {
         document.getElementById(`input-${index + 1}`)?.focus();
-      }
-      // Auto-focus previous input on backspace if empty
-      else if (!value && index > 0) {
-        document.getElementById(`input-${index - 1}`)?.focus();
       }
     }
   };
@@ -80,7 +99,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
     setIsLoading(true); // Start loading
 
     // Store the codeString in localStorage with the name "campainCode"
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       localStorage.setItem("campainCode", codeString);
     }
 
@@ -134,6 +153,8 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
               className={styles.inputBox}
               value={char}
               onChange={(e) => handleInputChange(e.target.value, index)}
+              onKeyDown={(e) => handleKeyDown(e, index)}
+              onPaste={handlePaste}
             />
           ))}
         </div>

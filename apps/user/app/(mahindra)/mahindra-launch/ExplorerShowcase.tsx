@@ -3,6 +3,7 @@ import styles from "./ExplorerShowcase.module.scss";
 import gray_car from "../../../assets/gray-car.png";
 import blue_car from "../../../assets/blue-car.png";
 import arrow1 from "../../../assets/arrow.png";
+import arrow2 from "../../../assets/arrow_down.png";
 import be_05 from "../../../assets/be_05.png";
 import { motion } from "framer-motion";
 const ExplorerShowcase = () => {
@@ -27,20 +28,18 @@ const ExplorerShowcase = () => {
               className={styles.carImage}
             />
             <motion.div
-              className={styles.textContainer1}
+              className={styles.textContainer}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
               viewport={{ once: false }}
             >
-              <div className={styles.textContainer1_inner}>
-                <h2 className={styles.title}>The Explorer</h2>
-                <img src={be_05.src} alt="BE_text" className={styles.be_text} />
-                <p className={styles.description}>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                </p>
-              </div>
+              <h2 className={styles.title}>The Explorer</h2>
+              <img src={be_05.src} alt="BE_text" className={styles.be_text} />
+              <p className={styles.description}>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              </p>
             </motion.div>
           </div>
         </div>
@@ -48,8 +47,7 @@ const ExplorerShowcase = () => {
         <div className={styles.explorerSection}>
           <div className={styles.blue_car_container}>
             <motion.div
-              className={styles.textContainer2}
-              style={{ marginLeft: "50px" }}
+              className={`${styles.textContainer} ${styles.textContainer2}`}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
@@ -69,7 +67,7 @@ const ExplorerShowcase = () => {
             />
           </div>
           <motion.img
-            src={arrow1.src}
+            src={arrow2.src}
             alt="Arrow"
             className={styles.arrow2}
             initial={{ opacity: 0 }}
