@@ -23,6 +23,7 @@ interface ScheduleResponse {
 }
 interface ExperienceQuantity {
   productExperienceId: string;
+  productId: string;
   quantity: number;
   scheduleId: string;
   slotId: string;
@@ -30,6 +31,8 @@ interface ExperienceQuantity {
 
 interface BookingSchedule {
   experienceAndQuantity: ExperienceQuantity[];
+  isMultiDay: boolean;
+  slotType: 'multi-day' | 'time-slot';
   scheduledFrom: string;
   scheduledTo: string;
 }
