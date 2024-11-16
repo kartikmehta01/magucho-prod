@@ -114,57 +114,6 @@ const Carousel = () => {
               </div>
 
               <div className={styles.buttons}>
-                {/* <div className="min-h-[400px] flex items-center justify-center bg-gray-950">
-                  <motion.button
-                    className="relative w-48 h-48 bg-gray-950 border border-gray-800 flex items-center justify-center"
-                    onHoverStart={() => setIsHovered(true)}
-                    onHoverEnd={() => setIsHovered(false)}
-                    whileHover={{ scale: 1.02 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    // {/* Left traveling border *///}
-                    // <motion.div
-                    //   className="absolute top-0 h-[2px] bg-red-500/50"
-                    //   initial="initial"
-                    //   animate={
-                    //     isHovered
-                    //       ? { ...borderVariants.hover("left") }
-                    //       : "initial"
-                    //   }
-                    //   variants={borderVariants}
-                    //   style={{
-                    //     boxShadow:
-                    //       "0 0 10px rgba(239, 68, 68, 0.5), 0 0 20px rgba(239, 68, 68, 0.3)",
-                    //   }}
-                    // />
-
-                     /* Right traveling border */}
-                    {/* // <motion.div */}
-                    {/* //   className="absolute top-0 h-[2px] bg-red-500/50"
-                    //   initial="initial"
-                    //   animate={ */}
-                    {/* //     isHovered
-                    //       ? { ...borderVariants.hover("right") }
-                    //       : "initial"
-                    //   }
-                    //   variants={borderVariants}
-                    //   style={{ */}
-                    {/* //     boxShadow:
-                    //       "0 0 10px rgba(239, 68, 68, 0.5), 0 0 20px rgba(239, 68, 68, 0.3)",
-                    //   }}
-                    // /> */}
-
-                    {/* // Arrow icon */}
-                {/* //     <motion.div */}
-                {/* //       className="text-white text-2xl font-light"
-                //       animate={{ scale: isHovered ? 1.1 : 1 }}
-                //       transition={{ duration: 0.3 }}
-                //     > */}
-                {/* //       {">"}
-                //     </motion.div>
-                //   </motion.button>
-                //</div> */} 
-                <>
                 <div
                   className={styles.button1}
                   aria-label="Next"
@@ -179,7 +128,6 @@ const Carousel = () => {
                 >
                   <IoIosArrowForward />
                 </div>
-                </>
               </div>
             </div>
           </div>

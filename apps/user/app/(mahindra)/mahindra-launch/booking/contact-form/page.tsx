@@ -13,11 +13,7 @@ import ConformBooking from "./BookingConformed/ConformBooking";
 const TotalSteps = 4;
 
 const storedData =
-  typeof window !== "undefined"
-    ? localStorage.getItem("codeValidationData")
-    : null;
-const parsedData = storedData ? JSON.parse(storedData) : null;
-const validationStatus = parsedData?.data?.status || null;
+  typeof window !== "undefined" ? localStorage.getItem("campainCode") : null;
 
 const ContactPage = () => {
   const router = useRouter();
@@ -34,7 +30,6 @@ const ContactPage = () => {
   const handlePrev = () => {
     setCurrentStep((prevStep) => prevStep - 1); // Use functional update
   };
-
   const renderSteps = () => {
     switch (currentStep) {
       case 1:
@@ -52,7 +47,7 @@ const ContactPage = () => {
     }
   };
 
-  if (validationStatus !== "valid") {
+  if (storedData === null) {
     if (typeof window !== "undefined") {
       window.location.href = "/mahindra-launch";
     }
