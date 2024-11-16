@@ -37,8 +37,8 @@ const ExplorerShowcase = () => {
               <h2 className={styles.title}>The Explorer</h2>
               <img src={be_05.src} alt="BE_text" className={styles.be_text} />
               <p className={styles.description}>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                A racing inspired Electric Origin SUV ready to beat everyone
+                with its bold, athletic performance.
               </p>
             </motion.div>
           </div>
@@ -48,16 +48,16 @@ const ExplorerShowcase = () => {
           <div className={styles.blue_car_container}>
             <motion.div
               className={`${styles.textContainer} ${styles.textContainer2}`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 50, width: "100%" }}
+              whileInView={{ opacity: 1, y: 0, width: "100%" }}
               transition={{ duration: 1.2, ease: "easeOut" }}
               viewport={{ once: false }}
             >
               <h2 className={styles.title}>The Explorer</h2>
               <img src={be_05.src} alt="BE_text" className={styles.be_text} />
               <p className={styles.description}>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                The next Indian icon ready to redefine luxury with its
+                unmissable design and unparalleled tech.
               </p>
             </motion.div>
             <img

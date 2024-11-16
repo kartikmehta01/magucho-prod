@@ -119,11 +119,21 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               onChange={handleChange}
               placeholder="Name *"
             />
-            {errors.name && (
+            {errors.name ? (
               <span
-                style={{ color: "red", fontSize: "14px", marginTop: "-20px" }}
+                style={{
+                  color: "#A92518",
+                  fontSize: "12px",
+                  marginTop: "-20px",
+                }}
               >
                 {errors.name}
+              </span>
+            ) : (
+              <span
+                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
+              >
+                Guest participating in the experience
               </span>
             )}
             <input
@@ -133,11 +143,21 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               onChange={handleChange}
               placeholder="Mobile (primary) *"
             />
-            {errors.mobilePrimary && (
+            {errors.mobilePrimary ? (
               <span
-                style={{ color: "red", fontSize: "14px", marginTop: "-20px" }}
+                style={{
+                  color: "#A92518",
+                  fontSize: "12px",
+                  marginTop: "-20px",
+                }}
               >
                 {errors.mobilePrimary}
+              </span>
+            ) : (
+              <span
+                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
+              >
+                Participating guest’s contact detail
               </span>
             )}
             <input
@@ -147,11 +167,21 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               onChange={handleChange}
               placeholder="Mobile (secondary)"
             />
-            {errors.mobileSecondary && (
+            {errors.mobileSecondary ? (
               <span
-                style={{ color: "red", fontSize: "14px", marginTop: "-20px" }}
+                style={{
+                  color: "#A92518",
+                  fontSize: "12px",
+                  marginTop: "-20px",
+                }}
               >
                 {errors.mobileSecondary}
+              </span>
+            ) : (
+              <span
+                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
+              >
+                Personal assistant’s contact for coordination (optional)
               </span>
             )}
             <input
@@ -161,11 +191,21 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               onChange={handleChange}
               placeholder="Email *"
             />
-            {errors.email && (
+            {errors.email ? (
               <span
-                style={{ color: "red", fontSize: "14px", marginTop: "-20px" }}
+                style={{
+                  color: "#A92518",
+                  fontSize: "12px",
+                  marginTop: "-20px",
+                }}
               >
                 {errors.email}
+              </span>
+            ) : (
+              <span
+                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
+              >
+                Participating guest’s email ID
               </span>
             )}
             <input
@@ -175,11 +215,21 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               onChange={handleChange}
               placeholder="Pincode *"
             />
-            {errors.pincode && (
+            {errors.pincode ? (
               <span
-                style={{ color: "red", fontSize: "14px", marginTop: "-20px" }}
+                style={{
+                  color: "#A92518",
+                  fontSize: "12px",
+                  marginTop: "-20px",
+                }}
               >
                 {errors.pincode}
+              </span>
+            ) : (
+              <span
+                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
+              >
+                Pincode of location for pickup*
               </span>
             )}
             <button className={styles.submitButton} type="submit">
