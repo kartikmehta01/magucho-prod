@@ -25,15 +25,16 @@ const MahindraLaunchPage = () => {
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isValidated, setIsValidated] = useState<boolean>(() => {
+  const [isValidated, setIsValidated] = useState<boolean>(false);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
-      const storedData =
-        typeof window !== "undefined"
-          ? localStorage.getItem("campainCode")
-          : null;
+      const storedData = localStorage.getItem("campainCode");
+      if (storedData) {
+        setIsValidated(true);
+      }
     }
-    return false;
-  });
+  }, []);
 
   // localStorage.removeItem("codeValidationData");
   // localStorage.removeItem("FormData");
@@ -252,13 +253,14 @@ const MahindraLaunchPage = () => {
             </div>
           </motion.section>
 
-          <div className={styles.firstImageContainer}>
+          <div className={styles.firstImageContainer} ref={videoRef as any}>
             <motion.img
               src={first_image.src}
               alt="Mahindra Landing"
-              initial={{ scale: 1 }}
-              animate={{ scale: isInView ? 1.2 : 1 }}
-              transition={{ duration: 0.8, ease: "easeInOut" }}
+              initial={{ scale: 0.8 }}
+              whileInView={{ scale: isInView ? 1 : 0.8 }}
+              animate={{ scale: isInView ? 1 : 0.8 }}
+              transition={{ duration: 1, ease: "easeInOut" }}
             />
           </div>
         </div>
