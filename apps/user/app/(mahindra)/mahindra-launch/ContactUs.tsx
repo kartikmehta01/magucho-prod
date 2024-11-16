@@ -26,14 +26,14 @@ const ContactUsMahindra = () => {
             spot
           </p>
           <div className={styles.contactContainer}>
-            <Link href="tel:+9118002664002" className={styles.callIcon}>
+            <a href="tel:+9118002664002" className={styles.callIcon}>
               <img
                 src={phoneCallIcon.src}
                 alt="call"
                 className={styles.whatsappIcon}
               />
               Call us <span className={styles.callNumber}>at 18002664002</span>
-            </Link>
+            </a>
 
             <Link
               href="https://wa.me/9987133405"

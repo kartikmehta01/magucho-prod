@@ -1,7 +1,7 @@
 "use client";
 
 import "assets/style/styles";
-import { MAHINDRA_LANDING_VIDEO } from "../../../assets";
+// import { MAHINDRA_LANDING_VIDEO } from "../../../assets";
 import logo from "../../../assets/logo.png";
 import carIcon from "../../../assets/car.png";
 import { useRouter } from "next/navigation";
@@ -36,7 +36,7 @@ const MahindraLaunchPage = () => {
     }
   }, []);
 
-  // localStorage.removeItem("codeValidationData");
+  // localStorage.removeItem("campainCode");
   // localStorage.removeItem("FormData");
 
   useEffect(() => {
@@ -106,7 +106,7 @@ const MahindraLaunchPage = () => {
             }}
           >
             {/* Book Drive */}
-            <div className={styles.bookDrive}>
+            <div className={styles.bookDrive} onClick={handleReserveClick}>
               <h3 className="text-sm">Book Drive</h3>
               <img src={carIcon.src} alt="car" />
             </div>
@@ -168,9 +168,16 @@ const MahindraLaunchPage = () => {
                   <div className={styles.buttonBackground} />
                   <motion.div
                     className={styles.buttonBackgroundRed}
-                    initial={{ y: 0 }}
-                    animate={{ y: isHovered ? "100%" : 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    initial={{ opacity: 0, y: "-100%" }}
+                    animate={{
+                      opacity: isHovered ? 1 : 0,
+                      y: isHovered ? "100%" : "0",
+                    }}
+                    exit={{
+                      opacity: 0,
+                      y: "100%",
+                    }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
                   />
                   {/* Top-left border */}
                   <motion.div
@@ -183,7 +190,8 @@ const MahindraLaunchPage = () => {
                       left: "0",
                       top: 0,
                       height: "2px",
-                      backgroundColor: "#a92518",
+                      backgroundColor: "white",
+                      boxShadow: "0 0 8px white", // Added glow effect
                       transformOrigin: "right center",
                       width: "45%",
                     }}
@@ -199,7 +207,8 @@ const MahindraLaunchPage = () => {
                       right: "0",
                       top: 0,
                       height: "2px",
-                      backgroundColor: "#a92518",
+                      backgroundColor: "white",
+                      boxShadow: "0 0 8px white", // Added glow effect
                       transformOrigin: "left center",
                       width: "45%",
                     }}
@@ -220,7 +229,8 @@ const MahindraLaunchPage = () => {
                       top: 0,
                       width: "2px",
                       height: "100%",
-                      backgroundColor: "#a92518",
+                      backgroundColor: "white",
+                      boxShadow: "0 0 8px white", // Added glow effect
                       transformOrigin: "top",
                     }}
                   />
@@ -240,7 +250,8 @@ const MahindraLaunchPage = () => {
                       top: 0,
                       width: "2px",
                       height: "100%",
-                      backgroundColor: "#a92518",
+                      backgroundColor: "white",
+                      boxShadow: "0 0 8px white", // Added glow effect
                       transformOrigin: "top",
                     }}
                   />
@@ -253,7 +264,10 @@ const MahindraLaunchPage = () => {
             </div>
           </motion.section>
 
-          <div className={styles.firstImageContainer} ref={videoRef as any}>
+          <motion.div
+            className={styles.firstImageContainer}
+            ref={videoRef as any}
+          >
             <motion.img
               src={first_image.src}
               alt="Mahindra Landing"
@@ -262,11 +276,12 @@ const MahindraLaunchPage = () => {
               animate={{ scale: isInView ? 1 : 0.8 }}
               transition={{ duration: 1, ease: "easeInOut" }}
             />
-          </div>
+          </motion.div>
         </div>
         <ExplorerShowcase />
         {/* <Carousel /> */}
         <VideoCarousel />
+        <div style={{ height: "200px" }}></div>
         <TestDriveComponent />
         {/* <SpecsComponent /> */}
         <ContactUsMahindra />

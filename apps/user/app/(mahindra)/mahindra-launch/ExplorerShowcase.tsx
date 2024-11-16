@@ -5,6 +5,7 @@ import blue_car from "../../../assets/blue-car.png";
 import arrow1 from "../../../assets/arrow.png";
 import arrow2 from "../../../assets/arrow_down.png";
 import be_05 from "../../../assets/be_05.png";
+import xuv_ev9 from "../../../assets/xuv_ev9.png";
 import { motion } from "framer-motion";
 const ExplorerShowcase = () => {
   return (
@@ -54,7 +55,7 @@ const ExplorerShowcase = () => {
               viewport={{ once: false }}
             >
               <h2 className={styles.title}>The Explorer</h2>
-              <img src={be_05.src} alt="BE_text" className={styles.be_text} />
+              <img src={xuv_ev9.src} alt="BE_text" className={styles.be_text} />
               <p className={styles.description}>
                 The next Indian icon ready to redefine luxury with its
                 unmissable design and unparalleled tech.

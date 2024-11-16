@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import styles from "./AvailableCars.module.scss";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import xuv from "../../../../../../assets/Xuv_icon2.png";
@@ -110,6 +110,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
     const parsedFormData = FormData ? JSON.parse(FormData) : null;
 
+    setIsLoading(true);
     setPincode(parsedFormData?.pincode);
     setCampaignCode(campain_code);
     setSelectedVehiclesAndQuantity(parsedSelectedVehicles);
@@ -129,11 +130,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   //fetching the available slots
   const fetchAvailableSlots = async () => {
-    setIsLoading(true);
     try {
       console.log(pincode);
 
-      setIsLoading(true);
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/products/available-slots?pincode=${pincode}&campaignCode=${campaignCode}&startDate=${startDate.toISOString().split("T")[0]}&endDate=${endDate.toISOString().split("T")[0]}`,
         {
@@ -158,7 +157,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       setError("Failed to fetch available slots");
       return null;
     } finally {
-      setIsLoading(false);
     }
   };
 
@@ -309,6 +307,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         ?.quantity || 1
     );
   };
+  // console.log(selectedVehiclesAndQuantity);
+  // const someting = short_test_drive_count(new Date(), "BE.05", "morning");
+  // console.log(someting);
 
   //display the car avalaiblity for long test drive
   const long_test_drive_count = (date: Date, name: string) => {
@@ -344,16 +345,29 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const slotsData = await fetchAvailableSlots();
     if (slotsData) {
       setData(slotsData);
+      console.log(slotsData);
       const processedData = processSlots(slotsData);
       setTabData(processedData);
       setAvailableTabs(processedData.map((d) => d.slotType));
       console.log("Processed slots data:", processedData);
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
-  useEffect(() => {
-    getSlots();
+
+  const handleSlotsCallback = useCallback(() => {
+    if (
+      startDate !== null &&
+      endDate !== null &&
+      pincode !== null &&
+      campaignCode !== null
+    ) {
+      getSlots();
+    }
   }, [startDate, endDate, pincode, campaignCode]);
+
+  useEffect(() => {
+    handleSlotsCallback();
+  }, [handleSlotsCallback]);
 
   const handleSlotSelection = (
     date: Date,
@@ -587,12 +601,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                             handleSlotSelection(date, transformedSlots, data);
                           }}
                         >
-                          {isVehicleSelected("BE.05") && (
-                            <div className={styles.xuv700}>
-                              {isLoading ? (
-                                <div className={styles.shimmerEffect}></div>
-                              ) : (
-                                <>
+                          {isLoading ? (
+                            <div className={styles.shimmerEffect}></div>
+                          ) : (
+                            <>
+                              {isVehicleSelected("BE.05") && (
+                                <div className={styles.xuv700}>
                                   <img
                                     src={be05.src}
                                     alt="BE.05"
@@ -608,15 +622,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                   >
                                     {long_test_drive_count(date, "BE.05")}
                                   </div>
-                                </>
+                                </div>
                               )}
-                            </div>
+                            </>
                           )}
-                          {isVehicleSelected("XUV.e9") && (
+
+                          {isLoading ? (
+                            <div className={styles.shimmerEffect}></div>
+                          ) : (
                             <>
-                              {isLoading ? (
-                                <div className={styles.shimmerEffect}></div>
-                              ) : (
+                              {isVehicleSelected("XUV.e9") && (
                                 <div className={styles.xuv700}>
                                   <img
                                     src={xuv.src}
@@ -682,12 +697,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               );
                             }}
                           >
-                            {/* morning slot */}
-                            {isVehicleSelected("BE.05") && (
+                            {isLoading ? (
+                              <div className={styles.shimmerEffect}></div>
+                            ) : (
                               <>
-                                {isLoading ? (
-                                  <div className={styles.shimmerEffect}></div>
-                                ) : (
+                                {/* morning slot */}
+                                {isVehicleSelected("BE.05") && (
                                   <div className={styles.xuv700}>
                                     <img
                                       src={be05.src}
@@ -716,11 +731,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 )}
                               </>
                             )}
-                            {isVehicleSelected("XUV.e9") && (
+
+                            {isLoading ? (
+                              <div className={styles.shimmerEffect}></div>
+                            ) : (
                               <>
-                                {isLoading ? (
-                                  <div className={styles.shimmerEffect}></div>
-                                ) : (
+                                {isVehicleSelected("XUV.e9") && (
                                   <div className={styles.xuv700}>
                                     <img
                                       src={xuv.src}

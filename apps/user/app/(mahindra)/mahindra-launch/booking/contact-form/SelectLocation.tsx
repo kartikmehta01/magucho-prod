@@ -1,3 +1,4 @@
+"use client";
 import React, { useCallback, useRef, useState, useEffect } from "react";
 import {
   GoogleMap,
@@ -7,10 +8,14 @@ import {
   Circle,
 } from "@react-google-maps/api";
 import styles from "./SelectLocation.module.scss";
-import { IoIosArrowBack } from "react-icons/io";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { darkModeStyles } from "./mapsDarkStyles";
 import { MdGpsFixed } from "react-icons/md";
 import debounce from "lodash/debounce";
+import router from "next/router";
+import { AiOutlineLoading3Quarters } from "react-icons/ai";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = [
   "places",
@@ -45,6 +50,8 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const [zoom, setZoom] = useState(16);
   const [errorMessage, setErrorMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   const onPlaceChanged = () => {
     if (autocompleteRef.current) {
@@ -279,13 +286,17 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       }
     });
 
+    console.log("pincode", parsedFormData.pincode);
     if (
-      pin_code !== parsedFormData.pincode ||
+      pin_code !== parsedFormData.pincode &&
       !selectedAddress?.formatted_address?.includes(parsedFormData.pincode)
     ) {
-      setErrorMessage("Pin code mismatch");
+      setErrorMessage(
+        "Selected address doesn’t match the PIN code provided on ‘Contact info’, at the start of booking"
+      );
       return;
     }
+    console.log("This is the address components", selectedAddress);
 
     const payload = {
       experienceAndQuantity: parsedSlots.map((slot: any) => ({
@@ -319,6 +330,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       campaignCode,
     };
 
+    setLoading(true);
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking`,
@@ -338,10 +350,15 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       const data = await response.json();
       localStorage.removeItem("campainCode");
       console.log("Booking successful:", data);
-      onNext(data); // Pass the response data to the next step
+
+      router.push("/mahindra-launch/booking/contact-form/BookingConformed");
+      // onNext(data);
     } catch (error) {
       console.error("Error making booking:", error);
+      toast.error("Something went wrong while booking, please try again");
       // Handle error appropriately
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -398,12 +415,20 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               <button
                 className={styles.submitButton}
                 type="submit"
-                disabled={!selectedAddress}
+                disabled={!selectedAddress || loading}
                 onClick={() => {
-                  selectedAddress && handleSubmit(selectedAddress);
+                  if (selectedAddress && !loading) {
+                    handleSubmit(selectedAddress);
+                  }
                 }}
               >
-                CONFIRM & PROCEED
+                {loading ? (
+                  <AiOutlineLoading3Quarters className={styles.spinner} />
+                ) : (
+                  <>
+                    CONFIRM & PROCEED <IoIosArrowForward />
+                  </>
+                )}
               </button>
             </div>
           </div>
