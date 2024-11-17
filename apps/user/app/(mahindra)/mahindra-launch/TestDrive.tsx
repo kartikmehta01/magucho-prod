@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import styles from "./TestDrive.module.scss";
 // Placeholder images and icons
@@ -9,9 +10,11 @@ import icon2 from "../../../assets/icon2.png";
 import icon3 from "../../../assets/icon3.png";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 const TestDriveComponent = () => {
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const router = useRouter();
   return (
     <div className={styles.maindiv}>
       <div className={styles.container}>
@@ -127,6 +130,9 @@ const TestDriveComponent = () => {
             <div className={styles.buttonContainer}>
               <button
                 className={styles.button}
+                onClick={() =>
+                  router.push("/mahindra-launch/booking/contact-form")
+                }
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
                 aria-label="Reserve button"
