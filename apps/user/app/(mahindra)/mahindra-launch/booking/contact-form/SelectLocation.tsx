@@ -16,6 +16,8 @@ import router from "next/router";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
+import { useAppContext } from "provider/StoreProvider";
+import mapPin from "../../../../../assets/location_pin.png";
 
 const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = [
   "places",
@@ -32,6 +34,7 @@ const center = {
 };
 
 const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
+  const { campaignCode, setCampaignCode } = useAppContext();
   const { isLoaded, loadError } = useLoadScript({
     googleMapsApiKey: process.env
       .NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY as string, // Replace with your actual API key
@@ -183,6 +186,12 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
   }, [debouncedFetchPlaces]);
 
+  useEffect(() => {
+    if (campaignCode === null) {
+      router.push("/mahindra-launch");
+    }
+  }, [campaignCode]);
+
   const handleLocateMe = useCallback(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -251,9 +260,6 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     // Get form data from localStorage
     const formData = localStorage.getItem("FormData");
     const parsedFormData = formData ? JSON.parse(formData) : null;
-
-    // Get campaign code from localStorage
-    const campaignCode = localStorage.getItem("campainCode");
 
     // Get selected slots from localStorage (assuming it's stored there)
     const selectedSlotsData = localStorage.getItem("selectedSlots");
@@ -350,19 +356,27 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           if (data.message.includes("slot")) {
             setErrorMessage(data.message);
           } else {
+            alert("Invite code expired, please try again");
+            setCampaignCode(null);
             setErrorMessage("Booking failed, please try again");
           }
         } else {
+          alert("Invite code expired, please try again");
+          setCampaignCode(null);
           setErrorMessage("Booking failed, please try again");
         }
         throw new Error("Booking failed");
+      } else {
+        setCampaignCode(null);
       }
 
       const data = await response.json();
-      localStorage.removeItem("campainCode");
       console.log("Booking successful:", data);
-      localStorage.setItem("bookingData", JSON.stringify(data));
-      router.push("/mahindra-launch/booking/contact-form/BookingConfirmed");
+
+      router.push(
+        "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
+          data.data.bookingNumber
+      );
       // onNext(data);
     } catch (error) {
       console.error("Error making booking:", error);
@@ -386,6 +400,10 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         <div className={styles.title}>
           <h1>Select location</h1>
         </div>
+
+        <p className={styles.subheading}>
+          Please select the preferred location for the drive
+        </p>
 
         <div className={styles.selectLocationContainer}>
           <div className={styles.selectLocation}>
@@ -421,7 +439,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
             <div>
               {errorMessage && (
-                <div style={{ color: "red" }}>{errorMessage}</div>
+                <div style={{ color: "red", paddingBottom: "10px" }}>{errorMessage}</div>
               )}
               <button
                 className={styles.submitButton}
@@ -436,12 +454,9 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 {loading ? (
                   <AiOutlineLoading3Quarters className={styles.spinner} />
                 ) : (
-                  <>
-                    <h1 style={{ margin: "0px", fontSize: "16px" }}>
-                      CONFIRM & PROCEED
-                    </h1>
-                    <IoIosArrowForward />
-                  </>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", gap: "3px" }}>
+                    <h2>CONFIRM & PROCEED</h2> <IoIosArrowForward />
+                  </div>
                 )}
               </button>
             </div>
@@ -449,7 +464,13 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
           <div className={styles.mapContainer}>
             <div className={styles.centerMarker}>
-              <div className={styles.centerMarkerPin} />
+              {/* <div className={styles.centerMarkerPin} /> */}
+
+              <img
+                src={mapPin.src}
+                alt="map-pin"
+                className={styles.centerMarker}
+              />
             </div>
 
             <GoogleMap

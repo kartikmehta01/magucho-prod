@@ -4,6 +4,7 @@ import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import styles from "./invite_code.module.scss";
 import logo from "../../../../assets/logo.png";
 import { useSearchParams } from "next/dist/client/components/navigation";
+import { useAppContext } from "provider/StoreProvider";
 
 interface InviteCodeProps {
   onValidation: () => void;
@@ -11,6 +12,7 @@ interface InviteCodeProps {
 
 export default function InviteCode({ onValidation }: InviteCodeProps) {
   const [code, setCode] = useState<string[]>(new Array(6).fill(""));
+  const { campaignCode, setCampaignCode } = useAppContext();
   const [message, setMessage] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const searchParams = useSearchParams();
@@ -24,37 +26,26 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
   }, []);
 
   //Fetch data from the local storage
-  const getStoredData = () => {
-    const storedData =
-      typeof window !== "undefined"
-        ? localStorage.getItem("codeValidationData")
-        : null;
-    if (storedData) {
-      const parsedData = JSON.parse(storedData);
-      const currentTime = new Date().getTime();
-      // If the data is expired (more than 30 minutes), remove it
-      if (currentTime - parsedData.timestamp > 60 * 60 * 1000) {
-        if (typeof window !== "undefined") {
-          localStorage.removeItem("codeValidationData");
-        }
-        return null;
-      }
-      return parsedData.data;
-    }
-    return null;
-  };
+  // const getStoredData = () => {
+  //   const storedData =
+  //     typeof window !== "undefined"
+  //       ? localStorage.getItem("codeValidationData")
+  //       : null;
+  //   if (storedData) {
+  //     const parsedData = JSON.parse(storedData);
+  //     const currentTime = new Date().getTime();
+  //     // If the data is expired (more than 30 minutes), remove it
+  //     if (currentTime - parsedData.timestamp > 60 * 60 * 1000) {
+  //       if (typeof window !== "undefined") {
+  //         localStorage.removeItem("codeValidationData");
+  //       }
+  //       return null;
+  //     }
+  //     return parsedData.data;
+  //   }
+  //   return null;
+  // };
 
-  // Helper function to store data in localStorage with expiration time
-  const storeData = (data: any) => {
-    const currentTime = new Date().getTime();
-    const dataToStore = {
-      data,
-      timestamp: currentTime,
-    };
-    if (typeof window !== "undefined") {
-      localStorage.setItem("codeValidationData", JSON.stringify(dataToStore));
-    }
-  };
 
   const handlePaste = (event: React.ClipboardEvent<HTMLInputElement>) => {
     const pasteData = event.clipboardData.getData("Text");
@@ -99,27 +90,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
       setMessage("Please enter a 6-character code.");
       return;
     }
-
-    setIsLoading(true); // Start loading
-
-    // Store the codeString in localStorage with the name "campainCode"
-    if (typeof window !== "undefined") {
-      localStorage.setItem("campainCode", codeString);
-    }
-
-    // Check if we have valid cached data
-    const cachedData = getStoredData();
-    if (cachedData) {
-      if (cachedData.status === "valid") {
-        setMessage("Code is valid. Proceeding...");
-        onValidation();
-      } else {
-        setMessage("Invalid code. Please try again.");
-      }
-      setIsLoading(false); // Stop loading
-      return;
-    }
-
+    setIsLoading(true); 
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/campaigns/validate-code/${codeString}`
@@ -128,7 +99,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
 
       if (result.data?.status === "valid") {
         setMessage("Code is valid. Proceeding...");
-        storeData(result.data);
+        setCampaignCode(codeString);
         onValidation();
       } else {
         setMessage("Invalid code. Please try again.");
@@ -136,7 +107,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
     } catch (error) {
       setMessage("An error occurred. Please try again later.");
     } finally {
-      setIsLoading(false); // Stop loading
+      setIsLoading(false); 
     }
   };
 

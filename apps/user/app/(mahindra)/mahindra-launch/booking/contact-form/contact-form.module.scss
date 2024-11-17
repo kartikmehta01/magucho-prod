@@ -2,7 +2,7 @@
   width: 100%;
   height: 100%;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
 }
 
 .container {
@@ -110,5 +110,50 @@
     position: sticky;
     bottom: 0;
     margin-top: auto;
+  }
+}
+
+.backButton {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 1rem;
+  width: 64px;
+  height: 48px;
+  background-color: transparent;
+  border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+  visibility: visible;
+  margin-bottom: 20px;
+
+  @media (min-width: 952px) {
+    visibility: hidden;
+  }
+}
+.waitlistContainer {
+  color: white;
+  font-size: 12px;
+  width: 100%;
+  max-width: 401px;
+  a {
+    color: white !important;
+    text-decoration: underline !important;
+  }
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }

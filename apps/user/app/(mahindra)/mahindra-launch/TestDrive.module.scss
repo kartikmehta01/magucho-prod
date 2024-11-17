@@ -138,8 +138,7 @@
   }
 }
 .button {
-  background-color: #a92518;
-  color: #ffffff;
+  background-color: transparent;
   padding: 0.8rem 1.5rem;
   width: 336px;
   border: none;
@@ -156,6 +155,7 @@
 .buttonContainer {
   margin-top: 2rem;
 }
+
 .button {
   position: relative;
   overflow: hidden;
@@ -165,16 +165,19 @@
   cursor: pointer;
   width: fit-content;
 }
+
 .buttonBackground {
   position: absolute;
   inset: 0;
   background-color: black;
+  transition: background-color 0.3s ease-in-out;
+  border: 0.1px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+
+  &:hover {
+    background-color: transparent;
+  }
 }
-.buttonBackgroundRed {
-  position: absolute;
-  inset: 0;
-  background-color: #a92518;
-}
+
 .buttonText {
   font-family: var(--font-oxanium);
   position: relative;
@@ -224,4 +227,10 @@
     translate: 0px 40px;
     z-index: 10;
   }
+}
+
+.buttonBackgroundRed {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.5);
 }

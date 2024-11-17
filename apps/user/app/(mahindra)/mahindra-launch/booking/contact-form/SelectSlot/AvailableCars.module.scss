@@ -110,6 +110,8 @@
 
   .day {
     text-align: left;
+    display: flex;
+    gap: 5px;
   }
 
   @media (max-width: 822px) {
@@ -282,6 +284,12 @@
   50% {
     opacity: 0.5;
   }
+}
+
+
+.disableSlot {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .disableSlot {

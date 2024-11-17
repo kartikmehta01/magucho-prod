@@ -1,17 +1,20 @@
+"use client";
 import React from "react";
 import styles from "./TestDrive.module.scss";
 // Placeholder images and icons
-import topImage from "../../../assets/topImage.png";
-import bottomImage1 from "../../../assets/bottomImage1.png";
-import bottomImage2 from "../../../assets/bottomImage2.png";
+import topImage from "../../../assets/1234.png";
+import bottomImage1 from "../../../assets/13.png";
+import bottomImage2 from "../../../assets/17.png";
 import icon1 from "../../../assets/icon1.png";
 import icon2 from "../../../assets/icon2.png";
 import icon3 from "../../../assets/icon3.png";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 const TestDriveComponent = () => {
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const router = useRouter();
   return (
     <div className={styles.maindiv}>
       <div className={styles.container}>
@@ -51,7 +54,7 @@ const TestDriveComponent = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             viewport={{ once: false, margin: "-50px" }}
           >
-            <h1>Your Exclusive Test Drive Awaits</h1>
+            <h1>More about Wonder on Wheels</h1>
           </motion.div>
           <motion.div
             className={styles.mainSubheading}
@@ -61,9 +64,8 @@ const TestDriveComponent = () => {
             viewport={{ once: false, margin: "-50px" }}
           >
             <p>
-              Be among the first to experience our electric vehicles with a
-              personalized test drive and expert insights. Seize this exclusive
-              opportunity!
+              Wonder on wheels is an immersive drive experience crafted to get
+              your review on our eSUVs – it is not a sales pitch.
             </p>
           </motion.div>
         </div>
@@ -128,6 +130,9 @@ const TestDriveComponent = () => {
             <div className={styles.buttonContainer}>
               <button
                 className={styles.button}
+                onClick={() =>
+                  router.push("/mahindra-launch/booking/contact-form")
+                }
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
                 aria-label="Reserve button"
@@ -135,9 +140,16 @@ const TestDriveComponent = () => {
                 <div className={styles.buttonBackground} />
                 <motion.div
                   className={styles.buttonBackgroundRed}
-                  initial={{ y: 0 }}
-                  animate={{ y: isHovered ? "100%" : 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  initial={{ opacity: 0, y: "-100%" }}
+                  animate={{
+                    opacity: isHovered ? 1 : 0,
+                    y: isHovered ? "100%" : "0",
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: "100%",
+                  }}
+                  transition={{ duration: 0.4, ease: "easeInOut" }}
                 />
                 {/* Top-left border */}
                 <motion.div
@@ -150,7 +162,8 @@ const TestDriveComponent = () => {
                     left: "0",
                     top: 0,
                     height: "2px",
-                    backgroundColor: "#A92518",
+                    backgroundColor: "white",
+                    boxShadow: "0 0 8px white", // Added glow effect
                     transformOrigin: "right center",
                     width: "45%",
                   }}
@@ -166,7 +179,8 @@ const TestDriveComponent = () => {
                     right: "0",
                     top: 0,
                     height: "2px",
-                    backgroundColor: "#A92518",
+                    backgroundColor: "white",
+                    boxShadow: "0 0 8px white", // Added glow effect
                     transformOrigin: "left center",
                     width: "45%",
                   }}
@@ -187,7 +201,8 @@ const TestDriveComponent = () => {
                     top: 0,
                     width: "2px",
                     height: "100%",
-                    backgroundColor: "#A92518",
+                    backgroundColor: "white",
+                    boxShadow: "0 0 8px white", // Added glow effect
                     transformOrigin: "top",
                   }}
                 />
@@ -207,7 +222,8 @@ const TestDriveComponent = () => {
                     top: 0,
                     width: "2px",
                     height: "100%",
-                    backgroundColor: "#A92518",
+                    backgroundColor: "white",
+                    boxShadow: "0 0 8px white", // Added glow effect
                     transformOrigin: "top",
                   }}
                 />

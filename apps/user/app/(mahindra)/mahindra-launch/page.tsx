@@ -1,5 +1,4 @@
 "use client";
-
 import "assets/style/styles";
 // import { MAHINDRA_LANDING_VIDEO } from "../../../assets";
 import logo from "../../../assets/logo.png";
@@ -9,70 +8,50 @@ import { motion, useAnimation } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import styles from "./mahindra-launch.module.scss";
 import ExplorerShowcase from "./ExplorerShowcase";
-import Carousel from "./Carousel";
 import VideoCarousel from "./video_carousel";
 import TestDriveComponent from "./TestDrive";
-import SpecsComponent from "./SpecsComponent";
 import ContactUsMahindra from "./ContactUs";
 import MahindraLaunchFooter from "./Footer";
 import { IoIosArrowForward } from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
 import first_image from "../../../assets/1_image.png";
+import { useAppContext } from "provider/StoreProvider";
 
 const MahindraLaunchPage = () => {
   const router = useRouter();
   const controls = useAnimation();
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
   const [isValidated, setIsValidated] = useState<boolean>(false);
+  const { campaignCode } = useAppContext();
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedData = localStorage.getItem("campainCode");
-      if (storedData) {
-        setIsValidated(true);
+    console.log(campaignCode);
+    if (campaignCode) {
+      setIsValidated(true);
+    }
+  }, [campaignCode]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (imageRef.current) {
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            setIsInView(entry.isIntersecting);
+          },
+          { threshold: 0.5 }
+        );
+        observer.observe(imageRef.current);
+
+        return () => {
+          observer.disconnect();
+        };
       }
-    }
-  }, []);
+    }, 100); // Adjust the delay as needed
 
-  // localStorage.removeItem("campainCode");
-  // localStorage.removeItem("FormData");
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting);
-      },
-      { threshold: 0.5 }
-    );
-
-    if (videoRef.current) {
-      observer.observe(videoRef.current);
-    }
-
-    return () => {
-      if (videoRef.current) {
-        observer.unobserve(videoRef.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isInView) {
-      controls.start({
-        width: 1278,
-        height: 763,
-        transition: { duration: 1.2, ease: "easeInOut" },
-      });
-    } else {
-      controls.start({
-        width: 850,
-        height: 508,
-        transition: { duration: 1.2, ease: "easeInOut" },
-      });
-    }
-  }, [isInView, controls]);
+    return () => clearTimeout(timer);
+  }, [imageRef]);
 
   const fadeInFromBottom = {
     initial: { opacity: 0, y: 30 }, // Start below and transparent
@@ -83,6 +62,10 @@ const MahindraLaunchPage = () => {
       delay: 0.2,
     },
   };
+
+  useEffect(() => {
+    console.log("Is in view:", isInView);
+  }, [isInView]);
 
   const handleReserveClick = () => {
     router.push("/mahindra-launch/booking/contact-form");
@@ -117,18 +100,7 @@ const MahindraLaunchPage = () => {
             key="section"
           >
             <div className={styles.contentContainer}>
-              <motion.img
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 1.7,
-                  ease: "easeOut",
-                  delay: 0.2,
-                }}
-                src={logo.src}
-                alt="Logo"
-                className={styles.logo}
-              />
+              <img src={logo.src} alt="Logo" className={styles.logo} />
               <h1>INTRODUCING</h1>
               <motion.h2
                 initial={{ opacity: 0, y: 30 }}
@@ -151,8 +123,8 @@ const MahindraLaunchPage = () => {
                   delay: 0.2,
                 }}
               >
-                Exclusive by-invite only experiential drives of Mahindra’s{" "}
-                Electric Origin SUVs - crafted <br />
+                Exclusive invite only experiential drives of Mahindra’s Electric
+                Origin SUVs - crafted <br />
                 for those who move the world!
               </motion.p>
               <div
@@ -264,13 +236,12 @@ const MahindraLaunchPage = () => {
             </div>
           </motion.section>
 
-          <div className={styles.firstImageContainer} ref={videoRef as any}>
+          <div className={styles.firstImageContainer} ref={imageRef}>
             <motion.img
               src={first_image.src}
               alt="Mahindra Landing"
               initial={{ scale: 0.8 }}
-              whileInView={{ scale: isInView ? 1 : 0.8 }}
-              animate={{ scale: isInView ? 1 : 0.8 }}
+              animate={isInView ? { scale: 1 } : { scale: 0.8 }}
               transition={{ duration: 1, ease: "easeInOut" }}
             />
           </div>

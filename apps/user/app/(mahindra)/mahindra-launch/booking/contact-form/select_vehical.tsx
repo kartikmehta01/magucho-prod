@@ -4,12 +4,13 @@ import {
   AiOutlineMinus,
   AiOutlineLoading3Quarters,
 } from "react-icons/ai";
-import car1 from "../../../../../assets/selectCar1.png";
-import car2 from "../../../../../assets/selectCar2.png";
+import car1 from "../../../../../assets/18.png";
+import car2 from "../../../../../assets/11.png";
 import styles from "./select_vehical.module.scss";
 import { useState, useEffect } from "react";
-import { toast } from "react-toastify";
-
+import { useAppContext } from "provider/StoreProvider";
+import { validateInviteCode } from "../../service";
+import { useRouter } from "next/navigation";
 interface Vehicle {
   productId: string;
   slug: string;
@@ -24,9 +25,11 @@ interface Vehicle {
 const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [data, setData] = useState<any>(null);
+  const router = useRouter();
   const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
     new Set()
   );
+  const { campaignCode, setCampaignCode } = useAppContext();
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const fetchData = async (
@@ -38,7 +41,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/campaign/${campainCode}/products?pincode=${pincode}`
       );
       const data = await response.json();
-      console.log(data);
+      // console.log(data);
       return data;
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -46,19 +49,34 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
   };
 
+
+  useEffect(() => {
+    const checkInviteCode = async () => {
+      if (campaignCode) {
+        const inviteCodeValidation = await validateInviteCode(campaignCode!);
+        if (!inviteCodeValidation) {
+          alert("Invite code expired, please try again");
+          router.push("/mahindra-launch");
+          setCampaignCode(null);
+        }
+      }
+    };
+    checkInviteCode();
+  }, [campaignCode]);
+
   useEffect(() => {
     const FormData =
       typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
-    const campainCode =
-      typeof window !== "undefined"
-        ? localStorage.getItem("campainCode")
-        : null;
+
     const parsedFormData = FormData ? JSON.parse(FormData) : null;
     console.log("parsedFormData", parsedFormData);
-    console.log("campainCode", campainCode);
+    console.log("campainCode", campaignCode);
 
     const fetchDataAsync = async () => {
-      const fetchedData = await fetchData(campainCode, parsedFormData?.pincode);
+      const fetchedData = await fetchData(
+        campaignCode,
+        parsedFormData?.pincode
+      );
       setData(fetchedData);
       if (fetchedData && fetchedData.data) {
         setVehicles([
@@ -133,9 +151,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         count: 1,
       };
     });
-
-    console.log(selectedVehicleData);
-
+    // console.log(selectedVehicleData);
     // Check if data is already present in localStorage
     const existingData = localStorage.getItem("selectedVehicles");
     if (existingData) {
@@ -175,7 +191,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             </div>
           )}
           {vehicles.map((vehicle) => {
-            console.log("Rendering vehicle:", vehicle);
+            //console.log("Rendering vehicle:", vehicle);
             return (
               <div
                 key={vehicle.slug}
@@ -188,11 +204,14 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 onClick={() => handleVehicleSelect(vehicle.slug)}
               >
                 <div className={styles.car_container}>
-                  <img
-                    src={vehicle.image}
-                    alt="car"
-                    className={styles.car_image}
-                  />
+                  <div className={styles.car_image_container}>
+                    <img
+                      src={vehicle.image}
+                      alt="car"
+                      className={styles.car_image}
+                    />
+                  </div>
+
                   <div className={styles.car_text}>
                     <div className={styles.car_text_top}>
                       <h1>{vehicle.name}</h1>

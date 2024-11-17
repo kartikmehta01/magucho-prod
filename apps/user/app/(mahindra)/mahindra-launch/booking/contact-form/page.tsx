@@ -1,19 +1,18 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import ContactForm from "./contact-form";
 import styles from "./page_styles.module.scss";
 import { MdOutlinePhone } from "react-icons/md";
-import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import SelectVehical from "./select_vehical";
 import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
 import SelectLocation from "./SelectLocation";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useAppContext } from "provider/StoreProvider";
 // import ConformBooking from "./BookingConformed/ConformBooking";
 
 const TotalSteps = 4;
-
-const storedData =
-  typeof window !== "undefined" ? localStorage.getItem("campainCode") : null;
 
 const ContactPage = () => {
   const router = useRouter();
@@ -30,6 +29,15 @@ const ContactPage = () => {
   const handlePrev = () => {
     setCurrentStep((prevStep) => prevStep - 1); // Use functional update
   };
+  const { campaignCode } = useAppContext();
+
+  useEffect(() => {
+    console.log("campaignCode contact form", campaignCode);
+    if (campaignCode === "" || campaignCode === null) {
+      router.push("/mahindra-launch");
+    }
+  }, [campaignCode]);
+
   const renderSteps = () => {
     switch (currentStep) {
       case 1:
@@ -44,13 +52,6 @@ const ContactPage = () => {
         return null;
     }
   };
-
-  if (storedData === null) {
-    if (typeof window !== "undefined") {
-      window.location.href = "/mahindra-launch";
-    }
-    return null;
-  }
   return (
     <div className={styles.mainDiv}>
       {currentStep !== 5 && (
@@ -58,7 +59,7 @@ const ContactPage = () => {
           <a href="tel:+9118002664002" className={styles.phoneNo}>
             <h1>
               <span className={styles.contactText}>
-                Contact us at +91 987654321 to directly book the test drive
+                CALL US TO DIRECTLY BOOK
               </span>
               <span className={styles.smallContact}>Contact us</span>
               <MdOutlinePhone

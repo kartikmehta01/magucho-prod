@@ -1,8 +1,11 @@
+"use client";
 import React from "react";
 import styles from "./conformBooking.module.scss";
 import successIcon from "../../../../../../assets/success.png";
 import { IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 interface BookingProps {
   bookingData: {
@@ -27,6 +30,8 @@ interface BookingProps {
 
 const ConformBooking: React.FC<BookingProps> = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const bookingNo = searchParams.get("bookingNo");
 
   // const formatDate = (dateString: string) => {
   //   return moment(new Date(dateString)).format("DD MMM YYYY, hh:mm A");
@@ -44,10 +49,13 @@ const ConformBooking: React.FC<BookingProps> = () => {
         because <br /> the thrill of driving is even better when shared.
       </p>
       <div className={styles.buttonContainer}>
-        <div className={styles.viewButton}>
+        <Link
+          href={`/mahindra-launch/booking/contact-form/booking-details?bookingNo=${bookingNo}`}
+          className={styles.viewButton}
+        >
           VIEW BOOKING DETAILS
           <IoIosArrowForward />
-        </div>
+        </Link>
       </div>
 
       <div

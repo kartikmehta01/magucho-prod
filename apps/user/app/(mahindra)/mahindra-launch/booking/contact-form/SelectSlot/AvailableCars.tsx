@@ -3,6 +3,7 @@ import styles from "./AvailableCars.module.scss";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import xuv from "../../../../../../assets/Xuv_icon2.png";
 import be05 from "../../../../../../assets/be05_icon2.png";
+import { useAppContext } from "provider/StoreProvider";
 import {
   DaySchedule,
   ProductExperience,
@@ -17,6 +18,7 @@ import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // date state
+  const { campaignCode } = useAppContext();
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
@@ -56,8 +58,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         name: string;
       }[]
     >([]);
-
-  const [campaignCode, setCampaignCode] = useState<string | null>(null);
   const [pincode, setPincode] = useState<string | null>(null);
   const [productIds, setProductIds] = useState<string[]>([]);
   const [enabled, setEnabled] = useState<boolean>(false);
@@ -84,26 +84,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const start = selectedDate || new Date();
     const end = new Date(start);
     end.setDate(start.getDate() + 5);
-
-    console.log("Start date:", start.toISOString());
-    console.log("End date:", end.toISOString());
+    // console.log("Start date:", start.toISOString());
+    // console.log("End date:", end.toISOString());
 
     setStartDate(start);
     setEndDate(end);
   }, [selectedDate]);
 
-  // useEffect(() => {
-  //   console.log("enabled", selectedSlots);
-  // }, [selectedSlots]);
-
   useEffect(() => {
-    console.log("window defined", typeof window !== "undefined");
     const FormData =
       typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
-    const campain_code =
-      typeof window !== "undefined"
-        ? localStorage.getItem("campainCode")
-        : null;
     const selectedVehicles =
       typeof window !== "undefined"
         ? localStorage.getItem("selectedVehicles")
@@ -117,16 +107,15 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
     setIsLoading(true);
     setPincode(parsedFormData?.pincode);
-    setCampaignCode(campain_code);
     setSelectedVehiclesAndQuantity(parsedSelectedVehicles);
-    console.log(parsedSelectedVehicles);
+    // console.log(parsedSelectedVehicles);
     setProductIds(parsedSelectedVehicles.map((vehicle: any) => vehicle.id));
     console.log("selectedVehiclesAndQuantity", parsedSelectedVehicles);
     console.log(
       "productIds",
       parsedSelectedVehicles.map((vehicle: any) => vehicle.id)
     );
-    console.log("campaignCode", campain_code);
+    console.log("campaignCode", campaignCode);
     console.log("pincode", parsedFormData?.pincode);
   }, []);
 
@@ -426,13 +415,13 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         );
 
         if (productSlot) {
-          console.log(productSlot.availableCount);
-          console.log(
-            selectedVehiclesAndQuantity?.find(
-              (vehicle: any) => vehicle.id === product.productId
-            )?.quantity
-          );
-          console.log(selectedVehiclesAndQuantity);
+          // console.log(productSlot.availableCount);
+          // console.log(
+          //   selectedVehiclesAndQuantity?.find(
+          //     (vehicle: any) => vehicle.id === product.productId
+          //   )?.quantity
+          // );
+          // console.log(selectedVehiclesAndQuantity);
           const slotKey = timeOfDay
             ? `${product.productId}-${dateKey}-${timeOfDay}`
             : `${product.productId}-${dateKey}`;
@@ -981,9 +970,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               alignItems: "center",
               justifyContent: "center",
               gap: "0.5rem",
+              width: "100%",
             }}
           >
-            <h1 style={{ paddingTop: "0.5rem" }}>Next</h1>
+            <h1>Next</h1>
             <IoIosArrowForward />
           </div>
         </div>
