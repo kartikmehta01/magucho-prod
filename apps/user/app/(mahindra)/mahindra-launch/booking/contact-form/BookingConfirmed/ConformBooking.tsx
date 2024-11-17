@@ -44,10 +44,6 @@ const ConformBooking: React.FC<BookingProps> = () => {
         because <br /> the thrill of driving is even better when shared.
       </p>
       <div className={styles.buttonContainer}>
-        <div onClick={() => {}} className={styles.inviteButton}>
-          INVITE FRIENDS
-          <IoIosArrowForward />
-        </div>
         <div className={styles.viewButton}>
           VIEW BOOKING DETAILS
           <IoIosArrowForward />
