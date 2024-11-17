@@ -185,6 +185,12 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
   }, [debouncedFetchPlaces]);
 
+  useEffect(() => {
+    if (campaignCode === null) {
+      router.push("/mahindra-launch");
+    }
+  }, [campaignCode]);
+
   const handleLocateMe = useCallback(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -351,9 +357,13 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           if (data.message.includes("slot")) {
             setErrorMessage(data.message);
           } else {
+            alert("Invite code expired, please try again");
+            setCampaignCode(null);
             setErrorMessage("Booking failed, please try again");
           }
         } else {
+          alert("Invite code expired, please try again");
+          setCampaignCode(null);
           setErrorMessage("Booking failed, please try again");
         }
         throw new Error("Booking failed");

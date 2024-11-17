@@ -50,18 +50,20 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const isValidCampaignCode = async () => {
-    if (campaignCode === null || campaignCode === "") {
-      return false;
-    }
-    return await validateInviteCode(campaignCode);
-  };
-
   useEffect(() => {
-    if (!isValidCampaignCode()) {
-      router.push("/mahindra-launch");
-      setCampaignCode(null);
-    }
+    const checkInviteCode = async () => {
+      if (campaignCode) {
+        const inviteCodeValidation = await validateInviteCode(campaignCode!);
+        if (!inviteCodeValidation) {
+          alert("Invite code expired, please try again");
+          router.push("/mahindra-launch");
+          setCampaignCode(null);
+        }
+      }
+    };
+    checkInviteCode();
+  }, [campaignCode]);
+  useEffect(() => {
 
     const formData = localStorage.getItem("FormData");
     if (formData) {

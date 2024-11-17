@@ -8,9 +8,9 @@ import car1 from "../../../../../assets/selectCar1.png";
 import car2 from "../../../../../assets/selectCar2.png";
 import styles from "./select_vehical.module.scss";
 import { useState, useEffect } from "react";
-import { toast } from "react-toastify";
 import { useAppContext } from "provider/StoreProvider";
 import { validateInviteCode } from "../../service";
+import { useRouter } from "next/navigation";
 interface Vehicle {
   productId: string;
   slug: string;
@@ -25,6 +25,7 @@ interface Vehicle {
 const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [data, setData] = useState<any>(null);
+  const router = useRouter();
   const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
     new Set()
   );
@@ -55,6 +56,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         const inviteCodeValidation = await validateInviteCode(campaignCode!);
         if (!inviteCodeValidation) {
           alert("Invite code expired, please try again");
+          router.push("/mahindra-launch");
           setCampaignCode(null);
         }
       }
