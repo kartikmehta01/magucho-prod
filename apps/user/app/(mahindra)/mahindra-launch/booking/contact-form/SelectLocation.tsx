@@ -17,6 +17,7 @@ import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
+import mapPin from "../../../../../assets/location_pin.png";
 
 const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = [
   "places",
@@ -254,8 +255,6 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const formData = localStorage.getItem("FormData");
     const parsedFormData = formData ? JSON.parse(formData) : null;
 
-
-
     // Get selected slots from localStorage (assuming it's stored there)
     const selectedSlotsData = localStorage.getItem("selectedSlots");
     const parsedSlots = selectedSlotsData
@@ -357,8 +356,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           setErrorMessage("Booking failed, please try again");
         }
         throw new Error("Booking failed");
-      }
-      else {
+      } else {
         setCampaignCode(null);
       }
 
@@ -392,6 +390,10 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         <div className={styles.title}>
           <h1>Select location</h1>
         </div>
+
+        <p className={styles.subheading}>
+          Please select the preferred location for the drive
+        </p>
 
         <div className={styles.selectLocationContainer}>
           <div className={styles.selectLocation}>
@@ -452,7 +454,13 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
           <div className={styles.mapContainer}>
             <div className={styles.centerMarker}>
-              <div className={styles.centerMarkerPin} />
+              {/* <div className={styles.centerMarkerPin} /> */}
+
+              <img
+                src={mapPin.src}
+                alt="map-pin"
+                className={styles.centerMarker}
+              />
             </div>
 
             <GoogleMap

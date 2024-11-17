@@ -48,7 +48,8 @@
   height: 48px;
 
   .phoneNo {
-    width: 621px;
+    width: fit-content;
+    padding: 0 1rem;
     height: 48px;
 
     @media (max-width: 637px) {
@@ -107,11 +108,6 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 20px;
-
-  @media (max-width: 637px) {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 .rectangleContainer {
@@ -141,24 +137,6 @@
   color: #da726e;
 
   @media (max-width: 953px) {
-    visibility: hidden;
-  }
-}
-
-.backButton {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 1rem;
-  width: 64px;
-  height: 48px;
-  background-color: transparent;
-  border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
-  visibility: visible;
-
-  @media (min-width: 952px) {
     visibility: hidden;
   }
 }

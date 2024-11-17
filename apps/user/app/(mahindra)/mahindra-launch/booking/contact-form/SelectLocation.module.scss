@@ -202,6 +202,8 @@
   top: 50%;
   z-index: 1;
   transform: translate(-50%, -50%);
+  width: 20px;
+  height: 25px;
 }
 
 .centerMarkerPin {
@@ -293,5 +295,15 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+.subheading {
+  color: rgba(173, 184, 203, 1);
+  font-size: 14px;
+  font-weight: 500;
+
+  @media (max-width: 768px) {
+    font-size: 12px;
   }
 }

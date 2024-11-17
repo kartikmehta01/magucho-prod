@@ -59,8 +59,7 @@ const ContactPage = () => {
           <a href="tel:+9118002664002" className={styles.phoneNo}>
             <h1>
               <span className={styles.contactText}>
-                Contact us at 18002664002 if you need assistance while booking
-                the drive
+                CALL US TO DIRECTLY BOOK
               </span>
               <span className={styles.smallContact}>Contact us</span>
               <MdOutlinePhone
@@ -97,13 +96,6 @@ const ContactPage = () => {
             >
               BACK TO HOME
               <IoIosArrowForward />
-            </div>
-
-            <div
-              className={styles.backButton}
-              onClick={() => router.push("/mahindra-launch")}
-            >
-              <IoIosArrowBack />
             </div>
           </div>
 

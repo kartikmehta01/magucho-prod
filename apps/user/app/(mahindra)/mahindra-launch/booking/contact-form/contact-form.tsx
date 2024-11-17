@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { MAHINDRA_NEW_CAR_IMAGE } from "../../../../../assets";
+import image from "../../../../../assets/8.png";
 import styles from "./contact-form.module.scss";
 import * as yup from "yup";
+import { IoIosArrowBack } from "react-icons/io";
+import router from "next/router";
 
 const validationSchema = yup.object().shape({
   name: yup.string().required("Name is required"),
@@ -119,6 +121,9 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
 
   return (
     <div className={styles.mainDiv}>
+      <a className={styles.backButton} href="/mahindra-launch">
+        <IoIosArrowBack />
+      </a>
       <div className={styles.container}>
         {/* This is the form container */}
         <div className={styles.formContainer}>
@@ -253,9 +258,10 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
 
         <div className={styles.imageContainer}>
           <img
-            src={MAHINDRA_NEW_CAR_IMAGE}
+            src={image.src}
             alt="mahindra new car"
             className={styles.img}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
         </div>
       </div>

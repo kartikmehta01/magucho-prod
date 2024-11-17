@@ -100,18 +100,7 @@ const MahindraLaunchPage = () => {
             key="section"
           >
             <div className={styles.contentContainer}>
-              <motion.img
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 1.7,
-                  ease: "easeOut",
-                  delay: 0.2,
-                }}
-                src={logo.src}
-                alt="Logo"
-                className={styles.logo}
-              />
+              <img src={logo.src} alt="Logo" className={styles.logo} />
               <h1>INTRODUCING</h1>
               <motion.h2
                 initial={{ opacity: 0, y: 30 }}

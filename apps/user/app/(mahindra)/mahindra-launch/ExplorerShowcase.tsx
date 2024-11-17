@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./ExplorerShowcase.module.scss";
-import gray_car from "../../../assets/gray-car.png";
-import blue_car from "../../../assets/blue-car.png";
+import gray_car from "../../../assets/18.png";
+import blue_car from "../../../assets/11.png";
 import arrow1 from "../../../assets/arrow.png";
 import arrow2 from "../../../assets/arrow_down.png";
 import be_05 from "../../../assets/be_05.png";
@@ -35,7 +35,6 @@ const ExplorerShowcase = () => {
               transition={{ duration: 1.2, ease: "easeOut" }}
               viewport={{ once: false }}
             >
-              <h2 className={styles.title}>The Explorer</h2>
               <img src={be_05.src} alt="BE_text" className={styles.be_text} />
               <p className={styles.description}>
                 A racing inspired Electric Origin SUV ready to beat everyone
@@ -54,7 +53,6 @@ const ExplorerShowcase = () => {
               transition={{ duration: 1.2, ease: "easeOut" }}
               viewport={{ once: false }}
             >
-              <h2 className={styles.title}>The Explorer</h2>
               <img src={xuv_ev9.src} alt="BE_text" className={styles.be_text} />
               <p className={styles.description}>
                 The next Indian icon ready to redefine luxury with its
