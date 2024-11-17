@@ -46,6 +46,7 @@ interface SlotInfo extends Slot {
   productExperienceId: string;
   productId: string;
   productName: string;
+  isMultiDay: boolean;
 }
 
 interface ProductSlots {

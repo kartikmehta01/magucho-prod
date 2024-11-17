@@ -184,6 +184,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           productExperienceId: experience.productExperienceId,
           productId: experience.productId,
           productName: experience.experienceName,
+          isMultiDay: experience.isMultiDay,
         };
 
         slotsByType[slotType].push(slotInfo);
@@ -283,7 +284,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const currentDateSlots = displayData[0].slots.find(
       (slot) =>
         new Date(slot.date).toISOString().split("T")[0] === targetDateString
-    );
+    ); 
+    // console.log(currentDateSlots);
     if (!currentDateSlots) {
       // console.error("No slots found for the given date.");
       return 0;
@@ -301,6 +303,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       console.error(`No ${slot} slots available for ${name}`);
       return 0;
     }
+    // console.log(
+    //   "here",
+    //   selectedSlotArray[0].availableCount,
+    //   selectedVehiclesAndQuantity?.find((vehicle: any) => vehicle.name === name)
+    //     ?.quantity
+    // );
     return Math.min(
       selectedSlotArray[0].availableCount,
       selectedVehiclesAndQuantity?.find((vehicle: any) => vehicle.name === name)
@@ -373,7 +381,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     date: Date,
     slots: SlotInfo[],
     products: ProductExperience[],
-    timeOfDay?: "morning" | "evening"
+    isMultiDay?: boolean,
+    timeOfDay?: "morning" | "evening",
   ) => {
     setSelectedSlots((prev) => {
       const dateKey = date.toISOString().split("T")[0];
@@ -406,7 +415,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         const productSlot = slots.find(
           (slot) =>
             slot.productId === product.productId &&
-            new Date(slot.start).toISOString().split("T")[0] === dateKey
+            new Date(slot.start).toISOString().split("T")[0] === dateKey &&
+            slot.type === (isMultiDay ? "multi-day" : "time-slot")
         );
 
         if (productSlot) {
@@ -439,6 +449,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           };
         }
       });
+      // console.log("newSlots", newSlots);
       localStorage.setItem(
         "selectedSlots",
         JSON.stringify(Object.values(newSlots))
@@ -595,10 +606,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 productName: product.experienceName,
                                 productExperienceId:
                                   product.productExperienceId,
+                                isMultiDay: product.isMultiDay,
                               }))
                             );
 
-                            handleSlotSelection(date, transformedSlots, data);
+                            handleSlotSelection(
+                              date,
+                              transformedSlots,
+                              data,
+                              selectedTab === "multi-day" ? true : false
+                            );
                           }}
                         >
                           {isLoading ? (
@@ -687,12 +704,14 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                     productExperienceId:
                                       product.productExperienceId,
                                     productName: product.experienceName,
+                                    isMultiDay: product.isMultiDay,
                                   }))
                               );
                               handleSlotSelection(
                                 date,
                                 transformedSlots,
                                 data,
+                                selectedTab === "time-slot" ? false : true,
                                 "morning"
                               );
                             }}
@@ -800,12 +819,14 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                     productExperienceId:
                                       product.productExperienceId,
                                     productName: product.experienceName,
+                                    isMultiDay: product.isMultiDay,
                                   }))
                               );
                               handleSlotSelection(
                                 date,
                                 transformedSlots,
                                 data,
+                                selectedTab === "time-slot" ? false : true,
                                 "evening"
                               );
                             }}
