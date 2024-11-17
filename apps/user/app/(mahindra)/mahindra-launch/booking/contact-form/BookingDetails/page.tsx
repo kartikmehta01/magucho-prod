@@ -26,9 +26,9 @@ const bookingData = {
   bookingSlot: "08 Feb 2024 to 10 Feb 2024",
 };
 
-const bookingData2 = localStorage.getItem("bookingData");
-const data = JSON.parse(bookingData2 || "{}");
-console.log(data);
+// const bookingData2 = localStorage.getItem("bookingData");
+// const data = JSON.parse(bookingData2 || "{}");
+// console.log(data);
 
 const BookingDetails = () => {
   const router = useRouter();
