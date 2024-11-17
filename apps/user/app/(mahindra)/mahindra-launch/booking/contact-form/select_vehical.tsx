@@ -4,8 +4,8 @@ import {
   AiOutlineMinus,
   AiOutlineLoading3Quarters,
 } from "react-icons/ai";
-import car1 from "../../../../../assets/selectCar1.png";
-import car2 from "../../../../../assets/selectCar2.png";
+import car1 from "../../../../../assets/18.png";
+import car2 from "../../../../../assets/11.png";
 import styles from "./select_vehical.module.scss";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
@@ -56,7 +56,10 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     console.log("campainCode", campaignCode);
 
     const fetchDataAsync = async () => {
-      const fetchedData = await fetchData(campaignCode, parsedFormData?.pincode);
+      const fetchedData = await fetchData(
+        campaignCode,
+        parsedFormData?.pincode
+      );
       setData(fetchedData);
       if (fetchedData && fetchedData.data) {
         setVehicles([
@@ -184,11 +187,14 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 onClick={() => handleVehicleSelect(vehicle.slug)}
               >
                 <div className={styles.car_container}>
-                  <img
-                    src={vehicle.image}
-                    alt="car"
-                    className={styles.car_image}
-                  />
+                  <div className={styles.car_image_container}>
+                    <img
+                      src={vehicle.image}
+                      alt="car"
+                      className={styles.car_image}
+                    />
+                  </div>
+
                   <div className={styles.car_text}>
                     <div className={styles.car_text_top}>
                       <h1>{vehicle.name}</h1>
