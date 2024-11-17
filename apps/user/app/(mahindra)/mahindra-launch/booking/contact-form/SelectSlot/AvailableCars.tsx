@@ -970,9 +970,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               alignItems: "center",
               justifyContent: "center",
               gap: "0.5rem",
+              width: "100%",
             }}
           >
-            <h1 style={{ paddingTop: "0.5rem" }}>Next</h1>
+            <h1>Next</h1>
             <IoIosArrowForward />
           </div>
         </div>

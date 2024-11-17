@@ -427,7 +427,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
             <div>
               {errorMessage && (
-                <div style={{ color: "red" }}>{errorMessage}</div>
+                <div style={{ color: "red", paddingBottom: "10px" }}>{errorMessage}</div>
               )}
               <button
                 className={styles.submitButton}
@@ -442,9 +442,9 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 {loading ? (
                   <AiOutlineLoading3Quarters className={styles.spinner} />
                 ) : (
-                  <>
-                    CONFIRM & PROCEED <IoIosArrowForward />
-                  </>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", gap: "3px" }}>
+                    <h2>CONFIRM & PROCEED</h2> <IoIosArrowForward />
+                  </div>
                 )}
               </button>
             </div>

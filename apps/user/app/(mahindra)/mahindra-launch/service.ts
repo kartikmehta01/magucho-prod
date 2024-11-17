@@ -31,3 +31,33 @@ export async function validatePincode(pincode: string, campaignCode: string) {
         };
     }
 }
+
+export async function addToWaitlist(name: string, email: string, phone: string, pincode: string, alternatePhone?: string) {
+    const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/add-to-waitlist`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                phone,
+                pincode,
+                alternatePhone,
+            }),
+        }
+    );
+
+    if (!response.ok) {
+        return {
+            success: false,
+            message: "Failed to add to waitlist",
+        };
+    }
+    return {
+        success: true,
+        message: "Added to waitlist",
+    };
+}

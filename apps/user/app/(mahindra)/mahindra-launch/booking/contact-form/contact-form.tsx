@@ -3,11 +3,11 @@ import { useEffect, useState } from "react";
 import { MAHINDRA_NEW_CAR_IMAGE } from "../../../../../assets";
 import styles from "./contact-form.module.scss";
 import * as yup from "yup";
-import { IoIosArrowBack } from "react-icons/io";
-import Link from "next/link";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
-import router from "next/router";
-import { validateInviteCode, validatePincode } from "../../service";
+import { addToWaitlist, validateInviteCode, validatePincode } from "../../service";
+import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 const validationSchema = yup.object().shape({
   name: yup.string().required("Name is required"),
@@ -37,6 +37,7 @@ const validationSchema = yup.object().shape({
 });
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     name: "",
     mobilePrimary: "",
@@ -44,6 +45,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     email: "",
     pincode: "",
   });
+  const [isLoading, setIsLoading] = useState(false);
   const { campaignCode, setCampaignCode } = useAppContext();
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -112,8 +114,8 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
+      setIsLoading(true);
       await validationSchema.validate(formData, { abortEarly: false });
-      console.log("Form submitted:", formData);
       addUserDataToLocalStorage(formData);
       const pincodeValidation = await validatePincode(
         formData.pincode,
@@ -121,7 +123,9 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       );
       if (pincodeValidation.success) {
         onNext();
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         setErrors({
           pincode: pincodeValidation.message,
         });
@@ -138,6 +142,14 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       }
     }
   };
+
+  const handleWaitlist = async () => {
+    const waitlistResponse = await addToWaitlist(formData.name, formData.email, formData.mobilePrimary, formData.pincode);
+    if (waitlistResponse.success) {
+      setCampaignCode(null);
+      router.push("/mahindra-launch/booking/contact-form/waitlist");
+    }
+  }
 
   return (
     <div className={styles.mainDiv}>
@@ -263,7 +275,17 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                   marginTop: "-20px",
                 }}
               >
-                {errors.pincode}
+                {errors.pincode === "This pincode is not serviceable" ? (
+                  <div className={styles.waitlistContainer}>
+                    Pin code unserviceable. Please try a different Pincode or{" "}
+                  <span style={{ color: "white", textDecoration: "underline", cursor: "pointer" }} onClick={handleWaitlist}>
+                    Click here to request for
+                      waitlisting.
+                </span>
+                  </div>
+                ) : (
+                  errors.pincode
+                )}
               </span>
             ) : (
               <span
@@ -272,19 +294,18 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                 Pincode of location for pickup*
               </span>
             )}
-            {errors.pincode &&
-              errors.pincode === "This pincode is not serviceable" && (
-                  <div className={styles.waitlistContainer}>
-                    Pin code unserviceable. Please try a different Pincode or{" "}
-                  <span>
-                    <a href="/mahindra-launch/waitlist">Click here to request for
-                      waitlisting.
-                </a>
-                </span>
-              </div>
-            )}
-            <button className={styles.submitButton} type="submit">
-              Submit
+            <button
+              className={styles.submitButton}
+              type="submit"
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <AiOutlineLoading3Quarters className={styles.spinner} />
+              ) : (
+                <>
+                  Submit
+                </>
+              )}
             </button>
           </form>
         </div>

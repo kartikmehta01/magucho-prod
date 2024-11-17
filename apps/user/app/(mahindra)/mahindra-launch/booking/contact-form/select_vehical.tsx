@@ -10,6 +10,7 @@ import styles from "./select_vehical.module.scss";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useAppContext } from "provider/StoreProvider";
+import { validateInviteCode } from "../../service";
 interface Vehicle {
   productId: string;
   slug: string;
@@ -27,7 +28,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
     new Set()
   );
-  const { campaignCode } = useAppContext();
+  const { campaignCode, setCampaignCode } = useAppContext();
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const fetchData = async (
@@ -46,6 +47,20 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       return null;
     }
   };
+
+
+  useEffect(() => {
+    const checkInviteCode = async () => {
+      if (campaignCode) {
+        const inviteCodeValidation = await validateInviteCode(campaignCode!);
+        if (!inviteCodeValidation) {
+          alert("Invite code expired, please try again");
+          setCampaignCode(null);
+        }
+      }
+    };
+    checkInviteCode();
+  }, [campaignCode]);
 
   useEffect(() => {
     const FormData =
