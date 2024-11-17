@@ -10,7 +10,7 @@ interface InviteCodeProps {
 }
 
 export default function InviteCode({ onValidation }: InviteCodeProps) {
-  const [code, setCode] = useState<string[]>(["", "", "", "", "", ""]);
+  const [code, setCode] = useState<string[]>(new Array(6).fill(""));
   const [message, setMessage] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const searchParams = useSearchParams();
@@ -60,8 +60,12 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
     const pasteData = event.clipboardData.getData("Text");
     if (/^[a-zA-Z0-9]*$/.test(pasteData)) {
       const pastedCode = pasteData.slice(0, 6).toUpperCase().split("");
-      setCode(pastedCode);
+      setCode([...pastedCode, ...new Array(6 - pastedCode.length).fill("")]);
       event.preventDefault(); // Prevent the default paste behavior
+      // Focus on the last non-empty input box
+      const lastFilledIndex = pastedCode.findIndex((char) => char === "");
+      const focusIndex = lastFilledIndex === -1 ? 5 : lastFilledIndex - 1;
+      document.getElementById(`input-${focusIndex}`)?.focus();
     }
   };
 

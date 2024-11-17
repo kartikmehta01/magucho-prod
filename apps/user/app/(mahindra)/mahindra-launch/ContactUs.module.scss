@@ -104,17 +104,11 @@
   @media (max-width: 1039px) {
     font-size: 1rem;
   }
+}
 
-  svg {
-    color: black;
-    background-color: #fff;
-    padding: 3px;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.callNumber {
+  @media (max-width: 561px) {
+    display: none;
   }
 }
 
@@ -156,12 +150,6 @@
   width: 30px;
   min-height: 30px;
   height: 30px;
-
-  svg {
-    width: 30px;
-    height: 30px;
-    padding: 3px;
-  }
 }
 
 .whatsappText {

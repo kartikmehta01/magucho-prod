@@ -8,6 +8,7 @@ import car1 from "../../../../../assets/selectCar1.png";
 import car2 from "../../../../../assets/selectCar2.png";
 import styles from "./select_vehical.module.scss";
 import { useState, useEffect } from "react";
+import { toast } from "react-toastify";
 
 interface Vehicle {
   productId: string;

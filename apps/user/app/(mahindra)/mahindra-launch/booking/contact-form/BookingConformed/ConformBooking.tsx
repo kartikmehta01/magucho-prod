@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 
 interface BookingProps {
   onPrev: () => void;
+  onNext: () => void;
   bookingData: {
     scheduledFrom: string;
     scheduledTo: string;
@@ -26,7 +27,11 @@ interface BookingProps {
   };
 }
 
-const ConformBooking: React.FC<BookingProps> = ({ onPrev, bookingData }) => {
+const ConformBooking: React.FC<BookingProps> = ({
+  onPrev,
+  onNext,
+  bookingData,
+}) => {
   const router = useRouter();
 
   // const formatDate = (dateString: string) => {
@@ -49,10 +54,10 @@ const ConformBooking: React.FC<BookingProps> = ({ onPrev, bookingData }) => {
           INVITE FRIENDS
           <IoIosArrowForward />
         </div>
-        {/* <div onClick={onPrev} className={styles.viewButton}>
+        <div onClick={onNext} className={styles.viewButton}>
           VIEW BOOKING DETAILS
           <IoIosArrowForward />
-        </div> */}
+        </div>
       </div>
 
       <div

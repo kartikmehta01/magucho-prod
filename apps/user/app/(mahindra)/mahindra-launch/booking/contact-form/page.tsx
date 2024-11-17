@@ -9,6 +9,9 @@ import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
 import SelectLocation from "./SelectLocation";
 import { useRouter } from "next/navigation";
 import ConformBooking from "./BookingConformed/ConformBooking";
+import BookingDetails from "./BookingConformed/BookingDetails";
+import Link from "next/link";
+// import ConformBooking from "./BookingConformed/ConformBooking";
 
 const TotalSteps = 4;
 
@@ -41,7 +44,15 @@ const ContactPage = () => {
       case 4:
         return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
       case 5:
-        return <ConformBooking onPrev={handlePrev} bookingData={bookingData} />;
+        return (
+          <ConformBooking
+            onPrev={handlePrev}
+            onNext={handleNext}
+            bookingData={bookingData}
+          />
+        );
+      case 6:
+        return <BookingDetails />;
       default:
         return null;
     }
@@ -57,7 +68,7 @@ const ContactPage = () => {
     <div className={styles.mainDiv}>
       {currentStep !== 5 && (
         <div className={styles.contactUsSection}>
-          <div className={styles.phoneNo}>
+          <a href="tel:+9118002664002" className={styles.phoneNo}>
             <h1>
               <span className={styles.contactText}>
                 Contact us at +91 987654321 to directly book the test drive
@@ -67,13 +78,17 @@ const ContactPage = () => {
                 style={{ fontSize: "1.5rem", marginLeft: "0.5rem" }}
               />
             </h1>
-          </div>
+          </a>
         </div>
       )}
       <div className={styles.container}>
         {/* here comes the contact us section */}
         {currentStep === 5 ? (
-          <ConformBooking onPrev={handlePrev} bookingData={bookingData} />
+          <ConformBooking
+            onPrev={handlePrev}
+            onNext={handleNext}
+            bookingData={bookingData}
+          />
         ) : (
           <>
             {/* all the forms*/}

@@ -31,7 +31,7 @@ const TestDriveComponent = () => {
               whileHover={{
                 width: "100%",
                 height: "auto",
-                scale: 1,
+                scale: 0.75,
               }}
               transition={{
                 duration: 1.3,

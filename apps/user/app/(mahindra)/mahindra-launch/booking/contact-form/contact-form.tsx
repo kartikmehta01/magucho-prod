@@ -1,14 +1,8 @@
-import { useState } from "react";
+"use client";
+import { useEffect, useState } from "react";
 import { MAHINDRA_NEW_CAR_IMAGE } from "../../../../../assets";
 import styles from "./contact-form.module.scss";
 import * as yup from "yup";
-
-const data =
-  typeof window !== "undefined"
-    ? localStorage.getItem("codeValidationData")
-    : null;
-const parsedData = data ? JSON.parse(data) : null;
-const assignedUser = parsedData?.data?.assignedUser;
 
 const validationSchema = yup.object().shape({
   name: yup.string().required("Name is required"),
@@ -38,18 +32,37 @@ const validationSchema = yup.object().shape({
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
   const [formData, setFormData] = useState({
-    name: assignedUser?.firstName || "",
-    mobilePrimary: assignedUser?.phone || "",
+    name: "",
+    mobilePrimary: "",
     mobileSecondary: "",
-    email: assignedUser?.email || "",
+    email: "",
     pincode: "",
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  useEffect(() => {
+    const campainCode = localStorage.getItem("campainCode");
+    if (!campainCode && typeof window !== "undefined") {
+      window.location.href = "/mahindra-launch";
+    }
+  }, []);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+
+    // Allow only digits for mobile numbers and pincode
+    if (
+      name === "mobilePrimary" ||
+      name === "mobileSecondary" ||
+      name === "pincode"
+    ) {
+      const digitsOnlyValue = value.replace(/\D/g, "");
+      setFormData({ ...formData, [name]: digitsOnlyValue });
+    } else {
+      setFormData({ ...formData, [name]: value });
+    }
+
     // Clear error when user starts typing
     if (errors[name]) {
       setErrors({ ...errors, [name]: "" });
@@ -139,7 +152,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
             <input
               type="text"
               name="mobilePrimary"
-              value={formData.mobilePrimary}
+              value={formData.mobilePrimary.slice(0, 10)}
               onChange={handleChange}
               placeholder="Mobile (primary) *"
             />
@@ -163,7 +176,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
             <input
               type="text"
               name="mobileSecondary"
-              value={formData.mobileSecondary}
+              value={formData.mobileSecondary.slice(0, 10)}
               onChange={handleChange}
               placeholder="Mobile (secondary)"
             />
@@ -211,7 +224,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
             <input
               type="text"
               name="pincode"
-              value={formData.pincode}
+              value={formData.pincode.slice(0, 6)}
               onChange={handleChange}
               placeholder="Pincode *"
             />
