@@ -5,8 +5,6 @@ import { IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 
 interface BookingProps {
-  onPrev: () => void;
-  onNext: () => void;
   bookingData: {
     scheduledFrom: string;
     scheduledTo: string;
@@ -27,11 +25,7 @@ interface BookingProps {
   };
 }
 
-const ConformBooking: React.FC<BookingProps> = ({
-  onPrev,
-  onNext,
-  bookingData,
-}) => {
+const ConformBooking: React.FC<BookingProps> = () => {
   const router = useRouter();
 
   // const formatDate = (dateString: string) => {
@@ -54,7 +48,7 @@ const ConformBooking: React.FC<BookingProps> = ({
           INVITE FRIENDS
           <IoIosArrowForward />
         </div>
-        <div onClick={onNext} className={styles.viewButton}>
+        <div className={styles.viewButton}>
           VIEW BOOKING DETAILS
           <IoIosArrowForward />
         </div>

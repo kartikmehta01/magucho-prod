@@ -22,23 +22,8 @@ const dummyBookingData = {
     },
   ],
 };
-
 const BookingConformedPage = () => {
-  const handlePrev = () => {
-    // Handle previous action
-  };
-
-  const handleNext = () => {
-    // Handle next action
-  };
-
-  return (
-    <ConformBooking
-      onPrev={handlePrev}
-      onNext={handleNext}
-      bookingData={dummyBookingData}
-    />
-  );
+  return <ConformBooking bookingData={dummyBookingData} />;
 };
 
 export default BookingConformedPage;

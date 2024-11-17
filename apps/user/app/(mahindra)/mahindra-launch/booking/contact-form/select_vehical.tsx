@@ -335,7 +335,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         )}
         {/* Next button */}
         <div className={styles.nextButton} onClick={handleNext}>
-          <h1 style={{ margin: "0px" }}>Next</h1>
+          <h1 style={{ margin: "0px", fontSize: "16px" }}>Next</h1>
           <IoIosArrowForward />
         </div>
       </div>
