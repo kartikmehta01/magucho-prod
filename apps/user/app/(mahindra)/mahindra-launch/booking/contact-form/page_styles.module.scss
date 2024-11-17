@@ -48,10 +48,10 @@
   height: 48px;
 
   .phoneNo {
-    width: 521px;
+    width: 621px;
     height: 48px;
 
-    @media (max-width: 537px) {
+    @media (max-width: 637px) {
       width: fit-content;
       padding: 0 1rem;
     }
@@ -65,7 +65,7 @@
 
     h1 {
       font-family: var(--font-oxanium);
-      font-size: 1rem;
+      font-size: 15px;
       font-weight: 600;
       text-align: center;
       color: rgb(255, 255, 255);
@@ -74,15 +74,15 @@
       width: 100%;
       line-height: 48px;
 
-      .contactText {
-        display: inline;
-      }
+      // .contactText {
+      //   display: inline;
+      // }
 
       .smallContact {
         display: none;
       }
 
-      @media (max-width: 537px) {
+      @media (max-width: 637px) {
         .contactText {
           display: none;
         }
@@ -106,7 +106,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 20px;
+  padding-top: 20px;
+
+  @media (max-width: 637px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .rectangleContainer {
@@ -136,6 +141,24 @@
   color: #da726e;
 
   @media (max-width: 953px) {
+    visibility: hidden;
+  }
+}
+
+.backButton {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 1rem;
+  width: 64px;
+  height: 48px;
+  background-color: transparent;
+  border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+  visibility: visible;
+
+  @media (min-width: 952px) {
     visibility: hidden;
   }
 }

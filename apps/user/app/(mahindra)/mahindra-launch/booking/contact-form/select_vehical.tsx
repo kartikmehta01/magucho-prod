@@ -38,7 +38,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/campaign/${campainCode}/products?pincode=${pincode}`
       );
       const data = await response.json();
-      console.log(data);
+      // console.log(data);
       return data;
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -54,8 +54,8 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         ? localStorage.getItem("campainCode")
         : null;
     const parsedFormData = FormData ? JSON.parse(FormData) : null;
-    console.log("parsedFormData", parsedFormData);
-    console.log("campainCode", campainCode);
+    // console.log("parsedFormData", parsedFormData);
+    // console.log("campainCode", campainCode);
 
     const fetchDataAsync = async () => {
       const fetchedData = await fetchData(campainCode, parsedFormData?.pincode);
@@ -133,9 +133,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         count: 1,
       };
     });
-
-    console.log(selectedVehicleData);
-
+    // console.log(selectedVehicleData);
     // Check if data is already present in localStorage
     const existingData = localStorage.getItem("selectedVehicles");
     if (existingData) {
@@ -175,7 +173,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             </div>
           )}
           {vehicles.map((vehicle) => {
-            console.log("Rendering vehicle:", vehicle);
+            //console.log("Rendering vehicle:", vehicle);
             return (
               <div
                 key={vehicle.slug}

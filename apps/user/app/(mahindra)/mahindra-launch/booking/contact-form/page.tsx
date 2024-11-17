@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import ContactForm from "./contact-form";
 import styles from "./page_styles.module.scss";
 import { MdOutlinePhone } from "react-icons/md";
-import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import SelectVehical from "./select_vehical";
 import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
 import SelectLocation from "./SelectLocation";
@@ -58,7 +58,8 @@ const ContactPage = () => {
           <a href="tel:+9118002664002" className={styles.phoneNo}>
             <h1>
               <span className={styles.contactText}>
-                Contact us at +91 987654321 to directly book the test drive
+                Contact us at 18002664002 if you need assistance while booking
+                the drive
               </span>
               <span className={styles.smallContact}>Contact us</span>
               <MdOutlinePhone
@@ -95,6 +96,13 @@ const ContactPage = () => {
             >
               BACK TO HOME
               <IoIosArrowForward />
+            </div>
+
+            <div
+              className={styles.backButton}
+              onClick={() => router.push("/mahindra-launch")}
+            >
+              <IoIosArrowBack />
             </div>
           </div>
 

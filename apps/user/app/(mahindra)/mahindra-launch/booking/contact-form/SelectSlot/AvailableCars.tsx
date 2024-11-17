@@ -84,9 +84,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const start = selectedDate || new Date();
     const end = new Date(start);
     end.setDate(start.getDate() + 5);
-
-    console.log("Start date:", start.toISOString());
-    console.log("End date:", end.toISOString());
+    // console.log("Start date:", start.toISOString());
+    // console.log("End date:", end.toISOString());
 
     setStartDate(start);
     setEndDate(end);
@@ -97,7 +96,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // }, [selectedSlots]);
 
   useEffect(() => {
-    console.log("window defined", typeof window !== "undefined");
+    //  console.log("window defined", typeof window !== "undefined");
     const FormData =
       typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
     const campain_code =
@@ -119,15 +118,15 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     setPincode(parsedFormData?.pincode);
     setCampaignCode(campain_code);
     setSelectedVehiclesAndQuantity(parsedSelectedVehicles);
-    console.log(parsedSelectedVehicles);
+    // console.log(parsedSelectedVehicles);
     setProductIds(parsedSelectedVehicles.map((vehicle: any) => vehicle.id));
-    console.log("selectedVehiclesAndQuantity", parsedSelectedVehicles);
-    console.log(
-      "productIds",
-      parsedSelectedVehicles.map((vehicle: any) => vehicle.id)
-    );
-    console.log("campaignCode", campain_code);
-    console.log("pincode", parsedFormData?.pincode);
+    // console.log("selectedVehiclesAndQuantity", parsedSelectedVehicles);
+    // console.log(
+    //   "productIds",
+    //   parsedSelectedVehicles.map((vehicle: any) => vehicle.id)
+    // );
+    // console.log("campaignCode", campain_code);
+    // console.log("pincode", parsedFormData?.pincode);
   }, []);
 
   //fetching the available slots
@@ -358,11 +357,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const slotsData = await fetchAvailableSlots();
     if (slotsData) {
       setData(slotsData);
-      console.log(slotsData);
+      // console.log(slotsData);
       const processedData = processSlots(slotsData);
       setTabData(processedData);
       setAvailableTabs(processedData.map((d) => d.slotType));
-      console.log("Processed slots data:", processedData);
+      // console.log("Processed slots data:", processedData);
       setIsLoading(false);
     }
   };
@@ -426,13 +425,13 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         );
 
         if (productSlot) {
-          console.log(productSlot.availableCount);
-          console.log(
-            selectedVehiclesAndQuantity?.find(
-              (vehicle: any) => vehicle.id === product.productId
-            )?.quantity
-          );
-          console.log(selectedVehiclesAndQuantity);
+          // console.log(productSlot.availableCount);
+          // console.log(
+          //   selectedVehiclesAndQuantity?.find(
+          //     (vehicle: any) => vehicle.id === product.productId
+          //   )?.quantity
+          // );
+          // console.log(selectedVehiclesAndQuantity);
           const slotKey = timeOfDay
             ? `${product.productId}-${dateKey}-${timeOfDay}`
             : `${product.productId}-${dateKey}`;
