@@ -93,7 +93,7 @@ const BookingDetails = () => {
               </div>
               <div className={styles.deliveryDate}>
                 <p className={styles.label}>Delivery Date</p>
-                <p className={styles.deliveryDateText}>
+                <p className={styles.deliveryLocationText}>
                   {bookingData.bookingSlot}
                 </p>
               </div>

@@ -33,6 +33,10 @@
     padding-left: 100px;
     padding-right: 100px;
   }
+
+  p {
+    margin-bottom: 0;
+  }
 }
 
 .formContainer {
@@ -47,12 +51,18 @@
 }
 
 .title {
+  width: 100%;
   font-family: var(--font-oxanium);
   font-size: 48px;
   font-weight: 400;
   line-height: 48px;
   color: rgba(173, 184, 203, 1);
   padding-bottom: 20px;
+
+  @media (max-width: 700px) {
+    font-size: 28px;
+    padding-bottom: 10px;
+  }
 }
 
 .goBackButton {
@@ -82,6 +92,7 @@
   background: var(--background-frosted-bg, rgba(255, 255, 255, 0.08));
 
   @media (max-width: 1000px) {
+    padding: 15px;
     width: 100%;
   }
 }
@@ -97,6 +108,10 @@
   font-family: var(--font-oxanium);
   font-weight: 400;
   font-size: 28px;
+
+  @media (max-width: 700px) {
+    font-size: 20px;
+  }
 }
 
 .contactDetails {
@@ -104,6 +119,11 @@
   font-family: var(--font-oxanium);
   font-size: 15px;
   color: rgba(173, 184, 203, 1);
+
+  @media (max-width: 700px) {
+    padding-top: 0;
+    font-size: 12px;
+  }
 }
 
 .bookingDetails {
@@ -112,7 +132,6 @@
   padding-top: 10px;
 
   h1 {
-    margin-top: -10px;
     font-size: 16px;
     font-weight: 400;
   }
@@ -136,14 +155,19 @@
   gap: 30px;
 }
 
+.vehicleModel {
+  margin-bottom: 0;
+}
+
 .vehicleDetails {
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .vehicleImage {
   width: 85px;
-  height: 78px;
+  height: auto;
 }
 
 .label {
@@ -159,12 +183,25 @@
 
 .deliveryLocationText {
   font-size: 16px;
+
+  @media (max-width: 700px) {
+    font-size: 14px;
+  }
 }
 
 .deliveryDetails {
   display: flex;
   gap: 60px;
   padding-top: 20px;
+
+  p {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 700px) {
+    gap: 14px;
+    flex-direction: column;
+  }
 }
 
 .buttonContainer {
