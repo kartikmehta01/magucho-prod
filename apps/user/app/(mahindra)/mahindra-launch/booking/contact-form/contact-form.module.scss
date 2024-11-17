@@ -131,3 +131,29 @@
     visibility: hidden;
   }
 }
+.waitlistContainer {
+  color: white;
+  font-size: 12px;
+  width: 100%;
+  max-width: 401px;
+  a {
+    color: white !important;
+    text-decoration: underline !important;
+  }
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

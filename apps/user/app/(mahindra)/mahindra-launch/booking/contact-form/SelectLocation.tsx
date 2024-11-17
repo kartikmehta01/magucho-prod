@@ -186,6 +186,12 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
   }, [debouncedFetchPlaces]);
 
+  useEffect(() => {
+    if (campaignCode === null) {
+      router.push("/mahindra-launch");
+    }
+  }, [campaignCode]);
+
   const handleLocateMe = useCallback(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -350,9 +356,13 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           if (data.message.includes("slot")) {
             setErrorMessage(data.message);
           } else {
+            alert("Invite code expired, please try again");
+            setCampaignCode(null);
             setErrorMessage("Booking failed, please try again");
           }
         } else {
+          alert("Invite code expired, please try again");
+          setCampaignCode(null);
           setErrorMessage("Booking failed, please try again");
         }
         throw new Error("Booking failed");
@@ -365,7 +375,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
       router.push(
         "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
-          data.bookingNumber
+          data.data.bookingNumber
       );
       // onNext(data);
     } catch (error) {
@@ -429,7 +439,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
             <div>
               {errorMessage && (
-                <div style={{ color: "red" }}>{errorMessage}</div>
+                <div style={{ color: "red", paddingBottom: "10px" }}>{errorMessage}</div>
               )}
               <button
                 className={styles.submitButton}
@@ -444,9 +454,9 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 {loading ? (
                   <AiOutlineLoading3Quarters className={styles.spinner} />
                 ) : (
-                  <>
-                    CONFIRM & PROCEED <IoIosArrowForward />
-                  </>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", gap: "3px" }}>
+                    <h2>CONFIRM & PROCEED</h2> <IoIosArrowForward />
+                  </div>
                 )}
               </button>
             </div>
