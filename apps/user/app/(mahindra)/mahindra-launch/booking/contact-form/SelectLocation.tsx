@@ -367,7 +367,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
       router.push(
         "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
-          data.bookingNumber
+          data.data.bookingNumber
       );
       // onNext(data);
     } catch (error) {

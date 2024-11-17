@@ -3,6 +3,11 @@ import { useEffect, useState } from "react";
 import { MAHINDRA_NEW_CAR_IMAGE } from "../../../../../assets";
 import styles from "./contact-form.module.scss";
 import * as yup from "yup";
+import { IoIosArrowBack } from "react-icons/io";
+import Link from "next/link";
+import { useAppContext } from "provider/StoreProvider";
+import router from "next/router";
+import { validateInviteCode, validatePincode } from "../../service";
 
 const validationSchema = yup.object().shape({
   name: yup.string().required("Name is required"),
@@ -26,7 +31,8 @@ const validationSchema = yup.object().shape({
   email: yup.string().email("Invalid email").required("Email is required"),
   pincode: yup
     .string()
-    .matches(/^[0-9]{6}$/, "Pincode must be 6 digits")
+    .length(6, "Pincode must be exactly 6 digits")
+    .matches(/^[0-9]{6}$/, "Pincode must be exactly 6 digits and numeric")
     .required("Pincode is required"),
 });
 
@@ -38,10 +44,23 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     email: "",
     pincode: "",
   });
+  const { campaignCode, setCampaignCode } = useAppContext();
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const isValidCampaignCode = async () => {
+    if (campaignCode === null || campaignCode === "") {
+      return false;
+    }
+    return await validateInviteCode(campaignCode);
+  };
+
   useEffect(() => {
+    if (!isValidCampaignCode()) {
+      router.push("/mahindra-launch");
+      setCampaignCode(null);
+    }
+
     const formData = localStorage.getItem("FormData");
     if (formData) {
       setFormData(JSON.parse(formData));
@@ -95,15 +114,18 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     try {
       await validationSchema.validate(formData, { abortEarly: false });
       console.log("Form submitted:", formData);
-
-      // Check if form data already exists in localStorage
-      // const existingData = typeof window !== 'undefined' ? localStorage.getItem("FormData") : null;
-      // if (!existingData) {
-      // Only add to localStorage if data doesn't exist
       addUserDataToLocalStorage(formData);
-      // }
-
-      onNext();
+      const pincodeValidation = await validatePincode(
+        formData.pincode,
+        campaignCode!
+      );
+      if (pincodeValidation.success) {
+        onNext();
+      } else {
+        setErrors({
+          pincode: pincodeValidation.message,
+        });
+      }
     } catch (err) {
       if (err instanceof yup.ValidationError) {
         const validationErrors: Record<string, string> = {};
@@ -119,6 +141,9 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
 
   return (
     <div className={styles.mainDiv}>
+      <a href="/mahindra-launch" className={styles.backButton}>
+        <IoIosArrowBack />
+      </a>
       <div className={styles.container}>
         {/* This is the form container */}
         <div className={styles.formContainer}>
@@ -224,8 +249,10 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
             <input
               type="text"
               name="pincode"
-              value={formData.pincode.slice(0, 6)}
-              onChange={handleChange}
+              value={formData.pincode}
+              onChange={(e) => {
+                handleChange(e);
+              }}
               placeholder="Pincode *"
             />
             {errors.pincode ? (
@@ -245,12 +272,22 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                 Pincode of location for pickup*
               </span>
             )}
+            {errors.pincode &&
+              errors.pincode === "This pincode is not serviceable" && (
+                  <div className={styles.waitlistContainer}>
+                    Pin code unserviceable. Please try a different Pincode or{" "}
+                  <span>
+                    <a href="/mahindra-launch/waitlist">Click here to request for
+                      waitlisting.
+                </a>
+                </span>
+              </div>
+            )}
             <button className={styles.submitButton} type="submit">
               Submit
             </button>
           </form>
         </div>
-
         <div className={styles.imageContainer}>
           <img
             src={MAHINDRA_NEW_CAR_IMAGE}
