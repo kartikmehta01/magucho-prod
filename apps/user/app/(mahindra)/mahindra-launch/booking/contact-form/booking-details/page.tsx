@@ -7,26 +7,6 @@ import be05 from "../../../../../../assets/bottomImage1.png";
 import xuve9 from "../../../../../../assets/bottomImage2.png";
 import { useSearchParams } from "next/navigation";
 
-// const bookingData = {
-//   bookingId: "TD1234BMFC0099",
-//   vehicles: [
-//     {
-//       model: "BE.05",
-//       quantity: 1,
-//       imageUrl: be05,
-//     },
-//     {
-//       model: "XUV.e9",
-//       quantity: 2,
-//       imageUrl: xuve9,
-//     },
-//   ],
-//   deliveryLocation:
-//     "Nbs International 10, Stone Building, Opp. Girgaon Chowpatty, Mumbai 400004",
-//   contactNumbers: ["+91987654321", "+91988453678"],
-//   bookingSlot: "08 Feb 2024 to 10 Feb 2024",
-// };
-
 const BookingDetails = () => {
   const router = useRouter();
   const searchParams = useSearchParams();

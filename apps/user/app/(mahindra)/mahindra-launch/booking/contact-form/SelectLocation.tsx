@@ -33,7 +33,7 @@ const center = {
 };
 
 const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
-  const { campaignCode } = useAppContext();
+  const { campaignCode, setCampaignCode } = useAppContext();
   const { isLoaded, loadError } = useLoadScript({
     googleMapsApiKey: process.env
       .NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY as string, // Replace with your actual API key
@@ -358,9 +358,11 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         }
         throw new Error("Booking failed");
       }
+      else {
+        setCampaignCode(null);
+      }
 
       const data = await response.json();
-      localStorage.removeItem("campainCode");
       console.log("Booking successful:", data);
 
       router.push(
