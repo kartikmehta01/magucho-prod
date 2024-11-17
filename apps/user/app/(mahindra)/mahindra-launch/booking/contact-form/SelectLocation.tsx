@@ -344,6 +344,17 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       );
 
       if (!response.ok) {
+        console.log("response", response);
+        if (response.status === 404) {
+          const data = await response.json();
+          if (data.message.includes("slot")) {
+            setErrorMessage(data.message);
+          } else {
+            setErrorMessage("Booking failed, please try again");
+          }
+        } else {
+          setErrorMessage("Booking failed, please try again");
+        }
         throw new Error("Booking failed");
       }
 
