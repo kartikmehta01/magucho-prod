@@ -15,6 +15,7 @@ import MahindraLaunchFooter from "./Footer";
 import { IoIosArrowForward } from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
 import first_image from "../../../assets/1_image.png";
+import { useAppContext } from "provider/StoreProvider";
 
 const MahindraLaunchPage = () => {
   const router = useRouter();
@@ -23,18 +24,14 @@ const MahindraLaunchPage = () => {
   const [isHovered, setIsHovered] = useState(false);
   const imageRef = useRef<HTMLDivElement>(null);
   const [isValidated, setIsValidated] = useState<boolean>(false);
+  const { campaignCode } = useAppContext();
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedData = localStorage.getItem("campainCode");
-      if (storedData) {
-        setIsValidated(true);
-      }
+    console.log(campaignCode);
+    if (campaignCode) {
+      setIsValidated(true);
     }
-  }, []);
-
-  // localStorage.removeItem("campainCode");
-  // localStorage.removeItem("FormData");
+  }, [campaignCode]);
 
   useEffect(() => {
     const timer = setTimeout(() => {

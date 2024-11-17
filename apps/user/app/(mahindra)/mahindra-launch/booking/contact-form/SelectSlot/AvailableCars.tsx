@@ -3,6 +3,7 @@ import styles from "./AvailableCars.module.scss";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import xuv from "../../../../../../assets/Xuv_icon2.png";
 import be05 from "../../../../../../assets/be05_icon2.png";
+import { useAppContext } from "provider/StoreProvider";
 import {
   DaySchedule,
   ProductExperience,
@@ -17,6 +18,7 @@ import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // date state
+  const { campaignCode } = useAppContext();
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
@@ -56,8 +58,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         name: string;
       }[]
     >([]);
-
-  const [campaignCode, setCampaignCode] = useState<string | null>(null);
   const [pincode, setPincode] = useState<string | null>(null);
   const [productIds, setProductIds] = useState<string[]>([]);
   const [enabled, setEnabled] = useState<boolean>(false);
@@ -91,18 +91,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     setEndDate(end);
   }, [selectedDate]);
 
-  // useEffect(() => {
-  //   console.log("enabled", selectedSlots);
-  // }, [selectedSlots]);
-
   useEffect(() => {
-    //  console.log("window defined", typeof window !== "undefined");
     const FormData =
       typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
-    const campain_code =
-      typeof window !== "undefined"
-        ? localStorage.getItem("campainCode")
-        : null;
     const selectedVehicles =
       typeof window !== "undefined"
         ? localStorage.getItem("selectedVehicles")
@@ -116,17 +107,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
     setIsLoading(true);
     setPincode(parsedFormData?.pincode);
-    setCampaignCode(campain_code);
     setSelectedVehiclesAndQuantity(parsedSelectedVehicles);
     // console.log(parsedSelectedVehicles);
     setProductIds(parsedSelectedVehicles.map((vehicle: any) => vehicle.id));
-    // console.log("selectedVehiclesAndQuantity", parsedSelectedVehicles);
-    // console.log(
-    //   "productIds",
-    //   parsedSelectedVehicles.map((vehicle: any) => vehicle.id)
-    // );
-    // console.log("campaignCode", campain_code);
-    // console.log("pincode", parsedFormData?.pincode);
+    console.log("selectedVehiclesAndQuantity", parsedSelectedVehicles);
+    console.log(
+      "productIds",
+      parsedSelectedVehicles.map((vehicle: any) => vehicle.id)
+    );
+    console.log("campaignCode", campaignCode);
+    console.log("pincode", parsedFormData?.pincode);
   }, []);
 
   //fetching the available slots
@@ -357,11 +347,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const slotsData = await fetchAvailableSlots();
     if (slotsData) {
       setData(slotsData);
-      // console.log(slotsData);
+      console.log(slotsData);
       const processedData = processSlots(slotsData);
       setTabData(processedData);
       setAvailableTabs(processedData.map((d) => d.slotType));
-      // console.log("Processed slots data:", processedData);
+      console.log("Processed slots data:", processedData);
       setIsLoading(false);
     }
   };

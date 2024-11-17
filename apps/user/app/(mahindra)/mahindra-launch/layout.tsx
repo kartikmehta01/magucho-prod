@@ -55,9 +55,6 @@ export default function MahindraLayout({
         `}
         </Script>
         <StoreProvider>
-          {/* <Modals>
-            <ModalGroup />
-          </Modals> */}
           {children}
         </StoreProvider>
       </body>

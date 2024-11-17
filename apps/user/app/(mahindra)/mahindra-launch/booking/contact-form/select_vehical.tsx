@@ -9,7 +9,7 @@ import car2 from "../../../../../assets/selectCar2.png";
 import styles from "./select_vehical.module.scss";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
-
+import { useAppContext } from "provider/StoreProvider";
 interface Vehicle {
   productId: string;
   slug: string;
@@ -27,6 +27,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
     new Set()
   );
+  const { campaignCode } = useAppContext();
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const fetchData = async (
@@ -49,16 +50,13 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   useEffect(() => {
     const FormData =
       typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
-    const campainCode =
-      typeof window !== "undefined"
-        ? localStorage.getItem("campainCode")
-        : null;
+
     const parsedFormData = FormData ? JSON.parse(FormData) : null;
-    // console.log("parsedFormData", parsedFormData);
-    // console.log("campainCode", campainCode);
+    console.log("parsedFormData", parsedFormData);
+    console.log("campainCode", campaignCode);
 
     const fetchDataAsync = async () => {
-      const fetchedData = await fetchData(campainCode, parsedFormData?.pincode);
+      const fetchedData = await fetchData(campaignCode, parsedFormData?.pincode);
       setData(fetchedData);
       if (fetchedData && fetchedData.data) {
         setVehicles([

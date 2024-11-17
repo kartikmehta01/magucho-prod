@@ -16,6 +16,7 @@ import router from "next/router";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
+import { useAppContext } from "provider/StoreProvider";
 
 const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = [
   "places",
@@ -32,6 +33,7 @@ const center = {
 };
 
 const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
+  const { campaignCode } = useAppContext();
   const { isLoaded, loadError } = useLoadScript({
     googleMapsApiKey: process.env
       .NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY as string, // Replace with your actual API key
@@ -208,41 +210,22 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   }, [fetchNearbyPlaces]);
 
   useEffect(() => {
-    const formData = localStorage.getItem("FormData");
-    const parsedFormData = formData ? JSON.parse(formData) : null;
-    if (parsedFormData && parsedFormData.pincode) {
-      const geocoder = new google.maps.Geocoder();
-      geocoder.geocode(
-        { address: parsedFormData.pincode },
-        (results, status) => {
-          if (status === "OK" && results && results[0]) {
-            const location = results[0].geometry.location;
-            const newLocation = {
-              lat: location.lat(),
-              lng: location.lng(),
-            };
-            setSelectedLocation(newLocation);
-            setZoom(18);
-            fetchNearbyPlaces(newLocation);
-          }
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const newLocation = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+          };
+          setSelectedLocation(newLocation);
+          setZoom(18);
+          fetchNearbyPlaces(newLocation);
+        },
+        (error) => {
+          console.error("Error locating user:", error);
+          setIsLoadingLocations(false);
         }
       );
-    } else if (navigator.geolocation) {
-      // navigator.geolocation.getCurrentPosition(
-      //   (position) => {
-      //     const newLocation = {
-      //       lat: position.coords.latitude,
-      //       lng: position.coords.longitude,
-      //     };
-      //     setSelectedLocation(newLocation);
-      //     setZoom(18);
-      //     fetchNearbyPlaces(newLocation);
-      //   },
-      //   (error) => {
-      //     console.error("Error locating user:", error);
-      //     setIsLoadingLocations(false);
-      //   }
-      // );
     } else {
       setIsLoadingLocations(false);
     }
@@ -271,8 +254,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const formData = localStorage.getItem("FormData");
     const parsedFormData = formData ? JSON.parse(formData) : null;
 
-    // Get campaign code from localStorage
-    const campaignCode = localStorage.getItem("campainCode");
+
 
     // Get selected slots from localStorage (assuming it's stored there)
     const selectedSlotsData = localStorage.getItem("selectedSlots");
@@ -304,7 +286,8 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         pin_code = component.long_name;
       }
     });
-    // console.log("pincode", parsedFormData.pincode);
+
+    console.log("pincode", parsedFormData.pincode);
     if (
       pin_code !== parsedFormData.pincode &&
       !selectedAddress?.formatted_address?.includes(parsedFormData.pincode)
@@ -314,7 +297,8 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       );
       return;
     }
-    //  console.log("This is the address components", selectedAddress);
+    console.log("This is the address components", selectedAddress);
+
     const payload = {
       experienceAndQuantity: parsedSlots.map((slot: any) => ({
         productExperienceId: slot.productExperienceId,
@@ -361,7 +345,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       );
 
       if (!response.ok) {
-        // console.log("response", response);
+        console.log("response", response);
         if (response.status === 404) {
           const data = await response.json();
           if (data.message.includes("slot")) {
@@ -377,9 +361,12 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
       const data = await response.json();
       localStorage.removeItem("campainCode");
-      // console.log("Booking successful:", data);
-      localStorage.setItem("bookingData", JSON.stringify(data));
-      router.push("/mahindra-launch/booking/contact-form/BookingConfirmed");
+      console.log("Booking successful:", data);
+
+      router.push(
+        "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
+          data.bookingNumber
+      );
       // onNext(data);
     } catch (error) {
       console.error("Error making booking:", error);
@@ -454,10 +441,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   <AiOutlineLoading3Quarters className={styles.spinner} />
                 ) : (
                   <>
-                    <h1 style={{ margin: "0px", fontSize: "16px" }}>
-                      CONFIRM & PROCEED
-                    </h1>
-                    <IoIosArrowForward />
+                    CONFIRM & PROCEED <IoIosArrowForward />
                   </>
                 )}
               </button>
