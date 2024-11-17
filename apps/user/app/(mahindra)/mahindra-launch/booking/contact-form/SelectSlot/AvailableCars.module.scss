@@ -201,6 +201,7 @@
 }
 
 .numberNotAvailable {
+  cursor: not-allowed;
   border-radius: 50%;
   width: 18px;
   height: 17px;
@@ -280,5 +281,16 @@
   }
   50% {
     opacity: 0.5;
+  }
+}
+
+.disableSlot {
+  opacity: 0.5;
+  cursor: not-allowed;
+  &:hover {
+    border-color: transparent !important;
+  }
+  &:focus {
+    border-color: transparent !important;
   }
 }

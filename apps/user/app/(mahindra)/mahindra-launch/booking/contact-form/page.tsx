@@ -8,9 +8,6 @@ import SelectVehical from "./select_vehical";
 import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
 import SelectLocation from "./SelectLocation";
 import { useRouter } from "next/navigation";
-import ConformBooking from "./BookingConformed/ConformBooking";
-import BookingDetails from "./BookingConformed/BookingDetails";
-import Link from "next/link";
 // import ConformBooking from "./BookingConformed/ConformBooking";
 
 const TotalSteps = 4;
@@ -43,16 +40,6 @@ const ContactPage = () => {
         return <AvailableCars onNext={handleNext} onPrev={handlePrev} />; // Corrected spelling
       case 4:
         return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
-      case 5:
-        return (
-          <ConformBooking
-            onPrev={handlePrev}
-            onNext={handleNext}
-            bookingData={bookingData}
-          />
-        );
-      case 6:
-        return <BookingDetails />;
       default:
         return null;
     }
@@ -82,50 +69,37 @@ const ContactPage = () => {
         </div>
       )}
       <div className={styles.container}>
-        {/* here comes the contact us section */}
-        {currentStep === 5 ? (
-          <ConformBooking
-            onPrev={handlePrev}
-            onNext={handleNext}
-            bookingData={bookingData}
-          />
-        ) : (
-          <>
-            {/* all the forms*/}
-            <div
-              className={styles.formContainer}
-              style={{ maxWidth: "1200px", width: "100%", margin: "0 auto" }}
-            >
-              {/* the rectangles and go back button */}
-              <div className={styles.rectangleAndGoBackButton}>
-                {/* the rectangles */}
-                <div className={styles.rectangleContainer}>
-                  {Array.from({ length: TotalSteps }, (_, index) => (
-                    <div
-                      key={index + 1}
-                      className={styles.rectangle}
-                      style={{
-                        backgroundColor:
-                          index + 1 <= currentStep ? "red" : "gray",
-                      }}
-                    ></div>
-                  ))}
-                </div>
-                {/* the go back button */}
+        {/* all the forms*/}
+        <div
+          className={styles.formContainer}
+          style={{ maxWidth: "1200px", width: "100%", margin: "0 auto" }}
+        >
+          {/* the rectangles and go back button */}
+          <div className={styles.rectangleAndGoBackButton}>
+            {/* the rectangles */}
+            <div className={styles.rectangleContainer}>
+              {Array.from({ length: TotalSteps }, (_, index) => (
                 <div
-                  className={styles.goBackButton}
-                  onClick={() => router.push("/mahindra-launch")}
-                >
-                  <h1>
-                    BACK TO HOME <IoIosArrowForward />
-                  </h1>
-                </div>
-              </div>
-
-              <div className={styles.form}>{renderSteps()}</div>
+                  key={index + 1}
+                  className={styles.rectangle}
+                  style={{
+                    backgroundColor: index + 1 <= currentStep ? "red" : "gray",
+                  }}
+                ></div>
+              ))}
             </div>
-          </>
-        )}
+            {/* the go back button */}
+            <div
+              className={styles.goBackButton}
+              onClick={() => router.push("/mahindra-launch")}
+            >
+              BACK TO HOME
+              <IoIosArrowForward />
+            </div>
+          </div>
+
+          <div className={styles.form}>{renderSteps()}</div>
+        </div>
       </div>
     </div>
   );

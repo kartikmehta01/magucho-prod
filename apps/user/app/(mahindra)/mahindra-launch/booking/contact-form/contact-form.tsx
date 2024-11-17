@@ -46,6 +46,10 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     if (!campainCode && typeof window !== "undefined") {
       window.location.href = "/mahindra-launch";
     }
+    const formData = localStorage.getItem("FormData");
+    if (formData) {
+      setFormData(JSON.parse(formData));
+    }
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

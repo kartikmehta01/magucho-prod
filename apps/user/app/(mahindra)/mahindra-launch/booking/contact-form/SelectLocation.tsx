@@ -361,8 +361,8 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       const data = await response.json();
       localStorage.removeItem("campainCode");
       console.log("Booking successful:", data);
-
-      router.push("/mahindra-launch/booking/contact-form/BookingConformed");
+      localStorage.setItem("bookingData", JSON.stringify(data));
+      router.push("/mahindra-launch/booking/contact-form/BookingConfirmed");
       // onNext(data);
     } catch (error) {
       console.error("Error making booking:", error);
@@ -437,7 +437,10 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   <AiOutlineLoading3Quarters className={styles.spinner} />
                 ) : (
                   <>
-                    CONFIRM & PROCEED <IoIosArrowForward />
+                    <h1 style={{ margin: "0px", fontSize: "16px" }}>
+                      CONFIRM & PROCEED
+                    </h1>
+                    <IoIosArrowForward />
                   </>
                 )}
               </button>

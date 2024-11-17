@@ -4,61 +4,55 @@
   align-items: center;
   width: 100%;
   height: 100vh;
+  min-height: 100vh;
   gap: 0px;
   opacity: 1;
-  padding-bottom: 150px;
-}
+  padding: 60px 0;
 
-.maincontainer {
-  height: 100%;
-  background-color: black;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @media (max-width: 700px) {
+    height: auto;
+  }
 }
-
 .container {
   display: flex;
   flex-direction: column;
   height: 100%;
+  width: 100%;
+  max-height: 100%;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 25px;
-
+  gap: 30px;
   @media screen and (max-width: 1039px) {
     padding: 0 20px;
   }
 }
+.bottomContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 25px;
+}
 
 .videoContainer {
-  width: auto;
+  width: 100%;
   height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 30px;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
-
-  @media screen and (max-width: 1039px) {
-    height: 402px;
-    max-height: 402px;
-    aspect-ratio: auto;
-    border-radius: 30px;
-  }
 }
 
 .video {
-  width: 100%;
+  max-width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-height: 100%;
+  object-fit: fill;
   border-radius: 30px;
 
-  @media screen and (max-width: 1039px) {
+  @media (max-width: 700px) {
+    height: auto;
     width: 100%;
-    height: 408px;
-    object-fit: cover;
-    border-radius: 30px;
+    aspect-ratio: 4/3;
   }
 }
 
@@ -72,7 +66,6 @@
   cursor: pointer;
   background: transparent;
 }
-
 .dotFilled {
   width: 18px;
   height: 18px;
@@ -82,18 +75,23 @@
   margin: 5px;
   cursor: pointer;
 }
-
 .dotsContainer {
   margin-top: 2rem;
   display: flex;
   align-items: center;
   padding: 0 100px;
+  @media (max-width: 700px) {
+    padding: 0 20px;
+  }
 }
-
 .textContainer {
   text-align: left;
   color: #ffffff;
   padding: 0 100px;
+
+  @media (max-width: 700px) {
+    padding: 0 20px;
+  }
 }
 
 .h1 {
@@ -114,7 +112,6 @@
   color: #b0b0b0;
   margin-top: 20px;
   line-height: 1.5;
-
   @media screen and (max-width: 1039px) {
     font-size: 0.875rem;
     max-width: 400px;

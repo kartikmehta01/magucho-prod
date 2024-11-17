@@ -392,3 +392,10 @@
     border-radius: 24px;
   }
 }
+
+.BlackBox {
+  height: 200px;
+  @media (max-width: 700px) {
+    height: 0px;
+  }
+}

@@ -60,6 +60,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [campaignCode, setCampaignCode] = useState<string | null>(null);
   const [pincode, setPincode] = useState<string | null>(null);
   const [productIds, setProductIds] = useState<string[]>([]);
+  const [enabled, setEnabled] = useState<boolean>(false);
 
   //Data from local storage
   // const FormData =
@@ -90,6 +91,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     setStartDate(start);
     setEndDate(end);
   }, [selectedDate]);
+
+  // useEffect(() => {
+  //   console.log("enabled", selectedSlots);
+  // }, [selectedSlots]);
 
   useEffect(() => {
     console.log("window defined", typeof window !== "undefined");
@@ -124,9 +129,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     console.log("campaignCode", campain_code);
     console.log("pincode", parsedFormData?.pincode);
   }, []);
-
-  console.log(startDate.toISOString().split("T")[0]);
-  console.log(endDate.toISOString().split("T")[0]);
 
   //fetching the available slots
   const fetchAvailableSlots = async () => {
@@ -284,7 +286,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const currentDateSlots = displayData[0].slots.find(
       (slot) =>
         new Date(slot.date).toISOString().split("T")[0] === targetDateString
-    ); 
+    );
     // console.log(currentDateSlots);
     if (!currentDateSlots) {
       // console.error("No slots found for the given date.");
@@ -309,11 +311,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     //   selectedVehiclesAndQuantity?.find((vehicle: any) => vehicle.name === name)
     //     ?.quantity
     // );
-    return Math.min(
+    const slots = Math.min(
       selectedSlotArray[0].availableCount,
       selectedVehiclesAndQuantity?.find((vehicle: any) => vehicle.name === name)
         ?.quantity || 1
     );
+    return slots;
   };
   // console.log(selectedVehiclesAndQuantity);
   // const someting = short_test_drive_count(new Date(), "BE.05", "morning");
@@ -341,11 +344,13 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       console.error(`No slots found for ${name}`);
       return 0;
     }
-    return Math.min(
+
+    const slots = Math.min(
       vehical.availableCount,
       selectedVehiclesAndQuantity?.find((vehicle: any) => vehicle.name === name)
         ?.quantity || 1
     );
+    return slots;
   };
 
   const getSlots = async () => {
@@ -382,8 +387,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     slots: SlotInfo[],
     products: ProductExperience[],
     isMultiDay?: boolean,
-    timeOfDay?: "morning" | "evening",
+    timeOfDay?: "morning" | "evening"
   ) => {
+    setErrorMessage("");
+
     setSelectedSlots((prev) => {
       const dateKey = date.toISOString().split("T")[0];
       const newSlots: {
@@ -399,7 +406,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           slotType: "multi-day" | "time-slot";
         };
       } = {}; // Start with empty object to ensure only one slot is selected
-
       // Check if we're clicking on an already selected slot
       const isDeselecting = Object.keys(prev).some(
         (key) =>
@@ -450,10 +456,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         }
       });
       // console.log("newSlots", newSlots);
+      // console.log("newSlots", newSlots);
       localStorage.setItem(
         "selectedSlots",
         JSON.stringify(Object.values(newSlots))
       );
+
       return newSlots;
     });
   };
@@ -482,7 +490,31 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     onNext();
   };
 
-  console.log(isLoading);
+  const isShortTestDriveValid = (date: Date, slot: "morning" | "evening") => {
+    const count1 = short_test_drive_count(date, "XUV.e9", slot);
+    const count2 = short_test_drive_count(date, "BE.05", slot);
+    if (isVehicleSelected("XUV.e9") && isVehicleSelected("BE.05")) {
+      return count1 > 0 && count2 > 0;
+    } else if (isVehicleSelected("XUV.e9")) {
+      return count1 > 0;
+    } else if (isVehicleSelected("BE.05")) {
+      return count2 > 0;
+    }
+    return false;
+  };
+
+  const isLongTestDriveValid = (date: Date) => {
+    const count1 = long_test_drive_count(date, "XUV.e9");
+    const count2 = long_test_drive_count(date, "BE.05");
+    if (isVehicleSelected("XUV.e9") && isVehicleSelected("BE.05")) {
+      return count1 > 0 && count2 > 0;
+    } else if (isVehicleSelected("XUV.e9")) {
+      return count1 > 0;
+    } else if (isVehicleSelected("BE.05")) {
+      return count2 > 0;
+    }
+    return false;
+  };
 
   return (
     <div className={styles.mainDiv}>
@@ -590,8 +622,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                             )
                               ? styles.selected
                               : ""
+                          }
+                          ${
+                            !isLongTestDriveValid(date)
+                              ? styles.disableSlot
+                              : ""
                           }`}
                           onClick={() => {
+                            if (!isLongTestDriveValid(date)) {
+                              return;
+                            }
                             const transformedSlots = data.flatMap((product) =>
                               product.slots.map((slot) => ({
                                 ...slot,
@@ -683,8 +723,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               )
                                 ? styles.selected
                                 : ""
+                            }
+                            ${
+                              !isShortTestDriveValid(date, "morning")
+                                ? styles.disableSlot
+                                : ""
                             }`}
                             onClick={() => {
+                              if (!isShortTestDriveValid(date, "morning")) {
+                                return;
+                              }
                               const transformedSlots = data.flatMap((product) =>
                                 product.slots
                                   .filter(
@@ -789,7 +837,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                           </div>
 
                           <div
-                            className={`${styles.avlaibleCars} ${
+                            className={`${styles.avlaibleCars}  ${
                               Object.keys(selectedSlots).some(
                                 (key) =>
                                   key.includes(
@@ -798,8 +846,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               )
                                 ? styles.selected
                                 : ""
+                            }
+                            ${
+                              !isShortTestDriveValid(date, "evening")
+                                ? styles.disableSlot
+                                : ""
                             }`}
                             onClick={() => {
+                              if (!isShortTestDriveValid(date, "evening")) {
+                                return;
+                              }
                               const transformedSlots = data.flatMap((product) =>
                                 product.slots
                                   .filter(

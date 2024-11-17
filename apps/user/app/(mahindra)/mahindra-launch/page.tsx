@@ -264,10 +264,7 @@ const MahindraLaunchPage = () => {
             </div>
           </motion.section>
 
-          <motion.div
-            className={styles.firstImageContainer}
-            ref={videoRef as any}
-          >
+          <div className={styles.firstImageContainer} ref={videoRef as any}>
             <motion.img
               src={first_image.src}
               alt="Mahindra Landing"
@@ -276,12 +273,12 @@ const MahindraLaunchPage = () => {
               animate={{ scale: isInView ? 1 : 0.8 }}
               transition={{ duration: 1, ease: "easeInOut" }}
             />
-          </motion.div>
+          </div>
         </div>
         <ExplorerShowcase />
         {/* <Carousel /> */}
         <VideoCarousel />
-        <div style={{ height: "200px" }}></div>
+        <div className={styles.BlackBox}></div>
         <TestDriveComponent />
         {/* <SpecsComponent /> */}
         <ContactUsMahindra />

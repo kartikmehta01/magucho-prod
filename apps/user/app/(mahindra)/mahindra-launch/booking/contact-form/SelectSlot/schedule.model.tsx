@@ -1,7 +1,7 @@
 interface Slot {
   start: Date;
   end: Date;
-  type: 'multi-day' | 'time-slot';
+  type: "multi-day" | "time-slot";
   scheduleId: string;
   slotId: string;
   availableCount: number;
@@ -32,7 +32,7 @@ interface ExperienceQuantity {
 interface BookingSchedule {
   experienceAndQuantity: ExperienceQuantity[];
   isMultiDay: boolean;
-  slotType: 'multi-day' | 'time-slot';
+  slotType: "multi-day" | "time-slot";
   scheduledFrom: string;
   scheduledTo: string;
 }
@@ -68,15 +68,15 @@ interface DaySchedule {
 }
 
 interface TabDataGroup {
-  slotType: 'multi-day' | 'time-slot';
+  slotType: "multi-day" | "time-slot";
   slots: DaySchedule[];
 }
 
-export type { 
-  Slot, 
-  ProductExperience, 
-  ScheduleResponse, 
-  ExperienceQuantity, 
+export type {
+  Slot,
+  ProductExperience,
+  ScheduleResponse,
+  ExperienceQuantity,
   BookingSchedule,
   SlotInfo,
   ProductSlots,
