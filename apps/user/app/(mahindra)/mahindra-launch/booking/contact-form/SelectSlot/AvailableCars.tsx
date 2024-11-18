@@ -605,7 +605,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     <div>
                       {selectedTab === "multi-day" ? (
                         <div
-                          className={`${styles.avlaibleCars} ${
+                          className={`${styles.avlaibleCars} ${styles.multiDay} ${
                             Object.keys(selectedSlots).some((key) =>
                               key.includes(date.toISOString().split("T")[0])
                             )
@@ -702,6 +702,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                         </div>
                       ) : (
                         <>
+                          <div className={styles.slotType}>
+                            {index === 0 ? "First Half" : ""}
+                          </div>
                           <div
                             className={`${styles.avlaibleCars} ${
                               Object.keys(selectedSlots).some(
@@ -823,6 +826,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 )}
                               </>
                             )}
+                          </div>
+                          <div className={styles.slotType}>
+                            {index === 0 ? "Second Half" : ""}
                           </div>
 
                           <div
