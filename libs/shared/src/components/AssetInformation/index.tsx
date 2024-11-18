@@ -95,6 +95,28 @@ const AssetInformation = ({
       },
     },
     {
+      label: 'Product Experience',
+      id: AssetTabsType.product_experience,
+      isVisible: assetType === AssestTypes.EXPERIENCE,
+      render: (): React.ReactNode => {
+        return <ProductExperience experienceId={assetData?.id as string} typeOfAsset={assetType} slug={slug} role={role} />;
+      },
+    },
+    {
+      label: 'Bookings',
+      id: AssetTabsType.booking,
+      isVisible: showTabs(AssetTabsType.booking),
+      render: (): React.ReactNode => {
+        return (
+          <BookingTable
+            role={role}
+            assetId={assetData?.id}
+            removeHeaderKey={['assetName', 'assetType', 'assetImage']}
+          />
+        );
+      },
+    },
+    {
       label: 'Pricing Options',
       id: AssetTabsType.pricing_option,
       isVisible: showTabs(AssetTabsType.pricing_option),
@@ -148,20 +170,6 @@ const AssetInformation = ({
       },
     },
     {
-      label: 'Bookings',
-      id: AssetTabsType.booking,
-      isVisible: showTabs(AssetTabsType.booking),
-      render: (): React.ReactNode => {
-        return (
-          <BookingTable
-            role={role}
-            assetId={assetData?.id}
-            removeHeaderKey={['assetName', 'assetType', 'assetImage']}
-          />
-        );
-      },
-    },
-    {
       label: 'Refunds',
       id: AssetTabsType.refunds,
       isVisible: showTabs(AssetTabsType.refunds),
@@ -201,14 +209,6 @@ const AssetInformation = ({
       },
     },
     // products section for only asset type experience
-    {
-      label: 'Product Experience',
-      id: AssetTabsType.product_experience,
-      isVisible: assetType === AssestTypes.EXPERIENCE,
-      render: (): React.ReactNode => {
-        return <ProductExperience experienceId={assetData?.id as string} typeOfAsset={assetType} slug={slug} role={role} />;
-      },
-    },
     {
       label: 'Inventory',
       id: AssetTabsType.inventory,
