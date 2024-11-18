@@ -67,6 +67,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     };
     checkInviteCode();
   }, [campaignCode]);
+
   useEffect(() => {
     const formData = localStorage.getItem("FormData");
     if (formData) {
@@ -156,7 +157,6 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       formData.pincode
     );
     if (waitlistResponse.success) {
-      setCampaignCode(null);
       router.push("/mahindra-launch/booking/contact-form/waitlist");
     }
   };
