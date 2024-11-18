@@ -55,6 +55,7 @@
     flex-direction: column;
     justify-content: center;
     width: 50%;
+    gap: 10px;
     @media (max-width: 590px) {
       width: 70%;
       gap: 6px;
@@ -84,9 +85,12 @@
       margin-top: clamp(8px, 1vw, 10px);
       width: 70%;
       @media (min-width: 1050px) {
-        font-size: clamp(14px, 1.2vw, 14px);
+        font-size: clamp(15px, 1.2vw, 16px);
         line-height: clamp(20px, 1vw, 20px);
         margin-top: clamp(10px, 1vw, 10px);
+      }
+      @media (max-width: 590px) {
+        width: 100%;
       }
     }
   }
@@ -96,9 +100,9 @@
 //   flex-direction: column;
 // }
 .textContainer2 {
-  align-items: center;
+  align-items: flex-start;
   h2 {
-    width: 70%;
+    // width: 70%;
     text-align: left !important;
   }
   @media (max-width: 590px) {
@@ -147,7 +151,13 @@
   }
 }
 .be_text {
-  width: 70%;
+  height: 80px;
+  width: auto;
+  max-width: 90%;
+  @media (max-width: 590px) {
+    height: 40px;
+    max-width: 100%;
+  }
 }
 .arrow2 {
   position: absolute;

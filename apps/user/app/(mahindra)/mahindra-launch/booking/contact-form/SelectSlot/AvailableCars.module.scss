@@ -125,7 +125,6 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  margin-top: 1rem;
   padding: 5px;
   width: 125px;
   height: 79px;
@@ -301,4 +300,24 @@
   &:focus {
     border-color: transparent !important;
   }
+}
+
+.slotType {
+  font-size: 16px;
+  font-weight: 600;
+  height: 24px;
+  line-height: 18px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+
+  @media (max-width: 822px) {
+    font-size: 14px;
+  }
+}
+
+
+.multiDay {
+  margin-top: 1rem;
 }
