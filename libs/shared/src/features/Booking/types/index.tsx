@@ -355,6 +355,7 @@ export interface BookedAssetResp extends Identifiable {
   feedback?: BookingFeedback;
   failureRemarks?: string;
   failureReason?: string;
+  vendorName?: string;
 }
 
 export interface BookingFeedback {

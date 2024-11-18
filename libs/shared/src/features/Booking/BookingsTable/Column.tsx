@@ -81,6 +81,14 @@ export const BookingTableHeaders: ReadonlyArray<
     },
   },
   {
+    label: 'Vendor Name',
+    name: 'vendorName',
+    sortable: false,
+    width: '10%',
+    filterType: TableFilterType.text,
+    type: ColumnType.text,
+  },
+  {
     name: 'bookingNumber',
     label: 'Booking Number',
     width: '13%',
