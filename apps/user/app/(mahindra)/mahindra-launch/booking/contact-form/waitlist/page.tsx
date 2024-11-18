@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import ConformBooking from "./ConformBooking";
+import { useAppContext } from "provider/StoreProvider";
 
 const dummyBookingData = {
   scheduledFrom: "2023-09-01T10:00:00Z",

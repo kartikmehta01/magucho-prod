@@ -111,10 +111,12 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               }));
 
             setNearbyAddresses(filteredResults.slice(0, 5));
+            setErrorMessage("");
             setSelectedAddress(null);
           } else {
             setNearbyAddresses([]);
             setSelectedAddress(null);
+            setErrorMessage("");
           }
         }
       );
@@ -185,12 +187,6 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       }
     }
   }, [debouncedFetchPlaces]);
-
-  useEffect(() => {
-    if (campaignCode === null) {
-      router.push("/mahindra-launch");
-    }
-  }, [campaignCode]);
 
   const handleLocateMe = useCallback(() => {
     if (navigator.geolocation) {
@@ -292,7 +288,6 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       }
     });
 
-    console.log("pincode", parsedFormData.pincode);
     if (
       pin_code !== parsedFormData.pincode &&
       !selectedAddress?.formatted_address?.includes(parsedFormData.pincode)
@@ -358,16 +353,19 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           } else {
             alert("Invite code expired, please try again");
             setCampaignCode(null);
+            router.push("/mahindra-launch");
             setErrorMessage("Booking failed, please try again");
           }
         } else {
           alert("Invite code expired, please try again");
           setCampaignCode(null);
+          router.push("/mahindra-launch");
           setErrorMessage("Booking failed, please try again");
         }
         throw new Error("Booking failed");
-      } else {
-        setCampaignCode(null);
+      }
+      else {
+        setErrorMessage("");
       }
 
       const data = await response.json();
@@ -381,7 +379,6 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     } catch (error) {
       console.error("Error making booking:", error);
       toast.error("Something went wrong while booking, please try again");
-      // Handle error appropriately
     } finally {
       setLoading(false);
     }
