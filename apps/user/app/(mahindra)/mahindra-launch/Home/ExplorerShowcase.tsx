@@ -1,14 +1,14 @@
 import React from "react";
 import styles from "./ExplorerShowcase.module.scss";
-import gray_car from "../../../assets/18.png";
-import blue_car from "../../../assets/11.png";
-import arrow1 from "../../../assets/arrow.png";
-import arrow2 from "../../../assets/arrow_down.png";
-import be_05 from "../../../assets/be_05.png";
-import xuv_ev9 from "../../../assets/xuv_ev9.png";
+import gray_car from "../../../../assets/18.png";
+import blue_car from "../../../../assets/11.png";
+import arrow1 from "../../../../assets/arrow.png";
+import arrow2 from "../../../../assets/arrow_down.png";
+import be_05 from "../../../../assets/be_05.png";
+import xuv_ev9 from "../../../../assets/xuv_ev9.png";
 import { motion } from "framer-motion";
-import xev_9e from "../../../assets/xev_9e.png";
-import be6e_img from "../../../assets/be6e_img.png";
+import xev_9e from "../../../../assets/xev_9e.png";
+import be6e_img from "../../../../assets/be6e_img.png";
 
 const ExplorerShowcase = () => {
   return (

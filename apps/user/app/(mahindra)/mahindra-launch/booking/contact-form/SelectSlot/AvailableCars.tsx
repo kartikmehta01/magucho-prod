@@ -15,6 +15,8 @@ import {
   TabDataGroup,
 } from "./schedule.model";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
+import { completeBooking } from "../../../service";
+import { useRouter } from "next/navigation";
 
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // date state
@@ -61,6 +63,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [pincode, setPincode] = useState<string | null>(null);
   const [productIds, setProductIds] = useState<string[]>([]);
   const [enabled, setEnabled] = useState<boolean>(false);
+  const router = useRouter();
 
   //Data from local storage
   // const FormData =
@@ -459,7 +462,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     return selectedVehiclesAndQuantity?.some((item) => item.name === name);
   };
 
-  const onNextHandler = () => {
+  const onNextHandler = async () => {
     const selectedSlotsArray = Object.values(selectedSlots);
     if (selectedSlotsArray.length === 0) {
       setErrorMessage("Please select a slot for your test drive");
@@ -475,6 +478,70 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         slot.productExperienceId.includes(vehicle.id)
       )
     );
+
+    // Get form data from localStorage
+    const formData = localStorage.getItem("FormData");
+    const parsedFormData = formData ? JSON.parse(formData) : null;
+    const selectedLocation = localStorage.getItem("selectedLocation");
+    const parsedLocation = selectedLocation ? JSON.parse(selectedLocation) : null;
+
+    // Get selected slots from localStorage (assuming it's stored there)
+    const selectedSlotsData = localStorage.getItem("selectedSlots");
+    const parsedSlots = selectedSlotsData
+      ? JSON.parse(selectedSlotsData)
+      : null;
+
+    if (!parsedFormData || !campaignCode || !parsedSlots) {
+      setErrorMessage("Missing required data");
+      return;
+    }
+
+    try {
+      const payload = {
+        experienceAndQuantity: parsedSlots.map((slot: any) => ({
+          productExperienceId: slot.productExperienceId,
+          productId: slot.productId,
+          quantity: slot.quantity,
+          scheduleId: slot.scheduleId,
+          slotId: slot.slotId,
+        })),
+        isMultiDay: parsedSlots[0].isMultiDay,
+        slotType: parsedSlots[0].slotType,
+        scheduledFrom: parsedSlots[0].start,
+        scheduledTo: parsedSlots[0].end,
+        userDetails: {
+          firstName: parsedFormData.name,
+          email: parsedFormData.email,
+          phone: parsedFormData.mobilePrimary,
+          pincode: parsedFormData.pincode,
+          alternatePhone: parsedFormData.mobileSecondary || undefined,
+        },
+        deliveryLocation: {
+          city: parsedLocation.city,
+          country: parsedLocation.country,
+          state: parsedLocation.state,
+          address: parsedLocation.address,
+          pincode: parsedFormData.pincode,
+          latitude: parsedLocation.lat,
+          longitude: parsedLocation.lng,
+        },
+        userFormIdForInterestInProductExperience: "form-id-123", // You might want to generate this dynamically
+        campaignCode,
+      };
+      
+      const response = await completeBooking(payload);
+      if (response.success) {
+        router.push(
+          "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
+            response.bookingNumber
+        );
+      } else {
+        setErrorMessage(response.message);
+      }
+    } catch (error) {
+      console.error("Error completing booking:", error);
+      setErrorMessage("An error occurred while completing the booking");
+    }
 
     onNext();
   };

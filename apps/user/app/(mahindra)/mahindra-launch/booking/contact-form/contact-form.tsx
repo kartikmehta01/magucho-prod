@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import image from "../../../../../assets/8.png";
 import styles from "./contact-form.module.scss";
 import * as yup from "yup";
-import { IoIosArrowBack } from "react-icons/io";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
 import {
@@ -33,11 +33,11 @@ const validationSchema = yup.object().shape({
     ),
 
   email: yup.string().email("Invalid email").required("Email is required"),
-  pincode: yup
-    .string()
-    .length(6, "Pincode must be exactly 6 digits")
-    .matches(/^[0-9]{6}$/, "Pincode must be exactly 6 digits and numeric")
-    .required("Pincode is required"),
+  // pincode: yup
+  //   .string()
+  //   .length(6, "Pincode must be exactly 6 digits")
+  //   .matches(/^[0-9]{6}$/, "Pincode must be exactly 6 digits and numeric")
+  //   .required("Pincode is required"),
 });
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
@@ -123,19 +123,21 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       setIsLoading(true);
       await validationSchema.validate(formData, { abortEarly: false });
       addUserDataToLocalStorage(formData);
-      const pincodeValidation = await validatePincode(
-        formData.pincode,
-        campaignCode!
-      );
-      if (pincodeValidation.success) {
-        onNext();
-        setIsLoading(false);
-      } else {
-        setIsLoading(false);
-        setErrors({
-          pincode: pincodeValidation.message,
-        });
-      }
+      setIsLoading(false);
+      onNext();
+      // const pincodeValidation = await validatePincode(
+      //   formData.pincode,
+      //   campaignCode!
+      // );
+      // if (pincodeValidation.success) {
+      //   onNext();
+      //   setIsLoading(false);
+      // } else {
+      //   setIsLoading(false);
+      //   setErrors({
+      //     pincode: pincodeValidation.message,
+      //   });
+      // }
     } catch (err) {
       if (err instanceof yup.ValidationError) {
         const validationErrors: Record<string, string> = {};
@@ -268,7 +270,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                 Participating guest’s email ID
               </span>
             )}
-            <input
+            {/* <input
               type="text"
               name="pincode"
               value={formData.pincode}
@@ -276,7 +278,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                 handleChange(e);
               }}
               placeholder="Pincode *"
-            />
+            /> */}
             {errors.pincode ? (
               <span
                 style={{
@@ -307,7 +309,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               <span
                 style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
               >
-                Pincode of location for pickup*
+                {/* Pincode of location for pickup* */}
               </span>
             )}
             <button
@@ -318,7 +320,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               {isLoading ? (
                 <AiOutlineLoading3Quarters className={styles.spinner} />
               ) : (
-                <>Submit</>
+                <>Next <IoIosArrowForward /></>
               )}
             </button>
           </form>

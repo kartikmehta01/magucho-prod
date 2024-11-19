@@ -1,5 +1,3 @@
-import ModalGroup from "@/features/viewModal/components/ModalGroup";
-import Modals from "@/Modals/index";
 import { Metadata } from "next";
 import Script from "next/script";
 import { StoreProvider } from "provider/StoreProvider";

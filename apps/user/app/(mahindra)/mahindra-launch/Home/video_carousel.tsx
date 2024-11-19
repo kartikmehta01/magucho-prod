@@ -2,7 +2,7 @@ import styles from "./Videocarousel.module.scss";
 import {
   MAHINDRA_CAROUSEL_VIDEO1,
   MAHINDRA_CAROUSEL_VIDEO2,
-} from "../../../assets";
+} from "../../../../assets";
 import { motion } from "framer-motion";
 import { useState } from "react";
 const VideoCarousel = () => {

@@ -1,6 +1,4 @@
-import { MdArrowRight } from "react-icons/md";
-import styles from "./callbackform.module.scss";
-import left_pointer from "../../../assets/left_pointer.png";
+import styles from "./callback_request_form.module.scss";
 import { IoIosArrowForward } from "react-icons/io";
 import { motion } from "framer-motion";
 import { useState } from "react";

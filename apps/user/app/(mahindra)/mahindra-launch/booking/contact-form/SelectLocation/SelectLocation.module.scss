@@ -315,3 +315,9 @@
     font-size: 12px;
   }
 }
+
+.waitlistContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

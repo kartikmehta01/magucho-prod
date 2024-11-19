@@ -2,22 +2,20 @@
 import React, { useCallback, useRef, useState, useEffect } from "react";
 import {
   GoogleMap,
-  Marker,
   useLoadScript,
   Autocomplete,
-  Circle,
 } from "@react-google-maps/api";
 import styles from "./SelectLocation.module.scss";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import { darkModeStyles } from "./mapsDarkStyles";
+import { darkModeStyles } from "../mapsDarkStyles";
 import { MdGpsFixed } from "react-icons/md";
 import debounce from "lodash/debounce";
-import router from "next/router";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
-import mapPin from "../../../../../assets/location_pin.png";
+import mapPin from "../../../../../../assets/location_pin.png";
+import { addToWaitlist, completeBooking, validatePincode } from "../../../service";
 
 const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = [
   "places",
@@ -250,9 +248,30 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     );
   }, [selectedLocation]);
 
+  const handleWaitlist = async () => {
+    const formData = localStorage.getItem("FormData");
+    const parsedFormData = formData ? JSON.parse(formData) : null;
+    console.log("parsedFormData", parsedFormData);
+    if (!parsedFormData) {
+      setErrorMessage("Missing required data for waitlist");
+      return;
+    }
+    const waitlistResponse = await addToWaitlist(
+      parsedFormData.name,
+      parsedFormData.email,
+      parsedFormData.mobilePrimary,
+      parsedFormData.pincode
+    );
+    if (waitlistResponse.success) {
+      router.push("/mahindra-launch/booking/contact-form/waitlist");
+    }
+  };
+
+
   const handleSubmit = async (
     selectedAddress: google.maps.places.PlaceResult
   ) => {
+
     // Get form data from localStorage
     const formData = localStorage.getItem("FormData");
     const parsedFormData = formData ? JSON.parse(formData) : null;
@@ -288,100 +307,125 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       }
     });
 
-    if (
-      pin_code !== parsedFormData.pincode &&
-      !selectedAddress?.formatted_address?.includes(parsedFormData.pincode)
-    ) {
-      setErrorMessage(
-        "Selected address doesn’t match the PIN code provided on ‘Contact info’, at the start of booking"
-      );
+    const pincodeValidation = await validatePincode(
+      pin_code,
+      campaignCode!
+    );
+    if (pincodeValidation.success) {
+      setLoading(false);
+      onNext({
+        locationData: {
+          city,
+          country,
+          state,
+          address: selectedAddress.formatted_address,
+          pincode: pin_code,
+          latitude: selectedLocation.lat,
+          longitude: selectedLocation.lng,
+        }
+      });
+      return;
+    } else {
+      setLoading(false);
+      setErrorMessage(pincodeValidation.message);
       return;
     }
-    console.log("This is the address components", selectedAddress);
 
-    const payload = {
-      experienceAndQuantity: parsedSlots.map((slot: any) => ({
-        productExperienceId: slot.productExperienceId,
-        productId: slot.productId,
-        quantity: slot.quantity,
-        scheduleId: slot.scheduleId,
-        slotId: slot.slotId,
-      })),
-      isMultiDay: parsedSlots[0].isMultiDay,
-      slotType: parsedSlots[0].slotType,
-      scheduledFrom: parsedSlots[0].start,
-      scheduledTo: parsedSlots[0].end,
-      userDetails: {
-        firstName: parsedFormData.name,
-        email: parsedFormData.email,
-        phone: parsedFormData.mobilePrimary,
-        pincode: parsedFormData.pincode,
-        alternatePhone: parsedFormData.mobileSecondary || undefined,
-      },
-      deliveryLocation: {
-        city,
-        country,
-        state,
-        address: selectedAddress.formatted_address,
-        pincode: parsedFormData.pincode,
-        latitude: selectedLocation.lat,
-        longitude: selectedLocation.lng,
-      },
-      userFormIdForInterestInProductExperience: "form-id-123", // You might want to generate this dynamically
-      campaignCode,
-    };
+    // // if (
+    // //   pin_code !== parsedFormData.pincode &&
+    // //   !selectedAddress?.formatted_address?.includes(parsedFormData.pincode)
+    // // ) {
+    // //   setErrorMessage(
+    // //     "Selected address doesn’t match the PIN code provided on ‘Contact info’, at the start of booking"
+    // //   );
+    // //   return;
+    // // }
 
-    setLoading(true);
-    try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
-        }
-      );
+    // const payload = {
+    //   experienceAndQuantity: parsedSlots.map((slot: any) => ({
+    //     productExperienceId: slot.productExperienceId,
+    //     productId: slot.productId,
+    //     quantity: slot.quantity,
+    //     scheduleId: slot.scheduleId,
+    //     slotId: slot.slotId,
+    //   })),
+    //   isMultiDay: parsedSlots[0].isMultiDay,
+    //   slotType: parsedSlots[0].slotType,
+    //   scheduledFrom: parsedSlots[0].start,
+    //   scheduledTo: parsedSlots[0].end,
+    //   userDetails: {
+    //     firstName: parsedFormData.name,
+    //     email: parsedFormData.email,
+    //     phone: parsedFormData.mobilePrimary,
+    //     pincode: parsedFormData.pincode,
+    //     alternatePhone: parsedFormData.mobileSecondary || undefined,
+    //   },
+    //   deliveryLocation: {
+    //     city,
+    //     country,
+    //     state,
+    //     address: selectedAddress.formatted_address,
+    //     pincode: parsedFormData.pincode,
+    //     latitude: selectedLocation.lat,
+    //     longitude: selectedLocation.lng,
+    //   },
+    //   userFormIdForInterestInProductExperience: "form-id-123", // You might want to generate this dynamically
+    //   campaignCode,
+    // };
 
-      if (!response.ok) {
-        console.log("response", response);
-        if (response.status === 404) {
-          const data = await response.json();
-          if (data.message.includes("slot")) {
-            setErrorMessage(data.message);
-          } else {
-            alert("Invite code expired, please try again");
-            setCampaignCode(null);
-            router.push("/mahindra-launch");
-            setErrorMessage("Booking failed, please try again");
-          }
-        } else {
-          alert("Invite code expired, please try again");
-          setCampaignCode(null);
-          router.push("/mahindra-launch");
-          setErrorMessage("Booking failed, please try again");
-        }
-        throw new Error("Booking failed");
-      }
-      else {
-        setErrorMessage("");
-      }
+    // // setLoading(true);
+    // try {
+    //   // const response = await completeBooking(payload);
 
-      const data = await response.json();
-      console.log("Booking successful:", data);
+    //   // const response = await fetch(
+    //   //   `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking`,
+    //   //   {
+    //   //     method: "POST",
+    //   //     headers: {
+    //   //       "Content-Type": "application/json",
+    //   //     },
+    //   //     body: JSON.stringify(payload),
+    //   //   }
+    //   // );
 
-      router.push(
-        "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
-          data.data.bookingNumber
-      );
-      // onNext(data);
-    } catch (error) {
-      console.error("Error making booking:", error);
-      toast.error("Something went wrong while booking, please try again");
-    } finally {
-      setLoading(false);
-    }
+    //   // if (!response.ok) {
+    //   //   console.log("response", response);
+    //   //   if (response.status === 404) {
+    //   //     const data = await response.json();
+    //   //     if (data.message.includes("slot")) {
+    //   //       setErrorMessage(data.message);
+    //   //     } else {
+    //   //       alert("Invite code expired, please try again");
+    //   //       setCampaignCode(null);
+    //   //       router.push("/mahindra-launch");
+    //   //       setErrorMessage("Booking failed, please try again");
+    //   //     }
+    //   //   } else {
+    //   //     alert("Invite code expired, please try again");
+    //   //     setCampaignCode(null);
+    //   //     router.push("/mahindra-launch");
+    //   //     setErrorMessage("Booking failed, please try again");
+    //   //   }
+    //   //   throw new Error("Booking failed");
+    //   // }
+    //   // else {
+    //   //   setErrorMessage("");
+    //   // }
+
+    //   // const data = await response.json();
+    //   // console.log("Booking successful:", data);
+
+    //   // router.push(
+    //   //   "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
+    //   //     response.bookingNumber
+    //   // );
+    //   onNext(response);
+    // } catch (error) {
+    //   console.error("Error making booking:", error);
+    //   toast.error("Something went wrong while booking, please try again");
+    // } finally {
+    //   setLoading(false);
+    // }
   };
 
   if (loadError) return <div>Error loading maps</div>;
@@ -435,8 +479,32 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             </div>
 
             <div>
-              {errorMessage && (
-                <div style={{ color: "red", paddingBottom: "10px" }}>{errorMessage}</div>
+            {errorMessage && (
+                <div 
+                  style={{ 
+                    color: "#A92518", 
+                    paddingBottom: "10px",
+                    fontSize: "12px"
+                  }}
+                >
+                  {errorMessage === "This pincode is not serviceable" ? (
+                    <div className={styles.waitlistContainer}>
+                      Pin code unserviceable. Please try a different Pincode or{" "}
+                      <span
+                        style={{
+                          color: "white",
+                          textDecoration: "underline",
+                          cursor: "pointer",
+                        }}
+                        onClick={handleWaitlist}
+                      >
+                        Click here to request for waitlisting.
+                      </span>
+                    </div>
+                  ) : (
+                    errorMessage
+                  )}
+                </div>
               )}
               <button
                 className={styles.submitButton}
@@ -452,7 +520,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   <AiOutlineLoading3Quarters className={styles.spinner} />
                 ) : (
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", gap: "3px" }}>
-                    <h2>CONFIRM & PROCEED</h2> <IoIosArrowForward />
+                    <h2>Next</h2> <IoIosArrowForward />
                   </div>
                 )}
               </button>
