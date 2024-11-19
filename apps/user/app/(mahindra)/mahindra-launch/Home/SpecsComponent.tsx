@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./SpecsComponent.module.scss";
 import image from "@/components/AssetCard/image";
-import specs_image from "../../../assets/specs_car.png";
+import specs_image from "../../../../assets/specs_car.png";
 
 const SpecsComponent: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>("BE");

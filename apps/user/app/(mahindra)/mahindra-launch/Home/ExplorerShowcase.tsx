@@ -1,14 +1,12 @@
 import React from "react";
 import styles from "./ExplorerShowcase.module.scss";
-import gray_car from "../../../assets/18.png";
-import blue_car from "../../../assets/11.png";
-import arrow1 from "../../../assets/arrow.png";
-import arrow2 from "../../../assets/arrow_down.png";
-import be_05 from "../../../assets/be_05.png";
-import xuv_ev9 from "../../../assets/xuv_ev9.png";
+import gray_car from "../../../../assets/18.png";
+import blue_car from "../../../../assets/11.png";
+import arrow1 from "../../../../assets/arrow.png";
+import arrow2 from "../../../../assets/arrow_down.png";
 import { motion } from "framer-motion";
-import xev_9e from "../../../assets/xev_9e.png";
-import be6e_img from "../../../assets/be6e_img.png";
+import be6e_logo from "../../../../assets/be_6e_logo.png";
+import xuv_logo from "../../../../assets/xev_9e_logo.png";
 
 const ExplorerShowcase = () => {
   return (
@@ -38,7 +36,7 @@ const ExplorerShowcase = () => {
               transition={{ duration: 1.2, ease: "easeOut" }}
               viewport={{ once: false }}
             >
-              <img src={be6e_img.src} alt="BE_text" className={styles.be_text} />
+              <img src={be6e_logo.src} alt="BE_text" className={styles.be_text} />
               <p className={styles.description}>
                 A racing inspired Electric Origin SUV ready to beat everyone
                 with its bold, athletic performance.
@@ -56,7 +54,7 @@ const ExplorerShowcase = () => {
               transition={{ duration: 1.2, ease: "easeOut" }}
               viewport={{ once: false }}
             >
-              <img src={xev_9e.src} alt="BE_text" className={styles.be_text} />
+              <img src={xuv_logo.src} alt="BE_text" className={styles.be_text} />
               <p className={styles.description}>
                 The next Indian icon ready to redefine luxury with its
                 unmissable design and unparalleled tech.

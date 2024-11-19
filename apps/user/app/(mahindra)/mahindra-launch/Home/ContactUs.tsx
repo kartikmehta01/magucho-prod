@@ -1,11 +1,10 @@
-import ContactForm from "./booking/contact-form/page";
+import ContactForm from "../booking/contact-form/page";
 import styles from "./ContactUs.module.scss";
 import { MdCall } from "react-icons/md";
-import FormComponent from "./Form";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import whatsappIcon from "../../../assets/whatsapp_icon.png";
-import phoneCallIcon from "../../../assets/phone-call.png";
+import whatsappIcon from "../../../../assets/whatsapp_icon.png";
+import phoneCallIcon from "../../../../assets/phone-call.png";
 
 const ContactUsMahindra = () => {
   return (

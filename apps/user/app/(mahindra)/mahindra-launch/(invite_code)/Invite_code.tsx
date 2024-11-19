@@ -18,42 +18,24 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    // populate the code from request params if any
     const codeFromParams = searchParams.get("code");
     if (codeFromParams) {
       setCode(codeFromParams.split(""));
     }
   }, []);
 
-  //Fetch data from the local storage
-  // const getStoredData = () => {
-  //   const storedData =
-  //     typeof window !== "undefined"
-  //       ? localStorage.getItem("codeValidationData")
-  //       : null;
-  //   if (storedData) {
-  //     const parsedData = JSON.parse(storedData);
-  //     const currentTime = new Date().getTime();
-  //     // If the data is expired (more than 30 minutes), remove it
-  //     if (currentTime - parsedData.timestamp > 60 * 60 * 1000) {
-  //       if (typeof window !== "undefined") {
-  //         localStorage.removeItem("codeValidationData");
-  //       }
-  //       return null;
-  //     }
-  //     return parsedData.data;
-  //   }
-  //   return null;
-  // };
-
+  const handleKeyPress = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Enter") {
+      validateCode();
+    }
+  };
 
   const handlePaste = (event: React.ClipboardEvent<HTMLInputElement>) => {
     const pasteData = event.clipboardData.getData("Text");
     if (/^[a-zA-Z0-9]*$/.test(pasteData)) {
       const pastedCode = pasteData.slice(0, 6).toUpperCase().split("");
       setCode([...pastedCode, ...new Array(6 - pastedCode.length).fill("")]);
-      event.preventDefault(); // Prevent the default paste behavior
-      // Focus on the last non-empty input box
+      event.preventDefault();
       const lastFilledIndex = pastedCode.findIndex((char) => char === "");
       const focusIndex = lastFilledIndex === -1 ? 5 : lastFilledIndex - 1;
       document.getElementById(`input-${focusIndex}`)?.focus();
@@ -74,10 +56,9 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
   const handleInputChange = (value: string, index: number) => {
     if (/^[a-zA-Z0-9]*$/.test(value)) {
       const newCode = [...code];
-      newCode[index] = value.toUpperCase(); // Ensuring uppercase
+      newCode[index] = value.toUpperCase();
       setCode(newCode);
 
-      // Auto-focus next input if not the last
       if (value && index < 5) {
         document.getElementById(`input-${index + 1}`)?.focus();
       }
@@ -90,7 +71,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
       setMessage("Please enter a 6-character code.");
       return;
     }
-    setIsLoading(true); 
+    setIsLoading(true);
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/campaigns/validate-code/${codeString}`
@@ -107,12 +88,12 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
     } catch (error) {
       setMessage("An error occurred. Please try again later.");
     } finally {
-      setIsLoading(false); 
+      setIsLoading(false);
     }
   };
 
   return (
-    <div className={styles.mainDiv}>
+    <div className={styles.mainDiv} onKeyDown={handleKeyPress}>
       <img src={logo.src} alt="logo" className={styles.logo} />
       <div className={styles.title}>Wonder on Wheels</div>
       <div className={styles.inputContainer}>

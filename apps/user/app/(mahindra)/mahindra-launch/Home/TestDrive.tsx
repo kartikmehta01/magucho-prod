@@ -2,15 +2,16 @@
 import React from "react";
 import styles from "./TestDrive.module.scss";
 // Placeholder images and icons
-import topImage from "../../../assets/1234.png";
-import bottomImage1 from "../../../assets/13.png";
-import bottomImage2 from "../../../assets/17.png";
-import icon1 from "../../../assets/icon1.png";
-import icon2 from "../../../assets/icon2.png";
-import icon3 from "../../../assets/icon3.png";
+import topImage from "../../../../assets/1234.png";
+import bottomImage1 from "../../../../assets/13.png";
+import bottomImage2 from "../../../../assets/17.png";
+import icon1 from "../../../../assets/icon1.png";
+import icon2 from "../../../../assets/icon2.png";
+import icon3 from "../../../../assets/icon3.png";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { IoIosArrowForward } from "react-icons/io";
 const TestDriveComponent = () => {
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -24,6 +25,9 @@ const TestDriveComponent = () => {
             <motion.img
               src={topImage.src}
               alt="The top image"
+              style={{
+                borderRadius: "30px", // Apply border radius directly to the image
+              }}
               initial={{ width: "100%", height: "auto", y: 0 }}
               whileInView={{
                 width: "100%",
@@ -228,7 +232,8 @@ const TestDriveComponent = () => {
                   }}
                 />
                 <span className={styles.buttonText}>
-                  Reserve Your Exclusive Experience
+                  RESERVE YOUR SPOT NOW
+                  <IoIosArrowForward style={{ marginLeft: "10px" }} />
                 </span>
               </button>
             </div>

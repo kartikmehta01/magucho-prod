@@ -1,6 +1,6 @@
 import Image from "next/image";
 import styles from "./Footer.module.scss";
-import footerText from "../../../assets/footerText.png";
+import footerText from "../../../../assets/footerText.png";
 const MahindraLaunchFooter = () => {
   return (
     <div className={styles.maindiv}>

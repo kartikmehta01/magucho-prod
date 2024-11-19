@@ -3,14 +3,12 @@ import React, { useState, useEffect } from "react";
 import ContactForm from "./contact-form";
 import styles from "./page_styles.module.scss";
 import { MdOutlinePhone } from "react-icons/md";
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowForward } from "react-icons/io";
 import SelectVehical from "./select_vehical";
 import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
-import SelectLocation from "./SelectLocation";
+import SelectLocation from "./SelectLocation/SelectLocation";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { useAppContext } from "provider/StoreProvider";
-// import ConformBooking from "./BookingConformed/ConformBooking";
 
 const TotalSteps = 4;
 
@@ -19,9 +17,10 @@ const ContactPage = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [bookingData, setBookingData] = useState<any>(null);
 
-  const handleNext = (data = null) => {
+  const handleNext = (key: string, data = null) => {
     if (data) {
-      setBookingData(data);
+      setBookingData({ [key]: data });
+      localStorage.setItem(key, JSON.stringify(data));
     }
     setCurrentStep((prevStep) => prevStep + 1);
   };
@@ -43,11 +42,11 @@ const ContactPage = () => {
       case 1:
         return <ContactForm onNext={handleNext} />;
       case 2:
-        return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
-      case 3:
-        return <AvailableCars onNext={handleNext} onPrev={handlePrev} />; // Corrected spelling
-      case 4:
         return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
+      case 3:
+        return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
+      case 4:
+        return <AvailableCars onNext={handleNext} onPrev={handlePrev} />; // Corrected spelling
       default:
         return null;
     }

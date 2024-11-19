@@ -61,3 +61,66 @@ export async function addToWaitlist(name: string, email: string, phone: string, 
         message: "Added to waitlist",
     };
 }
+
+export async function completeBooking(payload: any): Promise<{ success: boolean, message: string, bookingNumber: string | undefined }> {
+    const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+        }
+    );
+
+    if (!response.ok) {
+        console.log("response", response);
+        if (response.status === 404) {
+            const data = await response.json();
+            if (data.message.includes("slot")) {
+                return {
+                    success: false,
+                    message: data.message,
+                    bookingNumber: undefined,
+                };
+            } else {
+                return {
+                    success: false,
+                    message: "Invite code expired, please try again",
+                    bookingNumber: undefined,
+                };
+            }
+            // if (data.message.includes("slot")) {
+            //     setErrorMessage(data.message);
+            // } else {
+            //     alert("Invite code expired, please try again");
+            //     setCampaignCode(null);
+            //     router.push("/mahindra-launch");
+            //     setErrorMessage("Booking failed, please try again");
+            // }
+        } else {
+            return {
+                success: false,
+                message: "Invite code expired, please try again",
+                bookingNumber: undefined,
+            };
+            // alert("Invite code expired, please try again");
+            // setCampaignCode(null);
+            // router.push("/mahindra-launch");
+            // setErrorMessage("Booking failed, please try again");
+        }
+        throw new Error("Booking failed");
+    }
+    else {
+        const data = await response.json();
+        console.log("Booking successful:", data);
+        return {
+            success: true,
+            message: "",
+            bookingNumber: data.data.bookingNumber,
+        };
+    }
+
+    // const data = await response.json();
+}

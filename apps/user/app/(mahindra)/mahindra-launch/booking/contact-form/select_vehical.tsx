@@ -65,17 +65,17 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   }, [campaignCode]);
 
   useEffect(() => {
-    const FormData =
-      typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
+    const locationData =
+      typeof window !== "undefined" ? localStorage.getItem("locationData") : null;
 
-    const parsedFormData = FormData ? JSON.parse(FormData) : null;
-    console.log("parsedFormData", parsedFormData);
+    const parsedLocationData = locationData ? JSON.parse(locationData) : null;
+    console.log("parsedLocationData", parsedLocationData);
     console.log("campainCode", campaignCode);
 
     const fetchDataAsync = async () => {
       const fetchedData = await fetchData(
         campaignCode,
-        parsedFormData?.pincode
+        parsedLocationData?.pincode
       );
       setData(fetchedData);
       if (fetchedData && fetchedData.data) {
@@ -90,7 +90,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 ?.name || "BE.05",
             image: car1.src,
             range: "Up to 440 mi",
-            description: "For those who live to break boundaries",
+            description: "A racing inspired bold design complemented seamlessly by multi-sensory experiences",
             count: 1,
             projectedRangeText: "PROJECTED RANGE",
           },
@@ -104,7 +104,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 ?.name || "XUV.e9",
             image: car2.src,
             range: "Up to 340 mi",
-            description: "For those who live to break boundaries",
+            description: "Strengths of an authentic SUV with the aerodynamic silhouette of a coupé.",
             count: 1,
             projectedRangeText: "PROJECTED RANGE",
           },
@@ -119,21 +119,12 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     setSelectedVehicles((prevSelected) => {
       const newSelected = new Set(prevSelected);
       if (newSelected.has(slug)) {
-        newSelected.delete(slug);
+        newSelected.delete(slug); // Unselect the vehicle if it's already selected
       } else {
-        newSelected.add(slug);
+        newSelected.add(slug); // Add the vehicle to the selection
       }
       return newSelected;
     });
-
-    setVehicles(
-      vehicles.map((vehicle) => {
-        if (vehicle.slug === slug) {
-          return { ...vehicle, count: 1 };
-        }
-        return vehicle;
-      })
-    );
   };
 
   const handleNext = () => {
@@ -162,7 +153,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       "selectedVehicles",
       JSON.stringify(selectedVehicleData)
     );
-    onNext();
+    onNext("vehiclesData", selectedVehicleData);
   };
 
   return (
@@ -195,12 +186,9 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             return (
               <div
                 key={vehicle.slug}
-                className={styles.car1}
-                style={{
-                  border: selectedVehicles.has(vehicle.slug)
-                    ? "1px solid rgba(168, 37, 25, 1)"
-                    : "0.3px solid rgba(140, 155, 169, 1)",
-                }}
+                className={`${styles.car1} ${
+                  selectedVehicles.has(vehicle.slug) ? styles.reserved : ""
+                }`}
                 onClick={() => handleVehicleSelect(vehicle.slug)}
               >
                 <div className={styles.car_container}>
@@ -216,119 +204,30 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     <div className={styles.car_text_top}>
                       <h1>{vehicle.name}</h1>
                       <p>{vehicle.description}</p>
-                      <p style={{ color: "#808080" }}>
-                        {vehicle.projectedRangeText}
-                      </p>
-                      <h1>{vehicle.range}</h1>
                     </div>
-
-                    <div className={styles.button}>
+                    <div className={`${styles.button} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}>
                       {selectedVehicles.has(vehicle.slug) ? (
-                        <>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleVehicleSelect(vehicle.slug);
-                            }}
-                            style={{
-                              background: "none",
-                              border: "none",
-                              color: "white",
-                              cursor: "pointer",
-                            }}
-                          >
-                            <AiOutlineMinus />
-                          </button>
-                          <span>{vehicle.count}</span>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                            }}
-                            style={{
-                              background: "none",
-                              border: "none",
-                              color: "white",
-                              cursor: "not-allowed",
-                            }}
-                          >
-                            <AiOutlinePlus />
-                          </button>
-                        </>
+                        <div>RESERVED</div>
                       ) : (
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            width: "100%",
-                          }}
-                        >
-                          {" "}
+                        <div>
                           RESERVE{" "}
-                          <IoIosArrowForward
-                            style={{
-                              marginLeft: "0.5rem",
-                              marginTop: "-0.2rem",
-                            }}
-                          />
+                          <IoIosArrowForward />
                         </div>
                       )}
                     </div>
                   </div>
                 </div>
+                <div className={`${styles.button2} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}>
+                {selectedVehicles.has(vehicle.slug) ? (
+                  <div>RESERVED</div>
+                ) : (
+                  <div>
+                    RESERVE{" "}
+                    <IoIosArrowForward />
+                  </div>
+                )}
+              </div>
 
-                <div className={styles.button2}>
-                  {selectedVehicles.has(vehicle.slug) ? (
-                    <>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleVehicleSelect(vehicle.slug);
-                        }}
-                        style={{
-                          background: "none",
-                          border: "none",
-                          color: "white",
-                          cursor: "not-allowed",
-                        }}
-                      >
-                        <AiOutlineMinus />
-                      </button>
-                      <span>{vehicle.count}</span>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                        }}
-                        style={{
-                          background: "none",
-                          border: "none",
-                          color: "white",
-                          cursor: "not-allowed",
-                        }}
-                      >
-                        <AiOutlinePlus />
-                      </button>
-                    </>
-                  ) : (
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        width: "100%",
-                      }}
-                    >
-                      {" "}
-                      RESERVE{" "}
-                      <IoIosArrowForward
-                        style={{
-                          marginLeft: "0.5rem",
-                          marginTop: "-0.2rem",
-                        }}
-                      />
-                    </div>
-                  )}
-                </div>
               </div>
             );
           })}

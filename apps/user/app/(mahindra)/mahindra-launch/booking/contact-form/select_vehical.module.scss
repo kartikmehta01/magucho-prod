@@ -28,6 +28,7 @@
     color: rgba(173, 184, 203, 1);
     font-weight: 400;
     font-size: 48px;
+
     @media (max-width: 600px) {
       font-size: 28px;
     }
@@ -38,6 +39,7 @@
     color: var(--foreground-secondary, rgba(173, 184, 193, 1));
     font-weight: 400;
     font-size: 1rem;
+
     @media (max-width: 600px) {
       font-size: 12px;
     }
@@ -46,7 +48,7 @@
 
 .carsContainer {
   width: 100%;
-  height: 221px;
+  height: auto;
   margin-top: 1.5rem;
   display: flex;
   align-items: center;
@@ -60,8 +62,6 @@
 
   .car1 {
     width: 50%;
-    // height: 225px;
-
     border: 0.3px solid rgba(140, 155, 169, 1);
     border-radius: 16px;
     background-color: rgba(140, 155, 169, 0.1);
@@ -70,6 +70,14 @@
     flex-direction: row;
     align-items: center;
     gap: 20px;
+    transition: all 0.3s ease-in-out;
+
+    &.reserved {
+      transition: all 0.3s ease-in-out; /* Smooth transition */
+      border: 1px solid #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+  
 
     @media screen and (max-width: 1088px) {
       width: 100%;
@@ -79,24 +87,27 @@
       flex-direction: column;
     }
 
-    .car_image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
     .car_image_container {
-      width: 40%;
+      max-width: 40%;
       max-height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .car_image {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      object-fit: contain;
     }
 
     .car_text {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 10px;
 
       h1 {
         font-family: var(--font-oxanium);
@@ -144,11 +155,20 @@
         font-weight: 500;
         font-size: 16px;
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        justify-content: center;
+        text-align: center;
         padding: 0 1rem;
+        transition: all 0.3s ease-in-out;
+
+        // &.reserved {
+        //   border: 1px solid #ffffff;
+        //   box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        // }
+        
       }
-      /* Hide the button on screens smaller than 768px */
+
+      /* Hide the button on small screens */
       @media (max-width: 520px) {
         .button {
           display: none;
@@ -199,14 +219,16 @@
   font-weight: 500;
   font-size: 16px;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   padding: 0 1rem;
-}
 
-/* Hide the button on screens larger than 768px */
-@media (min-width: 520px) {
-  .button2 {
+  // &.reserved {
+  //   border: 1px solid #ffffff;
+  //   box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  // }
+
+  @media (min-width: 520px) {
     display: none;
   }
 }

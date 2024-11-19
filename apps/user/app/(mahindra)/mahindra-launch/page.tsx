@@ -7,11 +7,11 @@ import { useRouter } from "next/navigation";
 import { motion, useAnimation } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import styles from "./mahindra-launch.module.scss";
-import ExplorerShowcase from "./ExplorerShowcase";
-import VideoCarousel from "./video_carousel";
-import TestDriveComponent from "./TestDrive";
-import ContactUsMahindra from "./ContactUs";
-import MahindraLaunchFooter from "./Footer";
+import ExplorerShowcase from "./Home/ExplorerShowcase";
+import VideoCarousel from "./Home/video_carousel";
+import TestDriveComponent from "./Home/TestDrive";
+import ContactUsMahindra from "./Home/ContactUs";
+import MahindraLaunchFooter from "./Home/Footer";
 import { IoIosArrowForward } from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
 import first_image from "../../../assets/1_image.png";
@@ -40,7 +40,7 @@ const MahindraLaunchPage = () => {
           ([entry]) => {
             setIsInView(entry.isIntersecting);
           },
-          { threshold: 0.5 }
+          { threshold: 0.7 }
         );
         observer.observe(imageRef.current);
 
@@ -51,7 +51,7 @@ const MahindraLaunchPage = () => {
     }, 100); // Adjust the delay as needed
 
     return () => clearTimeout(timer);
-  }, [imageRef]);
+  }, [isValidated]);
 
   const fadeInFromBottom = {
     initial: { opacity: 0, y: 30 }, // Start below and transparent
@@ -63,9 +63,9 @@ const MahindraLaunchPage = () => {
     },
   };
 
-  useEffect(() => {
-    console.log("Is in view:", isInView);
-  }, [isInView]);
+  // useEffect(() => {
+  //   console.log("Is in view:", isInView);
+  // }, [isInView]);
 
   const handleReserveClick = () => {
     router.push("/mahindra-launch/booking/contact-form");
@@ -240,9 +240,10 @@ const MahindraLaunchPage = () => {
             <motion.img
               src={first_image.src}
               alt="Mahindra Landing"
-              initial={{ scale: 0.8 }}
+              initial={{ scale: 0.8}}
               animate={isInView ? { scale: 1 } : { scale: 0.8 }}
               transition={{ duration: 1, ease: "easeInOut" }}
+              className={styles.firstImage}
             />
           </div>
         </div>
