@@ -7,9 +7,7 @@ import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
 import {
-  addToWaitlist,
   validateInviteCode,
-  validatePincode,
 } from "../../service";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
@@ -33,11 +31,6 @@ const validationSchema = yup.object().shape({
     ),
 
   email: yup.string().email("Invalid email").required("Email is required"),
-  // pincode: yup
-  //   .string()
-  //   .length(6, "Pincode must be exactly 6 digits")
-  //   .matches(/^[0-9]{6}$/, "Pincode must be exactly 6 digits and numeric")
-  //   .required("Pincode is required"),
 });
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
@@ -47,7 +40,6 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     mobilePrimary: "",
     mobileSecondary: "",
     email: "",
-    pincode: "",
   });
   const [isLoading, setIsLoading] = useState(false);
   const { campaignCode, setCampaignCode } = useAppContext();
@@ -81,8 +73,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     // Allow only digits for mobile numbers and pincode
     if (
       name === "mobilePrimary" ||
-      name === "mobileSecondary" ||
-      name === "pincode"
+      name === "mobileSecondary"
     ) {
       const digitsOnlyValue = value.replace(/\D/g, "");
       setFormData({ ...formData, [name]: digitsOnlyValue });
@@ -105,17 +96,6 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     }
   };
 
-  // const checkAndRemoveExpiredData = () => {
-  //   if (typeof window === 'undefined') return;
-  //   const expiryTime = localStorage.getItem("FormDataExpiry");
-  //   if (expiryTime && new Date().getTime() > parseInt(expiryTime)) {
-  //     localStorage.removeItem("FormData");
-  //     localStorage.removeItem("FormDataExpiry");
-  //   }
-  // };
-
-  // // Check and remove expired data every minute
-  // setInterval(checkAndRemoveExpiredData, 60 * 1000);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -123,21 +103,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       setIsLoading(true);
       await validationSchema.validate(formData, { abortEarly: false });
       addUserDataToLocalStorage(formData);
-      setIsLoading(false);
-      onNext();
-      // const pincodeValidation = await validatePincode(
-      //   formData.pincode,
-      //   campaignCode!
-      // );
-      // if (pincodeValidation.success) {
-      //   onNext();
-      //   setIsLoading(false);
-      // } else {
-      //   setIsLoading(false);
-      //   setErrors({
-      //     pincode: pincodeValidation.message,
-      //   });
-      // }
+      onNext("contactData", formData);
     } catch (err) {
       if (err instanceof yup.ValidationError) {
         const validationErrors: Record<string, string> = {};
@@ -148,18 +114,8 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
         });
         setErrors(validationErrors);
       }
-    }
-  };
-
-  const handleWaitlist = async () => {
-    const waitlistResponse = await addToWaitlist(
-      formData.name,
-      formData.email,
-      formData.mobilePrimary,
-      formData.pincode
-    );
-    if (waitlistResponse.success) {
-      router.push("/mahindra-launch/booking/contact-form/waitlist");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -268,48 +224,6 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                 style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
               >
                 Participating guest’s email ID
-              </span>
-            )}
-            {/* <input
-              type="text"
-              name="pincode"
-              value={formData.pincode}
-              onChange={(e) => {
-                handleChange(e);
-              }}
-              placeholder="Pincode *"
-            /> */}
-            {errors.pincode ? (
-              <span
-                style={{
-                  color: "#A92518",
-                  fontSize: "12px",
-                  marginTop: "-20px",
-                }}
-              >
-                {errors.pincode === "This pincode is not serviceable" ? (
-                  <div className={styles.waitlistContainer}>
-                    Pin code unserviceable. Please try a different Pincode or{" "}
-                    <span
-                      style={{
-                        color: "white",
-                        textDecoration: "underline",
-                        cursor: "pointer",
-                      }}
-                      onClick={handleWaitlist}
-                    >
-                      Click here to request for waitlisting.
-                    </span>
-                  </div>
-                ) : (
-                  errors.pincode
-                )}
-              </span>
-            ) : (
-              <span
-                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
-              >
-                {/* Pincode of location for pickup* */}
               </span>
             )}
             <button

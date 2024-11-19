@@ -20,7 +20,7 @@ import { useRouter } from "next/navigation";
 
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // date state
-  const { campaignCode } = useAppContext();
+  const { campaignCode, setCampaignCode } = useAppContext();
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
@@ -64,6 +64,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [productIds, setProductIds] = useState<string[]>([]);
   const [enabled, setEnabled] = useState<boolean>(false);
   const router = useRouter();
+  const [submitLoading, setSubmitLoading] = useState<boolean>(false);
 
   //Data from local storage
   // const FormData =
@@ -95,8 +96,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   }, [selectedDate]);
 
   useEffect(() => {
-    const FormData =
-      typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
+    const locationData =
+      typeof window !== "undefined" ? localStorage.getItem("locationData") : null;
+    const parsedLocationData = locationData ? JSON.parse(locationData) : null;
     const selectedVehicles =
       typeof window !== "undefined"
         ? localStorage.getItem("selectedVehicles")
@@ -106,10 +108,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       ? JSON.parse(selectedVehicles)
       : null;
 
-    const parsedFormData = FormData ? JSON.parse(FormData) : null;
-
     setIsLoading(true);
-    setPincode(parsedFormData?.pincode);
+    setPincode(parsedLocationData?.pincode);
     setSelectedVehiclesAndQuantity(parsedSelectedVehicles);
     // console.log(parsedSelectedVehicles);
     setProductIds(parsedSelectedVehicles.map((vehicle: any) => vehicle.id));
@@ -119,7 +119,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       parsedSelectedVehicles.map((vehicle: any) => vehicle.id)
     );
     console.log("campaignCode", campaignCode);
-    console.log("pincode", parsedFormData?.pincode);
+    console.log("pincode", parsedLocationData?.pincode);
   }, []);
 
   //fetching the available slots
@@ -203,10 +203,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               // Initialize product time slots if not exists
               if (!acc[dateKey].products[slot.productName]) {
                 (acc[dateKey].products as ProductTimeSlots)[slot.productName] =
-                  {
-                    morning: [],
-                    evening: [],
-                  };
+                {
+                  morning: [],
+                  evening: [],
+                };
               }
 
               // Get hour to determine if morning or evening
@@ -326,11 +326,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const vehical: any =
       name === "XUV.e9"
         ? currentDateSlots?.products[
-            "XUV.e9 Extended Test Drive Experience (2 Days)"
-          ]
+        "XUV.e9 Extended Test Drive Experience (2 Days)"
+        ]
         : currentDateSlots?.products[
-            "BE.05 Extended Test Drive Experience (2 Days)"
-          ];
+        "BE.05 Extended Test Drive Experience (2 Days)"
+        ];
 
     if (!vehical) {
       console.error(`No slots found for ${name}`);
@@ -480,9 +480,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     );
 
     // Get form data from localStorage
-    const formData = localStorage.getItem("FormData");
+    const formData = localStorage.getItem("contactData");
     const parsedFormData = formData ? JSON.parse(formData) : null;
-    const selectedLocation = localStorage.getItem("selectedLocation");
+    const selectedLocation = localStorage.getItem("locationData");
     const parsedLocation = selectedLocation ? JSON.parse(selectedLocation) : null;
 
     // Get selected slots from localStorage (assuming it's stored there)
@@ -497,6 +497,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
 
     try {
+      setSubmitLoading(true);
       const payload = {
         experienceAndQuantity: parsedSlots.map((slot: any) => ({
           productExperienceId: slot.productExperienceId,
@@ -513,7 +514,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           firstName: parsedFormData.name,
           email: parsedFormData.email,
           phone: parsedFormData.mobilePrimary,
-          pincode: parsedFormData.pincode,
+          pincode: parsedLocation.pincode,
           alternatePhone: parsedFormData.mobileSecondary || undefined,
         },
         deliveryLocation: {
@@ -521,26 +522,37 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           country: parsedLocation.country,
           state: parsedLocation.state,
           address: parsedLocation.address,
-          pincode: parsedFormData.pincode,
+          pincode: parsedLocation.pincode,
           latitude: parsedLocation.lat,
           longitude: parsedLocation.lng,
         },
         userFormIdForInterestInProductExperience: "form-id-123", // You might want to generate this dynamically
         campaignCode,
       };
-      
+
       const response = await completeBooking(payload);
+      console.log("response", response);
       if (response.success) {
+        // setCampaignCode(null);
         router.push(
           "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
-            response.bookingNumber
+          response.bookingNumber
         );
+        onNext(response);
       } else {
-        setErrorMessage(response.message);
+        if (response.message.includes("slot")) {
+          setErrorMessage(response.message);
+        } else {
+          // alert("Invite code expired, please try again");
+          router.push("/mahindra-launch");
+          setErrorMessage("Booking failed, please try again");
+        }
       }
     } catch (error) {
       console.error("Error completing booking:", error);
       setErrorMessage("An error occurred while completing the booking");
+    } finally {
+      setSubmitLoading(false);
     }
 
     onNext();
@@ -605,13 +617,13 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               <h1 style={{ fontSize: "20px" }}>
                 {selectedDate
                   ? selectedDate.toLocaleString("en-US", {
-                      month: "long",
-                      year: "numeric",
-                    })
+                    month: "long",
+                    year: "numeric",
+                  })
                   : new Date().toLocaleString("en-US", {
-                      month: "long",
-                      year: "numeric",
-                    })}
+                    month: "long",
+                    year: "numeric",
+                  })}
               </h1>
 
               <div className={styles.moveButtons}>
@@ -672,18 +684,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     <div>
                       {selectedTab === "multi-day" ? (
                         <div
-                          className={`${styles.avlaibleCars} ${styles.multiDay} ${
-                            Object.keys(selectedSlots).some((key) =>
-                              key.includes(date.toISOString().split("T")[0])
-                            )
+                          className={`${styles.avlaibleCars} ${styles.multiDay} ${Object.keys(selectedSlots).some((key) =>
+                            key.includes(date.toISOString().split("T")[0])
+                          )
                               ? styles.selected
                               : ""
-                          }
-                          ${
-                            !isLongTestDriveValid(date)
+                            }
+                          ${!isLongTestDriveValid(date)
                               ? styles.disableSlot
                               : ""
-                          }`}
+                            }`}
                           onClick={() => {
                             if (!isLongTestDriveValid(date)) {
                               return;
@@ -755,7 +765,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                   <div
                                     className={
                                       long_test_drive_count(date, "XUV.e9") ===
-                                      0
+                                        0
                                         ? styles.numberNotAvailable
                                         : styles.number
                                     }
@@ -773,21 +783,19 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                             {index === 0 ? "First Half" : ""}
                           </div>
                           <div
-                            className={`${styles.avlaibleCars} ${
-                              Object.keys(selectedSlots).some(
-                                (key) =>
-                                  key.includes(
-                                    date.toISOString().split("T")[0]
-                                  ) && key.includes("morning")
-                              )
+                            className={`${styles.avlaibleCars} ${Object.keys(selectedSlots).some(
+                              (key) =>
+                                key.includes(
+                                  date.toISOString().split("T")[0]
+                                ) && key.includes("morning")
+                            )
                                 ? styles.selected
                                 : ""
-                            }
-                            ${
-                              !isShortTestDriveValid(date, "morning")
+                              }
+                            ${!isShortTestDriveValid(date, "morning")
                                 ? styles.disableSlot
                                 : ""
-                            }`}
+                              }`}
                             onClick={() => {
                               if (!isShortTestDriveValid(date, "morning")) {
                                 return;
@@ -899,21 +907,19 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                           </div>
 
                           <div
-                            className={`${styles.avlaibleCars}  ${
-                              Object.keys(selectedSlots).some(
-                                (key) =>
-                                  key.includes(
-                                    date.toISOString().split("T")[0]
-                                  ) && key.includes("evening")
-                              )
+                            className={`${styles.avlaibleCars}  ${Object.keys(selectedSlots).some(
+                              (key) =>
+                                key.includes(
+                                  date.toISOString().split("T")[0]
+                                ) && key.includes("evening")
+                            )
                                 ? styles.selected
                                 : ""
-                            }
-                            ${
-                              !isShortTestDriveValid(date, "evening")
+                              }
+                            ${!isShortTestDriveValid(date, "evening")
                                 ? styles.disableSlot
                                 : ""
-                            }`}
+                              }`}
                             onClick={() => {
                               if (!isShortTestDriveValid(date, "evening")) {
                                 return;
@@ -1037,22 +1043,24 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         {errorMessage === "" && <div style={{ height: "1rem" }}></div>}
 
         <div className={styles.nextButton} onClick={onNextHandler}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "0.5rem",
-              width: "100%",
-            }}
-          >
-            <h1>Next</h1>
-            <IoIosArrowForward />
-          </div>
+            {submitLoading ? (<AiOutlineLoading3Quarters className={styles.spinner} />) :
+              (<div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "0.5rem",
+                  width: "100%",
+                }}
+              >
+                <h1>CONFIRM & PROCEED</h1> <IoIosArrowForward />
+              </div>)
+            }
+
         </div>
       </div>
     </div>
   );
 };
 
-export default AvailableCars;
+      export default AvailableCars;

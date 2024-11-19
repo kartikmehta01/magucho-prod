@@ -17,9 +17,10 @@ const ContactPage = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [bookingData, setBookingData] = useState<any>(null);
 
-  const handleNext = (data = null) => {
+  const handleNext = (key: string, data = null) => {
     if (data) {
-      setBookingData(data);
+      setBookingData({ [key]: data });
+      localStorage.setItem(key, JSON.stringify(data));
     }
     setCurrentStep((prevStep) => prevStep + 1);
   };

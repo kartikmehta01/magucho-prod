@@ -317,7 +317,15 @@
 }
 
 .waitlistContainer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  color: white;
+  font-size: 12px;
+  width: 100%;
+  max-width: 401px;
+  a {
+    color: white !important;
+    text-decoration: underline !important;
+  }
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
 }

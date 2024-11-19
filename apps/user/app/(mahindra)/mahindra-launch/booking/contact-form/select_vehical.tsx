@@ -65,17 +65,17 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   }, [campaignCode]);
 
   useEffect(() => {
-    const FormData =
-      typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
+    const locationData =
+      typeof window !== "undefined" ? localStorage.getItem("locationData") : null;
 
-    const parsedFormData = FormData ? JSON.parse(FormData) : null;
-    console.log("parsedFormData", parsedFormData);
+    const parsedLocationData = locationData ? JSON.parse(locationData) : null;
+    console.log("parsedLocationData", parsedLocationData);
     console.log("campainCode", campaignCode);
 
     const fetchDataAsync = async () => {
       const fetchedData = await fetchData(
         campaignCode,
-        parsedFormData?.pincode
+        parsedLocationData?.pincode
       );
       setData(fetchedData);
       if (fetchedData && fetchedData.data) {
@@ -162,7 +162,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       "selectedVehicles",
       JSON.stringify(selectedVehicleData)
     );
-    onNext();
+    onNext("vehiclesData", selectedVehicleData);
   };
 
   return (

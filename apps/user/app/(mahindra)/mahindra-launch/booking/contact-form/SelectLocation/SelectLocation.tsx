@@ -53,6 +53,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const [selectedPincode, setSelectedPincode] = useState("");
 
   const onPlaceChanged = () => {
     if (autocompleteRef.current) {
@@ -260,7 +261,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       parsedFormData.name,
       parsedFormData.email,
       parsedFormData.mobilePrimary,
-      parsedFormData.pincode
+      selectedPincode
     );
     if (waitlistResponse.success) {
       router.push("/mahindra-launch/booking/contact-form/waitlist");
@@ -271,27 +272,10 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const handleSubmit = async (
     selectedAddress: google.maps.places.PlaceResult
   ) => {
-
-    // Get form data from localStorage
-    const formData = localStorage.getItem("FormData");
-    const parsedFormData = formData ? JSON.parse(formData) : null;
-
-    // Get selected slots from localStorage (assuming it's stored there)
-    const selectedSlotsData = localStorage.getItem("selectedSlots");
-    const parsedSlots = selectedSlotsData
-      ? JSON.parse(selectedSlotsData)
-      : null;
-
-    if (!parsedFormData || !campaignCode || !parsedSlots) {
-      setErrorMessage("Missing required data");
-      return;
-    }
-
+    setLoading(true);
     // Extract address components
-    let city = "",
-      state = "",
-      country = "",
-      pin_code = "";
+    let city = "", state = "", country = "", pin_code = "";
+
     selectedAddress.address_components?.forEach((component) => {
       if (component.types.includes("locality")) {
         city = component.long_name;
@@ -306,23 +290,21 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         pin_code = component.long_name;
       }
     });
-
+    setSelectedPincode(pin_code);
     const pincodeValidation = await validatePincode(
       pin_code,
       campaignCode!
     );
     if (pincodeValidation.success) {
       setLoading(false);
-      onNext({
-        locationData: {
-          city,
-          country,
-          state,
-          address: selectedAddress.formatted_address,
-          pincode: pin_code,
-          latitude: selectedLocation.lat,
-          longitude: selectedLocation.lng,
-        }
+      onNext("locationData", {
+        city,
+        country,
+        state,
+        address: selectedAddress.formatted_address,
+        pincode: pin_code,
+        latitude: selectedLocation.lat,
+        longitude: selectedLocation.lng,
       });
       return;
     } else {
