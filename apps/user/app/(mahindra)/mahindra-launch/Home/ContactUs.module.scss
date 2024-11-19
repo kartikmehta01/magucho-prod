@@ -19,18 +19,19 @@
 
   @media (max-width: 1039px) {
     background-position: center;
-    min-height: 100vh;
+    min-height: 80vh;
     padding: 2rem;
   }
 
   @media (max-width: 768px) {
     background-position: center;
-    min-height: 100vh;
+    min-height: 60vh;
     padding: 0 2rem;
   }
 
   @media (max-width: 480px) {
     background-position: center;
+    min-height: 50vh;
     padding: 0 1rem;
   }
 }
