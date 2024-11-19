@@ -533,12 +533,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       const response = await completeBooking(payload);
       console.log("response", response);
       if (response.success) {
-        // setCampaignCode(null);
         router.push(
           "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
           response.bookingNumber
         );
-        onNext(response);
+        // setCampaignCode(null);
+        // onNext(response);
       } else {
         if (response.message.includes("slot")) {
           setErrorMessage(response.message);
@@ -555,7 +555,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       setSubmitLoading(false);
     }
 
-    onNext();
+    // onNext();
   };
 
   const isShortTestDriveValid = (date: Date, slot: "morning" | "evening") => {
