@@ -126,9 +126,11 @@
   border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
   visibility: visible;
   margin-bottom: 20px;
+  color: white;
 
   @media (min-width: 952px) {
     visibility: hidden;
+    color: white;
   }
 }
 .waitlistContainer {

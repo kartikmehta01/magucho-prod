@@ -28,11 +28,12 @@ const VideoCarousel = () => {
     }
   };
   return (
-    <div className={styles.maindiv}
+    <div
+      className={styles.maindiv}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      >
+    >
       <div className={styles.container}>
         <div className={styles.videoContainer}>
           <motion.div

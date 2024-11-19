@@ -49,7 +49,6 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
   };
 
-
   useEffect(() => {
     const checkInviteCode = async () => {
       if (campaignCode) {
@@ -66,7 +65,9 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   useEffect(() => {
     const locationData =
-      typeof window !== "undefined" ? localStorage.getItem("locationData") : null;
+      typeof window !== "undefined"
+        ? localStorage.getItem("locationData")
+        : null;
 
     const parsedLocationData = locationData ? JSON.parse(locationData) : null;
     console.log("parsedLocationData", parsedLocationData);
@@ -85,12 +86,17 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               (product: any) => product.slug === "be-05"
             )?.id,
             slug: "be-05",
-            name:
-              fetchedData.data.find((product: any) => product.slug === "be-05")
-                ?.name || "BE.05",
+            name: fetchedData.data.find(
+              (product: any) => product.slug === "be-05"
+            )
+              ? "BE 6e"
+              : fetchedData.data.find(
+                  (product: any) => product.slug === "be-05"
+                )?.name,
             image: car1.src,
             range: "Up to 440 mi",
-            description: "A racing inspired bold design complemented seamlessly by multi-sensory experiences",
+            description:
+              "A racing inspired bold design complemented seamlessly by multi-sensory experiences",
             count: 1,
             projectedRangeText: "PROJECTED RANGE",
           },
@@ -99,16 +105,22 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               (product: any) => product.slug === "xuv-e9"
             )?.id,
             slug: "xuv-e9",
-            name:
-              fetchedData.data.find((product: any) => product.slug === "xuv-e9")
-                ?.name || "XUV.e9",
+            name: fetchedData.data.find(
+              (product: any) => product.slug === "xuv-e9"
+            )
+              ? "XEV 9e"
+              : fetchedData.data.find(
+                  (product: any) => product.slug === "xuv-e9"
+                )?.name,
             image: car2.src,
             range: "Up to 340 mi",
-            description: "Strengths of an authentic SUV with the aerodynamic silhouette of a coupé.",
+            description:
+              "Strengths of an authentic SUV with the aerodynamic silhouette of a coupé.",
             count: 1,
             projectedRangeText: "PROJECTED RANGE",
           },
         ]);
+        console.log(fetchedData.data);
       }
     };
 
@@ -138,7 +150,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       const vehicle = vehicles.find((v) => v.slug === slug);
       return {
         id: vehicle?.productId,
-        name: vehicle?.name,
+        name: data?.data.find((product: any) => product.slug === slug)?.name,
         count: 1,
       };
     });
@@ -205,29 +217,30 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       <h1>{vehicle.name}</h1>
                       <p>{vehicle.description}</p>
                     </div>
-                    <div className={`${styles.button} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}>
+                    <div
+                      className={`${styles.button} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}
+                    >
                       {selectedVehicles.has(vehicle.slug) ? (
                         <div>RESERVED</div>
                       ) : (
                         <div>
-                          RESERVE{" "}
-                          <IoIosArrowForward />
+                          RESERVE <IoIosArrowForward />
                         </div>
                       )}
                     </div>
                   </div>
                 </div>
-                <div className={`${styles.button2} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}>
-                {selectedVehicles.has(vehicle.slug) ? (
-                  <div>RESERVED</div>
-                ) : (
-                  <div>
-                    RESERVE{" "}
-                    <IoIosArrowForward />
-                  </div>
-                )}
-              </div>
-
+                <div
+                  className={`${styles.button2} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}
+                >
+                  {selectedVehicles.has(vehicle.slug) ? (
+                    <div>RESERVED</div>
+                  ) : (
+                    <div>
+                      RESERVE <IoIosArrowForward />
+                    </div>
+                  )}
+                </div>
               </div>
             );
           })}

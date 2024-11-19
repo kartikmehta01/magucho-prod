@@ -226,6 +226,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
 
   h1 {
     font-family: var(--font-oxanium);
@@ -238,6 +239,7 @@
     position: sticky;
     bottom: 0;
     width: 100%;
+    cursor: pointer;
   }
 }
 // .selected {
@@ -285,7 +287,6 @@
   }
 }
 
-
 .disableSlot {
   opacity: 0.5;
   cursor: not-allowed;
@@ -317,11 +318,9 @@
   }
 }
 
-
 .multiDay {
   margin-top: 1rem;
 }
-
 
 .spinner {
   animation: spin 1s linear infinite;

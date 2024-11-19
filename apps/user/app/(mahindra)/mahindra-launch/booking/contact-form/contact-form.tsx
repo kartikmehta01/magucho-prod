@@ -6,19 +6,14 @@ import * as yup from "yup";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
-import {
-  validateInviteCode,
-} from "../../service";
+import { validateInviteCode } from "../../service";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 const validationSchema = yup.object().shape({
   name: yup.string().required("Name is required"),
   mobilePrimary: yup
     .string()
-    .matches(
-      /^[1-9][0-9]{9}$/,
-      "Mobile number must be 10 digits"
-    )
+    .matches(/^[1-9][0-9]{9}$/, "Mobile number must be 10 digits")
     .required("Primary mobile is required"),
   mobileSecondary: yup
     .string()
@@ -32,7 +27,6 @@ const validationSchema = yup.object().shape({
     ),
   email: yup.string().email("Invalid email").required("Email is required"),
 });
-
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
   const router = useRouter();
@@ -72,14 +66,13 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     const { name, value } = e.target;
 
     // Allow only digits for mobile numbers and pincode
-    if (
-      name === "mobilePrimary" ||
-      name === "mobileSecondary"
-    ) {
-
+    if (name === "mobilePrimary" || name === "mobileSecondary") {
       let digitsOnlyValue = value.replace(/\D/g, "");
 
-      if ((name === "mobilePrimary" || name === "mobileSecondary") && digitsOnlyValue.startsWith("0")) {
+      if (
+        (name === "mobilePrimary" || name === "mobileSecondary") &&
+        digitsOnlyValue.startsWith("0")
+      ) {
         digitsOnlyValue = digitsOnlyValue.slice(1); // Remove leading zero
       }
 
@@ -102,7 +95,6 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       localStorage.setItem("FormDataExpiry", expiryTime.toString());
     }
   };
-
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -128,9 +120,12 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
 
   return (
     <div className={styles.mainDiv}>
-      <a href="/mahindra-launch" className={styles.backButton}>
+      <p
+        className={styles.backButton}
+        onClick={() => router.push("/mahindra-launch")}
+      >
         <IoIosArrowBack />
-      </a>
+      </p>
       <div className={styles.container}>
         {/* This is the form container */}
         <div className={styles.formContainer}>
@@ -241,7 +236,9 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               {isLoading ? (
                 <AiOutlineLoading3Quarters className={styles.spinner} />
               ) : (
-                <>Next <IoIosArrowForward /></>
+                <>
+                  Next <IoIosArrowForward />
+                </>
               )}
             </button>
           </form>

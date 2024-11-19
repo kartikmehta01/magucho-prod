@@ -213,3 +213,25 @@
   background-color: red;
   padding: 15px 20px;
 }
+
+.spinner {
+  animation: spin 1s linear infinite;
+  width: 5%;
+  height: 5%;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
