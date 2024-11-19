@@ -4,7 +4,7 @@ import ContactForm from "./contact-form";
 import styles from "./page_styles.module.scss";
 import { MdOutlinePhone } from "react-icons/md";
 import { IoIosArrowForward } from "react-icons/io";
-import SelectVehical from "./select_vehical";
+import SelectVehical from "./SelectVehicle/select_vehical";
 import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
 import SelectLocation from "./SelectLocation/SelectLocation";
 import { useRouter } from "next/navigation";

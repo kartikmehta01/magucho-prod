@@ -4,12 +4,12 @@ import {
   AiOutlineMinus,
   AiOutlineLoading3Quarters,
 } from "react-icons/ai";
-import car1 from "../../../../../assets/18.png";
-import car2 from "../../../../../assets/11.png";
+import car1 from "../../../../../../assets/18.png";
+import car2 from "../../../../../../assets/11.png";
 import styles from "./select_vehical.module.scss";
 import { useState, useEffect } from "react";
 import { useAppContext } from "provider/StoreProvider";
-import { validateInviteCode } from "../../service";
+import { validateInviteCode } from "../../../service";
 import { useRouter } from "next/navigation";
 interface Vehicle {
   productId: string;
