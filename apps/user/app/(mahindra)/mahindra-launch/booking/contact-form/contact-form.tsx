@@ -17,7 +17,10 @@ const validationSchema = yup.object().shape({
   name: yup.string().required("Name is required"),
   mobilePrimary: yup
     .string()
-    .matches(/^[0-9]{10}$/, "Mobile number must be 10 digits")
+    .matches(
+      /^[1-9][0-9]{9}$/,
+      "Mobile number must be 10 digits"
+    )
     .required("Primary mobile is required"),
   mobileSecondary: yup
     .string()
@@ -25,13 +28,10 @@ const validationSchema = yup.object().shape({
       "mobile-secondary-validation",
       "Mobile number must be 10 digits",
       function (value) {
-        // If value is an empty string, it's valid.
-        if (value === "") return true;
-        // Otherwise, check if it's exactly 10 digits.
-        return /^[0-9]{10}$/.test(value || "");
+        if (!value || value === "") return true; // Allow empty secondary numbers
+        return /^[1-9][0-9]{9}$/.test(value || "");
       }
     ),
-
   email: yup.string().email("Invalid email").required("Email is required"),
   pincode: yup
     .string()
@@ -39,6 +39,7 @@ const validationSchema = yup.object().shape({
     .matches(/^[0-9]{6}$/, "Pincode must be exactly 6 digits and numeric")
     .required("Pincode is required"),
 });
+
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
   const router = useRouter();
@@ -84,7 +85,13 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       name === "mobileSecondary" ||
       name === "pincode"
     ) {
-      const digitsOnlyValue = value.replace(/\D/g, "");
+
+      let digitsOnlyValue = value.replace(/\D/g, "");
+
+      if ((name === "mobilePrimary" || name === "mobileSecondary") && digitsOnlyValue.startsWith("0")) {
+        digitsOnlyValue = digitsOnlyValue.slice(1); // Remove leading zero
+      }
+
       setFormData({ ...formData, [name]: digitsOnlyValue });
     } else {
       setFormData({ ...formData, [name]: value });
