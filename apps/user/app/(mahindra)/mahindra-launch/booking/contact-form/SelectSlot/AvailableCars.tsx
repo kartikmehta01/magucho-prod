@@ -22,13 +22,11 @@ import CustomButton from "../../../Home/AnimatedButton/Button";
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // date state
   const { campaignCode, setCampaignCode } = useAppContext();
-  const [selectedDate, setSelectedDate] = useState<Date | null>(
-    () => {
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      return tomorrow;
-    }
-  );
+  const [selectedDate, setSelectedDate] = useState<Date | null>(() => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    return tomorrow;
+  });
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
 
@@ -368,8 +366,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       const processedData = processSlots(slotsData);
       setTabData(processedData);
       setAvailableTabs(
-        processedData.map((d) => d.slotType).sort((a, b) => (a === "time-slot" ? -1 : 1))
-      ); 
+        processedData
+          .map((d) => d.slotType)
+          .sort((a, b) => (a === "time-slot" ? -1 : 1))
+      );
       setIsLoading(false);
     }
   };
@@ -549,6 +549,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
       const response = await completeBooking(payload);
       console.log("response", response);
+
       if (response.success) {
         // add booking number to local storage
         localStorage.setItem("bookingNumber", response.bookingNumber || "");
@@ -557,7 +558,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             response.bookingNumber
         );
         // setCampaignCode(null);
-        // onNext(response);
       } else {
         setErrorMessage(response.message);
       }
@@ -641,7 +641,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
               <div className={styles.moveButtons}>
                 {selectedDate &&
-                  selectedDate.toDateString() !== new Date(new Date().setDate(new Date().getDate() + 1)).toDateString() && (
+                  selectedDate.toDateString() !==
+                    new Date(
+                      new Date().setDate(new Date().getDate() + 1)
+                    ).toDateString() && (
                     <div
                       className={styles.moveButton}
                       onClick={() => {
