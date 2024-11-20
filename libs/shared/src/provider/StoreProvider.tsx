@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { persister, store } from "@/store";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { PersistGate } from "redux-persist/integration/react";
@@ -22,6 +22,8 @@ interface AppContextType {
   setCampaignCode: (code: string | null) => void;
   vehicles: Vehicle[];
   setVehicles: (vehicles: Vehicle[]) => void;
+  bookingNumber: string | null;
+  setBookingNumber: (bookingNumber: string | null) => void;
 }
 
 const AppContext = createContext<AppContextType>(null as any); // Changed to avoid null type
@@ -39,6 +41,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const [campaignCode, setCampaignCode] = useState<string | null>(null);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [bookingNumber, setBookingNumber] = useState<string | null>(null);
+
+  useEffect(() => {
+    const bookingNumber = typeof window !== "undefined" ? localStorage.getItem("bookingNumber") : null;
+    setBookingNumber(bookingNumber || null);
+  }, []);
 
   return (
     <Provider store={store}>
@@ -47,7 +55,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           clientId={String(process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID)}
         >
           <AppContext.Provider
-            value={{ campaignCode, setCampaignCode, vehicles, setVehicles }}
+            value={{ campaignCode, setCampaignCode, vehicles, setVehicles, bookingNumber, setBookingNumber }}
           >
             {children}
           </AppContext.Provider>

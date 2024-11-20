@@ -22,7 +22,13 @@ import CustomButton from "../../../Home/AnimatedButton/Button";
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // date state
   const { campaignCode, setCampaignCode } = useAppContext();
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(
+    () => {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      return tomorrow;
+    }
+  );
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
 
@@ -88,7 +94,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   //fetching the start and end date
   useEffect(() => {
-    const start = selectedDate || new Date();
+    // user should be only able to select the date from tommorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const start = selectedDate || tomorrow;
     const end = new Date(start);
     end.setDate(start.getDate() + 5);
     // console.log("Start date:", start.toISOString());
@@ -541,6 +550,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       const response = await completeBooking(payload);
       console.log("response", response);
       if (response.success) {
+        // add booking number to local storage
+        localStorage.setItem("bookingNumber", response.bookingNumber || "");
         router.push(
           "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
             response.bookingNumber
@@ -548,13 +559,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         // setCampaignCode(null);
         // onNext(response);
       } else {
-        if (response.message.includes("slot")) {
-          setErrorMessage(response.message);
-        } else {
-          // alert("Invite code expired, please try again");
-          router.push("/mahindra-launch");
-          setErrorMessage("Booking failed, please try again");
-        }
+        setErrorMessage(response.message);
       }
     } catch (error) {
       console.error("Error completing booking:", error);
@@ -636,7 +641,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
               <div className={styles.moveButtons}>
                 {selectedDate &&
-                  selectedDate.toDateString() !== new Date().toDateString() && (
+                  selectedDate.toDateString() !== new Date(new Date().setDate(new Date().getDate() + 1)).toDateString() && (
                     <div
                       className={styles.moveButton}
                       onClick={() => {

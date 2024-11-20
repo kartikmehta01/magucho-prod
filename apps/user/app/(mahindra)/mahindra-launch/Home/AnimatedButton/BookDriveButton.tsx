@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import styles from "./BookDrive.module.scss";
-import { IoIosArrowForward } from "react-icons/io";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import carIcon from "../../../../../assets/car.png";
 
@@ -12,6 +11,7 @@ interface CustomButtonProps {
   type?: "button" | "submit" | "reset" | undefined;
   validation?: boolean;
   validationMessage?: string;
+  bookingNumber?: string | null;
 }
 
 const BookDriveButton: React.FC<CustomButtonProps> = ({
@@ -21,6 +21,7 @@ const BookDriveButton: React.FC<CustomButtonProps> = ({
   type,
   validation,
   validationMessage,
+  bookingNumber,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [error, setError] = useState("");
@@ -147,11 +148,11 @@ const BookDriveButton: React.FC<CustomButtonProps> = ({
             ) : (
               <>
                 {text}
-                <img
+                {!bookingNumber && <img
                   src={carIcon.src}
                   alt="car"
                   style={{ marginLeft: "10px" }}
-                />
+                />}
               </>
             )}
           </span>

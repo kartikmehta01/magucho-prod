@@ -76,7 +76,7 @@ export async function completeBooking(payload: any): Promise<{ success: boolean,
 
     if (!response.ok) {
         console.log("response", response);
-        if (response.status === 404) {
+        if (response.status === 404 || response.status === 400) {
             const data = await response.json();
             if (data.message.includes("slot")) {
                 return {
@@ -87,7 +87,7 @@ export async function completeBooking(payload: any): Promise<{ success: boolean,
             } else {
                 return {
                     success: false,
-                    message: "Invite code expired, please try again",
+                    message: data.message,
                     bookingNumber: undefined,
                 };
             }
@@ -102,7 +102,7 @@ export async function completeBooking(payload: any): Promise<{ success: boolean,
         } else {
             return {
                 success: false,
-                message: "Invite code expired, please try again",
+                message: "Error occurred, please try again in sometime",
                 bookingNumber: undefined,
             };
             // alert("Invite code expired, please try again");

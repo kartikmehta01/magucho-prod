@@ -12,7 +12,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { IoIosArrowForward } from "react-icons/io";
-const TestDriveComponent = () => {
+const TestDriveComponent = ({ bookingNumber }: { bookingNumber: string | null }) => {
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const router = useRouter();
@@ -131,7 +131,7 @@ const TestDriveComponent = () => {
                 </div>
               </div>
             </div>
-            <div className={styles.buttonContainer}>
+            {!bookingNumber && (<div className={styles.buttonContainer}>
               <button
                 className={styles.button}
                 onClick={() =>
@@ -236,7 +236,7 @@ const TestDriveComponent = () => {
                   <IoIosArrowForward style={{ marginLeft: "10px" }} />
                 </span>
               </button>
-            </div>
+            </div>)}
           </div>
           <div className={styles.bottomImage1}>
             <motion.img

@@ -25,7 +25,8 @@ const MahindraLaunchPage = () => {
   const [isHovered, setIsHovered] = useState(false);
   const imageRef = useRef<HTMLDivElement>(null);
   const [isValidated, setIsValidated] = useState<boolean>(false);
-  const { campaignCode } = useAppContext();
+  const { campaignCode, bookingNumber, setBookingNumber } = useAppContext();
+
 
   useEffect(() => {
     console.log(campaignCode);
@@ -33,6 +34,14 @@ const MahindraLaunchPage = () => {
       setIsValidated(true);
     }
   }, [campaignCode]);
+
+  useEffect(() => {
+    if (!bookingNumber) {
+      // read from local storage
+      const bookingNumber = typeof window !== "undefined" ? localStorage.getItem("bookingNumber") : null;
+      setBookingNumber(bookingNumber || null);
+    }
+  }, [bookingNumber]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -72,7 +81,14 @@ const MahindraLaunchPage = () => {
     router.push("/mahindra-launch/booking/contact-form");
   };
 
-  if (!isValidated) {
+  const moveToBookingDetails = () => {
+    router.push(
+      "/mahindra-launch/booking/contact-form/booking-details?bookingNo=" +
+        bookingNumber
+    );
+  }
+
+  if (!isValidated && !bookingNumber) {
     return <Invite_code onValidation={() => setIsValidated(true)} />;
   } else {
     return (
@@ -94,7 +110,7 @@ const MahindraLaunchPage = () => {
               <h3 className="text-sm">Book Drive</h3>
               <img src={carIcon.src} alt="car" />
             </div> */}
-            <BookDriveButton text="Book Drive" onClick={handleReserveClick} />
+            <BookDriveButton text={bookingNumber ? "View Booking" : "Book Drive"} onClick={bookingNumber ? moveToBookingDetails : handleReserveClick} bookingNumber={bookingNumber} />
           </div>
           <motion.section
             className={styles.topSection}
@@ -129,9 +145,10 @@ const MahindraLaunchPage = () => {
                 Origin SUVs - crafted <br />
                 for those who move the world!
               </motion.p>
-              <div
-                className={styles.buttonContainer}
-                onClick={handleReserveClick}
+              {!bookingNumber && (
+                <div
+                  className={styles.buttonContainer}
+                  onClick={handleReserveClick}
               >
                 <button
                   className={styles.button}
@@ -234,7 +251,7 @@ const MahindraLaunchPage = () => {
                     <IoIosArrowForward style={{ marginLeft: "10px" }} />
                   </span>
                 </button>
-              </div>
+              </div>)}
             </div>
           </motion.section>
 
@@ -253,7 +270,7 @@ const MahindraLaunchPage = () => {
         {/* <Carousel /> */}
         <VideoCarousel />
         <div className={styles.BlackBox}></div>
-        <TestDriveComponent />
+        <TestDriveComponent bookingNumber={bookingNumber} />
         {/* <SpecsComponent /> */}
         <ContactUsMahindra />
         <MahindraLaunchFooter />

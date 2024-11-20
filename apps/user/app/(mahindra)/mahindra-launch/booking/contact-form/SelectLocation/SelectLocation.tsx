@@ -13,7 +13,6 @@ import { useAppContext } from "provider/StoreProvider";
 import mapPin from "../../../../../../assets/location_pin.png";
 import {
   addToWaitlist,
-  completeBooking,
   validatePincode,
 } from "../../../service";
 import CustomButton from "../../../Home/AnimatedButton/Button";

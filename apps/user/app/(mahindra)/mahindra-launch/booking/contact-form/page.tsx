@@ -32,6 +32,7 @@ const ContactPage = () => {
 
   useEffect(() => {
     console.log("campaignCode contact form", campaignCode);
+    // check if 
     if (campaignCode === "" || campaignCode === null) {
       router.push("/mahindra-launch");
     }
@@ -48,7 +49,7 @@ const ContactPage = () => {
       case 4:
         return <AvailableCars onNext={handleNext} onPrev={handlePrev} />; // Corrected spelling
       default:
-        return null;
+        return <ContactForm onNext={handleNext} />;
     }
   };
   return (
