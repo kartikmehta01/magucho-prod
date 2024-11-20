@@ -40,10 +40,13 @@ const VideoCarousel = () => {
             initial={{ x: 0 }}
             animate={{ x: currentVideo === 1 ? 0 : "-100%" }}
             transition={{ duration: 0.5 }}
+            className={styles.videoDiv}
             style={{
               display: currentVideo === 1 ? "flex" : "none",
               justifyContent: "center",
-              height: "100%",
+              width: "100%",
+              padding: "0 20px",
+              aspectRatio: "16/9",
               alignItems: "center",
               maxWidth: "100%",
             }}
@@ -63,11 +66,14 @@ const VideoCarousel = () => {
             initial={{ x: "100%" }}
             animate={{ x: currentVideo === 2 ? 0 : "100%" }}
             transition={{ duration: 0.5 }}
+            className={styles.videoDiv}
             style={{
               display: currentVideo === 2 ? "flex" : "none",
               justifyContent: "center",
-              height: "100%",
+              width: "100%",
+              padding: "0 20px",
               alignItems: "center",
+              aspectRatio: "16/9",
               maxWidth: "100%",
             }}
           >
@@ -88,11 +94,14 @@ const VideoCarousel = () => {
             initial={{ x: "100%" }}
             animate={{ x: currentVideo === 3 ? 0 : "100%" }}
             transition={{ duration: 0.5 }}
+            className={styles.videoDiv}
             style={{
               display: currentVideo === 3 ? "flex" : "none",
               justifyContent: "center",
-              height: "100%",
+              width: "100%",
+              padding: "0 20px",
               alignItems: "center",
+              aspectRatio: "16/9",
               maxWidth: "100%",
             }}
           >

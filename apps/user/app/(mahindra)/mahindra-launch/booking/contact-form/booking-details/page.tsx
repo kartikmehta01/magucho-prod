@@ -7,6 +7,7 @@ import be05 from "../../../../../../assets/bottomImage1.png";
 import xuve9 from "../../../../../../assets/bottomImage2.png";
 import { useSearchParams } from "next/navigation";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
+import CancelBookingModal from "../Modal/cancelBooking";
 
 const BookingDetails = () => {
   const router = useRouter();
@@ -101,7 +102,6 @@ const BookingDetails = () => {
                       </div>
                     </div>
                   ))}
-
                   <div className={styles.deliveryDetails}>
                     <div className={styles.deliveryLocation}>
                       <p className={styles.label}>Pickup Location</p>
@@ -116,10 +116,10 @@ const BookingDetails = () => {
                       </p>
                     </div>
                   </div>
-
                   {/* <div className={styles.buttonContainer}>
               <div className={styles.button1}>Download Booking Slip</div>
             </div> */}
+                  <CancelBookingModal />
                 </div>
               )}
             </>

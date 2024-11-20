@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
 import { validateInviteCode } from "../../service";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
+import CustomButton from "../../Home/AnimatedButton/Button";
 
 const validationSchema = yup.object().shape({
   name: yup.string().required("Name is required"),
@@ -228,19 +229,14 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                 Participating guest’s email ID
               </span>
             )}
-            <button
-              className={styles.submitButton}
-              type="submit"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <AiOutlineLoading3Quarters className={styles.spinner} />
-              ) : (
-                <>
-                  Next <IoIosArrowForward />
-                </>
-              )}
-            </button>
+            <div className={styles.buttonContainer}>
+              <CustomButton
+                type="submit"
+                text="Next"
+                onClick={() => console.log("clicked")}
+                isLoading={isLoading}
+              />
+            </div>
           </form>
         </div>
         <div className={styles.imageContainer}>

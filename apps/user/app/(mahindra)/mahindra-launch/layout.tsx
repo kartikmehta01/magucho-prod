@@ -52,9 +52,7 @@ export default function MahindraLayout({
           gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
         `}
         </Script>
-        <StoreProvider>
-          {children}
-        </StoreProvider>
+        <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
   );

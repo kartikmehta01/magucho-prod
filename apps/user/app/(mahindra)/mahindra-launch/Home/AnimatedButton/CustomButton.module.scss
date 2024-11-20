@@ -1,0 +1,63 @@
+.mainContainer {
+  gap: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  width: 400px;
+  height: 48px;
+  position: relative;
+  overflow: hidden;
+
+  @media (max-width: 765px) {
+    width: 100%;
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+  }
+}
+
+.buttonBackground {
+  position: absolute;
+  inset: 0;
+  background-color: black;
+  transition: background-color 0.3s ease-in-out;
+  border: 0.1px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+}
+
+.buttonBackgroundRed {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.buttonText {
+  color: white;
+  position: relative;
+  z-index: 10;
+
+  @media (max-width: 480px) {
+    font-size: 15px;
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+}

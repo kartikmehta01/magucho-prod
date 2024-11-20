@@ -17,6 +17,7 @@ import {
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { completeBooking } from "../../../service";
 import { useRouter } from "next/navigation";
+import CustomButton from "../../../Home/AnimatedButton/Button";
 
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // date state
@@ -65,6 +66,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [enabled, setEnabled] = useState<boolean>(false);
   const router = useRouter();
   const [submitLoading, setSubmitLoading] = useState<boolean>(false);
+  //Access of the vehical for the previous page
+  const { vehicles, setVehicles } = useAppContext();
 
   //Data from local storage
   // const FormData =
@@ -1053,7 +1056,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         }
         {errorMessage === "" && <div style={{ height: "1rem" }}></div>}
 
-        <div className={styles.nextButton} onClick={onNextHandler}>
+        {/* <div className={styles.nextButton} onClick={onNextHandler}>
           {submitLoading ? (
             <AiOutlineLoading3Quarters className={styles.spinner} />
           ) : (
@@ -1069,7 +1072,13 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               <h1>CONFIRM & PROCEED</h1> <IoIosArrowForward />
             </div>
           )}
-        </div>
+        </div> */}
+
+        <CustomButton
+          text="CONFIRM & PROCEED"
+          onClick={onNextHandler}
+          isLoading={submitLoading}
+        />
       </div>
     </div>
   );

@@ -11,6 +11,7 @@ import { useState, useEffect } from "react";
 import { useAppContext } from "provider/StoreProvider";
 import { validateInviteCode } from "../../../service";
 import { useRouter } from "next/navigation";
+import CustomButton from "../../../Home/AnimatedButton/Button";
 interface Vehicle {
   productId: string;
   slug: string;
@@ -23,13 +24,13 @@ interface Vehicle {
 }
 
 const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [data, setData] = useState<any>(null);
   const router = useRouter();
   const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
     new Set()
   );
-  const { campaignCode, setCampaignCode } = useAppContext();
+  const { campaignCode, setCampaignCode, vehicles, setVehicles } =
+    useAppContext();
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const fetchData = async (
@@ -192,57 +193,59 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               <AiOutlineLoading3Quarters className={styles.spinner} />
             </div>
           )}
-          {vehicles.map((vehicle) => {
-            //console.log("Rendering vehicle:", vehicle);
-            return (
-              <div
-                key={vehicle.slug}
-                className={`${styles.car1} ${
-                  selectedVehicles.has(vehicle.slug) ? styles.reserved : ""
-                }`}
-                onClick={() => handleVehicleSelect(vehicle.slug)}
-              >
-                <div className={styles.car_container}>
-                  <div className={styles.car_image_container}>
-                    <img
-                      src={vehicle.image}
-                      alt="car"
-                      className={styles.car_image}
-                    />
-                  </div>
-
-                  <div className={styles.car_text}>
-                    <div className={styles.car_text_top}>
-                      <h1>{vehicle.name}</h1>
-                      <p>{vehicle.description}</p>
-                    </div>
-                    <div
-                      className={`${styles.button} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}
-                    >
-                      {selectedVehicles.has(vehicle.slug) ? (
-                        <div>RESERVED</div>
-                      ) : (
-                        <div>
-                          RESERVE <IoIosArrowForward />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
+          <div className={styles.cars}>
+            {vehicles.map((vehicle) => {
+              //console.log("Rendering vehicle:", vehicle);
+              return (
                 <div
-                  className={`${styles.button2} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}
+                  key={vehicle.slug}
+                  className={`${styles.car1} ${
+                    selectedVehicles.has(vehicle.slug) ? styles.reserved : ""
+                  }`}
+                  onClick={() => handleVehicleSelect(vehicle.slug)}
                 >
-                  {selectedVehicles.has(vehicle.slug) ? (
-                    <div>RESERVED</div>
-                  ) : (
-                    <div>
-                      RESERVE <IoIosArrowForward />
+                  <div className={styles.car_container}>
+                    <div className={styles.car_image_container}>
+                      <img
+                        src={vehicle.image}
+                        alt="car"
+                        className={styles.car_image}
+                      />
                     </div>
-                  )}
+
+                    <div className={styles.car_text}>
+                      <div className={styles.car_text_top}>
+                        <h1>{vehicle.name}</h1>
+                        <p>{vehicle.description}</p>
+                      </div>
+                      <div
+                        className={`${styles.button} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}
+                      >
+                        {selectedVehicles.has(vehicle.slug) ? (
+                          <div>RESERVED</div>
+                        ) : (
+                          <div>
+                            RESERVE <IoIosArrowForward />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className={`${styles.button2} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}
+                  >
+                    {selectedVehicles.has(vehicle.slug) ? (
+                      <div>RESERVED</div>
+                    ) : (
+                      <div>
+                        RESERVE <IoIosArrowForward />
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
         {/* Add error message above next button */}
         {errorMessage && (
@@ -264,10 +267,12 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           <div style={{ height: "1rem" }}></div>
         )}
         {/* Next button */}
-        <div className={styles.nextButton} onClick={handleNext}>
+        {/* <div className={styles.nextButton} onClick={handleNext}>
           <h1 style={{ margin: "0px", fontSize: "16px" }}>Next</h1>
           <IoIosArrowForward />
-        </div>
+        </div> */}
+
+        <CustomButton text="Next" onClick={handleNext} />
       </div>
     </div>
   );

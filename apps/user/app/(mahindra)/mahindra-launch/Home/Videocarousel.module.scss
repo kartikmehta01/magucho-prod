@@ -7,7 +7,6 @@
   min-height: 100vh;
   gap: 0px;
   opacity: 1;
-  padding: 60px 0;
 
   @media (max-width: 700px) {
     min-height: auto;
@@ -37,7 +36,7 @@
 
 .videoContainer {
   width: 100%;
-  height: 100%;
+  height: auto;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -117,5 +116,16 @@
   @media screen and (max-width: 1039px) {
     font-size: 0.875rem;
     max-width: 400px;
+  }
+}
+
+.videoDiv {
+  width: 100%;
+  aspect-ratio: 16/9;
+  @media (max-width: 700px) {
+    min-height: 180px;
+    max-height: 180px;
+    aspect-ratio: 4/3;
+    width: auto;
   }
 }

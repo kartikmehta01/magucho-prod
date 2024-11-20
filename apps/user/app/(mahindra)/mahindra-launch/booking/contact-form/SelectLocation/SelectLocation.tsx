@@ -1,10 +1,6 @@
 "use client";
 import React, { useCallback, useRef, useState, useEffect } from "react";
-import {
-  GoogleMap,
-  useLoadScript,
-  Autocomplete,
-} from "@react-google-maps/api";
+import { GoogleMap, useLoadScript, Autocomplete } from "@react-google-maps/api";
 import styles from "./SelectLocation.module.scss";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { darkModeStyles } from "../mapsDarkStyles";
@@ -15,7 +11,12 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
 import mapPin from "../../../../../../assets/location_pin.png";
-import { addToWaitlist, completeBooking, validatePincode } from "../../../service";
+import {
+  addToWaitlist,
+  completeBooking,
+  validatePincode,
+} from "../../../service";
+import CustomButton from "../../../Home/AnimatedButton/Button";
 
 const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = [
   "places",
@@ -268,13 +269,15 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
   };
 
-
   const handleSubmit = async (
     selectedAddress: google.maps.places.PlaceResult
   ) => {
     setLoading(true);
     // Extract address components
-    let city = "", state = "", country = "", pin_code = "";
+    let city = "",
+      state = "",
+      country = "",
+      pin_code = "";
 
     selectedAddress.address_components?.forEach((component) => {
       if (component.types.includes("locality")) {
@@ -291,10 +294,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       }
     });
     setSelectedPincode(pin_code);
-    const pincodeValidation = await validatePincode(
-      pin_code,
-      campaignCode!
-    );
+    const pincodeValidation = await validatePincode(pin_code, campaignCode!);
     if (pincodeValidation.success) {
       setLoading(false);
       onNext("locationData", {
@@ -461,12 +461,12 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             </div>
 
             <div>
-            {errorMessage && (
-                <div 
-                  style={{ 
-                    color: "#A92518", 
+              {errorMessage && (
+                <div
+                  style={{
+                    color: "#A92518",
                     paddingBottom: "10px",
-                    fontSize: "12px"
+                    fontSize: "12px",
                   }}
                 >
                   {errorMessage === "This pincode is not serviceable" ? (
@@ -488,24 +488,17 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   )}
                 </div>
               )}
-              <button
-                className={styles.submitButton}
-                type="submit"
-                disabled={!selectedAddress || loading}
+              <CustomButton
+                text="Next"
                 onClick={() => {
                   if (selectedAddress && !loading) {
                     handleSubmit(selectedAddress);
                   }
                 }}
-              >
-                {loading ? (
-                  <AiOutlineLoading3Quarters className={styles.spinner} />
-                ) : (
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", gap: "3px" }}>
-                    <h2>Next</h2> <IoIosArrowForward />
-                  </div>
-                )}
-              </button>
+                isLoading={loading}
+                validation={!selectedAddress}
+                validationMessage="Please select an address"
+              />
             </div>
           </div>
 

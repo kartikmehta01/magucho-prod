@@ -42,6 +42,8 @@
     flex-direction: column;
     gap: 1.5rem;
     margin-top: 35px;
+    margin-bottom: 20px;
+
     input {
       border: 1px solid #8c9ba9;
       background-color: transparent;
@@ -130,7 +132,7 @@
 
   @media (min-width: 952px) {
     visibility: hidden;
-    color: white;
+    text-decoration: none;
   }
 }
 .waitlistContainer {
@@ -158,4 +160,15 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+.reset-button {
+  all: unset;
+  display: inline-block;
+  cursor: pointer; /* Optional for hover effects */
+}
+
+.buttonContainer {
+  width: 100%;
+  max-width: 401px;
 }
