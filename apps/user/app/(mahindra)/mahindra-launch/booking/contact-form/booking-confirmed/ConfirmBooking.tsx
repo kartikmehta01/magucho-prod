@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import styles from "./conformBooking.module.scss";
+import styles from "./confirmBooking.module.scss";
 import successIcon from "../../../../../../assets/success.png";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";

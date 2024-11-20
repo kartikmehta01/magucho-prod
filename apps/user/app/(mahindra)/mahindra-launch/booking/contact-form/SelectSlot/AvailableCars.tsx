@@ -550,15 +550,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
       const response = await completeBooking(payload);
       console.log("response", response);
+
       if (response.success) {
         // add booking number to local storage
         localStorage.setItem("bookingNumber", response.bookingNumber || "");
-        router.push(
-          "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
-            response.bookingNumber
-        );
+        // router.push(
+        //   "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
+        //     response.bookingNumber
+        // );
+        onNext();
         // setCampaignCode(null);
-        // onNext(response);
       } else {
         setErrorMessage(response.message);
       }

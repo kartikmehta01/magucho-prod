@@ -16,6 +16,8 @@ import {
   validatePincode,
 } from "../../../service";
 import CustomButton from "../../../Home/AnimatedButton/Button";
+import { IoPencil } from "react-icons/io5";
+import { display } from "html2canvas/dist/types/css/property-descriptors/display";
 
 const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = [
   "places",
@@ -54,6 +56,11 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const [selectedPincode, setSelectedPincode] = useState("");
+  const [specificAddress, setSpecificAddress] = useState("");
+  const [additionalDetails, setAdditionalDetails] = useState({
+    doorNo: "",
+    area: "",
+  });
 
   const onPlaceChanged = () => {
     if (autocompleteRef.current) {
@@ -65,6 +72,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         };
 
         setSelectedLocation(newLocation);
+        console.log(selectedLocation);
         setZoom(18);
 
         if (mapRef.current) {
@@ -73,6 +81,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         }
 
         fetchNearbyPlaces(newLocation);
+        fetchLocationForSpecificAddress(newLocation);
       }
     }
   };
@@ -116,6 +125,25 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             setNearbyAddresses([]);
             setSelectedAddress(null);
             setErrorMessage("");
+          }
+        }
+      );
+    },
+    [isLoaded]
+  );
+
+  //Function to fetch the location for a specific address
+  const fetchLocationForSpecificAddress = useCallback(
+    (location: { lat: number; lng: number }) => {
+      const geocoder = new google.maps.Geocoder();
+
+      geocoder.geocode(
+        {
+          location: new google.maps.LatLng(location.lat, location.lng),
+        },
+        (results, status) => {
+          if (status === "OK" && results) {
+            setSelectedAddress(results[0]);
           }
         }
       );
@@ -173,20 +201,6 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     [fetchNearbyPlaces]
   );
 
-  const handleMapIdle = useCallback(() => {
-    if (mapRef.current) {
-      const center = mapRef.current.getCenter();
-      if (center) {
-        const newLocation = {
-          lat: center.lat(),
-          lng: center.lng(),
-        };
-        setSelectedLocation(newLocation);
-        debouncedFetchPlaces(newLocation);
-      }
-    }
-  }, [debouncedFetchPlaces]);
-
   const handleLocateMe = useCallback(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -203,6 +217,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           }
 
           fetchNearbyPlaces(newLocation);
+          fetchLocationForSpecificAddress(newLocation);
         },
         (error) => {
           console.error("Error locating user:", error);
@@ -300,10 +315,12 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         city,
         country,
         state,
-        address: selectedAddress.formatted_address,
+        address: selectedAddress?.formatted_address,
         pincode: pin_code,
         latitude: selectedLocation.lat,
         longitude: selectedLocation.lng,
+        doorNo: additionalDetails.doorNo,
+        area: additionalDetails.area,
       });
       return;
     } else {
@@ -311,102 +328,6 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       setErrorMessage(pincodeValidation.message);
       return;
     }
-
-    // // if (
-    // //   pin_code !== parsedFormData.pincode &&
-    // //   !selectedAddress?.formatted_address?.includes(parsedFormData.pincode)
-    // // ) {
-    // //   setErrorMessage(
-    // //     "Selected address doesn’t match the PIN code provided on ‘Contact info’, at the start of booking"
-    // //   );
-    // //   return;
-    // // }
-
-    // const payload = {
-    //   experienceAndQuantity: parsedSlots.map((slot: any) => ({
-    //     productExperienceId: slot.productExperienceId,
-    //     productId: slot.productId,
-    //     quantity: slot.quantity,
-    //     scheduleId: slot.scheduleId,
-    //     slotId: slot.slotId,
-    //   })),
-    //   isMultiDay: parsedSlots[0].isMultiDay,
-    //   slotType: parsedSlots[0].slotType,
-    //   scheduledFrom: parsedSlots[0].start,
-    //   scheduledTo: parsedSlots[0].end,
-    //   userDetails: {
-    //     firstName: parsedFormData.name,
-    //     email: parsedFormData.email,
-    //     phone: parsedFormData.mobilePrimary,
-    //     pincode: parsedFormData.pincode,
-    //     alternatePhone: parsedFormData.mobileSecondary || undefined,
-    //   },
-    //   deliveryLocation: {
-    //     city,
-    //     country,
-    //     state,
-    //     address: selectedAddress.formatted_address,
-    //     pincode: parsedFormData.pincode,
-    //     latitude: selectedLocation.lat,
-    //     longitude: selectedLocation.lng,
-    //   },
-    //   userFormIdForInterestInProductExperience: "form-id-123", // You might want to generate this dynamically
-    //   campaignCode,
-    // };
-
-    // // setLoading(true);
-    // try {
-    //   // const response = await completeBooking(payload);
-
-    //   // const response = await fetch(
-    //   //   `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking`,
-    //   //   {
-    //   //     method: "POST",
-    //   //     headers: {
-    //   //       "Content-Type": "application/json",
-    //   //     },
-    //   //     body: JSON.stringify(payload),
-    //   //   }
-    //   // );
-
-    //   // if (!response.ok) {
-    //   //   console.log("response", response);
-    //   //   if (response.status === 404) {
-    //   //     const data = await response.json();
-    //   //     if (data.message.includes("slot")) {
-    //   //       setErrorMessage(data.message);
-    //   //     } else {
-    //   //       alert("Invite code expired, please try again");
-    //   //       setCampaignCode(null);
-    //   //       router.push("/mahindra-launch");
-    //   //       setErrorMessage("Booking failed, please try again");
-    //   //     }
-    //   //   } else {
-    //   //     alert("Invite code expired, please try again");
-    //   //     setCampaignCode(null);
-    //   //     router.push("/mahindra-launch");
-    //   //     setErrorMessage("Booking failed, please try again");
-    //   //   }
-    //   //   throw new Error("Booking failed");
-    //   // }
-    //   // else {
-    //   //   setErrorMessage("");
-    //   // }
-
-    //   // const data = await response.json();
-    //   // console.log("Booking successful:", data);
-
-    //   // router.push(
-    //   //   "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
-    //   //     response.bookingNumber
-    //   // );
-    //   onNext(response);
-    // } catch (error) {
-    //   console.error("Error making booking:", error);
-    //   toast.error("Something went wrong while booking, please try again");
-    // } finally {
-    //   setLoading(false);
-    // }
   };
 
   if (loadError) return <div>Error loading maps</div>;
@@ -430,31 +351,95 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         <div className={styles.selectLocationContainer}>
           <div className={styles.selectLocation}>
             <div className={styles.mapListArea}>
-              {isLoadingLocations ? (
-                <div className={styles.noLocations}>
-                  Loading nearby locations...
-                </div>
-              ) : nearbyAddresses.length > 0 ? (
-                nearbyAddresses.map((place, index) => (
-                  <div
-                    key={index}
-                    className={`${styles.selectedLocation} ${selectedAddress === place ? styles.selected : ""}`}
-                    onClick={() => setSelectedAddress(place)}
+              <div className={styles.searchBarContainer}></div>
+
+              {!selectedAddress ? (
+                <div>
+                  <Autocomplete
+                    onLoad={(autocomplete) => {
+                      autocompleteRef.current = autocomplete;
+                      autocomplete.setOptions({
+                        bounds: getSearchBounds(),
+                        componentRestrictions: { country: "IN" },
+                        fields: [
+                          "address_components",
+                          "geometry",
+                          "name",
+                          "formatted_address",
+                        ],
+                        strictBounds: false,
+                        types: [],
+                      });
+                    }}
+                    onPlaceChanged={onPlaceChanged}
+                    className={styles.autocomplete}
                   >
-                    <div className={styles.addressText}>
-                      <div className={styles.primaryText}>
-                        {place.formatted_address?.split(",")[0]}
-                      </div>
-                      <div className={styles.secondaryText}>
-                        {place.formatted_address?.split(",").slice(1).join(",")}
-                      </div>
-                    </div>
-                  </div>
-                ))
+                    <input
+                      type="text"
+                      placeholder="Search for a location or move the map"
+                      className={styles.searchBox}
+                    />
+                  </Autocomplete>
+                </div>
               ) : (
-                <div className={styles.noLocations}>
-                  No addresses found in this area. Try moving the map or
-                  searching for a specific location.
+                <div className={styles.AddressDisplay}>
+                  <p>{selectedAddress?.formatted_address}</p>
+                  <div
+                    onClick={() => {
+                      setSelectedAddress(null);
+                    }}
+                    style={{
+                      width: "100%",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "4px",
+                      cursor: "pointer",
+                      fontSize: "14px",
+                      fontWeight: "900",
+                      paddingBottom: "25px",
+                      borderBottom: "1px solid #fff",
+                    }}
+                  >
+                    <IoPencil />
+                    CHANGE LOCATION
+                  </div>
+                  <p className={styles.additionalDetails}>Additional Detials</p>
+                  <form className={styles.additionalDetailsForm}>
+                    <input
+                      type="text"
+                      placeholder="Door/Flat no."
+                      value={additionalDetails.doorNo}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        if (value.length <= 10) {
+                          // Limit length to 10 characters
+                          setAdditionalDetails((prev) => ({
+                            ...prev,
+                            doorNo: value.replace(/[^a-zA-Z0-9-/,]/g, ""), // Only allow alphanumeric, hyphen, forward slash and comma
+                          }));
+                        }
+                      }}
+                      required
+                      maxLength={10}
+                    />
+                    <input
+                      type="text"
+                      placeholder="Appatment / Road/ Area"
+                      value={additionalDetails.area}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        if (value.length <= 50) {
+                          // Limit length to 50 characters
+                          setAdditionalDetails((prev) => ({
+                            ...prev,
+                            area: value.replace(/[^a-zA-Z0-9-/,.\s]/g, ""), // Allow alphanumeric, basic punctuation and spaces
+                          }));
+                        }
+                      }}
+                      required
+                      maxLength={50}
+                    />
+                  </form>
                 </div>
               )}
             </div>
@@ -503,8 +488,6 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
           <div className={styles.mapContainer}>
             <div className={styles.centerMarker}>
-              {/* <div className={styles.centerMarkerPin} /> */}
-
               <img
                 src={mapPin.src}
                 alt="map-pin"
@@ -523,11 +506,11 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 fullscreenControl: false,
                 streetViewControl: false,
                 keyboardShortcuts: false,
+                draggable: false, // Disabled map dragging
               }}
               onLoad={(map) => {
                 mapRef.current = map;
               }}
-              onIdle={handleMapIdle}
             >
               <button
                 className={styles.locateMeButton}
@@ -537,34 +520,6 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               >
                 <MdGpsFixed size={20} />
               </button>
-
-              <div className={styles.searchBarContainer}>
-                <Autocomplete
-                  onLoad={(autocomplete) => {
-                    autocompleteRef.current = autocomplete;
-                    autocomplete.setOptions({
-                      bounds: getSearchBounds(),
-                      componentRestrictions: { country: "IN" },
-                      fields: [
-                        "address_components",
-                        "geometry",
-                        "name",
-                        "formatted_address",
-                      ],
-                      strictBounds: false,
-                      types: [],
-                    });
-                  }}
-                  onPlaceChanged={onPlaceChanged}
-                  className={styles.autocomplete}
-                >
-                  <input
-                    type="text"
-                    placeholder="Search for a location or move the map"
-                    className={styles.searchBox}
-                  />
-                </Autocomplete>
-              </div>
             </GoogleMap>
           </div>
         </div>

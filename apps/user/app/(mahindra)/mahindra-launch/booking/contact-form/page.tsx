@@ -10,13 +10,14 @@ import SelectLocation from "./SelectLocation/SelectLocation";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
 import SecretaryOption from "./secretary-flow/secretary-option";
+import SelectTime from "./SelectTime/SelectTime";
 
 const ContactPage = () => {
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
   const [bookingData, setBookingData] = useState<any>(null);
   const [isSecretary, setIsSecretary] = useState(false);
-  const [totalSteps, setTotalSteps] = useState(5);
+  const [totalSteps, setTotalSteps] = useState(6);
 
   const handleNext = (key: string, data = null) => {
     if (data) {
@@ -33,7 +34,7 @@ const ContactPage = () => {
 
   useEffect(() => {
     console.log("campaignCode contact form", campaignCode);
-    // check if
+    // check if 
     if (campaignCode === "" || campaignCode === null) {
       router.push("/mahindra-launch");
     }
@@ -60,13 +61,13 @@ const ContactPage = () => {
         return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
       case 5:
         return <AvailableCars onNext={handleNext} onPrev={handlePrev} />;
-      default:
-        return <ContactForm onNext={handleNext} />;
+      case 6:
+        return <SelectTime onNext={handleNext} onPrev={handlePrev} />;
     }
   };
   return (
     <div className={styles.mainDiv}>
-      {currentStep !== 5 && (
+      {currentStep !== 6 && (
         <div className={styles.contactUsSection}>
           <a href="tel:+9118002664002" className={styles.phoneNo}>
             <h1>
@@ -108,6 +109,7 @@ const ContactPage = () => {
             >
               <IoIosArrowBack />
               BACK TO HOME
+        
             </div>
           </div>
 

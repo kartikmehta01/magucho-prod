@@ -45,7 +45,7 @@ export default function SecretaryOption({
     if (isSecretary) {
       setTotalSteps(3);
     } else {
-      setTotalSteps(5);
+      setTotalSteps(6);
     }
   }, [isSecretary]);
 
