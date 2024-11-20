@@ -16,6 +16,7 @@ import { IoIosArrowForward } from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
 import first_image from "../../../assets/1_image.png";
 import { useAppContext } from "provider/StoreProvider";
+import BookDriveButton from "./Home/AnimatedButton/BookDriveButton";
 
 const MahindraLaunchPage = () => {
   const router = useRouter();
@@ -89,10 +90,11 @@ const MahindraLaunchPage = () => {
             }}
           >
             {/* Book Drive */}
-            <div className={styles.bookDrive} onClick={handleReserveClick}>
+            {/* <div className={styles.bookDrive} onClick={handleReserveClick}>
               <h3 className="text-sm">Book Drive</h3>
               <img src={carIcon.src} alt="car" />
-            </div>
+            </div> */}
+            <BookDriveButton text="Book Drive" onClick={handleReserveClick} />
           </div>
           <motion.section
             className={styles.topSection}
