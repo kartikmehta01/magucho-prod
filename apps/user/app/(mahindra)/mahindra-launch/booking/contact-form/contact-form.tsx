@@ -25,6 +25,13 @@ const validationSchema = yup.object().shape({
         if (!value || value === "") return true; // Allow empty secondary numbers
         return /^[1-9][0-9]{9}$/.test(value || "");
       }
+    )
+    .test(
+      "mobile-secondary-unique",
+      "Secondary mobile number must be different from the primary number",
+      function (value) {
+        return value !== this.parent.mobilePrimary; // Compare with mobilePrimary
+      }
     ),
   email: yup.string().email("Invalid email").required("Email is required"),
 });

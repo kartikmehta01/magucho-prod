@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import ContactForm from "./contact-form";
 import styles from "./page_styles.module.scss";
 import { MdOutlinePhone } from "react-icons/md";
-import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import SelectVehical from "./SelectVehicle/select_vehical";
 import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
 import SelectLocation from "./SelectLocation/SelectLocation";
@@ -93,8 +93,9 @@ const ContactPage = () => {
               className={styles.goBackButton}
               onClick={() => router.push("/mahindra-launch")}
             >
+              <IoIosArrowBack />
               BACK TO HOME
-              <IoIosArrowForward />
+        
             </div>
           </div>
 

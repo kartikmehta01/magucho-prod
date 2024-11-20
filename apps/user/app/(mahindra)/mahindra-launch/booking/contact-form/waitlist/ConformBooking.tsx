@@ -2,7 +2,7 @@
 import React from "react";
 import styles from "./conformBooking.module.scss";
 import successIcon from "../../../../../../assets/success.png";
-import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -53,7 +53,7 @@ const ConformBooking: React.FC<BookingProps> = () => {
         onClick={() => router.push("/mahindra-launch")}
       >
         <h1>
-          BACK TO HOME <IoIosArrowForward />
+        <IoIosArrowBack /> BACK TO HOME
         </h1>
       </div>
     </div>

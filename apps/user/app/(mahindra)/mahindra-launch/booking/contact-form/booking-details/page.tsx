@@ -73,12 +73,12 @@ const BookingDetails = () => {
           ) : (
             <>
               <p className={styles.contactDetails}>
-                Our drive manager will be contacting you at{" "}
+                Our drive manager will be coordinating with you at{" "}
                 {`+91-${bookingData?.contactNumbers[0]}`}{" "}
                 {bookingData?.contactNumbers[1]
                   ? ` / +91-${bookingData?.contactNumbers[1]}`
                   : ""}{" "}
-                at the time of delivery.
+                ahead of your experience.
               </p>
 
               <div className={styles.bookingDetails}>
