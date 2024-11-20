@@ -4,6 +4,7 @@ import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import xuv from "../../../../../../assets/Xuv_icon2.png";
 import be05 from "../../../../../../assets/be05_icon2.png";
 import { useAppContext } from "provider/StoreProvider";
+import slot_bg from "../../../../../../assets/slots_bg.png";
 import {
   DaySchedule,
   ProductExperience,
@@ -604,7 +605,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         <div className={styles.backButton} onClick={onPrev}>
           <IoIosArrowBack />
         </div>
-        <>
+        <div className={styles.titleContainer}>
           <div className={styles.title}>
             <h1>Select date & time slot</h1>
           </div>
@@ -616,7 +617,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 className={styles.button}
                 onClick={() => setSelectedTab(tab)}
                 style={{
-                  backgroundColor: selectedTab === tab ? "#3e515e" : "#171716",
+                  backgroundColor: selectedTab === tab ? "#0A0A0A" : "#FFFFFF",
+                  color: selectedTab === tab ? "#FFFFFF" : "#0A0A0A",
+                  fontWeight: selectedTab === tab ? "600" : "400",
+                  borderRadius: selectedTab === tab ? "10px" : "0px",
                   cursor: "pointer",
                 }}
               >
@@ -625,7 +629,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             ))}
           </div>
 
-          <div className={styles.avlaibleCarsContainer}>
+          <div className={styles.avlaibleCarsContainer} style={{ backgroundImage: `url(${slot_bg.src})` }}>
             <div className={styles.dates}>
               <h1 style={{ fontSize: "20px" }}>
                 {selectedDate
@@ -1052,7 +1056,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               })}
             </div>
           </div>
-        </>
+        </div>
         {
           // other error message
           errorMessage !== "" && (
