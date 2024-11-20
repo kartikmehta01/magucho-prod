@@ -421,11 +421,11 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         </div>
 
         <div className={styles.title}>
-          <h1>Select location</h1>
+          <h1>Select pickup location</h1>
         </div>
 
         <p className={styles.subheading}>
-          Please select the preferred location for the drive
+          Please select the preferred location for starting the drive
         </p>
 
         <div className={styles.selectLocationContainer}>

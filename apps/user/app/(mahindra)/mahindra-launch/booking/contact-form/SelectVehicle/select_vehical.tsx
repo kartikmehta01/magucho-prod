@@ -178,11 +178,10 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
         {/* title of the page */}
         <div className={styles.title}>
-          <h1>Select the vehicles you want to test drive</h1>
+          <h1>Select the vehicles you would like to experience</h1>
           <p>
-            Choose your preferred models and book multiple test drives. Share
-            this exclusive experience with your friends and family, so they can
-            feel the excitement too!
+            Select the eSUV you want to experience. Choose your preferred model –
+            you can experience either or both!
           </p>
         </div>
 

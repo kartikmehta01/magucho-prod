@@ -133,19 +133,8 @@ const VideoCarousel = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               viewport={{ once: true }}
             >
-              {currentVideo === 1
-                ? "SNEAK PEAK of our Electric Origin SUVs"
-                : currentVideo === 2
-                  ? "SNEAK PEAK of our Electric Origin SUVs"
-                  : "SNEAK PEAK of our Electric Origin SUVs"}
+              {"Be among the first to experience our Electric Origin SUVs"}
             </motion.h1>
-            <p>
-              {currentVideo === 1
-                ? "Be among the first to experience the next Indian icons"
-                : currentVideo === 2
-                  ? "Be among the first to experience the next Indian icons"
-                  : "Be among the first to experience the next Indian icons"}
-            </p>
           </div>
         </div>
       </div>

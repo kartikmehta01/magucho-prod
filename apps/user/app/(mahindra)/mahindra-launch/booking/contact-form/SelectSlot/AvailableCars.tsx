@@ -355,8 +355,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       console.log(slotsData);
       const processedData = processSlots(slotsData);
       setTabData(processedData);
-      setAvailableTabs(processedData.map((d) => d.slotType));
-      console.log("Processed slots data:", processedData);
+      setAvailableTabs(
+        processedData.map((d) => d.slotType).sort((a, b) => (a === "time-slot" ? -1 : 1))
+      ); 
       setIsLoading(false);
     }
   };
@@ -611,7 +612,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   cursor: "pointer",
                 }}
               >
-                {tab === "multi-day" ? "Long Test Drive" : "Short Test Drive"}
+                {tab === "multi-day" ? "Long Drive" : "Short Drive"}
               </div>
             ))}
           </div>

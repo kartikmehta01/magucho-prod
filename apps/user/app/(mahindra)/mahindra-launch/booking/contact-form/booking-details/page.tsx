@@ -63,7 +63,7 @@ const BookingDetails = () => {
         <div className={styles.displayDataBox}>
           <h1 className={styles.bookingConfirmed}>Booking Confirmed</h1>
           <h1 className={styles.bookingConfirmedText}>
-            Your test drive booking has been completed successfully
+            Your Wonder on Wheels experience has been confirmed!
           </h1>
           {isLoading ? (
             <div className={styles.loader}>
@@ -96,7 +96,7 @@ const BookingDetails = () => {
                       <div className={styles.vehicleDetails}>
                         <p className={styles.label}>Vehicle</p>
                         <p className={styles.vehicleModel}>
-                          {product.productName} x {product.quantity}
+                          {product.productName}
                         </p>
                       </div>
                     </div>
@@ -104,13 +104,13 @@ const BookingDetails = () => {
 
                   <div className={styles.deliveryDetails}>
                     <div className={styles.deliveryLocation}>
-                      <p className={styles.label}>Delivery Location</p>
+                      <p className={styles.label}>Pickup Location</p>
                       <p className={styles.deliveryLocationText}>
                         {bookingData?.deliveryAddress}
                       </p>
                     </div>
                     <div className={styles.deliveryDate}>
-                      <p className={styles.label}>Delivery Date</p>
+                      <p className={styles.label}>Pickup Date</p>
                       <p className={styles.deliveryLocationText}>
                         {bookingData?.deliveryDate}
                       </p>

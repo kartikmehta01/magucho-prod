@@ -123,10 +123,19 @@ const MahindraLaunchPage = () => {
                   delay: 0.2,
                 }}
               >
-                Exclusive invite only experiential drives of Mahindra’s Electric
-                Origin SUVs - crafted <br />
-                for those who move the world!
+                Exclusive Invite Only Experiential Drives<br />
               </motion.p>
+              <motion.h3
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 1.7,
+                  ease: "easeOut",
+                  delay: 0.2,
+                }}
+              >
+                Mahindra’s Electric Origin SUVs<br />
+              </motion.h3>
               <div
                 className={styles.buttonContainer}
                 onClick={handleReserveClick}

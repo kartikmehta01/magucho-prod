@@ -97,7 +97,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
       <img src={logo.src} alt="logo" className={styles.logo} />
       <div className={styles.title}>Wonder on Wheels</div>
       <div className={styles.inputContainer}>
-        <p className={styles.prompt}>Enter the invite code to continue</p>
+        <p className={styles.prompt}>Enter your password to continue</p>
         {message && <p className={styles.message}>{message}</p>}
         <div className={styles.codeInput}>
           {code.map((char, index) => (
