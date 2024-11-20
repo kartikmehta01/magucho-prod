@@ -9,8 +9,9 @@ import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
 import SelectLocation from "./SelectLocation/SelectLocation";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
+import SelectTime from "./SelectTime/SelectTime";
 
-const TotalSteps = 4;
+const TotalSteps = 5;
 
 const ContactPage = () => {
   const router = useRouter();
@@ -48,13 +49,15 @@ const ContactPage = () => {
         return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
       case 4:
         return <AvailableCars onNext={handleNext} onPrev={handlePrev} />; // Corrected spelling
+      case 5:
+        return <SelectTime onNext={handleNext} onPrev={handlePrev} />;
       default:
         return <ContactForm onNext={handleNext} />;
     }
   };
   return (
     <div className={styles.mainDiv}>
-      {currentStep !== 5 && (
+      {currentStep !== 6 && (
         <div className={styles.contactUsSection}>
           <a href="tel:+9118002664002" className={styles.phoneNo}>
             <h1>
@@ -96,7 +99,6 @@ const ContactPage = () => {
             >
               <IoIosArrowBack />
               BACK TO HOME
-        
             </div>
           </div>
 
