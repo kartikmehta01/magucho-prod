@@ -11,9 +11,9 @@ export default function BookingPage() {
     if(modifyBooking) {
       const vehicleData = bookingData.products.map((product: any) => {
         return {
-          id: product.productId,
+          productId: product.productId,
           name: product.productName,
-          count: product.quantity,
+          quantity: product.quantity,
         }
       })
       localStorage.setItem("selectedVehicles", JSON.stringify(vehicleData));
