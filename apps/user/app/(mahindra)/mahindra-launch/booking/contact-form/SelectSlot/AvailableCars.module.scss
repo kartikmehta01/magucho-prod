@@ -73,6 +73,13 @@
   gap: 5px;
   width: auto;
   border-radius: 10px;
+  height: 42px;
+  max-width: 300px;
+  width: 300px;
+
+  @media (max-width: 822px) {
+    width: 220px;
+  }
 
   .button {
     text-align: center;
@@ -85,6 +92,7 @@
   @media (max-width: 822px) {
     .button {
       font-size: 12px;
+      padding: 0.5rem 1rem;
     }
   }
 }
