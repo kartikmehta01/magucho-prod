@@ -52,7 +52,7 @@ export default function SelectTime({
 
   useEffect(() => {
     if (slots === "evening-slot") {
-      setSelectedHour(12);
+      setSelectedHour(14);
       setAmPm("PM");
     } else {
       setSelectedHour(8);
@@ -200,8 +200,8 @@ export default function SelectTime({
                   }}
                 >
                   {slots === "multiday"
-                    ? // Multiday: 8 AM to 6 PM
-                      Array.from({ length: 11 }, (_, i) => i + 8).map((hour) => (
+                    ? // Multiday: 8 AM to 5 PM
+                      Array.from({ length: 9 }, (_, i) => i + 8).map((hour) => (
                         <option key={hour} value={hour}>
                           {hour > 12 
                             ? (hour - 12).toString().padStart(2, "0") 
@@ -216,7 +216,7 @@ export default function SelectTime({
                           </option>
                         ))
                       : // Evening slot: 12 PM to 5 PM
-                        Array.from({ length: 6 }, (_, i) => i + 12).map((hour) => (
+                        Array.from({ length: 4 }, (_, i) => i + 14).map((hour) => (
                           <option key={hour} value={hour}>
                             {hour === 12 ? "12" : (hour - 12).toString().padStart(2, "0")}
                           </option>
