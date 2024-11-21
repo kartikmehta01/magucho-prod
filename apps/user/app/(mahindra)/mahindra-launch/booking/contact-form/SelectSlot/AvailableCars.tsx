@@ -520,7 +520,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         </div>
         <div className={styles.titleContainer}>
           <div className={styles.title}>
-            <h1>Select date & time slot</h1>
+            <h1>Select pickup date</h1>
           </div>
 
           <div className={styles.buttons}>
@@ -615,10 +615,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     }}
                   >
                     <div className={styles.slotType + " " + styles.desktop}>
-                      1st half of the day
+                      First Half
                     </div>
                     <div className={styles.slotType + " " + styles.desktop}>
-                      2nd half of the day
+                      Second Half
                     </div>
                   </div>
                 </div>
@@ -1076,7 +1076,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         </div> */}
 
         <CustomButton
-          text="CONFIRM & PROCEED"
+          text="SELECT TIME NEXT"
           onClick={onNextHandler}
           isLoading={submitLoading}
         />

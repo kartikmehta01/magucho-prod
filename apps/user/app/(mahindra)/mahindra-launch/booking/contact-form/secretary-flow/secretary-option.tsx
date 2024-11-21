@@ -155,8 +155,7 @@ export default function SecretaryOption({
       <div className={styles.title}>
         <h1>How would you like to proceed?</h1>
         <p>
-          Complete the booking yourself or let your secretary handle rest of the
-          booking.
+        You can continue to choose pickup location, date and time or you can let your office complete the reservation.
         </p>
       </div>
       <div className={styles.options}>
@@ -170,7 +169,7 @@ export default function SecretaryOption({
           >
             {!isSecretary ? <div className={styles.checked}></div> : ""}
           </div>
-          <div className={styles.optionText}>I'll handle the booking.</div>
+          <div className={styles.optionText}>I'll do it myself.</div>
         </div>
         <div className={styles.option} onClick={() => setIsSecretary(true)}>
           <div
@@ -180,14 +179,14 @@ export default function SecretaryOption({
           >
             {isSecretary ? <div className={styles.checked}></div> : ""}
           </div>
-          <div className={styles.optionText}>Share with my secretary</div>
+          <div className={styles.optionText}>Share with my office</div>
         </div>
       </div>
       {isSecretary && (
         <div className={styles.secretary}>
           <div className={styles.copyLinkDiv}>
             <div className={styles.copyLinkText}>
-              Share the following link with your secretary
+              You can share the below link with your office
             </div>
             <div
               className={styles.copyLinkIcon}
@@ -217,13 +216,17 @@ export default function SecretaryOption({
             <div className={styles.orLine}></div>
           </div>
           <div className={styles.secretaryContactDetailsForm}>
+            <div className={styles.secretaryContactDetailsText}>
+              Please enter their details below and we will share the link with them
+              <div style={{ marginBottom: '20px' }}></div>
+            </div>
             <form onSubmit={handleSubmit}>
               <input
                 type="text"
                 name="secretaryName"
                 value={formData.secretaryName}
                 onChange={handleChange}
-                placeholder="Name *"
+                placeholder="Full Name *"
                 required
               />
               {errors.secretaryName ? (
@@ -252,7 +255,7 @@ export default function SecretaryOption({
                 name="secretaryMobile"
                 value={formData.secretaryMobile.slice(0, 10)}
                 onChange={handleChange}
-                placeholder="Mobile Number *"
+                placeholder="Whatsapp Number *"
                 required
               />
               {errors.secretaryMobile ? (

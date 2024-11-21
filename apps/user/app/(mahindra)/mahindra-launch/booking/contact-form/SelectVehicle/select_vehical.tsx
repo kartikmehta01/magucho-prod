@@ -138,6 +138,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       }
       return newSelected;
     });
+    setErrorMessage("");
   };
 
   const handleNext = () => {
@@ -179,10 +180,9 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
         {/* title of the page */}
         <div className={styles.title}>
-          <h1>Select the vehicles you would like to experience</h1>
+          <h1>Select an eSUV for your experience</h1>
           <p>
-            Select the eSUV you want to experience. Choose your preferred model –
-            you can experience either or both!
+          You can choose either the BE 6E or XEV 9E or both
           </p>
         </div>
 

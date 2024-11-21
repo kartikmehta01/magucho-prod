@@ -144,7 +144,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Name *"
+              placeholder="Guest Full Name *"
             />
             {errors.name ? (
               <span
@@ -168,7 +168,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               name="mobilePrimary"
               value={formData.mobilePrimary.slice(0, 10)}
               onChange={handleChange}
-              placeholder="Mobile (primary) *"
+              placeholder="Guest Whatsapp Number *"
             />
             {errors.mobilePrimary ? (
               <span
@@ -192,7 +192,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="Email *"
+              placeholder="Guest Email ID *"
             />
             {errors.email ? (
               <span

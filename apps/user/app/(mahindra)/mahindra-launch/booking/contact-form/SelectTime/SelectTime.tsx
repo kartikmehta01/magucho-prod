@@ -136,7 +136,7 @@ export default function SelectTime({
           <IoIosArrowBack />
         </div>
         <div className={styles.title}>
-          <h1>Select Time</h1>
+          <h1>Select pickup time</h1>
         </div>
 
         <div
@@ -144,10 +144,9 @@ export default function SelectTime({
           style={{ backgroundImage: `url(${slot_bg.src})` }}
         >
           <div className={styles.contentTitle}>
-            Choose the exact time for the drive
+          Please choose Pickup time for the drive. 
             <p>
-              This step is optional. You can confirm the time when the drive
-              manager contacts you.
+              An expert will accompany the eSUV
             </p>
           </div>
           <div className={styles.timeSelectorContainer}>

@@ -345,7 +345,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         </div>
 
         <p className={styles.subheading}>
-          Please select the preferred location for starting the drive
+          The eSUV will reach this address on the selected date and time
         </p>
 
         <div className={styles.selectLocationContainer}>
