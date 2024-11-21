@@ -196,7 +196,7 @@ export default function SelectTime({
                 >
                   {slots === "multiday"
                     ? // Multiday: 8 AM to 5 PM
-                      Array.from({ length: 9 }, (_, i) => i + 8).map((hour) => (
+                      Array.from({ length: 10 }, (_, i) => i + 8).map((hour) => (
                         <option key={hour} value={hour}>
                           {hour > 12 
                             ? (hour - 12).toString().padStart(2, "0") 

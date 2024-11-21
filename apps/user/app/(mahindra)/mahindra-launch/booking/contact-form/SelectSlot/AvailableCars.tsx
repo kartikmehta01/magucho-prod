@@ -455,13 +455,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             slotId: productSlot.slotId,
             start: new Date(productSlot.start).toISOString(),
             end: new Date(productSlot.end).toISOString(),
-            isMultiDay: product.isMultiDay,
-            slotType: product.isMultiDay ? "multi-day" : "time-slot",
+            isMultiDay: isMultiDay || false,
+            slotType: isMultiDay ? "multi-day" : "time-slot",
           };
         }
       });
-      // console.log("newSlots", newSlots);
-      // console.log("newSlots", newSlots);
+
       localStorage.setItem(
         "selectedSlots",
         JSON.stringify(Object.values(newSlots))
