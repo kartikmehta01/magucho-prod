@@ -123,6 +123,39 @@
     margin-left: 1rem;
     align-self: center;
   }
+
+  @media (max-width: 822px) {
+    min-width: unset;
+    width: 255px;
+    padding: 1rem;
+    
+    h1 {
+      font-size: 16px;
+    }
+
+    select {
+      font-size: 20px;
+      padding: 0.3rem 0.5rem;
+      width: 80px;
+    }
+
+    .timeColon {
+      font-size: 20px;
+      margin: 0 0.25rem;
+    }
+
+    .amPm {
+      font-size: 20px;
+      margin-left: 0.5rem;
+    }
+  }
+
+  @media (max-width: 380px) {
+    select {
+      width: 70px;
+      font-size: 18px;
+    }
+  }
 }
 
 .contentTitle {

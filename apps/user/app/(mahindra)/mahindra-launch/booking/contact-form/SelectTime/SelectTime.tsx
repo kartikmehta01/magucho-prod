@@ -22,7 +22,6 @@ export default function SelectTime({
     const selectedSlots = JSON.parse(
       localStorage.getItem("selectedSlots") || "[]"
     );
-    console.log("selectedSlots", selectedSlots);
     if (selectedSlots.length > 0) {
       if (selectedSlots[0].isMultiDay) {
         setSlots("multiday");
@@ -77,13 +76,7 @@ export default function SelectTime({
   };
 
   const handleNext = async (isSkipped = false) => {
-    let selectTime = "";
-    if (!isSkipped) {
-      // Format the time string based on selected hour and minutes
-      const minutes = selectedMinutes.toString().padStart(2, "0");// You might want to get this from state if you're tracking minutes
-      selectTime = `${selectedHour}:${minutes}:00`;
-    }
-
+    
     // Get form data from localStorage
     const formData = localStorage.getItem("contactData");
     const parsedFormData = formData ? JSON.parse(formData) : null;
@@ -102,6 +95,13 @@ export default function SelectTime({
       setErrorMessage("Missing required data");
       return;
     }
+
+    let selectTime = null;
+    if (!isSkipped) {
+      const hour = selectedHour.toString().padStart(2, "0");
+      const minutes = selectedMinutes.toString().padStart(2, "0");
+      selectTime = `${hour}:${minutes}:00`;
+    } 
 
     try {
       setSubmitLoading(true);
@@ -141,7 +141,7 @@ export default function SelectTime({
       };
 
       const response = await completeBooking(payload);
-      console.log("response", response);
+      // console.log("response", response);
 
       if (response.success) {
         // add booking number to local storage
@@ -192,9 +192,7 @@ export default function SelectTime({
                   }}
                   value={selectedHour}
                   onChange={(e) => {
-                    console.log("e.target.value", e.target.value);
                     const hour = parseInt(e.target.value);
-                    console.log("hour", hour);
                     setSelectedHour(hour);
                     setAmPm(hour >= 12 ? "PM" : "AM");
                   }}
