@@ -16,7 +16,7 @@ export default function BookingPage() {
           count: product.quantity,
         }
       })
-      localStorage.setItem("vehiclesData", JSON.stringify(vehicleData));
+      localStorage.setItem("selectedVehicles", JSON.stringify(vehicleData));
     }
   }, [modifyBooking]);
   return (
