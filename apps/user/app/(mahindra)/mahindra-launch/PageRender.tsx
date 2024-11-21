@@ -1,6 +1,6 @@
 "use client";
 import "assets/style/styles";
-// import { MAHINDRA_LANDING_VIDEO } from "../../../assets";
+import { MAHINDRA_CAROUSEL_VIDEO3 } from "../../../assets";
 import logo from "../../../assets/logo.png";
 import carIcon from "../../../assets/car.png";
 import { useRouter } from "next/navigation";
@@ -23,7 +23,7 @@ const MahindraLaunchPage = () => {
   const controls = useAnimation();
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const imageRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [isValidated, setIsValidated] = useState<boolean>(false);
   const { campaignCode, bookingNumber, setBookingNumber } = useAppContext();
 
@@ -47,23 +47,42 @@ const MahindraLaunchPage = () => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (imageRef.current) {
-        const observer = new IntersectionObserver(
-          ([entry]) => {
-            setIsInView(entry.isIntersecting);
-          },
-          { threshold: 0.7 }
-        );
-        observer.observe(imageRef.current);
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          setIsInView(entry.isIntersecting);
+        },
+        { threshold: 0.5 }
+      );
 
-        return () => {
-          observer.disconnect();
-        };
+      if (videoRef.current) {
+        observer.observe(videoRef.current);
       }
-    }, 100); // Adjust the delay as needed
+
+      return () => {
+        if (videoRef.current) {
+          observer.unobserve(videoRef.current);
+        }
+      };
+    }, 500); // 500ms delay
 
     return () => clearTimeout(timer);
-  }, [isValidated]);
+  }, []);
+
+  useEffect(() => {
+    if (isInView) {
+      controls.start({
+        width: 1278,
+        height: 763,
+        transition: { duration: 1.2, ease: "easeInOut" },
+      });
+    } else {
+      controls.start({
+        width: 850,
+        height: 508,
+        transition: { duration: 1.2, ease: "easeInOut" },
+      });
+    }
+  }, [isInView, controls]);
 
   const fadeInFromBottom = {
     initial: { opacity: 0, y: 30 }, // Start below and transparent
@@ -89,6 +108,30 @@ const MahindraLaunchPage = () => {
         bookingNumber
     );
   };
+
+  useEffect(() => {
+    const videoElement = videoRef.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          videoElement?.classList.add("in-view");
+        } else {
+          videoElement?.classList.remove("in-view");
+        }
+      },
+      { threshold: 0.1 } // Adjust threshold as needed
+    );
+
+    if (videoElement) {
+      observer.observe(videoElement);
+    }
+
+    return () => {
+      if (videoElement) {
+        observer.unobserve(videoElement);
+      }
+    };
+  }, []);
 
   if (!isValidated && !bookingNumber) {
     return <Invite_code onValidation={() => setIsValidated(true)} />;
@@ -160,7 +203,8 @@ const MahindraLaunchPage = () => {
                   delay: 0.2,
                 }}
               >
-                Mahindra’s Electric Origin SUVs<br />
+                Mahindra’s Electric Origin SUVs
+                <br />
               </motion.h3>
               {!bookingNumber && (
                 <div
@@ -273,7 +317,7 @@ const MahindraLaunchPage = () => {
             </div>
           </motion.section>
 
-          <div className={styles.firstImageContainer} ref={imageRef}>
+          {/* <div className={styles.firstImageContainer} ref={imageRef}>
             <motion.img
               src={first_image.src}
               alt="Mahindra Landing"
@@ -282,7 +326,41 @@ const MahindraLaunchPage = () => {
               transition={{ duration: 1, ease: "easeInOut" }}
               className={styles.firstImage}
             />
-          </div>
+          </div> */}
+          <motion.section className={styles.videoSection}>
+            <motion.div
+              className={styles.videoContainer}
+              initial={{ width: "850px", height: "508px" }} // Initial dimensions
+              animate={controls} // Controlled by Framer Motion
+              transition={{ duration: 1, ease: "easeInOut" }}
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                margin: "0 auto",
+                overflow: "hidden",
+                borderRadius: "24px",
+                maxWidth: "100%",
+              }}
+            >
+              <video
+                ref={videoRef}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  borderRadius: "24px",
+                }}
+                autoPlay
+                loop
+                muted
+                playsInline
+              >
+                <source src={MAHINDRA_CAROUSEL_VIDEO3} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </motion.div>
+          </motion.section>
         </div>
         <ExplorerShowcase />
         {/* <Carousel /> */}
