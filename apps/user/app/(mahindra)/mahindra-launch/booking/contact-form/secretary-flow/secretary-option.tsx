@@ -111,7 +111,7 @@ export default function SecretaryOption({
     if (formData.secretaryName && formData.secretaryMobile) {
       secretaryDetails = {
         name: formData.secretaryName,
-        mobilePrimary: formData.secretaryMobile,
+        phone: formData.secretaryMobile,
       };
     }
 

@@ -126,7 +126,7 @@ export async function generateLinkForSecretary(payload: {
     campaignCode: string;
     secretaryDetails?: {
         name: string;
-        mobilePrimary: string;
+        phone: string;
     },
     userDetails: {
         name: string;
