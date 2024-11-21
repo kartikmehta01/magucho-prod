@@ -31,16 +31,8 @@ const RenderSlots = ({ bookingData, setModifyBooking }: { bookingData: any, setM
     }
     setCurrentStep((prevStep) => prevStep - 1);
   };
-  const { campaignCode } = useAppContext();
-
-  useEffect(() => {
-    console.log("campaignCode contact form", campaignCode);
-    // check if
-    if (campaignCode === "" || campaignCode === null) {
-      router.push("/mahindra-launch");
-    }
-  }, [campaignCode]);
-
+    
+  
   const renderSteps = () => {
     switch (currentStep) {
       case 1:
