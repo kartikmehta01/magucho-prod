@@ -6,6 +6,8 @@ import styles from "./secretary.module.scss";
 import { toast, ToastContainer } from "react-toastify";
 import CustomButton from "../../../Home/AnimatedButton/Button";
 import { IoIosArrowBack } from "react-icons/io";
+import { generateLinkForSecretary, updateSecretaryDetailsForCampaignCode } from "../../../service";
+import { useRouter } from "next/navigation";
 export default function SecretaryOption({
   onNext,
   onPrev,
@@ -22,23 +24,106 @@ export default function SecretaryOption({
   setTotalSteps: any;
 }) {
   const { campaignCode } = useAppContext();
+  const [linkCopied, setLinkCopied] = useState(false);
+  const [generatedLink, setGeneratedLink] = useState("");
+  const [generatedCampaignCode, setGeneratedCampaignCode] = useState(campaignCode);
   const [formData, setFormData] = useState({
-    name: "",
-    mobilePrimary: "",
+    secretaryName: "",
+    secretaryMobile: "",
   });
+  const router = useRouter();
 
   const handleChange = (e: any) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const errors = {
-    name: "",
-    mobilePrimary: "",
+    secretaryName: "",
+    secretaryMobile: "",
+  };
+  
+  const handleSubmit = async (e: any) => {
+    e.preventDefault();
+
+    if (!generatedLink) {
+      await generateLink();
+    } else {
+      await updateSecretaryDetailsForCampaignCode({
+        campaignCode: generatedCampaignCode ?? "",
+        secretaryDetails: {
+          name: formData.secretaryName,
+          phone: formData.secretaryMobile,
+        },
+      });
+    }
+
+    router.push("/mahindra-launch/booking/contact-form/success");
   };
 
-  const handleSubmit = (e: any) => {
-    e.preventDefault();
-    console.log(formData);
+  const shareLink = async () => {
+    if (!navigator.share) {
+      return;
+    }
+    let url = generatedLink;
+    if (!url) {
+      url = (await generateLink()) ?? "";
+    }
+    if (url === "") {
+      return;
+    }
+    navigator.share({
+      url,
+    });
+  }
+
+  const copyLink = async () => {
+    let url = generatedLink;
+    if (!url) {
+      url = (await generateLink()) ?? "";
+      if (url === "") {
+        return;
+      }
+    }
+    navigator.clipboard.writeText(url);
+    setLinkCopied(true);
+    setTimeout(() => {
+      setLinkCopied(false);
+    }, 2000);
+  };
+
+  const generateLink = async () => {
+    const savedFormData = localStorage.getItem("contactData");
+    const parsedFormData = savedFormData ? JSON.parse(savedFormData) : null;
+
+    if (!parsedFormData) {
+      toast.error("Please fill the form first");
+      return;
+    }
+
+    const userDetails = {
+      name: parsedFormData.name,
+      email: parsedFormData.email,
+      phone: parsedFormData.mobilePrimary,
+    }
+
+    let secretaryDetails = null;
+
+    if (formData.secretaryName && formData.secretaryMobile) {
+      secretaryDetails = {
+        name: formData.secretaryName,
+        mobilePrimary: formData.secretaryMobile,
+      };
+    }
+
+    const result = await generateLinkForSecretary({
+      campaignCode: campaignCode ?? "",
+      secretaryDetails: secretaryDetails ?? undefined,
+      userDetails,
+    });
+
+    setGeneratedLink(result.url);
+    setGeneratedCampaignCode(result.campaignCode);
+    return result.url;
   };
 
   useEffect(() => {
@@ -106,10 +191,7 @@ export default function SecretaryOption({
             </div>
             <div
               className={styles.copyLinkIcon}
-              onClick={() => {
-                navigator.clipboard.writeText(window.location.href);
-                toast.success("Link copied to clipboard");
-              }}
+              onClick={copyLink}
             >
               <svg
                 width="24"
@@ -123,16 +205,9 @@ export default function SecretaryOption({
                   fill="white"
                 />
               </svg>
-              Copy Link
+              {linkCopied ? "Link Copied" : "Copy Link"}
             </div>
-          <div className={styles.shareButton} onClick={() => {
-            if (navigator.share) {
-              navigator.share({
-                title: 'Share this link',
-                url: window.location.href,
-              })
-            } 
-          }}>
+          <div className={styles.shareButton} onClick={shareLink}>
             <button className={styles.button}>Share</button>
           </div>
           </div>
@@ -145,13 +220,13 @@ export default function SecretaryOption({
             <form onSubmit={handleSubmit}>
               <input
                 type="text"
-                name="name"
-                value={formData.name}
+                name="secretaryName"
+                value={formData.secretaryName}
                 onChange={handleChange}
                 placeholder="Name *"
                 required
               />
-              {errors.name ? (
+              {errors.secretaryName ? (
                 <span
                   style={{
                     color: "#A92518",
@@ -159,7 +234,7 @@ export default function SecretaryOption({
                     marginTop: "-20px",
                   }}
                 >
-                  {errors.name}
+                  {errors.secretaryName}
                 </span>
               ) : (
                 <span
@@ -174,13 +249,13 @@ export default function SecretaryOption({
               )}
               <input
                 type="text"
-                name="mobilePrimary"
-                value={formData.mobilePrimary.slice(0, 10)}
+                name="secretaryMobile"
+                value={formData.secretaryMobile.slice(0, 10)}
                 onChange={handleChange}
                 placeholder="Mobile Number *"
                 required
               />
-              {errors.mobilePrimary ? (
+              {errors.secretaryMobile ? (
                 <span
                   style={{
                     color: "#A92518",
@@ -188,7 +263,7 @@ export default function SecretaryOption({
                     marginTop: "-20px",
                   }}
                 >
-                  {errors.mobilePrimary}
+                  {errors.secretaryMobile}
                 </span>
               ) : (
                 <span

@@ -20,7 +20,7 @@ const ContactPage = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [bookingData, setBookingData] = useState<any>(null);
   const [isSecretary, setIsSecretary] = useState(false);
-  const [totalSteps, setTotalSteps] = useState(6);
+  const [totalSteps, setTotalSteps] = useState(3);
 
   const handleNext = (key: string, data = null) => {
     if (data) {
@@ -75,7 +75,7 @@ const ContactPage = () => {
           <a href="tel:+9118002664002" className={styles.phoneNo}>
             <span className={styles.longContactUs}>
               <TopCornerButton
-                text="CONTACT US DIRECTLY TO BOOK"
+                text="CONTACT US TO BOOK DIRECTLY"
                 callIcon={true}
               />
             </span>

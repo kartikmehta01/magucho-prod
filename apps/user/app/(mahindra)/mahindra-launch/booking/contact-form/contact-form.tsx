@@ -7,7 +7,6 @@ import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
 import { validateInviteCode } from "../../service";
-import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import CustomButton from "../../Home/AnimatedButton/Button";
 
 const validationSchema = yup.object().shape({
@@ -186,30 +185,6 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                 style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
               >
                 Participating guest’s contact detail
-              </span>
-            )}
-            <input
-              type="text"
-              name="mobileSecondary"
-              value={formData.mobileSecondary.slice(0, 10)}
-              onChange={handleChange}
-              placeholder="Mobile (secondary)"
-            />
-            {errors.mobileSecondary ? (
-              <span
-                style={{
-                  color: "#A92518",
-                  fontSize: "12px",
-                  marginTop: "-20px",
-                }}
-              >
-                {errors.mobileSecondary}
-              </span>
-            ) : (
-              <span
-                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
-              >
-                Personal assistant’s contact for coordination (optional)
               </span>
             )}
             <input

@@ -121,6 +121,56 @@ export async function completeBooking(payload: any): Promise<{ success: boolean,
             bookingNumber: data.data.bookingNumber,
         };
     }
+}
+export async function generateLinkForSecretary(payload: {
+    campaignCode: string;
+    secretaryDetails?: {
+        name: string;
+        mobilePrimary: string;
+    },
+    userDetails: {
+        name: string;
+        phone: string;
+        email: string;
+    }
+}): Promise<{ url: string, campaignCode: string }> {
+    const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking/generate-campaign-code`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+        }
+    );
+    const result = await response.json();
+    return {
+        url: result.data.url,
+        campaignCode: result.data.campaignCode,
+    };
+}
 
-    // const data = await response.json();
+export async function updateSecretaryDetailsForCampaignCode(payload: {
+    campaignCode: string;
+    secretaryDetails?: {
+        name: string;
+        phone: string;
+    }
+}): Promise<{ url: string, campaignCode: string }> {
+    const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking/update-secretary-details`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+        }
+    );
+    const result = await response.json();
+    return {
+        url: result.data.url,
+        campaignCode: result.data.campaignCode,
+    };
 }
