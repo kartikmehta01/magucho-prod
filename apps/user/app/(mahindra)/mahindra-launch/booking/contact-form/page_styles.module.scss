@@ -121,3 +121,24 @@
     visibility: hidden;
   }
 }
+
+.whatsAppIcon {
+  position: absolute;
+  bottom: 60px;
+  right: 60px;
+
+  @media (max-width: 480px) {
+    bottom: 30px;
+    right: 30px;
+  }
+
+  img {
+    width: 80px;
+    height: 80px;
+
+    @media (max-width: 480px) {
+      width: 60px;
+      height: 60px;
+    }
+  }
+}
