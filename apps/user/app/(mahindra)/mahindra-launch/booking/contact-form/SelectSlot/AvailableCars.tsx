@@ -481,7 +481,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       setErrorMessage("Please select a slot for your test drive");
       return;
     }
-    
+
     onNext();
   };
 
@@ -775,7 +775,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 position: "sticky",
                               }}
                             >
-                              <div className={styles.desktop}>
+                              <div className={styles.desktop + " " + styles.noShowDesktop}>
                                 {index === 0 ? "First Half" : ""}
                               </div>
                             </div>
@@ -911,7 +911,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 position: "sticky",
                               }}
                             >
-                              <div className={styles.desktop}>
+                              <div className={styles.desktop + " " + styles.noShowDesktop}>
                                 {index === 0 ? "Second Half" : ""}
                               </div>
                             </div>

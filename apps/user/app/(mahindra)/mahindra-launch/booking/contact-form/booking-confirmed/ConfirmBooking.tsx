@@ -41,12 +41,17 @@ const ConformBooking: React.FC<BookingProps> = () => {
     <div className={styles.mainDiv}>
       <img src={successIcon.src} alt="success" className={styles.successIcon} />
       <h1 className={styles.mainHeading}>
-        Your Wonder on Wheels experience has been confirmed!
+        Thank you!
       </h1>
-      {/* <p className={styles.subHeading}>
-        Invite friends and family to join in on this unforgettable experience—
-        because <br /> the thrill of driving is even better when shared.
-      </p> */}
+      <p className={styles.subHeading}>
+        You will receive notifications on
+        the contact details shared by
+        you. <br />
+        Our expert drive manager will
+        also be in touch to coordinate
+        your drive. <br />
+        We look forward to hosting you!
+      </p>
       <div className={styles.buttonContainer}>
         <Link
           href={`/mahindra-launch/booking/contact-form/booking-details?bookingNo=${bookingNo}`}

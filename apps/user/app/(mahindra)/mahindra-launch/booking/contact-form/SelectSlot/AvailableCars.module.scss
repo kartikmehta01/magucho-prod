@@ -369,3 +369,9 @@
     transform: rotate(360deg);
   }
 }
+
+.noShowDesktop {
+  @media (min-width: 822px) {
+    display: none;
+  }
+}
