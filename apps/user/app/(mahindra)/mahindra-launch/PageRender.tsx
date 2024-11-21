@@ -16,7 +16,7 @@ import { IoIosArrowForward } from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
 import first_image from "../../../assets/1_image.png";
 import { useAppContext } from "provider/StoreProvider";
-import BookDriveButton from "./Home/AnimatedButton/BookDriveButton";
+import TopCornerButton from "./Home/AnimatedButton/TopCornerButton";
 
 const MahindraLaunchPage = () => {
   const router = useRouter();
@@ -26,7 +26,6 @@ const MahindraLaunchPage = () => {
   const imageRef = useRef<HTMLDivElement>(null);
   const [isValidated, setIsValidated] = useState<boolean>(false);
   const { campaignCode, bookingNumber, setBookingNumber } = useAppContext();
-
 
   useEffect(() => {
     console.log(campaignCode);
@@ -38,7 +37,10 @@ const MahindraLaunchPage = () => {
   useEffect(() => {
     if (!bookingNumber) {
       // read from local storage
-      const bookingNumber = typeof window !== "undefined" ? localStorage.getItem("bookingNumber") : null;
+      const bookingNumber =
+        typeof window !== "undefined"
+          ? localStorage.getItem("bookingNumber")
+          : null;
       setBookingNumber(bookingNumber || null);
     }
   }, [bookingNumber]);
@@ -86,7 +88,7 @@ const MahindraLaunchPage = () => {
       "/mahindra-launch/booking/contact-form/booking-details?bookingNo=" +
         bookingNumber
     );
-  }
+  };
 
   if (!isValidated && !bookingNumber) {
     return <Invite_code onValidation={() => setIsValidated(true)} />;
@@ -110,7 +112,13 @@ const MahindraLaunchPage = () => {
               <h3 className="text-sm">Book Drive</h3>
               <img src={carIcon.src} alt="car" />
             </div> */}
-            <BookDriveButton text={bookingNumber ? "View Booking" : "Book Drive"} onClick={bookingNumber ? moveToBookingDetails : handleReserveClick} bookingNumber={bookingNumber} />
+            <TopCornerButton
+              text={bookingNumber ? "View Booking" : "Book Drive"}
+              onClick={
+                bookingNumber ? moveToBookingDetails : handleReserveClick
+              }
+              bookingNumber={bookingNumber}
+            />
           </div>
           <motion.section
             className={styles.topSection}
@@ -149,109 +157,110 @@ const MahindraLaunchPage = () => {
                 <div
                   className={styles.buttonContainer}
                   onClick={handleReserveClick}
-              >
-                <button
-                  className={styles.button}
-                  onMouseEnter={() => setIsHovered(true)}
-                  onMouseLeave={() => setIsHovered(false)}
-                  aria-label="Reserve button"
                 >
-                  <div className={styles.buttonBackground} />
-                  <motion.div
-                    className={styles.buttonBackgroundRed}
-                    initial={{ opacity: 0, y: "-100%" }}
-                    animate={{
-                      opacity: isHovered ? 1 : 0,
-                      y: isHovered ? "100%" : "0",
-                    }}
-                    exit={{
-                      opacity: 0,
-                      y: "100%",
-                    }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                  />
-                  {/* Top-left border */}
-                  <motion.div
-                    className={styles.topBorderLeft}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: isHovered ? 1 : 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                    style={{
-                      position: "absolute",
-                      left: "0",
-                      top: 0,
-                      height: "2px",
-                      backgroundColor: "white",
-                      boxShadow: "0 0 8px white", // Added glow effect
-                      transformOrigin: "right center",
-                      width: "45%",
-                    }}
-                  />
-                  {/* Top-right border */}
-                  <motion.div
-                    className={styles.topBorderRight}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: isHovered ? 1 : 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                    style={{
-                      position: "absolute",
-                      right: "0",
-                      top: 0,
-                      height: "2px",
-                      backgroundColor: "white",
-                      boxShadow: "0 0 8px white", // Added glow effect
-                      transformOrigin: "left center",
-                      width: "45%",
-                    }}
-                  />
-                  {/* Left border */}
-                  <motion.div
-                    className={styles.leftBorder}
-                    initial={{ scaleY: 0 }}
-                    animate={{ scaleY: isHovered ? 1 : 0 }}
-                    transition={{
-                      duration: 0.2,
-                      ease: "easeInOut",
-                      delay: isHovered ? 0.3 : 0,
-                    }}
-                    style={{
-                      position: "absolute",
-                      left: 0,
-                      top: 0,
-                      width: "2px",
-                      height: "100%",
-                      backgroundColor: "white",
-                      boxShadow: "0 0 8px white", // Added glow effect
-                      transformOrigin: "top",
-                    }}
-                  />
-                  {/* Right border */}
-                  <motion.div
-                    className={styles.rightBorder}
-                    initial={{ scaleY: 0 }}
-                    animate={{ scaleY: isHovered ? 1 : 0 }}
-                    transition={{
-                      duration: 0.2,
-                      ease: "easeInOut",
-                      delay: isHovered ? 0.3 : 0,
-                    }}
-                    style={{
-                      position: "absolute",
-                      right: 0,
-                      top: 0,
-                      width: "2px",
-                      height: "100%",
-                      backgroundColor: "white",
-                      boxShadow: "0 0 8px white", // Added glow effect
-                      transformOrigin: "top",
-                    }}
-                  />
-                  <span className={styles.buttonText}>
-                    RESERVE YOUR SPOT NOW
-                    <IoIosArrowForward style={{ marginLeft: "10px" }} />
-                  </span>
-                </button>
-              </div>)}
+                  <button
+                    className={styles.button}
+                    onMouseEnter={() => setIsHovered(true)}
+                    onMouseLeave={() => setIsHovered(false)}
+                    aria-label="Reserve button"
+                  >
+                    <div className={styles.buttonBackground} />
+                    <motion.div
+                      className={styles.buttonBackgroundRed}
+                      initial={{ opacity: 0, y: "-100%" }}
+                      animate={{
+                        opacity: isHovered ? 1 : 0,
+                        y: isHovered ? "100%" : "0",
+                      }}
+                      exit={{
+                        opacity: 0,
+                        y: "100%",
+                      }}
+                      transition={{ duration: 0.4, ease: "easeInOut" }}
+                    />
+                    {/* Top-left border */}
+                    <motion.div
+                      className={styles.topBorderLeft}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: isHovered ? 1 : 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      style={{
+                        position: "absolute",
+                        left: "0",
+                        top: 0,
+                        height: "2px",
+                        backgroundColor: "white",
+                        boxShadow: "0 0 8px white", // Added glow effect
+                        transformOrigin: "right center",
+                        width: "45%",
+                      }}
+                    />
+                    {/* Top-right border */}
+                    <motion.div
+                      className={styles.topBorderRight}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: isHovered ? 1 : 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      style={{
+                        position: "absolute",
+                        right: "0",
+                        top: 0,
+                        height: "2px",
+                        backgroundColor: "white",
+                        boxShadow: "0 0 8px white", // Added glow effect
+                        transformOrigin: "left center",
+                        width: "45%",
+                      }}
+                    />
+                    {/* Left border */}
+                    <motion.div
+                      className={styles.leftBorder}
+                      initial={{ scaleY: 0 }}
+                      animate={{ scaleY: isHovered ? 1 : 0 }}
+                      transition={{
+                        duration: 0.2,
+                        ease: "easeInOut",
+                        delay: isHovered ? 0.3 : 0,
+                      }}
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        top: 0,
+                        width: "2px",
+                        height: "100%",
+                        backgroundColor: "white",
+                        boxShadow: "0 0 8px white", // Added glow effect
+                        transformOrigin: "top",
+                      }}
+                    />
+                    {/* Right border */}
+                    <motion.div
+                      className={styles.rightBorder}
+                      initial={{ scaleY: 0 }}
+                      animate={{ scaleY: isHovered ? 1 : 0 }}
+                      transition={{
+                        duration: 0.2,
+                        ease: "easeInOut",
+                        delay: isHovered ? 0.3 : 0,
+                      }}
+                      style={{
+                        position: "absolute",
+                        right: 0,
+                        top: 0,
+                        width: "2px",
+                        height: "100%",
+                        backgroundColor: "white",
+                        boxShadow: "0 0 8px white", // Added glow effect
+                        transformOrigin: "top",
+                      }}
+                    />
+                    <span className={styles.buttonText}>
+                      RESERVE YOUR SPOT NOW
+                      <IoIosArrowForward style={{ marginLeft: "10px" }} />
+                    </span>
+                  </button>
+                </div>
+              )}
             </div>
           </motion.section>
 

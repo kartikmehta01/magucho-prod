@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import styles from "./BookDrive.module.scss";
+import styles from "./TopCorner.module.scss";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import carIcon from "../../../../../assets/car.png";
+import { MdCall } from "react-icons/md";
 
 interface CustomButtonProps {
   text: string;
@@ -12,9 +13,10 @@ interface CustomButtonProps {
   validation?: boolean;
   validationMessage?: string;
   bookingNumber?: string | null;
+  callIcon?: boolean;
 }
 
-const BookDriveButton: React.FC<CustomButtonProps> = ({
+const TopCornerButton: React.FC<CustomButtonProps> = ({
   text,
   onClick,
   isLoading = false,
@@ -22,6 +24,7 @@ const BookDriveButton: React.FC<CustomButtonProps> = ({
   validation,
   validationMessage,
   bookingNumber,
+  callIcon,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [error, setError] = useState("");
@@ -148,11 +151,15 @@ const BookDriveButton: React.FC<CustomButtonProps> = ({
             ) : (
               <>
                 {text}
-                {!bookingNumber && <img
-                  src={carIcon.src}
-                  alt="car"
-                  style={{ marginLeft: "10px" }}
-                />}
+                {callIcon ? (
+                  <MdCall style={{ marginLeft: "10px" }} />
+                ) : !bookingNumber ? (
+                  <img
+                    src={carIcon.src}
+                    alt="car"
+                    style={{ marginLeft: "10px" }}
+                  />
+                ) : null}
               </>
             )}
           </span>
@@ -162,4 +169,4 @@ const BookDriveButton: React.FC<CustomButtonProps> = ({
   );
 };
 
-export default BookDriveButton;
+export default TopCornerButton;
