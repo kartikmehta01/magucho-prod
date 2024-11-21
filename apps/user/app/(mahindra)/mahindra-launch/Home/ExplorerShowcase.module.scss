@@ -56,7 +56,7 @@
     width: 50%;
     gap: 10px;
     @media (max-width: 590px) {
-      width: 70%;
+      width: 80%;
       gap: 6px;
     }
     // Title styling
@@ -82,7 +82,7 @@
       color: rgba(173, 184, 193, 1);
       font-size: clamp(11px, 1.2vw, 13px);
       margin-top: clamp(8px, 1vw, 10px);
-      width: 70%;
+      width: 80%;
       @media (min-width: 1050px) {
         font-size: clamp(15px, 1.2vw, 16px);
         line-height: clamp(20px, 1vw, 20px);
@@ -101,11 +101,11 @@
 .textContainer2 {
   align-items: flex-start;
   h2 {
-    // width: 70%;
+    // width: 80%;
     text-align: left !important;
   }
   @media (max-width: 590px) {
-    width: 70% !important;
+    width: 80% !important;
     align-self: flex-end;
     text-align: right !important;
     justify-items: flex-end !important;
@@ -146,7 +146,7 @@
     display: none;
   }
   @media (max-width: 800px) {
-    transform: translateY(70%);
+    transform: translateY(80%);
   }
 }
 .be_text {
@@ -154,7 +154,9 @@
   width: 90%;
   max-width: 90%;
   @media (max-width: 590px) {
+    display: flex;
     height: 40px;
+    width: 100%;
     max-width: 100%;
   }
 }

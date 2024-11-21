@@ -1,6 +1,6 @@
 "use client";
 import "assets/style/styles";
-import { MAHINDRA_CAROUSEL_VIDEO3 } from "../../../assets";
+import { MAHINDRA_CAROUSEL_VIDEO3, MAHINDRA_CAROUSEL_VIDEO4 } from "../../../assets";
 import logo from "../../../assets/logo.png";
 import carIcon from "../../../assets/car.png";
 import { useRouter } from "next/navigation";
@@ -24,8 +24,11 @@ const MahindraLaunchPage = () => {
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const mobileVideoRef = useRef<HTMLVideoElement>(null);
+  const [isMobileVideoInView, setIsMobileVideoInView] = useState(false);
   const [isValidated, setIsValidated] = useState<boolean>(false);
   const { campaignCode, bookingNumber, setBookingNumber } = useAppContext();
+  const [mute, setMute] = useState(true);
 
   useEffect(() => {
     console.log(campaignCode);
@@ -68,6 +71,28 @@ const MahindraLaunchPage = () => {
   }, [isValidated]); // Add isValidated to dependencies to re-run when validation status changes
 
   useEffect(() => {
+    // Only run this effect if we're on the homepage (isValidated is true)
+    if (!mobileVideoRef.current || !(isValidated || bookingNumber)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+          setIsMobileVideoInView(entry.isIntersecting);
+      },
+      { threshold: 0.6 }
+    );
+
+    // Observe as soon as the component mounts and videoRef is available
+    if (mobileVideoRef.current) {
+      observer.observe(mobileVideoRef.current);
+    }
+
+    // Cleanup function to disconnect observer
+    return () => {
+      observer.disconnect();
+    };
+  }, [isValidated]);
+
+  useEffect(() => {
     if (isInView) {
       controls.start({
         width: 1278,
@@ -82,6 +107,15 @@ const MahindraLaunchPage = () => {
       });
     }
   }, [isInView, controls]);
+
+  useEffect(() => {
+    if (isMobileVideoInView) {
+      controls.start({
+        width: 850,
+        height: 508,
+      });
+    }
+  }, [isMobileVideoInView, controls]);
 
   const fadeInFromBottom = {
     initial: { opacity: 0, y: 30 }, // Start below and transparent
@@ -326,7 +360,7 @@ const MahindraLaunchPage = () => {
               className={styles.firstImage}
             />
           </div> */}
-          <motion.section className={styles.videoSection}>
+          <motion.section className={styles.videoSectionWeb} onClick={() => setMute(!mute)}>
             <motion.div
               className={styles.videoContainer}
               initial={{ width: "850px", height: "508px" }} // Initial dimensions
@@ -352,10 +386,44 @@ const MahindraLaunchPage = () => {
                 }}
                 autoPlay
                 loop
-                muted
+                muted={mute}
                 playsInline
               >
                 <source src={MAHINDRA_CAROUSEL_VIDEO3} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </motion.div>
+          </motion.section>
+          <motion.section className={styles.videoSectionMobile} onClick={() => setMute(!mute)}>
+            <motion.div
+              className={styles.videoContainer}
+              initial={{ scale: 0.8 }} // Initial dimensions
+              animate={isMobileVideoInView ? { scale: 1 } : { scale: 0.8 }} // Controlled by Framer Motion
+              transition={{ duration: 1, ease: "easeInOut" }}
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                margin: "0 auto",
+                overflow: "hidden",
+                borderRadius: "24px",
+                maxWidth: "100%",
+              }}
+            >
+              <video
+                ref={mobileVideoRef}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  borderRadius: "24px",
+                }}
+                autoPlay
+                loop
+                muted={mute}
+                playsInline
+              >
+                <source src={MAHINDRA_CAROUSEL_VIDEO4} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </motion.div>
