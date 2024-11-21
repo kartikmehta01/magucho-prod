@@ -530,9 +530,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 className={styles.button}
                 onClick={() => setSelectedTab(tab)}
                 style={{
-                  backgroundColor: selectedTab === tab ? "#0A0A0A" : "#FFFFFF",
+                  backgroundColor: selectedTab === tab ? "#FFFFFF4D" : "#323E48",
                   color: selectedTab === tab ? "#FFFFFF" : "#0A0A0A",
-                  fontWeight: selectedTab === tab ? "600" : "400",
+                  fontWeight: selectedTab === tab ? "600" : "600",
                   borderRadius: selectedTab === tab ? "10px" : "0px",
                   cursor: "pointer",
                 }}
