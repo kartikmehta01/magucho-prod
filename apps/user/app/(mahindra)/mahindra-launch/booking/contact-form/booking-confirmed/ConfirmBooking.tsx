@@ -6,6 +6,7 @@ import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import CustomButton from "../../../Home/AnimatedButton/Button";
 
 interface BookingProps {
   bookingData: {
@@ -67,7 +68,7 @@ const ConformBooking: React.FC<BookingProps> = () => {
         onClick={() => router.push("/mahindra-launch")}
       >
         <h1>
-          <IoIosArrowBack /> BACK TO HOME
+          BACK TO HOME <IoIosArrowForward />
         </h1>
       </div>
     </div>

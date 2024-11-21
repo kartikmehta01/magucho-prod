@@ -169,6 +169,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               value={formData.mobilePrimary.slice(0, 10)}
               onChange={handleChange}
               placeholder="Guest Whatsapp Number *"
+              maxLength={10}
             />
             {errors.mobilePrimary ? (
               <span

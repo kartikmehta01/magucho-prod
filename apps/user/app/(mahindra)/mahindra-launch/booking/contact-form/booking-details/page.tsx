@@ -56,7 +56,7 @@ const BookingDetails = () => {
             onClick={() => router.push("/mahindra-launch")}
           >
             <h1>
-              <IoIosArrowBack /> BACK TO HOME
+              BACK TO HOME <IoIosArrowForward />
             </h1>
           </div>
         </div>

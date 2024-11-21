@@ -256,6 +256,7 @@ export default function SecretaryOption({
                 value={formData.secretaryMobile.slice(0, 10)}
                 onChange={handleChange}
                 placeholder="Whatsapp Number *"
+                maxLength={10}
                 required
               />
               {errors.secretaryMobile ? (

@@ -26,10 +26,10 @@ const CancelBookingModal = () => {
 
   return (
     <div>
-      <div onClick={openModal} className={styles.openButton}>
+      {/* <div onClick={openModal} className={styles.openButton}>
         Cancel
         <IoIosArrowForward />
-      </div>
+      </div> */}
 
       {isModalOpen && (
         <div className={styles.modalOverlay} onClick={handleModalClick}>

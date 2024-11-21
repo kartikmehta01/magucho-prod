@@ -110,8 +110,7 @@ const ContactPage = () => {
               className={styles.goBackButton}
               onClick={() => router.push("/mahindra-launch")}
             >
-              <IoIosArrowBack />
-              BACK TO HOME
+              BACK TO HOME <IoIosArrowForward />
             </div>
           </div>
 

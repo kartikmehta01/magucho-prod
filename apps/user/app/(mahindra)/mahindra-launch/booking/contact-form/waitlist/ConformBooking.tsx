@@ -41,19 +41,19 @@ const ConformBooking: React.FC<BookingProps> = () => {
     <div className={styles.mainDiv}>
       <img src={successIcon.src} alt="success" className={styles.successIcon} />
       <h1 className={styles.mainHeading}>
-        Your waitlist request has been submitted!
+        Your waitlist request has been confirmed!
       </h1>
       <p className={styles.subHeading}>
-      Thank you for your interest! We'll notify you as soon as our services 
-      <br />
-      are available in your area. Stay tuned!
+      Thank you for your interest!
+      <br /> <br />
+      Please note we don’t guarantee serviceability in the requested pincode. <br /> We will notify you if this experience becomes available in your area.
       </p>
       <div
         className={styles.goBackButton}
         onClick={() => router.push("/mahindra-launch")}
       >
         <h1>
-        <IoIosArrowBack /> BACK TO HOME
+          BACK TO HOME <IoIosArrowForward />
         </h1>
       </div>
     </div>

@@ -47,7 +47,7 @@ const MahindraLaunchPage = () => {
 
   useEffect(() => {
     // Only run this effect if we're on the homepage (isValidated is true)
-    if (!videoRef.current || !isValidated) return;
+    if (!videoRef.current || !(isValidated || bookingNumber)) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
