@@ -17,29 +17,48 @@ export default function SelectTime({
   const [slots, setSlots] = useState<
     "multiday" | "morning-slot" | "evening-slot"
   >("evening-slot");
-
-  // Parse selected slots from localStorage
-  const selectedSlots = JSON.parse(
-    localStorage.getItem("selectedSlots") || "[]"
-  );
-
   // UseEffect to set slot type based on selectedSlots
   useEffect(() => {
+    const selectedSlots = JSON.parse(
+      localStorage.getItem("selectedSlots") || "[]"
+    );
+    console.log("selectedSlots", selectedSlots);
     if (selectedSlots.length > 0) {
       if (selectedSlots[0].isMultiDay) {
         setSlots("multiday");
+        setSelectedHour(8);
+        setAmPm("AM");
       } else if (selectedSlots[0].end.split("T")[1] === "07:30:00.000Z") {
         setSlots("morning-slot");
+        setSelectedHour(8);
+        setAmPm("AM");
       } else {
         setSlots("evening-slot");
+        setSelectedHour(12);
+        setAmPm("PM");
       }
     }
-  }, [selectedSlots]);
+  }, []);
+
   const [submitLoading, setSubmitLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const { campaignCode, setCampaignCode } = useAppContext();
   // const [isTermsAndConditionsAccepted, setIsTermsAndConditionsAccepted] = useState(false);
   const router = useRouter();
+
+  const [selectedHour, setSelectedHour] = useState(12);
+  const [selectedMinutes, setSelectedMinutes] = useState(0);
+  const [amPm, setAmPm] = useState("PM");
+
+  useEffect(() => {
+    if (slots === "evening-slot") {
+      setSelectedHour(12);
+      setAmPm("PM");
+    } else {
+      setSelectedHour(8);
+      setAmPm("AM");
+    }
+  }, [slots]);
 
   const handleSkip = () => {
     handleNext(true);
@@ -60,7 +79,9 @@ export default function SelectTime({
   const handleNext = async (isSkipped = false) => {
     let selectTime = "";
     if (!isSkipped) {
-      selectTime = slots;
+      // Format the time string based on selected hour and minutes
+      const minutes = selectedMinutes.toString().padStart(2, "0");// You might want to get this from state if you're tracking minutes
+      selectTime = `${selectedHour}:${minutes}:00`;
     }
 
     // Get form data from localStorage
@@ -111,12 +132,12 @@ export default function SelectTime({
           pincode: parsedLocation.pincode,
           latitude: parsedLocation.lat,
           longitude: parsedLocation.lng,
-          deliveryTime: selectTime,
           street: parsedLocation.street,
           houseNumber: parsedLocation.houseNumber,
         },
         userFormIdForInterestInProductExperience: "form-id-123", // You might want to generate this dynamically
         campaignCode,
+        pickupTime: selectTime,
       };
 
       const response = await completeBooking(payload);
@@ -164,34 +185,42 @@ export default function SelectTime({
             <h1>Ride starts at</h1>
             <div style={{ display: "flex", alignItems: "center" }}>
               <div style={{ position: 'relative' }}>
-                <select style={{ 
-                  appearance: 'none',
-                  paddingRight: '24px'
-                }}>
+                <select 
+                  style={{ 
+                    appearance: 'none',
+                    paddingRight: '24px'
+                  }}
+                  value={selectedHour}
+                  onChange={(e) => {
+                    console.log("e.target.value", e.target.value);
+                    const hour = parseInt(e.target.value);
+                    console.log("hour", hour);
+                    setSelectedHour(hour);
+                    setAmPm(hour >= 12 ? "PM" : "AM");
+                  }}
+                >
                   {slots === "multiday"
-                    ? // All hours for multiday
-                      Array.from({ length: 24 }, (_, i) => i).map((hour) => (
+                    ? // Multiday: 8 AM to 6 PM
+                      Array.from({ length: 11 }, (_, i) => i + 8).map((hour) => (
                         <option key={hour} value={hour}>
-                          {hour.toString().padStart(2, "0")}
+                          {hour > 12 
+                            ? (hour - 12).toString().padStart(2, "0") 
+                            : hour.toString().padStart(2, "0")}
                         </option>
                       ))
                     : slots === "morning-slot"
-                      ? // Morning slot: 10 AM to 1 PM (10-13)
-                        Array.from({ length: 4 }, (_, i) => i + 10).map(
-                          (hour) => (
-                            <option key={hour} value={hour}>
-                              {hour.toString().padStart(2, "0")}
-                            </option>
-                          )
-                        )
-                      : // Evening slot: 1 PM to 6 PM (13-18)
-                        Array.from({ length: 6 }, (_, i) => i + 13).map(
-                          (hour) => (
-                            <option key={hour} value={hour}>
-                              {hour.toString().padStart(2, "0")}
-                            </option>
-                          )
-                        )}
+                      ? // Morning slot: 8 AM to 11 AM
+                        Array.from({ length: 4 }, (_, i) => i + 8).map((hour) => (
+                          <option key={hour} value={hour}>
+                            {hour.toString().padStart(2, "0")}
+                          </option>
+                        ))
+                      : // Evening slot: 12 PM to 5 PM
+                        Array.from({ length: 6 }, (_, i) => i + 12).map((hour) => (
+                          <option key={hour} value={hour}>
+                            {hour === 12 ? "12" : (hour - 12).toString().padStart(2, "0")}
+                          </option>
+                        ))}
                 </select>
                 <IoIosArrowDown
                   style={{
@@ -205,10 +234,14 @@ export default function SelectTime({
               </div>
               <span className={styles.timeColon}>:</span>
               <div style={{ position: 'relative' }}>
-                <select style={{ 
-                  appearance: 'none',
-                  paddingRight: '24px'
-                }}>
+                <select 
+                  style={{ 
+                    appearance: 'none',
+                    paddingRight: '24px'
+                  }}
+                  value={selectedMinutes}
+                  onChange={(e) => setSelectedMinutes(parseInt(e.target.value))}
+                >
                   {[0, 15, 30, 45].map((minute) => (
                     <option key={minute} value={minute}>
                       {minute.toString().padStart(2, "0")}
@@ -225,7 +258,7 @@ export default function SelectTime({
                   }}
                 />
               </div>
-              <span className={styles.amPm}>AM</span>
+              <span className={styles.amPm}>{amPm}</span>
             </div>
           </div>
           {
