@@ -181,3 +181,13 @@
     height: 67px;
   }
 }
+
+.buttonContainer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  @media (max-width: 765px) {
+    display: block;
+  }
+}
