@@ -537,7 +537,14 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   cursor: "pointer",
                 }}
               >
-                {tab === "multi-day" ? "Long Drive" : "Short Drive"}
+                <div>
+                  {tab === "multi-day" ? "Long Drive" : "Short Drive"}
+                </div>
+                <div style={{ fontSize: "12px", fontWeight: "300", marginTop: "0.5rem" }}>
+                  {tab === "multi-day"
+                    ? "Keep the eSUVs for 2 days"
+                    : "Drive upto 2 hours"}
+                </div>
               </div>
             ))}
           </div>
