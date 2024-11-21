@@ -19,7 +19,6 @@ export default function SelectTime({
   const selectedSlots = JSON.parse(
     localStorage.getItem("selectedSlots") || "[]"
   );
-  console.log(selectedSlots[0].isMultiDay);
 
   // UseEffect to set slot type based on selectedSlots
   useEffect(() => {
@@ -32,7 +31,6 @@ export default function SelectTime({
         setSlots("evening-slot");
       }
     }
-    console.log(slots);
   }, [selectedSlots]);
 
   return (
