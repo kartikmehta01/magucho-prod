@@ -554,11 +554,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       if (response.success) {
         // add booking number to local storage
         localStorage.setItem("bookingNumber", response.bookingNumber || "");
+        onNext();
         // router.push(
         //   "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
         //     response.bookingNumber
         // );
-        onNext();
         // setCampaignCode(null);
       } else {
         setErrorMessage(response.message);
@@ -629,7 +629,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               </div>
             ))}
           </div>
-
           <div
             className={styles.avlaibleCarsContainer}
             style={{ backgroundImage: `url(${slot_bg.src})` }}
@@ -703,12 +702,17 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       height: "100%",
                     }}
                   >
-                    <div className={styles.slotType + " " + styles.desktop}>1st half of the day</div>
-                    <div className={styles.slotType + " " + styles.desktop}>2nd half of the day</div>
+                    <div className={styles.slotType + " " + styles.desktop}>
+                      1st half of the day
+                    </div>
+                    <div className={styles.slotType + " " + styles.desktop}>
+                      2nd half of the day
+                    </div>
                   </div>
                 </div>
               )}
-              <div className={styles.daysOfWeek}
+              <div
+                className={styles.daysOfWeek}
                 style={{
                   position: "relative",
                 }}
@@ -852,7 +856,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               gap: "10px",
                             }}
                           >
-                            <div className={styles.slotType}
+                            <div
+                              className={styles.slotType}
                               style={{
                                 height: "20px",
                                 position: "sticky",
@@ -987,7 +992,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 </>
                               )}
                             </div>
-                            <div className={styles.slotType}
+                            <div
+                              className={styles.slotType}
                               style={{
                                 height: "20px",
                                 position: "sticky",

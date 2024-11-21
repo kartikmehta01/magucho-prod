@@ -70,7 +70,7 @@ const ContactPage = () => {
   };
   return (
     <div className={styles.mainDiv}>
-      {currentStep !== 6 && (
+      {currentStep && (
         <div className={styles.contactUsSection}>
           <a href="tel:+9118002664002" className={styles.phoneNo}>
             <span className={styles.longContactUs}>
