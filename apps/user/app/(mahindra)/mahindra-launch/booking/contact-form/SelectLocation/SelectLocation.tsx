@@ -319,8 +319,8 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         pincode: pin_code,
         latitude: selectedLocation.lat,
         longitude: selectedLocation.lng,
-        doorNo: additionalDetails.doorNo,
-        area: additionalDetails.area,
+        houseNumber: additionalDetails.doorNo,
+        street: additionalDetails.area,
       });
       return;
     } else {

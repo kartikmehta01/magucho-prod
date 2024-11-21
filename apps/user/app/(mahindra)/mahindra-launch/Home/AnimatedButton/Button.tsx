@@ -11,6 +11,7 @@ interface CustomButtonProps {
   type?: "button" | "submit" | "reset" | undefined;
   validation?: boolean;
   validationMessage?: string;
+  forwardArrow?: boolean;
 }
 
 const CustomButton: React.FC<CustomButtonProps> = ({
@@ -20,6 +21,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   type,
   validation,
   validationMessage,
+  forwardArrow = true,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [error, setError] = useState("");
@@ -146,7 +148,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
             ) : (
               <>
                 {text}
-                <IoIosArrowForward style={{ marginLeft: "10px" }} />
+                {forwardArrow && <IoIosArrowForward style={{ marginLeft: "10px" }} />}
               </>
             )}
           </span>
