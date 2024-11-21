@@ -14,7 +14,7 @@ import ContactUsMahindra from "./Home/ContactUs";
 import MahindraLaunchFooter from "./Home/Footer";
 import { IoIosArrowForward } from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
-import first_image from "../../../assets/1_image.png";
+// import first_image from "../../../assets/1_image.png";
 import { useAppContext } from "provider/StoreProvider";
 import TopCornerButton from "./Home/AnimatedButton/TopCornerButton";
 
@@ -46,27 +46,26 @@ const MahindraLaunchPage = () => {
   }, [bookingNumber]);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          setIsInView(entry.isIntersecting);
-        },
-        { threshold: 0.5 }
-      );
+    // Only run this effect if we're on the homepage (isValidated is true)
+    if (!videoRef.current || !isValidated) return;
 
-      if (videoRef.current) {
-        observer.observe(videoRef.current);
-      }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.5 }
+    );
 
-      return () => {
-        if (videoRef.current) {
-          observer.unobserve(videoRef.current);
-        }
-      };
-    }, 500); // 500ms delay
+    // Observe as soon as the component mounts and videoRef is available
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
 
-    return () => clearTimeout(timer);
-  }, []);
+    // Cleanup function to disconnect observer
+    return () => {
+      observer.disconnect();
+    };
+  }, [isValidated]); // Add isValidated to dependencies to re-run when validation status changes
 
   useEffect(() => {
     if (isInView) {
