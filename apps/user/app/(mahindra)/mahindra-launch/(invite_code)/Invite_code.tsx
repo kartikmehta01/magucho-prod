@@ -13,7 +13,7 @@ interface InviteCodeProps {
 
 export default function InviteCode({ onValidation }: InviteCodeProps) {
   const [code, setCode] = useState<string[]>(new Array(6).fill(""));
-  const { campaignCode, setCampaignCode } = useAppContext();
+  const { campaignCode, setCampaignCode, setIsSecretaryFlow } = useAppContext();
   const [message, setMessage] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const searchParams = useSearchParams();
@@ -27,7 +27,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
 
   const handleKeyPress = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Enter") {
-      validateCode();
+      validateCode(true);
     }
   };
 
@@ -66,7 +66,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
     }
   };
 
-  const validateCode = async () => {
+  const validateCode = async (updateData = false) => {
     const codeString = code.join("");
     if (codeString.length !== 6) {
       setMessage("Please enter a 6-character code.");
@@ -82,6 +82,20 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
       if (result.data?.status === "valid") {
         setMessage("Code is valid. Proceeding...");
         setCampaignCode(codeString);
+        if (updateData && result.data.assignedUser) {
+          // console.log("assignedUser", result.data.assignedUser);
+          const userData = {
+            name: result.data.assignedUser.firstName,
+            mobilePrimary: result.data.assignedUser.phone,
+            email: result.data.assignedUser.email,
+          };
+          localStorage.setItem("FormData", JSON.stringify(userData));
+        }
+        if (updateData && result.data.isCodeAssignedToSecretary) {
+          // console.log("isCodeAssignedToSecretary", result.data.isCodeAssignedToSecretary);
+          setIsSecretaryFlow(true);
+        }
+        // console.log("secretary flow", result.data);
         onValidation();
       } else {
         setMessage("Invalid code. Please try again.");
@@ -131,7 +145,9 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
         <div className={styles.buttonContainer}>
           <CustomButton
             text="Continue"
-            onClick={validateCode}
+            onClick={() => {
+              validateCode(true);
+            }}
             isLoading={isLoading}
           />
         </div>

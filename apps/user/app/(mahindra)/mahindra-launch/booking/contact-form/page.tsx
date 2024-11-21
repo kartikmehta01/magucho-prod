@@ -33,7 +33,7 @@ const ContactPage = () => {
   const handlePrev = () => {
     setCurrentStep((prevStep) => prevStep - 1); // Use functional update
   };
-  const { campaignCode } = useAppContext();
+  const { campaignCode, isSecretaryFlow } = useAppContext();
 
   useEffect(() => {
     console.log("campaignCode contact form", campaignCode);
@@ -42,6 +42,13 @@ const ContactPage = () => {
       router.push("/mahindra-launch");
     }
   }, [campaignCode]);
+
+  useEffect(() => {
+    // console.log("isSecretaryFlow contact form", isSecretaryFlow);
+    if (isSecretaryFlow) {
+      setTotalSteps(5);
+    }
+  }, [isSecretaryFlow]);
 
   const renderSteps = () => {
     switch (currentStep) {
@@ -68,6 +75,22 @@ const ContactPage = () => {
         return <SelectTime onNext={handleNext} onPrev={handlePrev} />;
     }
   };
+
+  const secretaryRenderSteps = () => {
+    switch (currentStep) {
+      case 1:
+        return <ContactForm onNext={handleNext} />;
+      case 2:
+        return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
+      case 3:
+        return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
+      case 4:
+        return <AvailableCars onNext={handleNext} onPrev={handlePrev} />;
+      case 5:
+        return <SelectTime onNext={handleNext} onPrev={handlePrev} />;
+    }
+  };
+
   return (
     <div className={styles.mainDiv}>
       {currentStep && (
@@ -114,7 +137,9 @@ const ContactPage = () => {
             </div>
           </div>
 
-          <div className={styles.form}>{renderSteps()}</div>
+          <div className={styles.form}>
+            {isSecretaryFlow ? secretaryRenderSteps() : renderSteps()}
+          </div>
         </div>
       </div>
     </div>
