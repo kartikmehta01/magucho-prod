@@ -215,7 +215,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
             <div className={styles.buttonContainer}>
               <CustomButton
                 type="submit"
-                text="Next"
+                text="Confirm"
                 onClick={() => console.log("clicked")}
                 isLoading={isLoading}
               />
