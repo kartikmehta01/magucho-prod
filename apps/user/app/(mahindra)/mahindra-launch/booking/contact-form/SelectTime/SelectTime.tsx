@@ -10,9 +10,11 @@ import { useRouter } from "next/navigation";
 export default function SelectTime({
   onNext,
   onPrev,
+  onSubmit,
 }: {
   onNext: any;
   onPrev: any;
+  onSubmit?: (isMultiDay: boolean, slotType: string, scheduledFrom: string, scheduledTo: string) => void;
 }) {
   const [slots, setSlots] = useState<
     "multiday" | "morning-slot" | "evening-slot"
@@ -102,6 +104,12 @@ export default function SelectTime({
       const minutes = selectedMinutes.toString().padStart(2, "0");
       selectTime = `${hour}:${minutes}:00`;
     } 
+
+    if(onSubmit) {
+      onSubmit(parsedSlots[0].isMultiDay, parsedSlots[0].slotType, parsedSlots[0].start, parsedSlots[0].end);
+      return;
+    }
+
 
     try {
       setSubmitLoading(true);

@@ -29,8 +29,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
     new Set()
   );
-  const { campaignCode, setCampaignCode, vehicles, setVehicles } =
-    useAppContext();
+  const { campaignCode, setCampaignCode, vehicles, setVehicles } = useAppContext();
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const fetchData = async (
