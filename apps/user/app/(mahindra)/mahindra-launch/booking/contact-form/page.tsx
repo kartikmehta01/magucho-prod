@@ -9,14 +9,15 @@ import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
 import SelectLocation from "./SelectLocation/SelectLocation";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
+import SecretaryOption from "./secretary-flow/secretary-option";
 import SelectTime from "./SelectTime/SelectTime";
-
-const TotalSteps = 5;
 
 const ContactPage = () => {
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
   const [bookingData, setBookingData] = useState<any>(null);
+  const [isSecretary, setIsSecretary] = useState(false);
+  const [totalSteps, setTotalSteps] = useState(6);
 
   const handleNext = (key: string, data = null) => {
     if (data) {
@@ -44,15 +45,24 @@ const ContactPage = () => {
       case 1:
         return <ContactForm onNext={handleNext} />;
       case 2:
-        return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
-      case 3:
         return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
+      case 3:
+          return (
+            <SecretaryOption
+              onNext={handleNext}
+              onPrev={handlePrev}
+              isSecretary={isSecretary}
+              setIsSecretary={setIsSecretary}
+              totalSteps={totalSteps}
+              setTotalSteps={setTotalSteps}
+            />
+          );
       case 4:
-        return <AvailableCars onNext={handleNext} onPrev={handlePrev} />; // Corrected spelling
+        return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
       case 5:
+        return <AvailableCars onNext={handleNext} onPrev={handlePrev} />;
+      case 6:
         return <SelectTime onNext={handleNext} onPrev={handlePrev} />;
-      default:
-        return <ContactForm onNext={handleNext} />;
     }
   };
   return (
@@ -82,7 +92,7 @@ const ContactPage = () => {
           <div className={styles.rectangleAndGoBackButton}>
             {/* the rectangles */}
             <div className={styles.rectangleContainer}>
-              {Array.from({ length: TotalSteps }, (_, index) => (
+              {Array.from({ length: totalSteps }, (_, index) => (
                 <div
                   key={index + 1}
                   className={styles.rectangle}
@@ -99,6 +109,7 @@ const ContactPage = () => {
             >
               <IoIosArrowBack />
               BACK TO HOME
+        
             </div>
           </div>
 
