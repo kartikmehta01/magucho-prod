@@ -41,16 +41,12 @@ const ConformBooking: React.FC<BookingProps> = () => {
   return (
     <div className={styles.mainDiv}>
       <img src={successIcon.src} alt="success" className={styles.successIcon} />
-      <h1 className={styles.mainHeading}>
-        Thank you!
-      </h1>
+      <h1 className={styles.mainHeading}>Thank you!</h1>
       <p className={styles.subHeading}>
-        You will receive notifications on
-        the contact details shared by
-        you. <br />
-        Our expert drive manager will
-        also be in touch to coordinate
-        your drive. <br />
+        You will receive notifications on the contact details shared by you.{" "}
+        <br />
+        Our expert drive manager will also be in touch to coordinate your drive.{" "}
+        <br />
         We look forward to hosting you!
       </p>
       <div className={styles.buttonContainer}>
@@ -58,8 +54,7 @@ const ConformBooking: React.FC<BookingProps> = () => {
           href={`/mahindra-launch/booking/contact-form/booking-details?bookingNo=${bookingNo}`}
           className={styles.viewButton}
         >
-          VIEW BOOKING DETAILS
-          <IoIosArrowForward />
+          <CustomButton text="View Booking details" />
         </Link>
       </div>
 
