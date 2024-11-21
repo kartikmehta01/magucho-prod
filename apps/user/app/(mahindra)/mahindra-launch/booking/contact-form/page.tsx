@@ -12,6 +12,9 @@ import { useAppContext } from "provider/StoreProvider";
 import SecretaryOption from "./secretary-flow/secretary-option";
 import SelectTime from "./SelectTime/SelectTime";
 import TopCornerButton from "../../Home/AnimatedButton/TopCornerButton";
+import Image from "next/image";
+import whatsAppIcon from "../../../../../assets/whatsapp-icon.svg";
+import Link from "next/link";
 
 const TotalSteps = 6;
 
@@ -141,6 +144,16 @@ const ContactPage = () => {
             {isSecretaryFlow ? secretaryRenderSteps() : renderSteps()}
           </div>
         </div>
+      </div>
+      <div className={styles.whatsAppIcon}>
+        <Link href="https://wa.me/9987133405" target="_blank">
+          <Image
+            src={whatsAppIcon}
+            alt="WhatsApp Icon"
+            width={100}
+            height={100}
+          />
+        </Link>
       </div>
     </div>
   );
