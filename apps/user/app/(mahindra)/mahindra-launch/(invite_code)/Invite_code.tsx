@@ -5,6 +5,7 @@ import styles from "./invite_code.module.scss";
 import logo from "../../../../assets/logo.png";
 import { useSearchParams } from "next/dist/client/components/navigation";
 import { useAppContext } from "provider/StoreProvider";
+import CustomButton from "../Home/AnimatedButton/Button";
 
 interface InviteCodeProps {
   onValidation: () => void;
@@ -97,7 +98,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
       <img src={logo.src} alt="logo" className={styles.logo} />
       <div className={styles.title}>Wonder on Wheels</div>
       <div className={styles.inputContainer}>
-        <p className={styles.prompt}>Enter the invite code to continue</p>
+        <p className={styles.prompt}>Enter your password to continue</p>
         {message && <p className={styles.message}>{message}</p>}
         <div className={styles.codeInput}>
           {code.map((char, index) => (
@@ -114,7 +115,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
             />
           ))}
         </div>
-        <button
+        {/* <button
           className={styles.continueButton}
           onClick={validateCode}
           disabled={isLoading}
@@ -126,7 +127,14 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
               Continue <IoIosArrowForward />
             </>
           )}
-        </button>
+        </button> */}
+        <div className={styles.buttonContainer}>
+          <CustomButton
+            text="Continue"
+            onClick={validateCode}
+            isLoading={isLoading}
+          />
+        </div>
       </div>
     </div>
   );

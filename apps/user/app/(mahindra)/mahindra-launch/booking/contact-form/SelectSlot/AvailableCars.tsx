@@ -4,24 +4,27 @@ import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import xuv from "../../../../../../assets/Xuv_icon2.png";
 import be05 from "../../../../../../assets/be05_icon2.png";
 import { useAppContext } from "provider/StoreProvider";
+import slot_bg from "../../../../../../assets/slots_bg.png";
 import {
   DaySchedule,
   ProductExperience,
   ProductSlots,
   ProductTimeSlots,
   ScheduleResponse,
-  Slot,
   SlotInfo,
   TabDataGroup,
 } from "./schedule.model";
-import { AiOutlineLoading3Quarters } from "react-icons/ai";
-import { completeBooking } from "../../../service";
 import { useRouter } from "next/navigation";
+import CustomButton from "../../../Home/AnimatedButton/Button";
 
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // date state
   const { campaignCode, setCampaignCode } = useAppContext();
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(() => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    return tomorrow;
+  });
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
 
@@ -65,6 +68,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [enabled, setEnabled] = useState<boolean>(false);
   const router = useRouter();
   const [submitLoading, setSubmitLoading] = useState<boolean>(false);
+  //Access of the vehical for the previous page
+  const { vehicles, setVehicles } = useAppContext();
 
   //Data from local storage
   // const FormData =
@@ -85,7 +90,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   //fetching the start and end date
   useEffect(() => {
-    const start = selectedDate || new Date();
+    // user should be only able to select the date from tommorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const start = selectedDate || tomorrow;
     const end = new Date(start);
     end.setDate(start.getDate() + 5);
     // console.log("Start date:", start.toISOString());
@@ -97,7 +105,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   useEffect(() => {
     const locationData =
-      typeof window !== "undefined" ? localStorage.getItem("locationData") : null;
+      typeof window !== "undefined"
+        ? localStorage.getItem("locationData")
+        : null;
     const parsedLocationData = locationData ? JSON.parse(locationData) : null;
     const selectedVehicles =
       typeof window !== "undefined"
@@ -203,10 +213,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               // Initialize product time slots if not exists
               if (!acc[dateKey].products[slot.productName]) {
                 (acc[dateKey].products as ProductTimeSlots)[slot.productName] =
-                {
-                  morning: [],
-                  evening: [],
-                };
+                  {
+                    morning: [],
+                    evening: [],
+                  };
               }
 
               // Get hour to determine if morning or evening
@@ -326,11 +336,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const vehical: any =
       name === "XUV.e9"
         ? currentDateSlots?.products[
-        "XUV.e9 Extended Test Drive Experience (2 Days)"
-        ]
+            "XUV.e9 Extended Test Drive Experience (2 Days)"
+          ]
         : currentDateSlots?.products[
-        "BE.05 Extended Test Drive Experience (2 Days)"
-        ];
+            "BE.05 Extended Test Drive Experience (2 Days)"
+          ];
 
     if (!vehical) {
       console.error(`No slots found for ${name}`);
@@ -353,8 +363,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       console.log(slotsData);
       const processedData = processSlots(slotsData);
       setTabData(processedData);
-      setAvailableTabs(processedData.map((d) => d.slotType));
-      console.log("Processed slots data:", processedData);
+      setAvailableTabs(
+        processedData
+          .map((d) => d.slotType)
+          .sort((a, b) => (a === "time-slot" ? -1 : 1))
+      );
       setIsLoading(false);
     }
   };
@@ -469,93 +482,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       return;
     }
 
-    // Verify all selected vehicles have slots
-    const selectedVehiclesData = JSON.parse(
-      localStorage.getItem("selectedVehicles") || "[]"
-    );
-    const allVehiclesHaveSlots = selectedVehiclesData.every((vehicle: any) =>
-      selectedSlotsArray.some((slot) =>
-        slot.productExperienceId.includes(vehicle.id)
-      )
-    );
-
-    // Get form data from localStorage
-    const formData = localStorage.getItem("contactData");
-    const parsedFormData = formData ? JSON.parse(formData) : null;
-    const selectedLocation = localStorage.getItem("locationData");
-    const parsedLocation = selectedLocation ? JSON.parse(selectedLocation) : null;
-
-    // Get selected slots from localStorage (assuming it's stored there)
-    const selectedSlotsData = localStorage.getItem("selectedSlots");
-    const parsedSlots = selectedSlotsData
-      ? JSON.parse(selectedSlotsData)
-      : null;
-
-    if (!parsedFormData || !campaignCode || !parsedSlots) {
-      setErrorMessage("Missing required data");
-      return;
-    }
-
-    try {
-      setSubmitLoading(true);
-      const payload = {
-        experienceAndQuantity: parsedSlots.map((slot: any) => ({
-          productExperienceId: slot.productExperienceId,
-          productId: slot.productId,
-          quantity: slot.quantity,
-          scheduleId: slot.scheduleId,
-          slotId: slot.slotId,
-        })),
-        isMultiDay: parsedSlots[0].isMultiDay,
-        slotType: parsedSlots[0].slotType,
-        scheduledFrom: parsedSlots[0].start,
-        scheduledTo: parsedSlots[0].end,
-        userDetails: {
-          firstName: parsedFormData.name,
-          email: parsedFormData.email,
-          phone: parsedFormData.mobilePrimary,
-          pincode: parsedLocation.pincode,
-          alternatePhone: parsedFormData.mobileSecondary || undefined,
-        },
-        deliveryLocation: {
-          city: parsedLocation.city,
-          country: parsedLocation.country,
-          state: parsedLocation.state,
-          address: parsedLocation.address,
-          pincode: parsedLocation.pincode,
-          latitude: parsedLocation.lat,
-          longitude: parsedLocation.lng,
-        },
-        userFormIdForInterestInProductExperience: "form-id-123", // You might want to generate this dynamically
-        campaignCode,
-      };
-
-      const response = await completeBooking(payload);
-      console.log("response", response);
-      if (response.success) {
-        router.push(
-          "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
-          response.bookingNumber
-        );
-        // setCampaignCode(null);
-        // onNext(response);
-      } else {
-        if (response.message.includes("slot")) {
-          setErrorMessage(response.message);
-        } else {
-          // alert("Invite code expired, please try again");
-          router.push("/mahindra-launch");
-          setErrorMessage("Booking failed, please try again");
-        }
-      }
-    } catch (error) {
-      console.error("Error completing booking:", error);
-      setErrorMessage("An error occurred while completing the booking");
-    } finally {
-      setSubmitLoading(false);
-    }
-
-    // onNext();
+    onNext();
   };
 
   const isShortTestDriveValid = (date: Date, slot: "morning" | "evening") => {
@@ -591,9 +518,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         <div className={styles.backButton} onClick={onPrev}>
           <IoIosArrowBack />
         </div>
-        <>
+        <div className={styles.titleContainer}>
           <div className={styles.title}>
-            <h1>Select date & time slot</h1>
+            <h1>Select pickup date</h1>
           </div>
 
           <div className={styles.buttons}>
@@ -603,32 +530,40 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 className={styles.button}
                 onClick={() => setSelectedTab(tab)}
                 style={{
-                  backgroundColor: selectedTab === tab ? "#3e515e" : "#171716",
+                  backgroundColor: selectedTab === tab ? "#0A0A0A" : "#FFFFFF",
+                  color: selectedTab === tab ? "#FFFFFF" : "#0A0A0A",
+                  fontWeight: selectedTab === tab ? "600" : "400",
+                  borderRadius: selectedTab === tab ? "10px" : "0px",
                   cursor: "pointer",
                 }}
               >
-                {tab === "multi-day" ? "Long Test Drive" : "Short Test Drive"}
+                {tab === "multi-day" ? "Long Drive" : "Short Drive"}
               </div>
             ))}
           </div>
-
-          <div className={styles.avlaibleCarsContainer}>
+          <div
+            className={styles.avlaibleCarsContainer}
+            style={{ backgroundImage: `url(${slot_bg.src})` }}
+          >
             <div className={styles.dates}>
               <h1 style={{ fontSize: "20px" }}>
                 {selectedDate
                   ? selectedDate.toLocaleString("en-US", {
-                    month: "long",
-                    year: "numeric",
-                  })
+                      month: "long",
+                      year: "numeric",
+                    })
                   : new Date().toLocaleString("en-US", {
-                    month: "long",
-                    year: "numeric",
-                  })}
+                      month: "long",
+                      year: "numeric",
+                    })}
               </h1>
 
               <div className={styles.moveButtons}>
                 {selectedDate &&
-                  selectedDate.toDateString() !== new Date().toDateString() && (
+                  selectedDate.toDateString() !==
+                    new Date(
+                      new Date().setDate(new Date().getDate() + 1)
+                    ).toDateString() && (
                     <div
                       className={styles.moveButton}
                       onClick={() => {
@@ -656,178 +591,114 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 </div>
               </div>
             </div>
-            <div className={styles.daysOfWeek}>
-              {[...Array(6)].map((_, index) => {
-                const baseDate = selectedDate || new Date();
-                const date = new Date(baseDate);
-                date.setDate(baseDate.getDate() + index);
-                const dayNum = date.getDate();
-                const dayName = date.toLocaleString("en-US", {
-                  weekday: "short",
-                });
-                const isCurrentDate =
-                  date.toDateString() === new Date().toDateString();
-
-                return (
+            <div
+              className=""
+              style={{
+                height: "100%",
+                minHeight: "100%",
+                display: "flex",
+                gap: "10px",
+                width: "100%",
+              }}
+            >
+              {selectedTab === "time-slot" && (
+                <div className={styles.slotTypeContainer}>
+                  <div className="" style={{ width: "100%", height: "38px" }}>
+                    {" "}
+                  </div>
                   <div
-                    key={index}
+                    className={styles.slotTypeContainer}
                     style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
+                      gap: "10px",
+                      justifyContent: "space-around",
+                      height: "100%",
                     }}
                   >
-                    <div className={styles.day}>
-                      <div>{dayNum}</div>
-                      <div>{dayName}</div>
+                    <div className={styles.slotType + " " + styles.desktop}>
+                      First Half
                     </div>
-                    <div>
-                      {selectedTab === "multi-day" ? (
-                        <div
-                          className={`${styles.avlaibleCars} ${styles.multiDay} ${Object.keys(selectedSlots).some((key) =>
-                            key.includes(date.toISOString().split("T")[0])
-                          )
-                              ? styles.selected
-                              : ""
-                            }
-                          ${!isLongTestDriveValid(date)
-                              ? styles.disableSlot
-                              : ""
-                            }`}
-                          onClick={() => {
-                            if (!isLongTestDriveValid(date)) {
-                              return;
-                            }
-                            const transformedSlots = data.flatMap((product) =>
-                              product.slots.map((slot) => ({
-                                ...slot,
-                                dateKey: new Date(slot.start)
-                                  .toISOString()
-                                  .split("T")[0],
-                                timeKey: new Date(slot.start)
-                                  .toISOString()
-                                  .split("T")[1],
-                                startDate: new Date(slot.start),
-                                productId: product.productId,
-                                productName: product.experienceName,
-                                productExperienceId:
-                                  product.productExperienceId,
-                                isMultiDay: product.isMultiDay,
-                              }))
-                            );
+                    <div className={styles.slotType + " " + styles.desktop}>
+                      Second Half
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div
+                className={styles.daysOfWeek}
+                style={{
+                  position: "relative",
+                }}
+              >
+                {[...Array(6)].map((_, index) => {
+                  const baseDate = selectedDate || new Date();
+                  const date = new Date(baseDate);
+                  date.setDate(baseDate.getDate() + index);
+                  const dayNum = date.getDate();
+                  const dayName = date.toLocaleString("en-US", {
+                    weekday: "short",
+                  });
+                  const isCurrentDate =
+                    date.toDateString() === new Date().toDateString();
 
-                            handleSlotSelection(
-                              date,
-                              transformedSlots,
-                              data,
-                              selectedTab === "multi-day" ? true : false
-                            );
-                          }}
-                        >
-                          {isLoading ? (
-                            <div className={styles.shimmerEffect}></div>
-                          ) : (
-                            <>
-                              {isVehicleSelected("BE.05") && (
-                                <div className={styles.xuv700}>
-                                  <img
-                                    src={be05.src}
-                                    alt="BE.05"
-                                    className={styles.image}
-                                  />
-                                  <div className={styles.carTitle}>BE.05</div>
-                                  <div
-                                    className={
-                                      long_test_drive_count(date, "BE.05") === 0
-                                        ? styles.numberNotAvailable
-                                        : styles.number
-                                    }
-                                  >
-                                    {long_test_drive_count(date, "BE.05")}
-                                  </div>
-                                </div>
-                              )}
-                            </>
-                          )}
-
-                          {isLoading ? (
-                            <div className={styles.shimmerEffect}></div>
-                          ) : (
-                            <>
-                              {isVehicleSelected("XUV.e9") && (
-                                <div className={styles.xuv700}>
-                                  <img
-                                    src={xuv.src}
-                                    alt="XUV.e9"
-                                    className={styles.image}
-                                  />
-                                  <div className={styles.carTitle}>XUV.e9</div>
-                                  <div
-                                    className={
-                                      long_test_drive_count(date, "XUV.e9") ===
-                                        0
-                                        ? styles.numberNotAvailable
-                                        : styles.number
-                                    }
-                                  >
-                                    {long_test_drive_count(date, "XUV.e9")}
-                                  </div>
-                                </div>
-                              )}
-                            </>
-                          )}
+                  return (
+                    <div
+                      key={index}
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        gap: "10px",
+                        height: "100%",
+                      }}
+                    >
+                      <div className={styles.day}>
+                        <div>{dayNum}</div>
+                        <div className={styles.dayName}>
+                          {dayName.toUpperCase()}
                         </div>
-                      ) : (
-                        <>
-                          <div className={styles.slotType}>
-                            {index === 0 ? "First Half" : ""}
-                          </div>
+                      </div>
+                      <div>
+                        {selectedTab === "multi-day" ? (
                           <div
-                            className={`${styles.avlaibleCars} ${Object.keys(selectedSlots).some(
-                              (key) =>
-                                key.includes(
-                                  date.toISOString().split("T")[0]
-                                ) && key.includes("morning")
-                            )
+                            className={`${styles.avlaibleCars} ${styles.multiDay} ${
+                              Object.keys(selectedSlots).some((key) =>
+                                key.includes(date.toISOString().split("T")[0])
+                              )
                                 ? styles.selected
                                 : ""
-                              }
-                            ${!isShortTestDriveValid(date, "morning")
-                                ? styles.disableSlot
-                                : ""
-                              }`}
+                            }
+                          ${
+                            !isLongTestDriveValid(date)
+                              ? styles.disableSlot
+                              : ""
+                          }`}
                             onClick={() => {
-                              if (!isShortTestDriveValid(date, "morning")) {
+                              if (!isLongTestDriveValid(date)) {
                                 return;
                               }
                               const transformedSlots = data.flatMap((product) =>
-                                product.slots
-                                  .filter(
-                                    (slot) =>
-                                      new Date(slot.start).getHours() < 12
-                                  ) // Only morning slots
-                                  .map((slot) => ({
-                                    ...slot,
-                                    dateKey: new Date(slot.start)
-                                      .toISOString()
-                                      .split("T")[0],
-                                    timeKey: new Date(slot.start)
-                                      .toISOString()
-                                      .split("T")[1],
-                                    startDate: new Date(slot.start),
-                                    productId: product.productId,
-                                    productExperienceId:
-                                      product.productExperienceId,
-                                    productName: product.experienceName,
-                                    isMultiDay: product.isMultiDay,
-                                  }))
+                                product.slots.map((slot) => ({
+                                  ...slot,
+                                  dateKey: new Date(slot.start)
+                                    .toISOString()
+                                    .split("T")[0],
+                                  timeKey: new Date(slot.start)
+                                    .toISOString()
+                                    .split("T")[1],
+                                  startDate: new Date(slot.start),
+                                  productId: product.productId,
+                                  productName: product.experienceName,
+                                  productExperienceId:
+                                    product.productExperienceId,
+                                  isMultiDay: product.isMultiDay,
+                                }))
                               );
+
                               handleSlotSelection(
                                 date,
                                 transformedSlots,
                                 data,
-                                selectedTab === "time-slot" ? false : true,
-                                "morning"
+                                selectedTab === "multi-day" ? true : false
                               );
                             }}
                           >
@@ -835,7 +706,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               <div className={styles.shimmerEffect}></div>
                             ) : (
                               <>
-                                {/* morning slot */}
                                 {isVehicleSelected("BE.05") && (
                                   <div className={styles.xuv700}>
                                     <img
@@ -843,23 +713,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                       alt="BE.05"
                                       className={styles.image}
                                     />
-                                    <div className={styles.carTitle}>BE.05</div>
+                                    <div className={styles.carTitle}>BE 6e</div>
                                     <div
                                       className={
-                                        short_test_drive_count(
-                                          date,
-                                          "BE.05",
-                                          "morning"
-                                        ) === 0
+                                        long_test_drive_count(date, "BE.05") ===
+                                        0
                                           ? styles.numberNotAvailable
                                           : styles.number
                                       }
                                     >
-                                      {short_test_drive_count(
-                                        date,
-                                        "BE.05",
-                                        "morning"
-                                      )}
+                                      {long_test_drive_count(date, "BE.05")}
                                     </div>
                                   </div>
                                 )}
@@ -874,166 +737,318 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                   <div className={styles.xuv700}>
                                     <img
                                       src={xuv.src}
-                                      alt="XUV.ev9"
+                                      alt="XUV.e9"
                                       className={styles.image}
                                     />
                                     <div className={styles.carTitle}>
-                                      XUV.e9
+                                      XUV 9e
                                     </div>
                                     <div
                                       className={
-                                        short_test_drive_count(
+                                        long_test_drive_count(
+                                          date,
+                                          "XUV.e9"
+                                        ) === 0
+                                          ? styles.numberNotAvailable
+                                          : styles.number
+                                      }
+                                    >
+                                      {long_test_drive_count(date, "XUV.e9")}
+                                    </div>
+                                  </div>
+                                )}
+                              </>
+                            )}
+                          </div>
+                        ) : (
+                          <div
+                            style={{
+                              display: "flex",
+                              flexDirection: "column",
+                              gap: "10px",
+                            }}
+                          >
+                            <div
+                              className={styles.slotType}
+                              style={{
+                                height: "20px",
+                                position: "sticky",
+                              }}
+                            >
+                              <div className={styles.desktop + " " + styles.noShowDesktop}>
+                                {index === 0 ? "First Half" : ""}
+                              </div>
+                            </div>
+                            <div
+                              className={`${styles.avlaibleCars} ${
+                                Object.keys(selectedSlots).some(
+                                  (key) =>
+                                    key.includes(
+                                      date.toISOString().split("T")[0]
+                                    ) && key.includes("morning")
+                                )
+                                  ? styles.selected
+                                  : ""
+                              }
+                            ${
+                              !isShortTestDriveValid(date, "morning")
+                                ? styles.disableSlot
+                                : ""
+                            }`}
+                              onClick={() => {
+                                if (!isShortTestDriveValid(date, "morning")) {
+                                  return;
+                                }
+                                const transformedSlots = data.flatMap(
+                                  (product) =>
+                                    product.slots
+                                      .filter(
+                                        (slot) =>
+                                          new Date(slot.start).getHours() < 12
+                                      ) // Only morning slots
+                                      .map((slot) => ({
+                                        ...slot,
+                                        dateKey: new Date(slot.start)
+                                          .toISOString()
+                                          .split("T")[0],
+                                        timeKey: new Date(slot.start)
+                                          .toISOString()
+                                          .split("T")[1],
+                                        startDate: new Date(slot.start),
+                                        productId: product.productId,
+                                        productExperienceId:
+                                          product.productExperienceId,
+                                        productName: product.experienceName,
+                                        isMultiDay: product.isMultiDay,
+                                      }))
+                                );
+                                handleSlotSelection(
+                                  date,
+                                  transformedSlots,
+                                  data,
+                                  selectedTab === "time-slot" ? false : true,
+                                  "morning"
+                                );
+                              }}
+                            >
+                              {isLoading ? (
+                                <div className={styles.shimmerEffect}></div>
+                              ) : (
+                                <>
+                                  {/* morning slot */}
+                                  {isVehicleSelected("BE.05") && (
+                                    <div className={styles.xuv700}>
+                                      <img
+                                        src={be05.src}
+                                        alt="BE.05"
+                                        className={styles.image}
+                                      />
+                                      <div className={styles.carTitle}>
+                                        BE 6e
+                                      </div>
+                                      <div
+                                        className={
+                                          short_test_drive_count(
+                                            date,
+                                            "BE.05",
+                                            "morning"
+                                          ) === 0
+                                            ? styles.numberNotAvailable
+                                            : styles.number
+                                        }
+                                      >
+                                        {short_test_drive_count(
+                                          date,
+                                          "BE.05",
+                                          "morning"
+                                        )}
+                                      </div>
+                                    </div>
+                                  )}
+                                </>
+                              )}
+
+                              {isLoading ? (
+                                <div className={styles.shimmerEffect}></div>
+                              ) : (
+                                <>
+                                  {isVehicleSelected("XUV.e9") && (
+                                    <div className={styles.xuv700}>
+                                      <img
+                                        src={xuv.src}
+                                        alt="XUV.ev9"
+                                        className={styles.image}
+                                      />
+                                      <div className={styles.carTitle}>
+                                        XEV 9e
+                                      </div>
+                                      <div
+                                        className={
+                                          short_test_drive_count(
+                                            date,
+                                            "XUV.e9",
+                                            "morning"
+                                          ) === 0
+                                            ? styles.numberNotAvailable
+                                            : styles.number
+                                        }
+                                      >
+                                        {short_test_drive_count(
                                           date,
                                           "XUV.e9",
                                           "morning"
-                                        ) === 0
-                                          ? styles.numberNotAvailable
-                                          : styles.number
-                                      }
-                                    >
-                                      {short_test_drive_count(
-                                        date,
-                                        "XUV.e9",
-                                        "morning"
-                                      )}
+                                        )}
+                                      </div>
                                     </div>
-                                  </div>
-                                )}
-                              </>
-                            )}
-                          </div>
-                          <div className={styles.slotType}>
-                            {index === 0 ? "Second Half" : ""}
-                          </div>
-
-                          <div
-                            className={`${styles.avlaibleCars}  ${Object.keys(selectedSlots).some(
-                              (key) =>
-                                key.includes(
-                                  date.toISOString().split("T")[0]
-                                ) && key.includes("evening")
-                            )
-                                ? styles.selected
-                                : ""
+                                  )}
+                                </>
+                              )}
+                            </div>
+                            <div
+                              className={styles.slotType}
+                              style={{
+                                height: "20px",
+                                position: "sticky",
+                              }}
+                            >
+                              <div className={styles.desktop + " " + styles.noShowDesktop}>
+                                {index === 0 ? "Second Half" : ""}
+                              </div>
+                            </div>
+                            <div
+                              className={`${styles.avlaibleCars}  ${
+                                Object.keys(selectedSlots).some(
+                                  (key) =>
+                                    key.includes(
+                                      date.toISOString().split("T")[0]
+                                    ) && key.includes("evening")
+                                )
+                                  ? styles.selected
+                                  : ""
                               }
-                            ${!isShortTestDriveValid(date, "evening")
+                            ${
+                              !isShortTestDriveValid(date, "evening")
                                 ? styles.disableSlot
                                 : ""
-                              }`}
-                            onClick={() => {
-                              if (!isShortTestDriveValid(date, "evening")) {
-                                return;
-                              }
-                              const transformedSlots = data.flatMap((product) =>
-                                product.slots
-                                  .filter(
-                                    (slot) =>
-                                      new Date(slot.start).getHours() >= 12
-                                  ) // Only evening slots
-                                  .map((slot) => ({
-                                    ...slot,
-                                    dateKey: new Date(slot.start)
-                                      .toISOString()
-                                      .split("T")[0],
-                                    timeKey: new Date(slot.start)
-                                      .toISOString()
-                                      .split("T")[1],
-                                    startDate: new Date(slot.start),
-                                    productId: product.productId,
-                                    productExperienceId:
-                                      product.productExperienceId,
-                                    productName: product.experienceName,
-                                    isMultiDay: product.isMultiDay,
-                                  }))
-                              );
-                              handleSlotSelection(
-                                date,
-                                transformedSlots,
-                                data,
-                                selectedTab === "time-slot" ? false : true,
-                                "evening"
-                              );
-                            }}
-                          >
-                            {/* evening slot */}
-                            {isVehicleSelected("BE.05") && (
-                              <>
-                                {isLoading ? (
-                                  <div className={styles.shimmerEffect}></div>
-                                ) : (
-                                  <div className={styles.xuv700}>
-                                    <img
-                                      src={be05.src}
-                                      alt="BE.05"
-                                      className={styles.image}
-                                    />
-                                    <div className={styles.carTitle}>BE.05</div>
-                                    <div
-                                      className={
-                                        short_test_drive_count(
+                            }`}
+                              onClick={() => {
+                                if (!isShortTestDriveValid(date, "evening")) {
+                                  return;
+                                }
+                                const transformedSlots = data.flatMap(
+                                  (product) =>
+                                    product.slots
+                                      .filter(
+                                        (slot) =>
+                                          new Date(slot.start).getHours() >= 12
+                                      ) // Only evening slots
+                                      .map((slot) => ({
+                                        ...slot,
+                                        dateKey: new Date(slot.start)
+                                          .toISOString()
+                                          .split("T")[0],
+                                        timeKey: new Date(slot.start)
+                                          .toISOString()
+                                          .split("T")[1],
+                                        startDate: new Date(slot.start),
+                                        productId: product.productId,
+                                        productExperienceId:
+                                          product.productExperienceId,
+                                        productName: product.experienceName,
+                                        isMultiDay: product.isMultiDay,
+                                      }))
+                                );
+                                handleSlotSelection(
+                                  date,
+                                  transformedSlots,
+                                  data,
+                                  selectedTab === "time-slot" ? false : true,
+                                  "evening"
+                                );
+                              }}
+                            >
+                              {/* evening slot */}
+                              {isVehicleSelected("BE.05") && (
+                                <>
+                                  {isLoading ? (
+                                    <div className={styles.shimmerEffect}></div>
+                                  ) : (
+                                    <div className={styles.xuv700}>
+                                      <img
+                                        src={be05.src}
+                                        alt="BE.05"
+                                        className={styles.image}
+                                      />
+                                      <div className={styles.carTitle}>
+                                        BE 6e
+                                      </div>
+                                      <div
+                                        className={
+                                          short_test_drive_count(
+                                            date,
+                                            "BE.05",
+                                            "evening"
+                                          ) === 0
+                                            ? styles.numberNotAvailable
+                                            : styles.number
+                                        }
+                                      >
+                                        {short_test_drive_count(
                                           date,
                                           "BE.05",
                                           "evening"
-                                        ) === 0
-                                          ? styles.numberNotAvailable
-                                          : styles.number
-                                      }
-                                    >
-                                      {short_test_drive_count(
-                                        date,
-                                        "BE.05",
-                                        "evening"
-                                      )}
+                                        )}
+                                      </div>
                                     </div>
-                                  </div>
-                                )}
-                              </>
-                            )}
-                            {isVehicleSelected("XUV.e9") && (
-                              <>
-                                {isLoading ? (
-                                  <div className={styles.shimmerEffect}></div>
-                                ) : (
-                                  <div className={styles.xuv700}>
-                                    <img
-                                      src={xuv.src}
-                                      alt="XUV.ev9"
-                                      className={styles.image}
-                                    />
-                                    <div className={styles.carTitle}>
-                                      XUV.ev9
-                                    </div>
-                                    <div
-                                      className={
-                                        short_test_drive_count(
+                                  )}
+                                </>
+                              )}
+                              {isVehicleSelected("XUV.e9") && (
+                                <>
+                                  {isLoading ? (
+                                    <div className={styles.shimmerEffect}></div>
+                                  ) : (
+                                    <div className={styles.xuv700}>
+                                      <img
+                                        src={xuv.src}
+                                        alt="XUV.ev9"
+                                        className={styles.image}
+                                      />
+                                      <div className={styles.carTitle}>
+                                        XEV 9e
+                                      </div>
+                                      <div
+                                        className={
+                                          short_test_drive_count(
+                                            date,
+                                            "XUV.e9",
+                                            "evening"
+                                          ) === 0
+                                            ? styles.numberNotAvailable
+                                            : styles.number
+                                        }
+                                      >
+                                        {short_test_drive_count(
                                           date,
                                           "XUV.e9",
                                           "evening"
-                                        ) === 0
-                                          ? styles.numberNotAvailable
-                                          : styles.number
-                                      }
-                                    >
-                                      {short_test_drive_count(
-                                        date,
-                                        "XUV.e9",
-                                        "evening"
-                                      )}
+                                        )}
+                                      </div>
                                     </div>
-                                  </div>
-                                )}
-                              </>
-                            )}
+                                  )}
+                                </>
+                              )}
+                            </div>
                           </div>
-                        </>
-                      )}
+                        )}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </>
+        </div>
         {
           // other error message
           errorMessage !== "" && (
@@ -1042,25 +1057,32 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         }
         {errorMessage === "" && <div style={{ height: "1rem" }}></div>}
 
-        <div className={styles.nextButton} onClick={onNextHandler}>
-            {submitLoading ? (<AiOutlineLoading3Quarters className={styles.spinner} />) :
-              (<div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "0.5rem",
-                  width: "100%",
-                }}
-              >
-                <h1>CONFIRM & PROCEED</h1> <IoIosArrowForward />
-              </div>)
-            }
+        {/* <div className={styles.nextButton} onClick={onNextHandler}>
+          {submitLoading ? (
+            <AiOutlineLoading3Quarters className={styles.spinner} />
+          ) : (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "0.5rem",
+                width: "100%",
+              }}
+            >
+              <h1>CONFIRM & PROCEED</h1> <IoIosArrowForward />
+            </div>
+          )}
+        </div> */}
 
-        </div>
+        <CustomButton
+          text="SELECT TIME NEXT"
+          onClick={onNextHandler}
+          isLoading={submitLoading}
+        />
       </div>
     </div>
   );
 };
 
-      export default AvailableCars;
+export default AvailableCars;

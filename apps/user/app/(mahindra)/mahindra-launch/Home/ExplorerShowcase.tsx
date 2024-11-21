@@ -5,8 +5,8 @@ import blue_car from "../../../../assets/11.png";
 import arrow1 from "../../../../assets/arrow.png";
 import arrow2 from "../../../../assets/arrow_down.png";
 import { motion } from "framer-motion";
-import be6e_logo from "../../../../assets/be_6e_logo.png";
-import xuv_logo from "../../../../assets/xev_9e_logo.png";
+import be6e_logo from "../../../../assets/be_6e_logo_he.png";
+import xuv_logo from "../../../../assets/xev_9e_logo_he.png";
 
 const ExplorerShowcase = () => {
   return (
@@ -37,7 +37,7 @@ const ExplorerShowcase = () => {
               viewport={{ once: false }}
             >
               <img src={be6e_logo.src} alt="BE_text" className={styles.be_text} />
-              <p className={styles.description}>
+              <p className={styles.description} style={{ width: "85%" }}>
                 A racing inspired Electric Origin SUV ready to beat everyone
                 with its bold, athletic performance.
               </p>
@@ -55,7 +55,7 @@ const ExplorerShowcase = () => {
               viewport={{ once: false }}
             >
               <img src={xuv_logo.src} alt="BE_text" className={styles.be_text} />
-              <p className={styles.description}>
+              <p className={styles.description} style={{ width: "100%" }}>
                 The next Indian icon ready to redefine luxury with its
                 unmissable design and unparalleled tech.
               </p>

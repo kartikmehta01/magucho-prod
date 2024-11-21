@@ -4,13 +4,14 @@ import {
   AiOutlineMinus,
   AiOutlineLoading3Quarters,
 } from "react-icons/ai";
-import car1 from "../../../../../assets/18.png";
-import car2 from "../../../../../assets/11.png";
+import car1 from "../../../../../../assets/18.png";
+import car2 from "../../../../../../assets/11.png";
 import styles from "./select_vehical.module.scss";
 import { useState, useEffect } from "react";
 import { useAppContext } from "provider/StoreProvider";
-import { validateInviteCode } from "../../service";
+import { validateInviteCode } from "../../../service";
 import { useRouter } from "next/navigation";
+import CustomButton from "../../../Home/AnimatedButton/Button";
 interface Vehicle {
   productId: string;
   slug: string;
@@ -23,13 +24,13 @@ interface Vehicle {
 }
 
 const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [data, setData] = useState<any>(null);
   const router = useRouter();
   const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
     new Set()
   );
-  const { campaignCode, setCampaignCode } = useAppContext();
+  const { campaignCode, setCampaignCode, vehicles, setVehicles } =
+    useAppContext();
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const fetchData = async (
@@ -49,7 +50,6 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
   };
 
-
   useEffect(() => {
     const checkInviteCode = async () => {
       if (campaignCode) {
@@ -66,7 +66,9 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   useEffect(() => {
     const locationData =
-      typeof window !== "undefined" ? localStorage.getItem("locationData") : null;
+      typeof window !== "undefined"
+        ? localStorage.getItem("locationData")
+        : null;
 
     const parsedLocationData = locationData ? JSON.parse(locationData) : null;
     console.log("parsedLocationData", parsedLocationData);
@@ -85,12 +87,17 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               (product: any) => product.slug === "be-05"
             )?.id,
             slug: "be-05",
-            name:
-              fetchedData.data.find((product: any) => product.slug === "be-05")
-                ?.name || "BE.05",
+            name: fetchedData.data.find(
+              (product: any) => product.slug === "be-05"
+            )
+              ? "BE 6e"
+              : fetchedData.data.find(
+                  (product: any) => product.slug === "be-05"
+                )?.name,
             image: car1.src,
             range: "Up to 440 mi",
-            description: "A racing inspired bold design complemented seamlessly by multi-sensory experiences",
+            description:
+              "A racing inspired bold design complemented seamlessly by multi-sensory experiences",
             count: 1,
             projectedRangeText: "PROJECTED RANGE",
           },
@@ -99,16 +106,22 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               (product: any) => product.slug === "xuv-e9"
             )?.id,
             slug: "xuv-e9",
-            name:
-              fetchedData.data.find((product: any) => product.slug === "xuv-e9")
-                ?.name || "XUV.e9",
+            name: fetchedData.data.find(
+              (product: any) => product.slug === "xuv-e9"
+            )
+              ? "XEV 9e"
+              : fetchedData.data.find(
+                  (product: any) => product.slug === "xuv-e9"
+                )?.name,
             image: car2.src,
             range: "Up to 340 mi",
-            description: "Strengths of an authentic SUV with the aerodynamic silhouette of a coupé.",
+            description:
+              "Strengths of an authentic SUV with the aerodynamic silhouette of a coupé.",
             count: 1,
             projectedRangeText: "PROJECTED RANGE",
           },
         ]);
+        console.log(fetchedData.data);
       }
     };
 
@@ -125,6 +138,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       }
       return newSelected;
     });
+    setErrorMessage("");
   };
 
   const handleNext = () => {
@@ -138,7 +152,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       const vehicle = vehicles.find((v) => v.slug === slug);
       return {
         id: vehicle?.productId,
-        name: vehicle?.name,
+        name: data?.data.find((product: any) => product.slug === slug)?.name,
         count: 1,
       };
     });
@@ -166,11 +180,9 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
         {/* title of the page */}
         <div className={styles.title}>
-          <h1>Select the vehicles you want to test drive</h1>
+          <h1>Select an eSUV for your experience</h1>
           <p>
-            Choose your preferred models and book multiple test drives. Share
-            this exclusive experience with your friends and family, so they can
-            feel the excitement too!
+          You can choose either the BE 6E or XEV 9E or both
           </p>
         </div>
 
@@ -181,56 +193,59 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               <AiOutlineLoading3Quarters className={styles.spinner} />
             </div>
           )}
-          {vehicles.map((vehicle) => {
-            //console.log("Rendering vehicle:", vehicle);
-            return (
-              <div
-                key={vehicle.slug}
-                className={`${styles.car1} ${
-                  selectedVehicles.has(vehicle.slug) ? styles.reserved : ""
-                }`}
-                onClick={() => handleVehicleSelect(vehicle.slug)}
-              >
-                <div className={styles.car_container}>
-                  <div className={styles.car_image_container}>
-                    <img
-                      src={vehicle.image}
-                      alt="car"
-                      className={styles.car_image}
-                    />
-                  </div>
+          <div className={styles.cars}>
+            {vehicles.map((vehicle) => {
+              //console.log("Rendering vehicle:", vehicle);
+              return (
+                <div
+                  key={vehicle.slug}
+                  className={`${styles.car1} ${
+                    selectedVehicles.has(vehicle.slug) ? styles.reserved : ""
+                  }`}
+                  onClick={() => handleVehicleSelect(vehicle.slug)}
+                >
+                  <div className={styles.car_container}>
+                    <div className={styles.car_image_container}>
+                      <img
+                        src={vehicle.image}
+                        alt="car"
+                        className={styles.car_image}
+                      />
+                    </div>
 
-                  <div className={styles.car_text}>
-                    <div className={styles.car_text_top}>
-                      <h1>{vehicle.name}</h1>
-                      <p>{vehicle.description}</p>
+                    <div className={styles.car_text}>
+                      <div className={styles.car_text_top}>
+                        <h1>{vehicle.name}</h1>
+                        <p>{vehicle.description}</p>
+                      </div>
+                      <div
+                        className={`${styles.button} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}
+                      >
+                        {selectedVehicles.has(vehicle.slug) ? (
+                          <div>RESERVED</div>
+                        ) : (
+                          <div>
+                            RESERVE <IoIosArrowForward />
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    <div className={`${styles.button} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}>
-                      {selectedVehicles.has(vehicle.slug) ? (
-                        <div>RESERVED</div>
-                      ) : (
-                        <div>
-                          RESERVE{" "}
-                          <IoIosArrowForward />
-                        </div>
-                      )}
-                    </div>
+                  </div>
+                  <div
+                    className={`${styles.button2} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}
+                  >
+                    {selectedVehicles.has(vehicle.slug) ? (
+                      <div>RESERVED</div>
+                    ) : (
+                      <div>
+                        RESERVE <IoIosArrowForward />
+                      </div>
+                    )}
                   </div>
                 </div>
-                <div className={`${styles.button2} ${selectedVehicles.has(vehicle.slug) ? styles.reserved : ""}`}>
-                {selectedVehicles.has(vehicle.slug) ? (
-                  <div>RESERVED</div>
-                ) : (
-                  <div>
-                    RESERVE{" "}
-                    <IoIosArrowForward />
-                  </div>
-                )}
-              </div>
-
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
         {/* Add error message above next button */}
         {errorMessage && (
@@ -252,10 +267,12 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           <div style={{ height: "1rem" }}></div>
         )}
         {/* Next button */}
-        <div className={styles.nextButton} onClick={handleNext}>
+        {/* <div className={styles.nextButton} onClick={handleNext}>
           <h1 style={{ margin: "0px", fontSize: "16px" }}>Next</h1>
           <IoIosArrowForward />
-        </div>
+        </div> */}
+
+        <CustomButton text="Next" onClick={handleNext} />
       </div>
     </div>
   );

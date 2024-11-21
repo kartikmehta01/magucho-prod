@@ -1,11 +1,12 @@
 "use client";
 import React from "react";
-import styles from "./conformBooking.module.scss";
+import styles from "./confirmBooking.module.scss";
 import successIcon from "../../../../../../assets/success.png";
-import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import CustomButton from "../../../Home/AnimatedButton/Button";
 
 interface BookingProps {
   bookingData: {
@@ -40,21 +41,20 @@ const ConformBooking: React.FC<BookingProps> = () => {
   return (
     <div className={styles.mainDiv}>
       <img src={successIcon.src} alt="success" className={styles.successIcon} />
-      <h1 className={styles.mainHeading}>
-        Your test drive booking has
-        <br /> been confirmed!
-      </h1>
+      <h1 className={styles.mainHeading}>Thank you!</h1>
       <p className={styles.subHeading}>
-        Invite friends and family to join in on this unforgettable experience—
-        because <br /> the thrill of driving is even better when shared.
+        You will receive notifications on the contact details shared by you.{" "}
+        <br />
+        Our expert drive manager will also be in touch to coordinate your drive.{" "}
+        <br />
+        We look forward to hosting you!
       </p>
       <div className={styles.buttonContainer}>
         <Link
           href={`/mahindra-launch/booking/contact-form/booking-details?bookingNo=${bookingNo}`}
           className={styles.viewButton}
         >
-          VIEW BOOKING DETAILS
-          <IoIosArrowForward />
+          <CustomButton text="View Booking details" />
         </Link>
       </div>
 

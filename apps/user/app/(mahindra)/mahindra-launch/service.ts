@@ -76,7 +76,7 @@ export async function completeBooking(payload: any): Promise<{ success: boolean,
 
     if (!response.ok) {
         console.log("response", response);
-        if (response.status === 404) {
+        if (response.status === 404 || response.status === 400) {
             const data = await response.json();
             if (data.message.includes("slot")) {
                 return {
@@ -87,7 +87,7 @@ export async function completeBooking(payload: any): Promise<{ success: boolean,
             } else {
                 return {
                     success: false,
-                    message: "Invite code expired, please try again",
+                    message: data.message,
                     bookingNumber: undefined,
                 };
             }
@@ -102,7 +102,7 @@ export async function completeBooking(payload: any): Promise<{ success: boolean,
         } else {
             return {
                 success: false,
-                message: "Invite code expired, please try again",
+                message: "Error occurred, please try again in sometime",
                 bookingNumber: undefined,
             };
             // alert("Invite code expired, please try again");
@@ -121,6 +121,56 @@ export async function completeBooking(payload: any): Promise<{ success: boolean,
             bookingNumber: data.data.bookingNumber,
         };
     }
+}
+export async function generateLinkForSecretary(payload: {
+    campaignCode: string;
+    secretaryDetails?: {
+        name: string;
+        phone: string;
+    },
+    userDetails: {
+        name: string;
+        phone: string;
+        email: string;
+    }
+}): Promise<{ url: string, campaignCode: string }> {
+    const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking/generate-campaign-code`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+        }
+    );
+    const result = await response.json();
+    return {
+        url: result.data.url,
+        campaignCode: result.data.campaignCode,
+    };
+}
 
-    // const data = await response.json();
+export async function updateSecretaryDetailsForCampaignCode(payload: {
+    campaignCode: string;
+    secretaryDetails?: {
+        name: string;
+        phone: string;
+    }
+}): Promise<{ url: string, campaignCode: string }> {
+    const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking/update-secretary-details`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+        }
+    );
+    const result = await response.json();
+    return {
+        url: result.data.url,
+        campaignCode: result.data.campaignCode,
+    };
 }

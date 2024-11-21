@@ -6,19 +6,14 @@ import * as yup from "yup";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
-import {
-  validateInviteCode,
-} from "../../service";
-import { AiOutlineLoading3Quarters } from "react-icons/ai";
+import { validateInviteCode } from "../../service";
+import CustomButton from "../../Home/AnimatedButton/Button";
 
 const validationSchema = yup.object().shape({
   name: yup.string().required("Name is required"),
   mobilePrimary: yup
     .string()
-    .matches(
-      /^[1-9][0-9]{9}$/,
-      "Mobile number must be 10 digits"
-    )
+    .matches(/^[1-9][0-9]{9}$/, "Mobile number must be 10 digits")
     .required("Primary mobile is required"),
   mobileSecondary: yup
     .string()
@@ -29,10 +24,16 @@ const validationSchema = yup.object().shape({
         if (!value || value === "") return true; // Allow empty secondary numbers
         return /^[1-9][0-9]{9}$/.test(value || "");
       }
+    )
+    .test(
+      "mobile-secondary-unique",
+      "Secondary mobile number must be different from the primary number",
+      function (value) {
+        return value !== this.parent.mobilePrimary; // Compare with mobilePrimary
+      }
     ),
   email: yup.string().email("Invalid email").required("Email is required"),
 });
-
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
   const router = useRouter();
@@ -72,14 +73,13 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     const { name, value } = e.target;
 
     // Allow only digits for mobile numbers and pincode
-    if (
-      name === "mobilePrimary" ||
-      name === "mobileSecondary"
-    ) {
-
+    if (name === "mobilePrimary" || name === "mobileSecondary") {
       let digitsOnlyValue = value.replace(/\D/g, "");
 
-      if ((name === "mobilePrimary" || name === "mobileSecondary") && digitsOnlyValue.startsWith("0")) {
+      if (
+        (name === "mobilePrimary" || name === "mobileSecondary") &&
+        digitsOnlyValue.startsWith("0")
+      ) {
         digitsOnlyValue = digitsOnlyValue.slice(1); // Remove leading zero
       }
 
@@ -102,7 +102,6 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       localStorage.setItem("FormDataExpiry", expiryTime.toString());
     }
   };
-
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -128,9 +127,12 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
 
   return (
     <div className={styles.mainDiv}>
-      <a href="/mahindra-launch" className={styles.backButton}>
+      <p
+        className={styles.backButton}
+        onClick={() => router.push("/mahindra-launch")}
+      >
         <IoIosArrowBack />
-      </a>
+      </p>
       <div className={styles.container}>
         {/* This is the form container */}
         <div className={styles.formContainer}>
@@ -142,7 +144,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Name *"
+              placeholder="Guest Full Name *"
             />
             {errors.name ? (
               <span
@@ -166,7 +168,8 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               name="mobilePrimary"
               value={formData.mobilePrimary.slice(0, 10)}
               onChange={handleChange}
-              placeholder="Mobile (primary) *"
+              placeholder="Guest Whatsapp Number *"
+              maxLength={10}
             />
             {errors.mobilePrimary ? (
               <span
@@ -187,34 +190,10 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
             )}
             <input
               type="text"
-              name="mobileSecondary"
-              value={formData.mobileSecondary.slice(0, 10)}
-              onChange={handleChange}
-              placeholder="Mobile (secondary)"
-            />
-            {errors.mobileSecondary ? (
-              <span
-                style={{
-                  color: "#A92518",
-                  fontSize: "12px",
-                  marginTop: "-20px",
-                }}
-              >
-                {errors.mobileSecondary}
-              </span>
-            ) : (
-              <span
-                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
-              >
-                Personal assistant’s contact for coordination (optional)
-              </span>
-            )}
-            <input
-              type="text"
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="Email *"
+              placeholder="Guest Email ID *"
             />
             {errors.email ? (
               <span
@@ -233,17 +212,14 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                 Participating guest’s email ID
               </span>
             )}
-            <button
-              className={styles.submitButton}
-              type="submit"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <AiOutlineLoading3Quarters className={styles.spinner} />
-              ) : (
-                <>Next <IoIosArrowForward /></>
-              )}
-            </button>
+            <div className={styles.buttonContainer}>
+              <CustomButton
+                type="submit"
+                text="Next"
+                onClick={() => console.log("clicked")}
+                isLoading={isLoading}
+              />
+            </div>
           </form>
         </div>
         <div className={styles.imageContainer}>

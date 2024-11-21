@@ -1,15 +1,29 @@
-'use client';
+"use client";
 
-import { createContext, useContext, useState } from 'react';
-import { persister, store } from '@/store';
-import { GoogleOAuthProvider } from '@react-oauth/google';
-import { PersistGate } from 'redux-persist/integration/react';
-import { Provider } from 'react-redux';
-import configureAxios from '@/service/configAxios';
+import { createContext, useContext, useEffect, useState } from "react";
+import { persister, store } from "@/store";
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import { PersistGate } from "redux-persist/integration/react";
+import { Provider } from "react-redux";
+import configureAxios from "@/service/configAxios";
 
+interface Vehicle {
+  productId: string;
+  slug: string;
+  name: string;
+  image: string;
+  range: string;
+  description: string;
+  count: number;
+  projectedRangeText: string;
+}
 interface AppContextType {
   campaignCode: string | null;
   setCampaignCode: (code: string | null) => void;
+  vehicles: Vehicle[];
+  setVehicles: (vehicles: Vehicle[]) => void;
+  bookingNumber: string | null;
+  setBookingNumber: (bookingNumber: string | null) => void;
 }
 
 const AppContext = createContext<AppContextType>(null as any); // Changed to avoid null type
@@ -17,7 +31,7 @@ const AppContext = createContext<AppContextType>(null as any); // Changed to avo
 export function useAppContext() {
   const context = useContext(AppContext);
   if (!context) {
-    throw new Error('useAppContext must be used within a StoreProvider');
+    throw new Error("useAppContext must be used within a StoreProvider");
   }
   return context;
 }
@@ -26,6 +40,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   configureAxios();
 
   const [campaignCode, setCampaignCode] = useState<string | null>(null);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [bookingNumber, setBookingNumber] = useState<string | null>(null);
+
+  useEffect(() => {
+    const bookingNumber = typeof window !== "undefined" ? localStorage.getItem("bookingNumber") : null;
+    setBookingNumber(bookingNumber || null);
+  }, []);
 
   return (
     <Provider store={store}>
@@ -33,7 +54,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         <GoogleOAuthProvider
           clientId={String(process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID)}
         >
-          <AppContext.Provider value={{ campaignCode, setCampaignCode }}>
+          <AppContext.Provider
+            value={{ campaignCode, setCampaignCode, vehicles, setVehicles, bookingNumber, setBookingNumber }}
+          >
             {children}
           </AppContext.Provider>
         </GoogleOAuthProvider>

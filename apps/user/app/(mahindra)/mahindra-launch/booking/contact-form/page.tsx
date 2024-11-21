@@ -3,19 +3,24 @@ import React, { useState, useEffect } from "react";
 import ContactForm from "./contact-form";
 import styles from "./page_styles.module.scss";
 import { MdOutlinePhone } from "react-icons/md";
-import { IoIosArrowForward } from "react-icons/io";
-import SelectVehical from "./select_vehical";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import SelectVehical from "./SelectVehicle/select_vehical";
 import AvailableCars from "./SelectSlot/AvailableCars"; // Corrected spelling
 import SelectLocation from "./SelectLocation/SelectLocation";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
+import SecretaryOption from "./secretary-flow/secretary-option";
+import SelectTime from "./SelectTime/SelectTime";
+import TopCornerButton from "../../Home/AnimatedButton/TopCornerButton";
 
-const TotalSteps = 4;
+const TotalSteps = 6;
 
 const ContactPage = () => {
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
   const [bookingData, setBookingData] = useState<any>(null);
+  const [isSecretary, setIsSecretary] = useState(false);
+  const [totalSteps, setTotalSteps] = useState(3);
 
   const handleNext = (key: string, data = null) => {
     if (data) {
@@ -32,6 +37,7 @@ const ContactPage = () => {
 
   useEffect(() => {
     console.log("campaignCode contact form", campaignCode);
+    // check if
     if (campaignCode === "" || campaignCode === null) {
       router.push("/mahindra-launch");
     }
@@ -42,29 +48,40 @@ const ContactPage = () => {
       case 1:
         return <ContactForm onNext={handleNext} />;
       case 2:
-        return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
-      case 3:
         return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
+      case 3:
+        return (
+          <SecretaryOption
+            onNext={handleNext}
+            onPrev={handlePrev}
+            isSecretary={isSecretary}
+            setIsSecretary={setIsSecretary}
+            totalSteps={totalSteps}
+            setTotalSteps={setTotalSteps}
+          />
+        );
       case 4:
-        return <AvailableCars onNext={handleNext} onPrev={handlePrev} />; // Corrected spelling
-      default:
-        return null;
+        return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
+      case 5:
+        return <AvailableCars onNext={handleNext} onPrev={handlePrev} />;
+      case 6:
+        return <SelectTime onNext={handleNext} onPrev={handlePrev} />;
     }
   };
   return (
     <div className={styles.mainDiv}>
-      {currentStep !== 5 && (
+      {currentStep && (
         <div className={styles.contactUsSection}>
           <a href="tel:+9118002664002" className={styles.phoneNo}>
-            <h1>
-              <span className={styles.contactText}>
-                CALL US TO DIRECTLY BOOK
-              </span>
-              <span className={styles.smallContact}>Contact us</span>
-              <MdOutlinePhone
-                style={{ fontSize: "1.5rem", marginLeft: "0.5rem" }}
+            <span className={styles.longContactUs}>
+              <TopCornerButton
+                text="CONTACT US TO BOOK DIRECTLY"
+                callIcon={true}
               />
-            </h1>
+            </span>
+            <span className={styles.smallContactUs}>
+              <TopCornerButton text="Contact us" callIcon={true} />
+            </span>
           </a>
         </div>
       )}
@@ -78,7 +95,7 @@ const ContactPage = () => {
           <div className={styles.rectangleAndGoBackButton}>
             {/* the rectangles */}
             <div className={styles.rectangleContainer}>
-              {Array.from({ length: TotalSteps }, (_, index) => (
+              {Array.from({ length: totalSteps }, (_, index) => (
                 <div
                   key={index + 1}
                   className={styles.rectangle}
@@ -93,8 +110,7 @@ const ContactPage = () => {
               className={styles.goBackButton}
               onClick={() => router.push("/mahindra-launch")}
             >
-              BACK TO HOME
-              <IoIosArrowForward />
+              BACK TO HOME <IoIosArrowForward />
             </div>
           </div>
 

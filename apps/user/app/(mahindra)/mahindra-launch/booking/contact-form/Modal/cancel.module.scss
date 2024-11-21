@@ -1,0 +1,106 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  @media (max-width: 512px) {
+    padding: 15px;
+  }
+}
+
+.modalContent {
+  background: #212b33;
+  max-width: 512px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  position: relative;
+  color: #fff;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 5px h2 {
+    font-size: 18px;
+    margin: 0;
+    color: #fff; // Ensure header text is white
+  }
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+
+  // &:hover {
+  //   color: red;
+  // }
+}
+
+.modalBody {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  font-size: 16px;
+  color: #fff; // Ensure body text is white
+  line-height: 1.5;
+
+  h1 {
+    font-family: var(--font-oxanium);
+    font-size: 23px;
+    font-weight: 600;
+  }
+}
+
+.openButton {
+  cursor: pointer;
+  width: 125px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+  background: var(--button-black-background-30, rgba(0, 0, 0, 0.3));
+  font-family: var(--font-oxanium);
+  gap: 10px;
+}
+
+.radioContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 200;
+  font-family: var(--font-poppins);
+}
+
+.input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid white;
+  border-radius: 50%;
+  margin: 0 8px 0 0;
+  position: relative;
+  background-color: transparent;
+
+  &:checked {
+    background-color: white;
+  }
+}
