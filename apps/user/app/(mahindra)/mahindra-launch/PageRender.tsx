@@ -377,6 +377,7 @@ const MahindraLaunchPage = () => {
                 borderRadius: "24px",
                 maxWidth: "100%",
                 position: "relative",
+                cursor: "pointer",
               }}
             >
               <div className={styles.muteIcon} onClick={() => setMute(!mute)} style={{ position: "absolute", bottom: "20px", right: "20px" }}>
