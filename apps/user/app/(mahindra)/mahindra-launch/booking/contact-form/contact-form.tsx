@@ -53,6 +53,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const { campaignCode, setCampaignCode } = useAppContext();
+  const { isSecretaryFlow, setIsSecretaryFlow } = useAppContext();
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -73,7 +74,13 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
   useEffect(() => {
     const formData = localStorage.getItem("FormData");
     if (formData) {
-      setFormData(JSON.parse(formData));
+      const parsedFormData = JSON.parse(formData);
+      setFormData({
+        name: parsedFormData.name || "",
+        mobilePrimary: parsedFormData.mobilePrimary || "",
+        mobileSecondary: parsedFormData.mobileSecondary || "",
+        email: parsedFormData.email || "" ,
+      });
     }
   }, []);
 
@@ -155,6 +162,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
             <input
               type="text"
               name="name"
+              disabled={isSecretaryFlow}
               value={formData.name}
               onChange={handleChange}
               placeholder="Guest Full Name *"
@@ -180,6 +188,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               type="text"
               name="mobilePrimary"
               value={formData.mobilePrimary.slice(0, 10)}
+              disabled={isSecretaryFlow}
               onChange={handleChange}
               placeholder="Guest Whatsapp Number *"
               maxLength={10}
@@ -205,6 +214,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               type="text"
               name="email"
               value={formData.email}
+              disabled={isSecretaryFlow}
               onChange={handleChange}
               placeholder="Guest Email ID *"
             />
@@ -267,7 +277,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
 
               <CustomButton
                 type="submit"
-                text="Next"
+                text="Confirm"
                 onClick={() => console.log("clicked")}
                 isLoading={isLoading}
               />

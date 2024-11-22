@@ -191,7 +191,7 @@ export default function SelectTime({
           <IoIosArrowBack />
         </div>
         <div className={styles.title}>
-          <h1>Select Time</h1>
+          <h1>Select pickup time</h1>
         </div>
 
         <div
@@ -199,11 +199,7 @@ export default function SelectTime({
           style={{ backgroundImage: `url(${slot_bg.src})` }}
         >
           <div className={styles.contentTitle}>
-            Choose the exact time for the drive
-            <p>
-              This step is optional. You can confirm the time when the drive
-              manager contacts you.
-            </p>
+          Please choose pickup time for the drive. An expert will accompany the eSUV.
           </div>
           <div className={styles.timeSelectorContainer}>
             <h1>Ride starts at</h1>
@@ -223,7 +219,7 @@ export default function SelectTime({
                 >
                   {slots === "multiday"
                     ? // Multiday: 8 AM to 5 PM
-                      Array.from({ length: 9 }, (_, i) => i + 8).map((hour) => (
+                      Array.from({ length: 10 }, (_, i) => i + 8).map((hour) => (
                         <option key={hour} value={hour}>
                           {hour > 12
                             ? (hour - 12).toString().padStart(2, "0")

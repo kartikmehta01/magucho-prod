@@ -24,6 +24,8 @@ interface AppContextType {
   setVehicles: (vehicles: Vehicle[]) => void;
   bookingNumber: string | null;
   setBookingNumber: (bookingNumber: string | null) => void;
+  isSecretaryFlow: boolean;
+  setIsSecretaryFlow: (isSecretaryFlow: boolean) => void;
 }
 
 const AppContext = createContext<AppContextType>(null as any); // Changed to avoid null type
@@ -42,7 +44,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [campaignCode, setCampaignCode] = useState<string | null>(null);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [bookingNumber, setBookingNumber] = useState<string | null>(null);
-
+  const [isSecretaryFlow, setIsSecretaryFlow] = useState(false);
   useEffect(() => {
     const bookingNumber = typeof window !== "undefined" ? localStorage.getItem("bookingNumber") : null;
     setBookingNumber(bookingNumber || null);
@@ -55,7 +57,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           clientId={String(process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID)}
         >
           <AppContext.Provider
-            value={{ campaignCode, setCampaignCode, vehicles, setVehicles, bookingNumber, setBookingNumber }}
+            value={{ campaignCode, setCampaignCode, vehicles, setVehicles, bookingNumber, setBookingNumber, isSecretaryFlow, setIsSecretaryFlow }}
           >
             {children}
           </AppContext.Provider>

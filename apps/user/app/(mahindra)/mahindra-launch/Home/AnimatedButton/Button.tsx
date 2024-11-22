@@ -147,8 +147,10 @@ const CustomButton: React.FC<CustomButtonProps> = ({
               <AiOutlineLoading3Quarters className={styles.spinner} />
             ) : (
               <>
-                {text}
-                {forwardArrow && <IoIosArrowForward style={{ marginLeft: "10px" }} />}
+                {text.toUpperCase()}
+                {forwardArrow && (
+                  <IoIosArrowForward style={{ marginLeft: "10px" }} />
+                )}
               </>
             )}
           </span>

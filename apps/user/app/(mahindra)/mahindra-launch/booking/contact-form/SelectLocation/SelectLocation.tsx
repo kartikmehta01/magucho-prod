@@ -376,7 +376,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   >
                     <input
                       type="text"
-                      placeholder="Search for a location or move the map"
+                      placeholder="Search your address"
                       className={styles.searchBox}
                     />
                   </Autocomplete>
@@ -403,28 +403,28 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     <IoPencil />
                     CHANGE LOCATION
                   </div>
-                  <p className={styles.additionalDetails}>Additional Detials</p>
+                  <p className={styles.additionalDetails}>Additional Details</p>
                   <form className={styles.additionalDetailsForm}>
                     <input
                       type="text"
-                      placeholder="Door/Flat no."
+                      placeholder="Flat no. / House no."
                       value={additionalDetails.doorNo}
                       onChange={(e) => {
                         const value = e.target.value;
-                        if (value.length <= 10) {
+                        if (value.length <= 20) {
                           // Limit length to 10 characters
                           setAdditionalDetails((prev) => ({
                             ...prev,
-                            doorNo: value.replace(/[^a-zA-Z0-9-/,]/g, ""), // Only allow alphanumeric, hyphen, forward slash and comma
+                            doorNo: value.replace(/[^a-zA-Z0-9-/,.\s]/g, ""), // Allow alphanumeric, hyphen, forward slash, comma, period, and spaces
                           }));
                         }
                       }}
                       required
-                      maxLength={10}
+                      maxLength={20}
                     />
                     <input
                       type="text"
-                      placeholder="Appatment / Road/ Area"
+                      placeholder="Apartment / Society / Landmark "
                       value={additionalDetails.area}
                       onChange={(e) => {
                         const value = e.target.value;
@@ -455,7 +455,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 >
                   {errorMessage === "This pincode is not serviceable" ? (
                     <div className={styles.waitlistContainer}>
-                      Pin code unserviceable. Please try a different Pincode or{" "}
+                      Pin code is currently not serviceable for this experience. Please try a different pincode or {" "}
                       <span
                         style={{
                           color: "white",
@@ -464,7 +464,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                         }}
                         onClick={handleWaitlist}
                       >
-                        Click here to request for waitlisting.
+                        click here to join the waitlist.
                       </span>
                     </div>
                   ) : (

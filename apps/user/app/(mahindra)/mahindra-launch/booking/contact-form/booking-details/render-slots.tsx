@@ -102,7 +102,7 @@ const RenderSlots = ({
     <div className={styles.mainDiv}>
       {currentStep && (
         <div className={styles.contactUsSection}>
-          <a href="tel:+9118002664002" className={styles.phoneNo}>
+          <a href="tel:18002664002" className={styles.phoneNo}>
             <span className={styles.longContactUs}>
               <TopCornerButton
                 text="CONTACT US TO BOOK DIRECTLY"
