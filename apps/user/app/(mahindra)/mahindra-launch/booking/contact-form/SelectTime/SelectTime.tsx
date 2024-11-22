@@ -14,7 +14,13 @@ export default function SelectTime({
 }: {
   onNext: any;
   onPrev: any;
-  onSubmit?: (isMultiDay: boolean, slotType: string, scheduledFrom: string, scheduledTo: string) => void;
+  onSubmit?: (
+    isMultiDay: boolean,
+    slotType: string,
+    scheduledFrom: string,
+    scheduledTo: string,
+    pickupTime?: string | null
+  ) => void;
 }) {
   const [slots, setSlots] = useState<
     "multiday" | "morning-slot" | "evening-slot"
@@ -78,7 +84,6 @@ export default function SelectTime({
   };
 
   const handleNext = async (isSkipped = false) => {
-    
     // Get form data from localStorage
     const formData = localStorage.getItem("contactData");
     const parsedFormData = formData ? JSON.parse(formData) : null;
@@ -93,23 +98,33 @@ export default function SelectTime({
       ? JSON.parse(selectedSlotsData)
       : null;
 
+    let selectTime = null;
+    if (onSubmit) {
+      if (!isSkipped) {
+        const hour = selectedHour.toString().padStart(2, "0");
+        const minutes = selectedMinutes.toString().padStart(2, "0");
+        selectTime = `${hour}:${minutes}:00`;
+      }
+      onSubmit(
+        parsedSlots[0].isMultiDay,
+        parsedSlots[0].slotType,
+        parsedSlots[0].start,
+        parsedSlots[0].end,
+        selectTime
+      );
+      return;
+    }
+
     if (!parsedFormData || !campaignCode || !parsedSlots) {
       setErrorMessage("Missing required data");
       return;
     }
 
-    let selectTime = null;
     if (!isSkipped) {
       const hour = selectedHour.toString().padStart(2, "0");
       const minutes = selectedMinutes.toString().padStart(2, "0");
       selectTime = `${hour}:${minutes}:00`;
-    } 
-
-    if(onSubmit) {
-      onSubmit(parsedSlots[0].isMultiDay, parsedSlots[0].slotType, parsedSlots[0].start, parsedSlots[0].end);
-      return;
     }
-
 
     try {
       setSubmitLoading(true);
@@ -156,7 +171,7 @@ export default function SelectTime({
         localStorage.setItem("bookingNumber", response.bookingNumber || "");
         router.push(
           "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
-          response.bookingNumber
+            response.bookingNumber
         );
       } else {
         setErrorMessage(response.message);
@@ -189,11 +204,11 @@ export default function SelectTime({
           <div className={styles.timeSelectorContainer}>
             <h1>Ride starts at</h1>
             <div style={{ display: "flex", alignItems: "center" }}>
-              <div style={{ position: 'relative' }}>
-                <select 
-                  style={{ 
-                    appearance: 'none',
-                    paddingRight: '24px'
+              <div style={{ position: "relative" }}>
+                <select
+                  style={{
+                    appearance: "none",
+                    paddingRight: "24px",
                   }}
                   value={selectedHour}
                   onChange={(e) => {
@@ -206,41 +221,47 @@ export default function SelectTime({
                     ? // Multiday: 8 AM to 5 PM
                       Array.from({ length: 10 }, (_, i) => i + 8).map((hour) => (
                         <option key={hour} value={hour}>
-                          {hour > 12 
-                            ? (hour - 12).toString().padStart(2, "0") 
+                          {hour > 12
+                            ? (hour - 12).toString().padStart(2, "0")
                             : hour.toString().padStart(2, "0")}
                         </option>
                       ))
                     : slots === "morning-slot"
                       ? // Morning slot: 8 AM to 11 AM
-                        Array.from({ length: 4 }, (_, i) => i + 8).map((hour) => (
-                          <option key={hour} value={hour}>
-                            {hour.toString().padStart(2, "0")}
-                          </option>
-                        ))
+                        Array.from({ length: 4 }, (_, i) => i + 8).map(
+                          (hour) => (
+                            <option key={hour} value={hour}>
+                              {hour.toString().padStart(2, "0")}
+                            </option>
+                          )
+                        )
                       : // Evening slot: 12 PM to 5 PM
-                        Array.from({ length: 4 }, (_, i) => i + 14).map((hour) => (
-                          <option key={hour} value={hour}>
-                            {hour === 12 ? "12" : (hour - 12).toString().padStart(2, "0")}
-                          </option>
-                        ))}
+                        Array.from({ length: 4 }, (_, i) => i + 14).map(
+                          (hour) => (
+                            <option key={hour} value={hour}>
+                              {hour === 12
+                                ? "12"
+                                : (hour - 12).toString().padStart(2, "0")}
+                            </option>
+                          )
+                        )}
                 </select>
                 <IoIosArrowDown
                   style={{
-                    position: 'absolute',
-                    right: '8px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    pointerEvents: 'none'
+                    position: "absolute",
+                    right: "8px",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    pointerEvents: "none",
                   }}
                 />
               </div>
               <span className={styles.timeColon}>:</span>
-              <div style={{ position: 'relative' }}>
-                <select 
-                  style={{ 
-                    appearance: 'none',
-                    paddingRight: '24px'
+              <div style={{ position: "relative" }}>
+                <select
+                  style={{
+                    appearance: "none",
+                    paddingRight: "24px",
                   }}
                   value={selectedMinutes}
                   onChange={(e) => setSelectedMinutes(parseInt(e.target.value))}
@@ -253,11 +274,11 @@ export default function SelectTime({
                 </select>
                 <IoIosArrowDown
                   style={{
-                    position: 'absolute',
-                    right: '8px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    pointerEvents: 'none'
+                    position: "absolute",
+                    right: "8px",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    pointerEvents: "none",
                   }}
                 />
               </div>
@@ -304,7 +325,11 @@ export default function SelectTime({
         </div> */}
         <div className={styles.buttonContainer}>
           {/* <CustomButton text="Skip" onClick={handleSkip} isLoading={submitLoading} forwardArrow={false}/> */}
-          <CustomButton text="Submit" onClick={handleSubmit} isLoading={submitLoading}/>
+          <CustomButton
+            text="Submit"
+            onClick={handleSubmit}
+            isLoading={submitLoading}
+          />
         </div>
       </div>
     </div>
