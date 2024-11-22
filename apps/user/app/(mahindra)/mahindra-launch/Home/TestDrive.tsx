@@ -12,7 +12,11 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { IoIosArrowForward } from "react-icons/io";
-const TestDriveComponent = ({ bookingNumber }: { bookingNumber: string | null }) => {
+const TestDriveComponent = ({
+  bookingNumber,
+}: {
+  bookingNumber: string | null;
+}) => {
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const router = useRouter();
@@ -80,11 +84,14 @@ const TestDriveComponent = ({ bookingNumber }: { bookingNumber: string | null })
             <div className={styles.features}>
               <div className={styles.featuresContainer}>
                 {/* Here comes the Image */}
-                <img
-                  src={icon1.src}
-                  alt="Diamond icon"
-                  className={styles.icon}
-                />
+                <div className={styles.iconContainer}>
+                  <img
+                    src={icon1.src}
+                    alt="Diamond icon"
+                    className={styles.icon}
+                  />
+                </div>
+
                 {/* here comes the text */}
                 <div className={styles.featuresText}>
                   <h1>Exclusive Invitation</h1>
@@ -97,11 +104,13 @@ const TestDriveComponent = ({ bookingNumber }: { bookingNumber: string | null })
               {/* Icon2 */}
               <div className={styles.featuresContainer}>
                 {/* Here comes the Image */}
-                <img
-                  src={icon2.src}
+                <div className={styles.iconContainer}>
+                  <img
+                    src={icon2.src}
                   alt="Diamond icon"
                   className={styles.icon}
-                />
+                  />
+                </div>
                 {/* here comes the text */}
                 <div className={styles.featuresText}>
                   <h1>At your doorstep, on your schedule</h1>
@@ -115,11 +124,13 @@ const TestDriveComponent = ({ bookingNumber }: { bookingNumber: string | null })
               {/* Icon3 */}
               <div className={styles.featuresContainer}>
                 {/* Here comes the Image */}
-                <img
-                  src={icon3.src}
+                <div className={styles.iconContainer}>
+                  <img
+                    src={icon3.src}
                   alt="Diamond icon"
                   className={styles.icon}
-                />
+                  />
+                </div>
                 {/* here comes the text */}
                 <div className={styles.featuresText}>
                   <h1>Immersive product experience</h1>
@@ -131,112 +142,114 @@ const TestDriveComponent = ({ bookingNumber }: { bookingNumber: string | null })
                 </div>
               </div>
             </div>
-            {!bookingNumber && (<div className={styles.buttonContainer}>
-              <button
-                className={styles.button}
-                onClick={() =>
-                  router.push("/mahindra-launch/booking/contact-form")
-                }
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
-                aria-label="Reserve button"
-              >
-                <div className={styles.buttonBackground} />
-                <motion.div
-                  className={styles.buttonBackgroundRed}
-                  initial={{ opacity: 0, y: "-100%" }}
-                  animate={{
-                    opacity: isHovered ? 1 : 0,
-                    y: isHovered ? "100%" : "0",
-                  }}
-                  exit={{
-                    opacity: 0,
-                    y: "100%",
-                  }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                />
-                {/* Top-left border */}
-                <motion.div
-                  className={styles.topBorderLeft}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: isHovered ? 1 : 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  style={{
-                    position: "absolute",
-                    left: "0",
-                    top: 0,
-                    height: "2px",
-                    backgroundColor: "white",
-                    boxShadow: "0 0 8px white", // Added glow effect
-                    transformOrigin: "right center",
-                    width: "45%",
-                  }}
-                />
-                {/* Top-right border */}
-                <motion.div
-                  className={styles.topBorderRight}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: isHovered ? 1 : 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  style={{
-                    position: "absolute",
-                    right: "0",
-                    top: 0,
-                    height: "2px",
-                    backgroundColor: "white",
-                    boxShadow: "0 0 8px white", // Added glow effect
-                    transformOrigin: "left center",
-                    width: "45%",
-                  }}
-                />
-                {/* Left border */}
-                <motion.div
-                  className={styles.leftBorder}
-                  initial={{ scaleY: 0 }}
-                  animate={{ scaleY: isHovered ? 1 : 0 }}
-                  transition={{
-                    duration: 0.2,
-                    ease: "easeInOut",
-                    delay: isHovered ? 0.3 : 0,
-                  }}
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: 0,
-                    width: "2px",
-                    height: "100%",
-                    backgroundColor: "white",
-                    boxShadow: "0 0 8px white", // Added glow effect
-                    transformOrigin: "top",
-                  }}
-                />
-                {/* Right border */}
-                <motion.div
-                  className={styles.rightBorder}
-                  initial={{ scaleY: 0 }}
-                  animate={{ scaleY: isHovered ? 1 : 0 }}
-                  transition={{
-                    duration: 0.2,
-                    ease: "easeInOut",
-                    delay: isHovered ? 0.3 : 0,
-                  }}
-                  style={{
-                    position: "absolute",
-                    right: 0,
-                    top: 0,
-                    width: "2px",
-                    height: "100%",
-                    backgroundColor: "white",
-                    boxShadow: "0 0 8px white", // Added glow effect
-                    transformOrigin: "top",
-                  }}
-                />
-                <span className={styles.buttonText}>
-                  RESERVE YOUR SPOT NOW
-                  <IoIosArrowForward style={{ marginLeft: "10px" }} />
-                </span>
-              </button>
-            </div>)}
+            {!bookingNumber && (
+              <div className={styles.buttonContainer}>
+                <button
+                  className={styles.button}
+                  onClick={() =>
+                    router.push("/mahindra-launch/booking/contact-form")
+                  }
+                  onMouseEnter={() => setIsHovered(true)}
+                  onMouseLeave={() => setIsHovered(false)}
+                  aria-label="Reserve button"
+                >
+                  <div className={styles.buttonBackground} />
+                  <motion.div
+                    className={styles.buttonBackgroundRed}
+                    initial={{ opacity: 0, y: "-100%" }}
+                    animate={{
+                      opacity: isHovered ? 1 : 0,
+                      y: isHovered ? "100%" : "0",
+                    }}
+                    exit={{
+                      opacity: 0,
+                      y: "100%",
+                    }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                  />
+                  {/* Top-left border */}
+                  <motion.div
+                    className={styles.topBorderLeft}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: isHovered ? 1 : 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    style={{
+                      position: "absolute",
+                      left: "0",
+                      top: 0,
+                      height: "2px",
+                      backgroundColor: "white",
+                      boxShadow: "0 0 8px white", // Added glow effect
+                      transformOrigin: "right center",
+                      width: "45%",
+                    }}
+                  />
+                  {/* Top-right border */}
+                  <motion.div
+                    className={styles.topBorderRight}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: isHovered ? 1 : 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    style={{
+                      position: "absolute",
+                      right: "0",
+                      top: 0,
+                      height: "2px",
+                      backgroundColor: "white",
+                      boxShadow: "0 0 8px white", // Added glow effect
+                      transformOrigin: "left center",
+                      width: "45%",
+                    }}
+                  />
+                  {/* Left border */}
+                  <motion.div
+                    className={styles.leftBorder}
+                    initial={{ scaleY: 0 }}
+                    animate={{ scaleY: isHovered ? 1 : 0 }}
+                    transition={{
+                      duration: 0.2,
+                      ease: "easeInOut",
+                      delay: isHovered ? 0.3 : 0,
+                    }}
+                    style={{
+                      position: "absolute",
+                      left: 0,
+                      top: 0,
+                      width: "2px",
+                      height: "100%",
+                      backgroundColor: "white",
+                      boxShadow: "0 0 8px white", // Added glow effect
+                      transformOrigin: "top",
+                    }}
+                  />
+                  {/* Right border */}
+                  <motion.div
+                    className={styles.rightBorder}
+                    initial={{ scaleY: 0 }}
+                    animate={{ scaleY: isHovered ? 1 : 0 }}
+                    transition={{
+                      duration: 0.2,
+                      ease: "easeInOut",
+                      delay: isHovered ? 0.3 : 0,
+                    }}
+                    style={{
+                      position: "absolute",
+                      right: 0,
+                      top: 0,
+                      width: "2px",
+                      height: "100%",
+                      backgroundColor: "white",
+                      boxShadow: "0 0 8px white", // Added glow effect
+                      transformOrigin: "top",
+                    }}
+                  />
+                  <span className={styles.buttonText}>
+                    RESERVE YOUR SPOT NOW
+                    <IoIosArrowForward style={{ marginLeft: "10px" }} />
+                  </span>
+                </button>
+              </div>
+            )}
           </div>
           <div className={styles.bottomImage1}>
             <motion.img
