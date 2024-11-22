@@ -74,8 +74,8 @@
   width: auto;
   border-radius: 10px;
   height: 62px;
-  max-width: 400px;
-  width: 400px;
+  max-width: 420px;
+  width: 420px;
 
   @media (max-width: 822px) {
     width: 340px;
@@ -86,11 +86,11 @@
   .button {
     text-align: center;
     font-size: 15px;
-    padding: 0.5rem 2rem;
+    padding: 10px 20px;
     border-radius: 4px;
     background-color: #3e515e;
   }
-  
+
 
   @media (max-width: 822px) {
     .button {

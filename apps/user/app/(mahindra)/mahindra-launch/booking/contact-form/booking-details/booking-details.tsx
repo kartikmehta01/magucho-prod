@@ -9,6 +9,7 @@ import { useSearchParams } from "next/navigation";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import CancelBookingModal from "../Modal/cancelBooking";
 import RenderSlots from "./render-slots";
+import { useAppContext } from "provider/StoreProvider";
 // import CancelBookingModal from "../Modal/cancelBooking";
 
 const BookingDetails = ({
@@ -27,6 +28,7 @@ const BookingDetails = ({
   const [isLoading, setIsLoading] = useState(false);
   const bookingNo = searchParams.get("bookingNo");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { setCampaignCode } = useAppContext();
 
 
   useEffect(() => {
@@ -56,6 +58,7 @@ const BookingDetails = ({
             pincode: data.data.pincode,
           }
           localStorage.setItem("locationData", JSON.stringify(locationData))
+          setCampaignCode(data.data.campaignCode);
           setBookingData(data.data);
         } catch (error) {
           // Handle error
