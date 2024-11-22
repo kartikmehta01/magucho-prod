@@ -5,6 +5,9 @@ import xuv from "../../../../../../assets/Xuv_icon2.png";
 import be05 from "../../../../../../assets/be05_icon2.png";
 import { useAppContext } from "provider/StoreProvider";
 import slot_bg from "../../../../../../assets/slots_bg.png";
+import be6e_logo from "../../../../../../assets/be_6e_logo_he.png";
+import xuv_logo from "../../../../../../assets/xev_9e_logo_he.png";
+
 import {
   DaySchedule,
   ProductExperience,
@@ -709,11 +712,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 {isVehicleSelected("BE 6e") && (
                                   <div className={styles.xuv700}>
                                     <img
-                                      src={be05.src}
+                                      src={be6e_logo.src}
                                       alt="BE 6e"
                                       className={styles.image}
                                     />
-                                    <div className={styles.carTitle}>BE 6e</div>
                                     <div
                                       className={
                                         long_test_drive_count(date, "BE 6e") ===
@@ -736,13 +738,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 {isVehicleSelected("XEV 9e") && (
                                   <div className={styles.xuv700}>
                                     <img
-                                      src={xuv.src}
+                                      src={xuv_logo.src}
                                       alt="XEV 9e"
                                       className={styles.image}
                                     />
-                                    <div className={styles.carTitle}>
-                                      XUV 9e
-                                    </div>
+                                   
                                     <div
                                       className={
                                         long_test_drive_count(
@@ -839,13 +839,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                   {isVehicleSelected("BE 6e") && (
                                     <div className={styles.xuv700}>
                                       <img
-                                        src={be05.src}
+                                        src={be6e_logo.src}
                                         alt="BE 6e"
                                         className={styles.image}
                                       />
-                                      <div className={styles.carTitle}>
-                                        BE 6e
-                                      </div>
+                                    
                                       <div
                                         className={
                                           short_test_drive_count(
@@ -875,13 +873,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                   {isVehicleSelected("XEV 9e") && (
                                     <div className={styles.xuv700}>
                                       <img
-                                        src={xuv.src}
+                                        src={xuv_logo.src}
                                         alt="XUV.ev9"
                                         className={styles.image}
                                       />
-                                      <div className={styles.carTitle}>
-                                        XEV 9e
-                                      </div>
+                                      
                                       <div
                                         className={
                                           short_test_drive_count(
@@ -975,13 +971,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                   ) : (
                                     <div className={styles.xuv700}>
                                       <img
-                                        src={be05.src}
+                                        src={be6e_logo.src}
                                         alt="BE 6e"
                                         className={styles.image}
                                       />
-                                      <div className={styles.carTitle}>
-                                        BE 6e
-                                      </div>
+                                      
                                       <div
                                         className={
                                           short_test_drive_count(
@@ -1010,13 +1004,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                   ) : (
                                     <div className={styles.xuv700}>
                                       <img
-                                        src={xuv.src}
+                                        src={xuv_logo.src}
                                         alt="XUV.ev9"
                                         className={styles.image}
                                       />
-                                      <div className={styles.carTitle}>
-                                        XEV 9e
-                                      </div>
+                                      
                                       <div
                                         className={
                                           short_test_drive_count(

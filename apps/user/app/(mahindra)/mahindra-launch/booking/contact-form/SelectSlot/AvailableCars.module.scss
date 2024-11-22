@@ -230,9 +230,9 @@
 }
 
 .image {
-  width: 24.14px;
-  height: 24.51px;
-  border-radius: 50%;
+  width: 70%;
+  height: auto;
+  object-fit: cover;
 
   @media (max-width: 822px) {
     display: none;

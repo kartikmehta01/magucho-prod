@@ -3,11 +3,17 @@ import { useEffect, useState } from "react";
 import image from "../../../../../assets/8.png";
 import styles from "./contact-form.module.scss";
 import * as yup from "yup";
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import {
+  IoIosArrowBack,
+  IoIosArrowForward,
+  IoMdCheckboxOutline,
+  IoMdCheckbox,
+} from "react-icons/io";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
 import { validateInviteCode } from "../../service";
 import CustomButton from "../../Home/AnimatedButton/Button";
+import Link from "next/link";
 
 const validationSchema = yup.object().shape({
   name: yup.string().required("Name is required"),
@@ -36,6 +42,8 @@ const validationSchema = yup.object().shape({
 });
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
+  const [isTandCChecked, setIsTandCChecked] = useState(false);
+  const [tandcError, setTandcError] = useState(false);
   const router = useRouter();
   const [formData, setFormData] = useState({
     name: "",
@@ -105,6 +113,11 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (!isTandCChecked) {
+      setTandcError(true);
+      return;
+    }
     try {
       setIsLoading(true);
       await validationSchema.validate(formData, { abortEarly: false });
@@ -212,7 +225,46 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                 Participating guest’s email ID
               </span>
             )}
+
             <div className={styles.buttonContainer}>
+              <div className={styles.tandcContainer}>
+                <div
+                  className={styles.checkbox}
+                  onClick={() => {
+                    setIsTandCChecked(!isTandCChecked);
+                    setTandcError(false);
+                  }}
+                >
+                  {isTandCChecked ? (
+                    <IoMdCheckbox style={{ width: "20px", height: "20px" }} />
+                  ) : (
+                    <div
+                      style={{
+                        width: "20px",
+                        height: "20px",
+                        border: tandcError
+                          ? "1px solid #A92518"
+                          : "1px solid gray",
+                        backgroundColor: "transparent",
+                      }}
+                    />
+                  )}
+                </div>
+                <div className={styles.tandc}>
+                  <span>I agree to the website's </span>
+                  <Link href="/terms-and-conditions.html">
+                    Terms & Conditions
+                  </Link>{" "}
+                  <span>and</span>{" "}
+                  <Link href="/privacy-policy.html">Privacy Policy</Link>.{" "}
+                  <span className={styles.tandc}>
+                    I also consent to being contacted by Mahindra & Mahindra and
+                    its associates regarding my expressed interest, through
+                    phone calls, WhatsApp, or other communication channels.
+                  </span>
+                </div>
+              </div>
+
               <CustomButton
                 type="submit"
                 text="Next"

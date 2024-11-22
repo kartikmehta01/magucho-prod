@@ -171,4 +171,16 @@
 .buttonContainer {
   width: 100%;
   max-width: 401px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
+
+.tandcContainer {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+
