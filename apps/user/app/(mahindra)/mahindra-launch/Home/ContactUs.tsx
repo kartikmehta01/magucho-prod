@@ -25,7 +25,7 @@ const ContactUsMahindra = () => {
             spot
           </p>
           <div className={styles.contactContainer}>
-            <a href="tel:+9118002664002" className={styles.callIcon}>
+            <a href="tel:18002664002" className={styles.callIcon}>
               <img
                 src={phoneCallIcon.src}
                 alt="call"
