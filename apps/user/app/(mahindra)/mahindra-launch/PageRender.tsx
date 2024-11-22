@@ -12,11 +12,13 @@ import VideoCarousel from "./Home/video_carousel";
 import TestDriveComponent from "./Home/TestDrive";
 import ContactUsMahindra from "./Home/ContactUs";
 import MahindraLaunchFooter from "./Home/Footer";
-import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowForward, IoIosVolumeHigh, IoIosVolumeMute } from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
 // import first_image from "../../../assets/1_image.png";
 import { useAppContext } from "provider/StoreProvider";
 import TopCornerButton from "./Home/AnimatedButton/TopCornerButton";
+import { GoMute, GoUnmute } from "react-icons/go";
+
 
 const MahindraLaunchPage = () => {
   const router = useRouter();
@@ -29,6 +31,7 @@ const MahindraLaunchPage = () => {
   const [isValidated, setIsValidated] = useState<boolean>(false);
   const { campaignCode, bookingNumber, setBookingNumber } = useAppContext();
   const [mute, setMute] = useState(true);
+  const [mobileMute, setMobileMute] = useState(true);
 
   useEffect(() => {
     console.log(campaignCode);
@@ -374,8 +377,13 @@ const MahindraLaunchPage = () => {
                 overflow: "hidden",
                 borderRadius: "24px",
                 maxWidth: "100%",
+                position: "relative",
+                cursor: "pointer",
               }}
             >
+              <div className={styles.muteIcon} onClick={() => setMute(!mute)} style={{ position: "absolute", bottom: "20px", right: "20px" }}>
+                {mute ? <GoMute style={{ color: "#fff", fontSize: "28px" }} /> : <GoUnmute style={{ color: "#fff", fontSize: "28px" }} />}
+              </div>
               <video
                 ref={videoRef}
                 style={{
@@ -394,7 +402,7 @@ const MahindraLaunchPage = () => {
               </video>
             </motion.div>
           </motion.section>
-          <motion.section className={styles.videoSectionMobile} onClick={() => setMute(!mute)}>
+          <motion.section className={styles.videoSectionMobile} onClick={() => setMobileMute(!mobileMute)}>
             <motion.div
               className={styles.videoContainer}
               initial={{ scale: 0.8 }} // Initial dimensions
@@ -408,8 +416,12 @@ const MahindraLaunchPage = () => {
                 overflow: "hidden",
                 borderRadius: "24px",
                 maxWidth: "100%",
+                position: "relative",
               }}
             >
+              <div className={styles.muteIcon} onClick={() => setMobileMute(!mobileMute)} style={{ position: "absolute", bottom: "20px", right: "20px" }}>
+                {mobileMute ? <GoMute style={{ color: "#fff", fontSize: "28px" }} /> : <GoUnmute style={{ color: "#fff", fontSize: "28px" }} />}
+              </div>
               <video
                 ref={mobileVideoRef}
                 style={{
@@ -420,7 +432,7 @@ const MahindraLaunchPage = () => {
                 }}
                 autoPlay
                 loop
-                muted={mute}
+                muted={mobileMute}
                 playsInline
               >
                 <source src={MAHINDRA_CAROUSEL_VIDEO4} type="video/mp4" />
