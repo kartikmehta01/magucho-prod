@@ -92,9 +92,11 @@
   display: flex;
   align-items: center;
   font-size: 16px;
-  font-weight: 200;
+  font-weight: 200; 
+  gap: 10px;
   font-family: var(--font-poppins);
   color: #fff !important;
+  cursor: pointer;
 }
 
 .input {
