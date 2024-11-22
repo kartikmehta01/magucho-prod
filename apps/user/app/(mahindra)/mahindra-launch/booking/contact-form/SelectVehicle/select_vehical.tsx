@@ -83,15 +83,15 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         setVehicles([
           {
             productId: fetchedData.data.find(
-              (product: any) => product.slug === "be-05"
+              (product: any) => product.slug === "be-6e"
             )?.id,
-            slug: "be-05",
+            slug: "be-6e",
             name: fetchedData.data.find(
-              (product: any) => product.slug === "be-05"
+              (product: any) => product.slug === "be-6e"
             )
               ? "BE 6e"
               : fetchedData.data.find(
-                  (product: any) => product.slug === "be-05"
+                  (product: any) => product.slug === "be-6e"
                 )?.name,
             image: car1.src,
             range: "Up to 440 mi",
@@ -102,15 +102,15 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
           },
           {
             productId: fetchedData.data.find(
-              (product: any) => product.slug === "xuv-e9"
+              (product: any) => product.slug === "xev-9e"
             )?.id,
-            slug: "xuv-e9",
+            slug: "xev-9e",
             name: fetchedData.data.find(
-              (product: any) => product.slug === "xuv-e9"
+              (product: any) => product.slug === "xev-9e"
             )
               ? "XEV 9e"
               : fetchedData.data.find(
-                  (product: any) => product.slug === "xuv-e9"
+                  (product: any) => product.slug === "xev-9e"
                 )?.name,
             image: car2.src,
             range: "Up to 340 mi",

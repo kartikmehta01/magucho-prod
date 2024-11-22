@@ -296,8 +296,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
     const be05Slots: any =
       name === "XUV.e9"
-        ? currentDateSlots?.products["XUV.e9 Test Drive Experience (3 Hours)"]
-        : currentDateSlots?.products["BE.05 Test Drive Experience (3 Hours)"];
+        ? currentDateSlots?.products["XEV 9e Test Drive Experience (3 Hours)"]
+        : currentDateSlots?.products["BE 6e Test Drive Experience (3 Hours)"];
     if (!be05Slots) {
       console.error(`No slots found for ${name}`);
       return 0;
@@ -336,10 +336,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const vehical: any =
       name === "XUV.e9"
         ? currentDateSlots?.products[
-            "XUV.e9 Extended Test Drive Experience (2 Days)"
+            "XEV 9e Extended Test Drive Experience (2 Days)"
           ]
         : currentDateSlots?.products[
-            "BE.05 Extended Test Drive Experience (2 Days)"
+            "BE 6e Extended Test Drive Experience (2 Days)"
           ];
 
     if (!vehical) {
