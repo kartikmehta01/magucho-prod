@@ -110,7 +110,6 @@
   border-radius: 12px;
   background-size: cover;
   background-position: center;
-  overflow-x: scroll;
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -162,6 +161,7 @@
   align-items: flex-end;
   gap: 10px;
   padding-bottom: 15px;
+  overflow-x: scroll;
 
   .day {
     text-align: left;
