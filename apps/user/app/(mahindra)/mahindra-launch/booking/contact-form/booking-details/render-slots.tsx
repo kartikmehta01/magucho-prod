@@ -11,7 +11,13 @@ import TopCornerButton from "../../../Home/AnimatedButton/TopCornerButton";
 
 const TotalSteps = 2;
 
-const RenderSlots = ({ bookingData, setModifyBooking }: { bookingData: any, setModifyBooking: (value: boolean) => void }) => {
+const RenderSlots = ({
+  bookingData,
+  setModifyBooking,
+}: {
+  bookingData: any;
+  setModifyBooking: (value: boolean) => void;
+}) => {
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
   const [isSecretary, setIsSecretary] = useState(false);
@@ -24,54 +30,69 @@ const RenderSlots = ({ bookingData, setModifyBooking }: { bookingData: any, setM
     // }
     setCurrentStep((prevStep) => prevStep + 1);
   };
-  
+
   const handlePrev = () => {
     if (currentStep === 1) {
       setModifyBooking(false);
     }
     setCurrentStep((prevStep) => prevStep - 1);
   };
-    
-  
+
   const renderSteps = () => {
     switch (currentStep) {
       case 1:
         return <AvailableCars onNext={handleNext} onPrev={handlePrev} />;
       case 2:
-        return <SelectTime onNext={handleNext} onPrev={handlePrev} onSubmit={handleSubmit}/>;
+        return (
+          <SelectTime
+            onNext={handleNext}
+            onPrev={handlePrev}
+            onSubmit={handleSubmit}
+          />
+        );
     }
   };
 
-    const handleSubmit = async (isMultiDay: boolean, slotType: string, scheduledFrom: string, scheduledTo: string) => {
-        const bookingDataToSend = {
-            bookingNumber: bookingData.bookingNumber,
-            experienceAndQuantity: bookingData.products.map((product: any) => ({
-                productId: product.productId,
-                quantity: product.quantity
-            })),
-            isMultiDay: isMultiDay,
-            slotType: slotType,
-            scheduledFrom: scheduledFrom,
-            scheduledTo: scheduledTo
-        };
+  const handleSubmit = async (
+    isMultiDay: boolean,
+    slotType: string,
+    scheduledFrom: string,
+    scheduledTo: string
+  ) => {
+    const bookingDataToSend = {
+      bookingNumber: bookingData.bookingNumber,
+      experienceAndQuantity: bookingData.products.map((product: any) => ({
+        productId: product.productId,
+        quantity: product.quantity,
+      })),
+      isMultiDay: isMultiDay,
+      slotType: slotType,
+      scheduledFrom: scheduledFrom,
+      scheduledTo: scheduledTo,
+    };
 
-        try {
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking/reschedule`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(bookingDataToSend)
-            });
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/order/product-experience-booking/reschedule`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(bookingDataToSend),
+        }
+      );
 
-            if (!response.ok) {
-                throw new Error('Failed to reschedule booking');
-            }
-            router.push(`/mahindra-launch/booking/contact-form/booking-rescheduled?bookingNo=${bookingData.bookingNumber}`);
-            const result = await response.json();
-            console.log('Booking rescheduled successfully:', result);
-        } catch (error) {
-            console.error('Error rescheduling booking:', error);
+      if (!response.ok) {
+        throw new Error("Failed to reschedule booking");
+      }
+      router.push(
+        `/mahindra-launch/booking/contact-form/booking-rescheduled?bookingNo=${bookingData.bookingNumber}`
+      );
+      const result = await response.json();
+      console.log("Booking rescheduled successfully:", result);
+    } catch (error) {
+      console.error("Error rescheduling booking:", error);
     }
   };
 

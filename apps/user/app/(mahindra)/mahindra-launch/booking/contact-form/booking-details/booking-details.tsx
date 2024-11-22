@@ -28,6 +28,7 @@ const BookingDetails = ({
   const bookingNo = searchParams.get("bookingNo");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+
   useEffect(() => {
     const fetchBookingData = async () => {
       if (bookingNo) {
@@ -42,6 +43,15 @@ const BookingDetails = ({
           }
 
           const data = await response.json();
+
+          const vehicleData = data.data.products.map((product: any) => {
+            return {
+              id: product.productId,
+              name: product.productName,
+              count: product.quantity,
+            }
+          })
+          localStorage.setItem("selectedVehicles", JSON.stringify(vehicleData))
           setBookingData(data.data);
         } catch (error) {
           // Handle error
@@ -52,6 +62,7 @@ const BookingDetails = ({
     };
     fetchBookingData();
   }, [bookingNo]);
+
 
   return (
     <>
