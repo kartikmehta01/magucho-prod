@@ -25,7 +25,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const { campaignCode, setCampaignCode } = useAppContext();
   const [selectedDate, setSelectedDate] = useState<Date | null>(() => {
     const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
+    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+    tomorrow.setUTCHours(tomorrow.getUTCHours() + 5, 30);
     return tomorrow;
   });
   const [startDate, setStartDate] = useState<Date>(new Date());
@@ -95,13 +96,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   useEffect(() => {
     // user should be only able to select the date from tommorrow
     const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
+    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+    tomorrow.setUTCHours(tomorrow.getUTCHours() + 5, 30);
     const start = selectedDate || tomorrow;
     const end = new Date(start);
-    end.setDate(start.getDate() + 5);
-    // console.log("Start date:", start.toISOString());
-    // console.log("End date:", end.toISOString());
-
+    end.setUTCDate(start.getUTCDate() + 5);
     setStartDate(start);
     setEndDate(end);
   }, [selectedDate]);
@@ -138,8 +137,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   //fetching the available slots
   const fetchAvailableSlots = async () => {
     try {
-      console.log(pincode);
-
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/products/available-slots?pincode=${pincode}&campaignCode=${campaignCode}&startDate=${startDate.toISOString().split("T")[0]}&endDate=${endDate.toISOString().split("T")[0]}`,
         {
@@ -573,7 +570,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 {selectedDate &&
                   selectedDate.toDateString() !==
                     new Date(
-                      new Date().setDate(new Date().getDate() + 1)
+                      new Date().setUTCDate(new Date().getUTCDate() + 1)
                     ).toDateString() && (
                     <div
                       className={styles.moveButton}
@@ -581,7 +578,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                         const newDate = selectedDate
                           ? new Date(selectedDate)
                           : new Date();
-                        newDate.setDate(newDate.getDate() - 6);
+                        newDate.setUTCDate(newDate.getUTCDate() - 6);
                         setSelectedDate(newDate);
                       }}
                     >
@@ -594,7 +591,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                     const newDate = selectedDate
                       ? new Date(selectedDate)
                       : new Date();
-                    newDate.setDate(newDate.getDate() + 6);
+                    newDate.setUTCDate(newDate.getUTCDate() + 6);
                     setSelectedDate(newDate);
                   }}
                 >
@@ -640,10 +637,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   position: "relative",
                 }}
               >
-                {[...Array(6)].map((_, index) => {
+                {[...Array(6)].map((_, index) => {  
                   const baseDate = selectedDate || new Date();
                   const date = new Date(baseDate);
-                  date.setDate(baseDate.getDate() + index);
+                  date.setUTCDate(baseDate.getUTCDate() + index);
                   const dayNum = date.getDate();
                   const dayName = date.toLocaleString("en-US", {
                     weekday: "short",
