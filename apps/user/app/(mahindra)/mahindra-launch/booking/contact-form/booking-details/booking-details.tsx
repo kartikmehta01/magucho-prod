@@ -202,11 +202,13 @@ const BookingDetails = ({
             </div>
           </div>
         )}
+        {isModalOpen && (
         <CancelBookingModal
           isModalOpen={isModalOpen}
           setIsModalOpen={setIsModalOpen}
-          bookingNumber={bookingNo || ""}
-        />
+            bookingNumber={bookingNo || ""}
+          />
+        )}
       </div>
     </>
   );

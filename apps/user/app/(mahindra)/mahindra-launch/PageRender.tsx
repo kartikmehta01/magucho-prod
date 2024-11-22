@@ -71,7 +71,7 @@ const MahindraLaunchPage = () => {
     return () => {
       observer.disconnect();
     };
-  }, [isValidated]); // Add isValidated to dependencies to re-run when validation status changes
+  }, [isValidated, bookingNumber]); // Add isValidated to dependencies to re-run when validation status changes
 
   useEffect(() => {
     // Only run this effect if we're on the homepage (isValidated is true)
