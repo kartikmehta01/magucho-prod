@@ -295,7 +295,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       return 0;
     }
     const be05Slots: any =
-      name === "XUV.e9"
+      name === "XEV 9e"
         ? currentDateSlots?.products["XEV 9e Test Drive Experience (3 Hours)"]
         : currentDateSlots?.products["BE 6e Test Drive Experience (3 Hours)"];
     if (!be05Slots) {
@@ -321,7 +321,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     return slots;
   };
   // console.log(selectedVehiclesAndQuantity);
-  // const someting = short_test_drive_count(new Date(), "BE.05", "morning");
+  // const someting = short_test_drive_count(new Date(), "BE 6e", "morning");
   // console.log(someting);
 
   //display the car avalaiblity for long test drive
@@ -334,7 +334,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       return 0;
     }
     const vehical: any =
-      name === "XUV.e9"
+      name === "XEV 9e"
         ? currentDateSlots?.products[
             "XEV 9e Extended Test Drive Experience (2 Days)"
           ]
@@ -486,26 +486,26 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   };
 
   const isShortTestDriveValid = (date: Date, slot: "morning" | "evening") => {
-    const count1 = short_test_drive_count(date, "XUV.e9", slot);
-    const count2 = short_test_drive_count(date, "BE.05", slot);
-    if (isVehicleSelected("XUV.e9") && isVehicleSelected("BE.05")) {
+    const count1 = short_test_drive_count(date, "XEV 9e", slot);
+    const count2 = short_test_drive_count(date, "BE 6e", slot);
+    if (isVehicleSelected("XEV 9e") && isVehicleSelected("BE 6e")) {
       return count1 > 0 && count2 > 0;
-    } else if (isVehicleSelected("XUV.e9")) {
+    } else if (isVehicleSelected("XEV 9e")) {
       return count1 > 0;
-    } else if (isVehicleSelected("BE.05")) {
+    } else if (isVehicleSelected("BE 6e")) {
       return count2 > 0;
     }
     return false;
   };
 
   const isLongTestDriveValid = (date: Date) => {
-    const count1 = long_test_drive_count(date, "XUV.e9");
-    const count2 = long_test_drive_count(date, "BE.05");
-    if (isVehicleSelected("XUV.e9") && isVehicleSelected("BE.05")) {
+    const count1 = long_test_drive_count(date, "XEV 9e");
+    const count2 = long_test_drive_count(date, "BE 6e");
+    if (isVehicleSelected("XEV 9e") && isVehicleSelected("BE 6e")) {
       return count1 > 0 && count2 > 0;
-    } else if (isVehicleSelected("XUV.e9")) {
+    } else if (isVehicleSelected("XEV 9e")) {
       return count1 > 0;
-    } else if (isVehicleSelected("BE.05")) {
+    } else if (isVehicleSelected("BE 6e")) {
       return count2 > 0;
     }
     return false;
@@ -706,23 +706,23 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               <div className={styles.shimmerEffect}></div>
                             ) : (
                               <>
-                                {isVehicleSelected("BE.05") && (
+                                {isVehicleSelected("BE 6e") && (
                                   <div className={styles.xuv700}>
                                     <img
                                       src={be05.src}
-                                      alt="BE.05"
+                                      alt="BE 6e"
                                       className={styles.image}
                                     />
                                     <div className={styles.carTitle}>BE 6e</div>
                                     <div
                                       className={
-                                        long_test_drive_count(date, "BE.05") ===
+                                        long_test_drive_count(date, "BE 6e") ===
                                         0
                                           ? styles.numberNotAvailable
                                           : styles.number
                                       }
                                     >
-                                      {long_test_drive_count(date, "BE.05")}
+                                      {long_test_drive_count(date, "BE 6e")}
                                     </div>
                                   </div>
                                 )}
@@ -733,11 +733,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               <div className={styles.shimmerEffect}></div>
                             ) : (
                               <>
-                                {isVehicleSelected("XUV.e9") && (
+                                {isVehicleSelected("XEV 9e") && (
                                   <div className={styles.xuv700}>
                                     <img
                                       src={xuv.src}
-                                      alt="XUV.e9"
+                                      alt="XEV 9e"
                                       className={styles.image}
                                     />
                                     <div className={styles.carTitle}>
@@ -747,13 +747,13 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                       className={
                                         long_test_drive_count(
                                           date,
-                                          "XUV.e9"
+                                          "XEV 9e"
                                         ) === 0
                                           ? styles.numberNotAvailable
                                           : styles.number
                                       }
                                     >
-                                      {long_test_drive_count(date, "XUV.e9")}
+                                      {long_test_drive_count(date, "XEV 9e")}
                                     </div>
                                   </div>
                                 )}
@@ -836,11 +836,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               ) : (
                                 <>
                                   {/* morning slot */}
-                                  {isVehicleSelected("BE.05") && (
+                                  {isVehicleSelected("BE 6e") && (
                                     <div className={styles.xuv700}>
                                       <img
                                         src={be05.src}
-                                        alt="BE.05"
+                                        alt="BE 6e"
                                         className={styles.image}
                                       />
                                       <div className={styles.carTitle}>
@@ -850,7 +850,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         className={
                                           short_test_drive_count(
                                             date,
-                                            "BE.05",
+                                            "BE 6e",
                                             "morning"
                                           ) === 0
                                             ? styles.numberNotAvailable
@@ -859,7 +859,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                       >
                                         {short_test_drive_count(
                                           date,
-                                          "BE.05",
+                                          "BE 6e",
                                           "morning"
                                         )}
                                       </div>
@@ -872,7 +872,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 <div className={styles.shimmerEffect}></div>
                               ) : (
                                 <>
-                                  {isVehicleSelected("XUV.e9") && (
+                                  {isVehicleSelected("XEV 9e") && (
                                     <div className={styles.xuv700}>
                                       <img
                                         src={xuv.src}
@@ -886,7 +886,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         className={
                                           short_test_drive_count(
                                             date,
-                                            "XUV.e9",
+                                            "XEV 9e",
                                             "morning"
                                           ) === 0
                                             ? styles.numberNotAvailable
@@ -895,7 +895,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                       >
                                         {short_test_drive_count(
                                           date,
-                                          "XUV.e9",
+                                          "XEV 9e",
                                           "morning"
                                         )}
                                       </div>
@@ -968,7 +968,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               }}
                             >
                               {/* evening slot */}
-                              {isVehicleSelected("BE.05") && (
+                              {isVehicleSelected("BE 6e") && (
                                 <>
                                   {isLoading ? (
                                     <div className={styles.shimmerEffect}></div>
@@ -976,7 +976,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                     <div className={styles.xuv700}>
                                       <img
                                         src={be05.src}
-                                        alt="BE.05"
+                                        alt="BE 6e"
                                         className={styles.image}
                                       />
                                       <div className={styles.carTitle}>
@@ -986,7 +986,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         className={
                                           short_test_drive_count(
                                             date,
-                                            "BE.05",
+                                            "BE 6e",
                                             "evening"
                                           ) === 0
                                             ? styles.numberNotAvailable
@@ -995,7 +995,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                       >
                                         {short_test_drive_count(
                                           date,
-                                          "BE.05",
+                                          "BE 6e",
                                           "evening"
                                         )}
                                       </div>
@@ -1003,7 +1003,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                   )}
                                 </>
                               )}
-                              {isVehicleSelected("XUV.e9") && (
+                              {isVehicleSelected("XEV 9e") && (
                                 <>
                                   {isLoading ? (
                                     <div className={styles.shimmerEffect}></div>
@@ -1021,7 +1021,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         className={
                                           short_test_drive_count(
                                             date,
-                                            "XUV.e9",
+                                            "XEV 9e",
                                             "evening"
                                           ) === 0
                                             ? styles.numberNotAvailable
@@ -1030,7 +1030,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                       >
                                         {short_test_drive_count(
                                           date,
-                                          "XUV.e9",
+                                          "XEV 9e",
                                           "evening"
                                         )}
                                       </div>
