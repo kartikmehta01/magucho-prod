@@ -57,7 +57,8 @@ const RenderSlots = ({
     isMultiDay: boolean,
     slotType: string,
     scheduledFrom: string,
-    scheduledTo: string
+    scheduledTo: string,
+    pickupTime?: string | null
   ) => {
     const bookingDataToSend = {
       bookingNumber: bookingData.bookingNumber,
@@ -69,6 +70,7 @@ const RenderSlots = ({
       slotType: slotType,
       scheduledFrom: scheduledFrom,
       scheduledTo: scheduledTo,
+      pickupTime: pickupTime,
     };
 
     try {
