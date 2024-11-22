@@ -12,11 +12,13 @@ import VideoCarousel from "./Home/video_carousel";
 import TestDriveComponent from "./Home/TestDrive";
 import ContactUsMahindra from "./Home/ContactUs";
 import MahindraLaunchFooter from "./Home/Footer";
-import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowForward, IoIosVolumeHigh, IoIosVolumeMute } from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
 // import first_image from "../../../assets/1_image.png";
 import { useAppContext } from "provider/StoreProvider";
 import TopCornerButton from "./Home/AnimatedButton/TopCornerButton";
+import { GoMute, GoUnmute } from "react-icons/go";
+
 
 const MahindraLaunchPage = () => {
   const router = useRouter();
@@ -374,8 +376,12 @@ const MahindraLaunchPage = () => {
                 overflow: "hidden",
                 borderRadius: "24px",
                 maxWidth: "100%",
+                position: "relative",
               }}
             >
+              <div className={styles.muteIcon} onClick={() => setMute(!mute)} style={{ position: "absolute", bottom: "20px", right: "20px" }}>
+                {mute ? <GoMute style={{ color: "#fff", fontSize: "28px" }} /> : <GoUnmute style={{ color: "#fff", fontSize: "28px" }} />}
+              </div>
               <video
                 ref={videoRef}
                 style={{
@@ -408,8 +414,12 @@ const MahindraLaunchPage = () => {
                 overflow: "hidden",
                 borderRadius: "24px",
                 maxWidth: "100%",
+                position: "relative",
               }}
             >
+              <div className={styles.muteIcon} onClick={() => setMute(!mute)} style={{ position: "absolute", bottom: "20px", right: "20px" }}>
+                {mute ? <GoMute style={{ color: "#fff", fontSize: "28px" }} /> : <GoUnmute style={{ color: "#fff", fontSize: "28px" }} />}
+              </div>
               <video
                 ref={mobileVideoRef}
                 style={{
