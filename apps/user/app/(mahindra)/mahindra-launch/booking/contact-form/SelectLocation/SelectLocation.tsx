@@ -455,8 +455,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 >
                   {errorMessage === "This pincode is not serviceable" ? (
                     <div className={styles.waitlistContainer}>
-                      Pin code is currently not serviceable for this experience. Please try a different pincode or
-                      Pin code unserviceable. Please try a different Pincode or{" "}
+                      Pin code is currently not serviceable for this experience. Please try a different pincode or {" "}
                       <span
                         style={{
                           color: "white",

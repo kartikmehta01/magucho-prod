@@ -552,7 +552,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             style={{ backgroundImage: `url(${slot_bg.src})` }}
           >
             <div className={styles.dates}>
-              <h1 style={{ fontSize: "20px" }}>
+              <h1 style={{ fontSize: "20px", fontFamily: "var(--font-oxanium)" }}>
                 {selectedDate
                   ? selectedDate.toLocaleString("en-US", {
                       month: "long",
