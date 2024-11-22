@@ -67,12 +67,21 @@
 
 
 .buttons {
-  background-color: white;
-  padding: 3px;
+  background-color: rgba(50, 62, 72, 1);
+  padding: 5px;
   display: flex;
   gap: 5px;
   width: auto;
   border-radius: 10px;
+  height: 62px;
+  max-width: 400px;
+  width: 400px;
+
+  @media (max-width: 822px) {
+    width: 340px;
+    padding: 5px 3px;
+  }
+
 
   .button {
     text-align: center;
@@ -81,10 +90,12 @@
     border-radius: 4px;
     background-color: #3e515e;
   }
+  
 
   @media (max-width: 822px) {
     .button {
       font-size: 12px;
+      padding: 0.5rem 1rem;
     }
   }
 }

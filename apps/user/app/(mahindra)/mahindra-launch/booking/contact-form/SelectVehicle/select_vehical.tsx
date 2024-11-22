@@ -29,8 +29,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
     new Set()
   );
-  const { campaignCode, setCampaignCode, vehicles, setVehicles } =
-    useAppContext();
+  const { campaignCode, setCampaignCode, vehicles, setVehicles } = useAppContext();
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const fetchData = async (
@@ -182,7 +181,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         <div className={styles.title}>
           <h1>Select an eSUV for your experience</h1>
           <p>
-          You can choose either the BE 6E or XEV 9E or both
+          You can choose either the Be 6E or XEV 9e or both
           </p>
         </div>
 

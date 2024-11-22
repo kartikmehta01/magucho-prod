@@ -455,13 +455,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             slotId: productSlot.slotId,
             start: new Date(productSlot.start).toISOString(),
             end: new Date(productSlot.end).toISOString(),
-            isMultiDay: product.isMultiDay,
-            slotType: product.isMultiDay ? "multi-day" : "time-slot",
+            isMultiDay: isMultiDay || false,
+            slotType: isMultiDay ? "multi-day" : "time-slot",
           };
         }
       });
-      // console.log("newSlots", newSlots);
-      // console.log("newSlots", newSlots);
+
       localStorage.setItem(
         "selectedSlots",
         JSON.stringify(Object.values(newSlots))
@@ -530,14 +529,21 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 className={styles.button}
                 onClick={() => setSelectedTab(tab)}
                 style={{
-                  backgroundColor: selectedTab === tab ? "#0A0A0A" : "#FFFFFF",
+                  backgroundColor: selectedTab === tab ? "#FFFFFF4D" : "#323E48",
                   color: selectedTab === tab ? "#FFFFFF" : "#0A0A0A",
-                  fontWeight: selectedTab === tab ? "600" : "400",
+                  fontWeight: selectedTab === tab ? "600" : "600",
                   borderRadius: selectedTab === tab ? "10px" : "0px",
                   cursor: "pointer",
                 }}
               >
-                {tab === "multi-day" ? "Long Drive" : "Short Drive"}
+                <div>
+                  {tab === "multi-day" ? "Long Drive" : "Short Drive"}
+                </div>
+                <div style={{ fontSize: "12px", fontWeight: "300", marginTop: "0.5rem" }}>
+                  {tab === "multi-day"
+                    ? "Keep the eSUVs for 2 days"
+                    : "Drive upto 2 hours"}
+                </div>
               </div>
             ))}
           </div>

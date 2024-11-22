@@ -90,6 +90,7 @@
   margin-left: auto;
   margin-right: auto;
   text-align: center;
+  padding: 0px 12px;
 
   h1 {
     font-family: var(--font-poppins);
@@ -177,12 +178,24 @@
   margin-top: 2rem;
 }
 
-.videoSection {
+.videoSectionWeb {
   position: relative;
   overflow: hidden;
 
   @media (max-width: 768px) {
     height: auto;
+    display: none;
+  }
+}
+
+.videoSectionMobile {
+  position: relative;
+  overflow: hidden;
+  max-height: 90vh;
+  width: 100%;
+
+  @media (min-width: 768px) {
+    display: none;
   }
 }
 

@@ -9,27 +9,10 @@ import { useSearchParams } from "next/navigation";
 import CustomButton from "../../../Home/AnimatedButton/Button";
 
 interface BookingProps {
-  bookingData: {
-    scheduledFrom: string;
-    scheduledTo: string;
-    userDetails: {
-      firstName: string;
-      email: string;
-      phone: string;
-    };
-    deliveryLocation: {
-      address: string;
-      city: string;
-      state: string;
-    };
-    experienceAndQuantity: Array<{
-      quantity: number;
-      scheduleId: string;
-    }>;
-  };
+  isRescheduled?: boolean;
 }
 
-const ConformBooking: React.FC<BookingProps> = () => {
+const ConformBooking: React.FC<BookingProps> = ({isRescheduled=false}) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const bookingNo = searchParams.get("bookingNo");
@@ -42,13 +25,19 @@ const ConformBooking: React.FC<BookingProps> = () => {
     <div className={styles.mainDiv}>
       <img src={successIcon.src} alt="success" className={styles.successIcon} />
       <h1 className={styles.mainHeading}>Thank you!</h1>
+      {!isRescheduled ? (
       <p className={styles.subHeading}>
         You will receive notifications on the contact details shared by you.{" "}
         <br />
         Our expert drive manager will also be in touch to coordinate your drive.{" "}
         <br />
-        We look forward to hosting you!
-      </p>
+          We look forward to hosting you!
+        </p>
+      ) : (
+        <p className={styles.subHeading}>
+          Your booking has been rescheduled successfully!
+        </p>
+      )}
       <div className={styles.buttonContainer}>
         <Link
           href={`/mahindra-launch/booking/contact-form/booking-details?bookingNo=${bookingNo}`}

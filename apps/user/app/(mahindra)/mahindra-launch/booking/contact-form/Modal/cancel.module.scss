@@ -17,11 +17,13 @@
 
 .modalContent {
   background: #212b33;
-  max-width: 512px;
+  max-width: 100%;
+  width: 450px;
   border-radius: 8px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   position: relative;
   color: #fff;
+  padding: 10px;
 }
 
 .modalHeader {
@@ -40,6 +42,9 @@
   border: none;
   cursor: pointer;
   color: #fff;
+  position: absolute;
+  right: 10px;
+  top: 10px;
 
   // &:hover {
   //   color: red;
@@ -85,7 +90,7 @@
 .radioLabel {
   display: flex;
   align-items: center;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 200;
   font-family: var(--font-poppins);
 }
@@ -103,4 +108,23 @@
   &:checked {
     background-color: white;
   }
+}
+
+.submitButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 145px;
+  cursor: pointer;
+  background-color: red;
+  padding: 10px 20px;
+
+}
+
+.error {
+  color: red;
+  height: 15px;
+  font-size: 12px;
+  font-weight: 400;
+  font-family: var(--font-poppins);
 }
