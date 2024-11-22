@@ -20,9 +20,6 @@
   padding-right: 25px;
   background-color: black;
 
-
-
-
   @media (max-width: 1200px) {
     padding-left: 100px;
     padding-right: 100px;
@@ -52,7 +49,12 @@
   width: 100%;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 
+  @media (max-width: 953px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .title {
@@ -74,10 +76,6 @@
   cursor: pointer;
   width: 200px;
 
-  @media (max-width: 953px) {
-    display: none;
-  }
-
   h1 {
     font-family: var(--font-oxanium);
     font-size: 1rem;
@@ -85,6 +83,11 @@
     text-align: center;
     color: #da726e;
     display: flex;
+  }
+
+  @media (max-width: 953px) {
+    margin-top: -10px;
+    padding-bottom: 10px;
   }
 }
 
@@ -210,7 +213,6 @@
   display: flex;
   flex-direction: column;
 }
-
 
 .deliveryLocationText {
   font-size: 16px;
