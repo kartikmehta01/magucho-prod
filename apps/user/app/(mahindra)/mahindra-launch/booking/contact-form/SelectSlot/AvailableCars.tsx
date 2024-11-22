@@ -533,13 +533,15 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   color: selectedTab === tab ? "#FFFFFF" : "#0A0A0A",
                   fontWeight: selectedTab === tab ? "600" : "600",
                   borderRadius: selectedTab === tab ? "10px" : "0px",
+                  gap: "6px",
                   cursor: "pointer",
+                  width: tab === 'multi-day' ? "55%" : "45%",
                 }}
               >
                 <div>
                   {tab === "multi-day" ? "Long Drive" : "Short Drive"}
                 </div>
-                <div style={{ fontSize: "12px", fontWeight: "300", marginTop: "0.5rem" }}>
+                <div style={{ fontSize: "12px", fontWeight: "300", marginTop: "" }}>
                   {tab === "multi-day"
                     ? "Keep the eSUVs for 2 days"
                     : "Drive upto 2 hours"}

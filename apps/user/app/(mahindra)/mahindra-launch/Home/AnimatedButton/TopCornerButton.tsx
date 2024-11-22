@@ -150,7 +150,7 @@ const TopCornerButton: React.FC<CustomButtonProps> = ({
               <AiOutlineLoading3Quarters className={styles.spinner} />
             ) : (
               <>
-                {text}
+                {text.toUpperCase()}
                 {callIcon ? (
                   <MdCall style={{ marginLeft: "10px" }} />
                 ) : !bookingNumber ? (

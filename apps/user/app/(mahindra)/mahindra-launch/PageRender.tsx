@@ -91,9 +91,11 @@ const MahindraLaunchPage = () => {
 
     // Cleanup function to disconnect observer
     return () => {
-      observer.disconnect();
+      if (mobileVideoRef.current) {
+        observer.disconnect();
+      }
     };
-  }, [isValidated]);
+  }, [isValidated, bookingNumber]);
 
   useEffect(() => {
     if (isInView) {
