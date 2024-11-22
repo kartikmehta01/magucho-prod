@@ -52,6 +52,10 @@ const BookingDetails = ({
             }
           })
           localStorage.setItem("selectedVehicles", JSON.stringify(vehicleData))
+          const locationData = {
+            pincode: data.data.pincode,
+          }
+          localStorage.setItem("locationData", JSON.stringify(locationData))
           setBookingData(data.data);
         } catch (error) {
           // Handle error
