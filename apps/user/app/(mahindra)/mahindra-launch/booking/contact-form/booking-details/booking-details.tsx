@@ -123,8 +123,6 @@ const BookingDetails = ({
                   </p>
                 ) : (
                   <p className={styles.contactDetails}>
-                    Booking has been cancelled as per your request. You can book
-                    again if you wish to.
                   </p>
                 )}
                 <div className={styles.bookingDetails}>
