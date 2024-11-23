@@ -50,7 +50,7 @@ const ConformBooking: React.FC<BookingProps> = () => {
       </p>
       <div
         className={styles.goBackButton}
-        onClick={() => router.push("/wonder-on-wheels")}
+        onClick={() => router.push("/mahindra-wonder-on-wheels")}
       >
         <h1>
           BACK TO HOME <IoIosArrowForward />

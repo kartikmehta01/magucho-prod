@@ -42,7 +42,7 @@ const ContactPage = () => {
     console.log("campaignCode contact form", campaignCode);
     // check if
     if (campaignCode === "" || campaignCode === null) {
-      router.push("/wonder-on-wheels");
+      router.push("/mahindra-wonder-on-wheels");
     }
   }, [campaignCode]);
 
@@ -134,7 +134,7 @@ const ContactPage = () => {
             {/* the go back button */}
             <div
               className={styles.goBackButton}
-              onClick={() => router.push("/wonder-on-wheels")}
+              onClick={() => router.push("/mahindra-wonder-on-wheels")}
             >
               BACK TO HOME <IoIosArrowForward />
             </div>

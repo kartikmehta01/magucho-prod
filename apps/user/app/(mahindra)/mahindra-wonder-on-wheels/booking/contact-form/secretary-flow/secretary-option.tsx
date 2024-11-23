@@ -61,7 +61,7 @@ export default function SecretaryOption({
       });
     }
 
-    router.push("/wonder-on-wheels/booking/contact-form/success");
+    router.push("/mahindra-wonder-on-wheels/booking/contact-form/success");
   };
 
   const shareLink = async () => {

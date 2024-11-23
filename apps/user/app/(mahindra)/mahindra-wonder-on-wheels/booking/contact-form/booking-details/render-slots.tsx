@@ -89,7 +89,7 @@ const RenderSlots = ({
         throw new Error("Failed to reschedule booking");
       }
       router.push(
-        `/wonder-on-wheels/booking/contact-form/booking-rescheduled?bookingNo=${bookingData.bookingNumber}`
+        `/mahindra-wonder-on-wheels/booking/contact-form/booking-rescheduled?bookingNo=${bookingData.bookingNumber}`
       );
       const result = await response.json();
       console.log("Booking rescheduled successfully:", result);
@@ -138,7 +138,7 @@ const RenderSlots = ({
             {/* the go back button */}
             <div
               className={styles.goBackButton}
-              onClick={() => router.push("/wonder-on-wheels")}
+              onClick={() => router.push("/mahindra-wonder-on-wheels")}
             >
               BACK TO HOME <IoIosArrowForward />
             </div>

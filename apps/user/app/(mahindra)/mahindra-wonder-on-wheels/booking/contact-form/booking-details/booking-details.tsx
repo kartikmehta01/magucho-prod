@@ -88,7 +88,7 @@ const BookingDetails = ({
               <h1 className={styles.title}>Reservation Details</h1>
               <div
                 className={styles.goBackButton}
-                onClick={() => router.push("/wonder-on-wheels")}
+                onClick={() => router.push("/mahindra-wonder-on-wheels")}
               >
                 <h1>
                   BACK TO HOME <IoIosArrowForward />
