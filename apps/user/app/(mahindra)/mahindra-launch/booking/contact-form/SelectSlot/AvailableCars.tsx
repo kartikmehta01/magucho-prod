@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useEffect, useCallback } from "react";
 import styles from "./AvailableCars.module.scss";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
@@ -7,6 +8,7 @@ import { useAppContext } from "provider/StoreProvider";
 import slot_bg from "../../../../../../assets/slots_bg.png";
 import be6e_logo from "../../../../../../assets/be_6e_logo_he.png";
 import xuv_logo from "../../../../../../assets/xev_9e_logo_he.png";
+import { MonthSelector } from "./MonthSelector";
 
 import {
   DaySchedule,
@@ -26,7 +28,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(() => {
     const tomorrow = new Date();
     tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
-    tomorrow.setUTCHours(tomorrow.getUTCHours() + 5, 30);
+    tomorrow.setUTCHours(tomorrow.getUTCHours() + 5);
+    tomorrow.setUTCMinutes(tomorrow.getUTCMinutes() + 30);
     return tomorrow;
   });
   const [startDate, setStartDate] = useState<Date>(new Date());
@@ -99,8 +102,23 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
     tomorrow.setUTCHours(tomorrow.getUTCHours() + 5, 30);
     const start = selectedDate || tomorrow;
-    const end = new Date(start);
+
+    // Calculate the last day of the start date's month
+    const lastDayOfMonth = new Date(start.getFullYear(), start.getMonth() + 1, 0);
+    lastDayOfMonth.setUTCHours(lastDayOfMonth.getUTCHours() + 5);
+    lastDayOfMonth.setUTCMinutes(lastDayOfMonth.getUTCMinutes() + 30);
+
+    // Calculate the default end date (5 days ahead of start date)
+    let end = new Date(start);
     end.setUTCDate(start.getUTCDate() + 5);
+
+    console.log("start", start, "end", end, "lastDayOfMonth", lastDayOfMonth);
+
+    // If the calculated end date exceeds the last day of the month, cap it to the month's last day
+    if (end > lastDayOfMonth) {
+      end = lastDayOfMonth;
+    }
+
     setStartDate(start);
     setEndDate(end);
   }, [selectedDate]);
@@ -137,6 +155,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   //fetching the available slots
   const fetchAvailableSlots = async () => {
     try {
+      console.log("startDate", startDate.toISOString().split("T")[0], "endDate", endDate.toISOString().split("T")[0]);
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/products/available-slots?pincode=${pincode}&campaignCode=${campaignCode}&startDate=${startDate.toISOString().split("T")[0]}&endDate=${endDate.toISOString().split("T")[0]}`,
         {
@@ -474,6 +493,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     return selectedVehiclesAndQuantity?.some((item) => item.name === name);
   };
 
+
   const onNextHandler = async () => {
     const selectedSlotsArray = Object.values(selectedSlots);
     if (selectedSlotsArray.length === 0) {
@@ -565,6 +585,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       year: "numeric",
                     })}
               </h1>
+
+              <MonthSelector
+                onMonthChange={(start, end) => {
+                  console.log("start",start, "end",end);
+                  start.setUTCHours(start.getUTCHours() + 5);
+                  start.setUTCMinutes(start.getUTCMinutes() + 30);
+                  setSelectedDate(start);
+                  console.log("selectedDate",start);
+                }}
+              />
 
               <div className={styles.moveButtons}>
                 {selectedDate &&
@@ -1081,5 +1111,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     </div>
   );
 };
+
 
 export default AvailableCars;
