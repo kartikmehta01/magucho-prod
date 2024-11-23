@@ -141,6 +141,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
 
     setStartDate(start);
+    end.setUTCDate(end.getUTCDate() + 1);
     setEndDate(end);
   }, [selectedDate]);
 
@@ -176,9 +177,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   //fetching the available slots
   const fetchAvailableSlots = async () => {
     try {
-      console.log("startDate", startDate.toISOString().split("T")[0], "endDate", endDate.toISOString().split("T")[0]);
+      endDate.setUTCHours(endDate.getUTCHours() - 5);
+      endDate.setUTCMinutes(endDate.getUTCMinutes() - 30);
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/products/available-slots?pincode=${pincode}&campaignCode=${campaignCode}&startDate=${startDate.toISOString().split("T")[0]}&endDate=${endDate.toISOString().split("T")[0]}`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/products/available-slots?pincode=${pincode}&campaignCode=${campaignCode}&startDate=${startDate.toISOString()}&endDate=${endDate.toISOString()}`,
         {
           method: "POST",
           headers: {
@@ -561,8 +563,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         <div className={styles.titleContainer}>
           <div className={styles.title}>
             <h1>Select pickup date</h1>
+            <h3>Experience the eSUVs at the location and time of your choice - During weekends or even during your daily drive to work.</h3>
+
           </div>
 
+          
           <div className={styles.buttons}>
             {availableTabs.map((tab) => (
               <div
@@ -571,7 +576,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 onClick={() => setSelectedTab(tab)}
                 style={{
                   backgroundColor: selectedTab === tab ? "#FFFFFF4D" : "#323E48",
-                  color: selectedTab === tab ? "#FFFFFF" : "#0A0A0A",
+                  color: selectedTab === tab ? "#FFFFFF" : "#ACBAC5",
                   fontWeight: selectedTab === tab ? "600" : "600",
                   borderRadius: selectedTab === tab ? "10px" : "0px",
                   gap: "6px",
@@ -1125,8 +1130,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               <h1>CONFIRM & PROCEED</h1> <IoIosArrowForward />
             </div>
           )}
-        </div> */}
-
+        </div> */}  
         <CustomButton
           text="SELECT TIME NEXT"
           onClick={onNextHandler}

@@ -156,7 +156,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
       <div className={styles.container}>
         {/* This is the form container */}
         <div className={styles.formContainer}>
-          <h1>Contact info</h1>
+          <h1>Drop your details here!</h1>
 
           <form onSubmit={handleSubmit}>
             <input

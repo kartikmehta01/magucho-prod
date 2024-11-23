@@ -27,11 +27,9 @@ const ConformBooking: React.FC<BookingProps> = ({isRescheduled=false}) => {
       <h1 className={styles.mainHeading}>Thank you!</h1>
       {!isRescheduled ? (
       <p className={styles.subHeading}>
-        You will receive notifications on the contact details shared by you.{" "}
+        Hold tight, your dedicated drive manager will be in touch!
         <br />
-        Our expert drive manager will also be in touch to coordinate your drive.{" "}
-        <br />
-          We look forward to hosting you!
+        Your ‘Wonder on Wheels’ awaits you!
         </p>
       ) : (
         <p className={styles.subHeading}>
@@ -42,6 +40,7 @@ const ConformBooking: React.FC<BookingProps> = ({isRescheduled=false}) => {
         <Link
           href={`/mahindra-wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${bookingNo}`}
           className={styles.viewButton}
+          style={{textDecoration: "none"}}
         >
           <CustomButton text="View Booking details" />
         </Link>

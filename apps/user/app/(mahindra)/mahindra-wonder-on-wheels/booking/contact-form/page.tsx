@@ -126,18 +126,18 @@ const ContactPage = () => {
                   key={index + 1}
                   className={styles.rectangle}
                   style={{
-                    backgroundColor: index + 1 <= currentStep ? "red" : "gray",
+                    backgroundColor: index + 1 <= currentStep ? "white" : "gray",
                   }}
                 ></div>
               ))}
             </div>
             {/* the go back button */}
-            <div
+            {/* <div
               className={styles.goBackButton}
               onClick={() => router.push("/mahindra-wonder-on-wheels")}
             >
               BACK TO HOME <IoIosArrowForward />
-            </div>
+            </div> */}
           </div>
 
           <div className={styles.form}>

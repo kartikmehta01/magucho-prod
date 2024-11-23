@@ -33,7 +33,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   }, [validation]);
 
   return (
-    <div className={styles.mainContainer}>
+    <div className={styles.mainContainer} style={{paddingTop: "30px"}}>
       {error && <div className={styles.error}>{error}</div>}
       <div
         className={styles.buttonContainer}
