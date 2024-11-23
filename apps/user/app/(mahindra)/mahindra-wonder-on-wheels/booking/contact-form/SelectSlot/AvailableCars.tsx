@@ -141,6 +141,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     }
 
     setStartDate(start);
+    end.setUTCDate(end.getUTCDate() + 1);
     setEndDate(end);
   }, [selectedDate]);
 
@@ -176,9 +177,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   //fetching the available slots
   const fetchAvailableSlots = async () => {
     try {
-      console.log("startDate", startDate.toISOString().split("T")[0], "endDate", endDate.toISOString().split("T")[0]);
+      endDate.setUTCHours(endDate.getUTCHours() - 5);
+      endDate.setUTCMinutes(endDate.getUTCMinutes() - 30);
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/products/available-slots?pincode=${pincode}&campaignCode=${campaignCode}&startDate=${startDate.toISOString().split("T")[0]}&endDate=${endDate.toISOString().split("T")[0]}`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/product-experiences/products/available-slots?pincode=${pincode}&campaignCode=${campaignCode}&startDate=${startDate.toISOString()}&endDate=${endDate.toISOString()}`,
         {
           method: "POST",
           headers: {
