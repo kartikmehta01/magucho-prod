@@ -13,6 +13,7 @@ import BookingStatusRenderer from './BookingDetails/BookingStatusRenderer';
 import { ROLES } from '@/features/authentication/types';
 import TabberWithTitles from '@/components/TabberWithTitles';
 import { useMemo } from 'react';
+import BookingFeedback from '../BookingFeedback';
 
 const BookingInfo = ({
   role,
@@ -26,6 +27,13 @@ const BookingInfo = ({
   const tabs = useMemo(
     () => [
       {
+        label: 'Details',
+        id: BookingTabsEnum.Details,
+        render: (): React.ReactNode => {
+          return <BookingDeatils bookingItem={bookingItem} role={role} />;
+        },
+      },
+      {
         label: 'Summary',
         id: BookingTabsEnum.Summary,
         render: (): React.ReactNode => {
@@ -33,10 +41,10 @@ const BookingInfo = ({
         },
       },
       {
-        label: 'Details',
-        id: BookingTabsEnum.Details,
+        label: 'Feedback',
+        id: BookingTabsEnum.FEEDBACK,
         render: (): React.ReactNode => {
-          return <BookingDeatils bookingItem={bookingItem} role={role} />;
+          return <BookingFeedback bookingItem={bookingItem} />;
         },
       },
       {
@@ -88,7 +96,7 @@ const BookingInfo = ({
     return (
       <TabberWithTitles
         id="bookingManagmanet"
-        defaultActiveKey={BookingTabsEnum.Summary}
+        defaultActiveKey={BookingTabsEnum.Details}
         baseLink={`${ADMIN_ENDPOINTS.BOOKINGS}/${bookingItem.bookingNumber}`}
         tabs={tabs}
         infoText={undefined}

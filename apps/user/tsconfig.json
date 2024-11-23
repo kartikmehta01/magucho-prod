@@ -23,6 +23,12 @@
     "**/*.tsx",
     "**/*.js",
     "**/*.jsx",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "app/(magucho)/**/*.ts",
+    "app/(magucho)/**/*.tsx",
+    "app/mahindra-wonder-on-wheels/**/*.ts",
+    "app/mahindra-wonder-on-wheels/**/*.tsx",
     "../../apps/user/.next/types/**/*.ts",
     "../../dist/apps/user/.next/types/**/*.ts",
     "next-env.d.ts"

@@ -9,6 +9,7 @@ export enum BookingTabsEnum {
   DISPUTE_RESOLUTION = 'DISPUTE_RESOLUTION',
   Refunds = 'REFUNDS',
   Certificates = 'CERTIFICATES',
+  FEEDBACK = "FEEDBACK",
 }
 
 const BookingCard = ({

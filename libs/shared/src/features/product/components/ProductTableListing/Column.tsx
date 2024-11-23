@@ -20,6 +20,7 @@ import {
 import ImageWithPlaceholder from '@/elements/ImageWithPlaceholder';
 import { TableStatusText } from '@/components/Table/TableStatusText';
 import { generateLabel } from '@/features/Booking/constant/static';
+import Link from 'next/link';
 
 // Assuming you have defined the columns like this:
 export const actionLabels: {
@@ -64,10 +65,16 @@ export const ProductTableHeaders: ReadonlyArray<
     name: 'name',
     label: 'Name',
     width: '25%',
-    type: ColumnType.text,
+    type: ColumnType.custom,
     sortable: true,
     filterType: TableFilterType.text,
-    transform: transformType.UPPERCASE,
+    render: (item: ProductListingItem): React.ReactNode => {
+      return (
+        <Link href={`${VENDOR_ENDPOINTS.ASSET_MANAGMENT.PRODUCT.HOME}/${item?.slug}`}>
+          {item?.name}
+        </Link>
+      );
+    },
   },
   {
     name: 'categoryName',

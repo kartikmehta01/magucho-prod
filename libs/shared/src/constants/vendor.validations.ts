@@ -263,14 +263,14 @@ export const CREATE_PRODUCT_STEP_1 = Yup.object({
     .min(NUMBER.FIVE, VENDOR_VALIDATION_MESSAGE.TRAINING_IMAGES.MIN),
   tags: Yup.array(Yup.string()).optional(),
   companyId: Yup.string().optional(),
-  startDate: Yup.date()
-    .typeError(VENDOR_VALIDATION_MESSAGE.START_DATE.REQUIRED)
-    .min(new Date())
-    .required(VENDOR_VALIDATION_MESSAGE.START_DATE.REQUIRED),
-  endDate: Yup.date()
-    .typeError(VENDOR_VALIDATION_MESSAGE.END_DATE.REQUIRED)
-    .min(Yup.ref('startDate'))
-    .required(VENDOR_VALIDATION_MESSAGE.END_DATE.REQUIRED),
+  // startDate: Yup.date()
+  //   .typeError(VENDOR_VALIDATION_MESSAGE.START_DATE.REQUIRED)
+  //   .min(new Date())
+  //   .required(VENDOR_VALIDATION_MESSAGE.START_DATE.REQUIRED),
+  // endDate: Yup.date()
+  //   .typeError(VENDOR_VALIDATION_MESSAGE.END_DATE.REQUIRED)
+  //   .min(Yup.ref('startDate'))
+  //   .required(VENDOR_VALIDATION_MESSAGE.END_DATE.REQUIRED),
   quantity: Yup.number()
     .typeError(NumberMessageProvider('Quantity'))
     .optional(),
@@ -283,22 +283,22 @@ export const CREATE_PRODUCT_STEP_1 = Yup.object({
     .nullable()
     .positive()
     .optional(),
-  minDays: Yup.number()
-    .typeError(VENDOR_VALIDATION_MESSAGE.MINDAYS.REQUIRED)
-    .positive()
-    .required(VENDOR_VALIDATION_MESSAGE.MINDAYS.REQUIRED),
-  maxDays: Yup.number()
-    .typeError(VENDOR_VALIDATION_MESSAGE.MAXDAYS.REQUIRED)
-    .positive()
-    .required(VENDOR_VALIDATION_MESSAGE.MAXDAYS.REQUIRED),
+  // minDays: Yup.number()
+  //   .typeError(VENDOR_VALIDATION_MESSAGE.MINDAYS.REQUIRED)
+  //   .positive()
+  //   .required(VENDOR_VALIDATION_MESSAGE.MINDAYS.REQUIRED),
+  // maxDays: Yup.number()
+  //   .typeError(VENDOR_VALIDATION_MESSAGE.MAXDAYS.REQUIRED)
+  //   .positive()
+  //   .required(VENDOR_VALIDATION_MESSAGE.MAXDAYS.REQUIRED),
   taxSlabId: Yup.string().required(VENDOR_VALIDATION_MESSAGE.TAX_SLAB.REQUIRED),
-  turnAround: Yup.number()
-    .typeError(VENDOR_VALIDATION_MESSAGE.TURN_AROUND.REQUIRED)
-    .required(VENDOR_VALIDATION_MESSAGE.TURN_AROUND.REQUIRED),
+  // turnAround: Yup.number()
+  //   .typeError(VENDOR_VALIDATION_MESSAGE.TURN_AROUND.REQUIRED)
+  //   .required(VENDOR_VALIDATION_MESSAGE.TURN_AROUND.REQUIRED),
   displayPriority: Yup.number().optional(),
-  locations: Yup.array(
-    Yup.string().required(VENDOR_VALIDATION_MESSAGE.LOCATIONS.REQUIRED),
-  ).required(VENDOR_VALIDATION_MESSAGE.LOCATIONS.REQUIRED),
+  // locations: Yup.array(
+  //   Yup.string().required(VENDOR_VALIDATION_MESSAGE.LOCATIONS.REQUIRED),
+  // ).required(VENDOR_VALIDATION_MESSAGE.LOCATIONS.REQUIRED),
 });
 // export const ADDRESS_VALIDATION = Yup.object({
 //   addressInput: Yup.string().optional(),

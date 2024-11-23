@@ -90,6 +90,14 @@ function LogInForm({ hide, goToPage, showModal, role }: LogInFormType) {
     setValue('role', role);
   }, [role]);
   const onSubmitHandler = handleSubmit((bodyData: LoginForm) => {
+    // Check if the input is a phone number or email
+    if (/^\d+$/.test(bodyData.email ?? '')) {
+      // If it's only digits, treat it as a phone number
+      bodyData.contactNumber = bodyData.email;
+      bodyData.countryCode = '+91';
+      delete bodyData.email;
+    }
+    // No need for the else case, as we're keeping the email field if it's not a phone number
     login(bodyData);
   });
 
@@ -97,9 +105,9 @@ function LogInForm({ hide, goToPage, showModal, role }: LogInFormType) {
     <Form className="login-form" onSubmit={onSubmitHandler}>
       <Form.Group className="form-group" controlId="email">
         <Input
-          label="Email"
+          label="Phone Number or Email"
           name="email"
-          placeholder="Enter your Email Address"
+          placeholder="Enter your Phone Number or Email Address"
           type="text"
           register={register}
           errors={errors}

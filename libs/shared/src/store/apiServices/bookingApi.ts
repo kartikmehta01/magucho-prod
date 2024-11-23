@@ -14,6 +14,7 @@ import {
   BookingRefundBody,
   BookingStatusChangeBody,
   BookingStatusMasterData,
+  CancelProductExperienceFeedbackBody,
   CheckoutReqBody,
   IBookingDateRangeParms,
   IGetAllBookingsRequestParams,
@@ -22,6 +23,7 @@ import {
   RefundRequestDetailsBody,
   RefundRequestHistory,
   RefundedPercentageType,
+  SubmitProductExperienceFeedbackBody,
 } from '@/features/Booking/types';
 import {
   createGetRequest,
@@ -318,6 +320,35 @@ export const bookingAPI = createApi({
         transformResponse: transformResponse,
       }),
     }),
+    submitProductExperienceFeedback: builder.mutation<Response<BookedAssetResp>, SubmitProductExperienceFeedbackBody>({
+      query: (body) => ({
+        url: `${APIS_ENDPOINTS.submitProductExperienceFeedback}`,
+        method: 'POST',
+        body,
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+    }),
+    cancelProductExperienceFeedback: builder.mutation<Response<BookedAssetResp>, CancelProductExperienceFeedbackBody>({
+      query: (body) => ({
+        url: `${APIS_ENDPOINTS.cancelProductExperienceFeedback.replace(':id', body.bookingId)}`,
+        method: 'PATCH',
+        body: DeleteKey(body, 'bookingId'),
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+    }),
+    assignBookingToMentor: builder.mutation<Response<BookedAssetHistory[]>, { bookingId: string; mentorId: string }>({
+      query: ({ bookingId, mentorId }) => ({
+        url: `${APIS_ENDPOINTS.assignBookingToMentor.replace(':id', bookingId)}?mentorId=${mentorId}`,
+        method: 'PATCH',
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+    }),
   }),
 });
 
@@ -341,4 +372,7 @@ export const {
   useCancelBookingUserMutation,
   useCancelBookingUserBeforePaymentMutation,
   useRefundedPercentageQuery,
+  useSubmitProductExperienceFeedbackMutation,
+  useCancelProductExperienceFeedbackMutation,
+  useAssignBookingToMentorMutation,
 } = bookingAPI;

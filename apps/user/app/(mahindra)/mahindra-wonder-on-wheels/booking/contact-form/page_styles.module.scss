@@ -1,0 +1,144 @@
+.container {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../../../../../assets/background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  height: 100%;
+  padding-bottom: 2rem;
+  padding-left: 25px;
+  padding-right: 25px;
+
+  @media (min-width: 1000px) {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  @media (min-width: 700px) {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  @media (min-width: 1200px) {
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+}
+
+.mainDiv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: black;
+  min-height: 100%;
+  width: 100%;
+}
+
+.contactUsSection {
+  width: 100%;
+  height: 48px;
+
+  .phoneNo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    width: 100%;
+    height: 100%;
+
+    .longContactUs {
+      display: none;
+      width: 100%;
+      height: 100%;
+
+      @media (min-width: 480px) {
+        display: flex;
+      }
+    }
+
+    .smallContactUs {
+      display: none;
+      width: 100%;
+      height: 100%;
+
+      @media (max-width: 480px) {
+        display: flex;
+      }
+    }
+  }
+}
+
+.formContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.rectangleAndGoBackButton {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+}
+
+.rectangleContainer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+
+  .rectangle {
+    max-width: 141px; // Original width
+    width: 100%;
+    height: 4px;
+    border-radius: 5px;
+  }
+}
+
+.goBackButton {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  width: 200px;
+  font-family: var(--font-oxanium);
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: center;
+  color: #da726e;
+
+  @media (max-width: 953px) {
+    visibility: hidden;
+  }
+}
+
+.whatsAppIcon {
+  position: fixed;
+  bottom: 60px;
+  right: 60px;
+
+  @media (max-width: 480px) {
+    bottom: 30px;
+    right: 30px;
+  }
+
+  img {
+    width: 80px;
+    height: 80px;
+
+    @media (max-width: 480px) {
+      width: 60px;
+      height: 60px;
+    }
+  }
+}

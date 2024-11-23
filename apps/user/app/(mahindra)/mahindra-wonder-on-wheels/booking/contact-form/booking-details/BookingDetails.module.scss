@@ -1,0 +1,286 @@
+.mainDiv {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../../../../../../assets/background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: var(--font-oxanium);
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  height: 100%;
+  padding-bottom: 2rem;
+  padding-left: 25px;
+  padding-right: 25px;
+  background-color: black;
+
+  @media (max-width: 1200px) {
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+  @media (max-width: 1000px) {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  @media (max-width: 700px) {
+    padding-left: 25px;
+    padding-right: 25px;
+    padding-top: 10px;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+.formContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.titleAndGoBackButton {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @media (max-width: 953px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.title {
+  width: 100%;
+  font-family: var(--font-oxanium);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 48px;
+  color: rgba(173, 184, 203, 1);
+  padding: 20px 0px;
+
+  @media (max-width: 700px) {
+    font-size: 28px;
+    padding: 10px 0px;
+  }
+}
+
+.goBackButton {
+  cursor: pointer;
+  width: 200px;
+
+  h1 {
+    font-family: var(--font-oxanium);
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: center;
+    color: #da726e;
+    display: flex;
+  }
+
+  @media (max-width: 953px) {
+    margin-top: -10px;
+    padding-bottom: 10px;
+  }
+}
+
+.displayDataBox {
+  width: 100%;
+  max-width: 830px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  padding: 30px;
+  background: var(--background-frosted-bg, rgba(255, 255, 255, 0.08));
+
+  @media (max-width: 1000px) {
+    padding: 15px;
+    width: 100%;
+  }
+}
+
+.bookingConfirmed {
+  font-family: var(--font-oxanium);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--input-error, rgba(235, 113, 71, 1));
+}
+
+.bookingConfirmedText {
+  font-family: var(--font-oxanium);
+  font-weight: 400;
+  font-size: 28px;
+
+  @media (max-width: 700px) {
+    font-size: 20px;
+  }
+}
+
+.contactDetails {
+  padding-top: 10px;
+  font-family: var(--font-oxanium);
+  font-size: 15px;
+  color: rgba(173, 184, 203, 1);
+
+  @media (max-width: 700px) {
+    padding-top: 0;
+    font-size: 12px;
+  }
+}
+
+.bookingDetails {
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+
+  h1 {
+    font-size: 16px;
+    font-weight: 400;
+  }
+}
+
+.bookingDetailsTitle {
+  font-size: 15px;
+  color: var(--foreground-secondary, rgba(173, 184, 193, 1));
+}
+
+.vehiclesContainer {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  padding-top: 19px;
+  @media (max-width: 800px) {
+    flex-direction: column;
+  }
+}
+
+.vehicle {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  align-items: center;
+  gap: 16px;
+  background: rgba(140, 155, 169, 0.2);
+  border-radius: 10px;
+  width: auto;
+  justify-content: flex-start;
+  padding: 20px;
+  font-family: var(--font-oxanium);
+}
+
+.vehicleModel {
+  margin-bottom: 0;
+  font-size: 32px;
+
+  @media (max-width: 700px) {
+    font-size: 24px;
+  }
+}
+
+.vehicleDetails {
+  display: flex;
+  width: 50%;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.vehicleImage {
+  display: flex;
+  max-width: 100%;
+  width: 200px;
+  height: auto;
+  border-radius: 8px;
+
+  @media (max-width: 700px) {
+    width: 50%;
+  }
+}
+
+.label {
+  font-size: 12px;
+  color: var(--foreground-secondary, rgba(173, 184, 193, 1));
+  margin-bottom: -3px;
+}
+
+.deliveryLocation {
+  display: flex;
+  flex-direction: column;
+}
+
+.deliveryLocationText {
+  font-size: 16px;
+  max-width: 400px;
+
+  @media (max-width: 700px) {
+    font-size: 14px;
+  }
+}
+
+.deliveryDate {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  @media (max-width: 700px) {
+    gap: 20px;
+    flex-direction: row;
+  }
+}
+
+.deliveryDetails {
+  display: flex;
+  gap: 60px;
+  padding-top: 30px;
+  width: 100%;
+
+  p {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 700px) {
+    gap: 14px;
+    flex-direction: column;
+  }
+}
+
+.buttonContainer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.button1 {
+  cursor: pointer;
+  background-color: red;
+  padding: 10px 15px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  width: 5%;
+  height: 5%;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}

@@ -102,6 +102,13 @@ export const APIS_ENDPOINTS = {
     HOME: '/experiences',
     HOME_FIND: '/experiences/find',
   },
+  productExperienceApiEndpoints: {
+    GET_COMPANY_PRODUCTS: '/product-experiences/company-products',
+    UPDATE_PRODUCT_EXPERIENCE: '/product-experiences/:experienceId/pincodes',
+    ADD_PRODUCT_TO_EXPERIENCE: '/product-experiences/:experienceId/add-product',
+    REMOVE_PRODUCT_FROM_EXPERIENCE: '/product-experiences/:experienceId/remove-product',
+    GET_EXPERIENCE_PRODUCT: '/product-experiences/:experienceId/product',
+  },
   wishlistApiEndpoints: {
     MASTERDATA: '/revandrat/masterdata',
     ATTRIBUTES: '/review/attributes',
@@ -353,6 +360,17 @@ export const APIS_ENDPOINTS = {
   aws: {
     getAssetUrl: '/aws/get-s3-signed-url',
   },
+  vendorInventory: '/vendor-inventory',
+  submitProductExperienceFeedback: '/order/product-experience-feedback',
+  cancelProductExperienceFeedback: '/order/product-experience-booking/:id/cancel',
+  assignBookingToMentor: '/bookings/:id/assign-mentor',
+  MENTOR: {
+    GET_ALL: 'users/mentors',
+    CREATE: 'users/mentors',
+    UPDATE: 'users/mentors/:id',
+    DELETE: 'users/mentors/:id',
+    // GET_BOOKINGS: 'bookings/mentors/:id/bookings',
+  },
 };
 
 export const REFUND_URLS: RefundUrlsProps = {
@@ -459,7 +477,9 @@ export const VENDOR_ENDPOINTS = {
       certificate: `/asset-managment/training/:slug?activeTab=${AssetTabsType.certificate}`,
     },
   },
-
+  MENTORS: {
+    HOME: '/mentors',
+  },
   BOOKINGS: '/bookings',
   BANKING_DETAILS: '/banking-details',
   REFERRALS: '/referrals',
@@ -500,6 +520,7 @@ export const ADMIN_ENDPOINTS = {
     INFO: `/vendor-management/info`,
   },
   CONCIERGE: `/concierge`,
+  MENTORS: `/mentors`,
   USERS_MANAGEMENT: {
     HOME: '/users-management',
     USERS: `/users-management?activeTab=${UsersTabsType.Users}`,

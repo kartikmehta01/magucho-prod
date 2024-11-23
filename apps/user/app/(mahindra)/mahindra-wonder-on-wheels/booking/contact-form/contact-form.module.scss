@@ -1,0 +1,186 @@
+.mainDiv {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 40px;
+}
+
+.formContainer {
+  width: 40%;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+
+  h1 {
+    color: rgba(173, 184, 203, 1);
+    font-family: var(--font-oxanium);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 60px;
+    text-align: left;
+
+    @media (max-width: 568px) {
+      font-size: 28px;
+      line-height: 35px;
+    }
+  }
+
+  form {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 35px;
+    margin-bottom: 20px;
+
+    input {
+      border: 1px solid #8c9ba9;
+      background-color: transparent;
+      max-width: 401px;
+      width: 100%;
+      height: 50px;
+      padding: 1rem;
+      border-radius: 3px;
+      color: white;
+
+      @media (max-width: 768px) {
+        max-width: 100%;
+      }
+
+      &::placeholder {
+        color: #8c9ba9;
+        font-family: var(--font-oxanium);
+        font-size: 16px;
+        font-weight: 400;
+      }
+    }
+  }
+}
+
+.imageContainer {
+  width: 60%;
+  height: 100%;
+  position: relative;
+  border-radius: 20px 0 0 0;
+  display: flex; /* Add display flex */
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 728px) {
+    display: none; /* Hide the image container when the screen width is 728px or less */
+  }
+
+  .img {
+    max-width: 675px;
+    max-height: 486px;
+    width: 100%;
+    height: auto; /* Change to auto */
+    object-fit: contain; /* Change to contain */
+    border-radius: 20px;
+    position: relative; /* Change to relative */
+  }
+}
+
+.submitButton {
+  background-color: #a92518;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 401px;
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  font-size: 16px;
+  font-family: var(--font-oxanium);
+  font-weight: 500;
+
+  @media (max-width: 705px) {
+    max-width: 100%;
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+  }
+}
+
+.backButton {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 1rem;
+  width: 64px;
+  height: 48px;
+  background-color: transparent;
+  border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+  visibility: visible;
+  margin-bottom: 20px;
+  color: white;
+
+  @media (min-width: 952px) {
+    visibility: hidden;
+    text-decoration: none;
+  }
+}
+.waitlistContainer {
+  color: white;
+  font-size: 12px;
+  width: 100%;
+  max-width: 401px;
+  a {
+    color: white !important;
+    text-decoration: underline !important;
+  }
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reset-button {
+  all: unset;
+  display: inline-block;
+  cursor: pointer; /* Optional for hover effects */
+}
+
+.buttonContainer {
+  width: 100%;
+  max-width: 401px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tandcContainer {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+

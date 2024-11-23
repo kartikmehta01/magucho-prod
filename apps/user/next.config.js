@@ -1,15 +1,16 @@
-const path = require('path');
+const path = require("path");
 //@ts-check
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const { composePlugins, withNx } = require('@nx/next');
+const { composePlugins, withNx } = require("@nx/next");
 
 const cspHeader = `
     default-src 'self';
     connect-src 'self' data: *.google-analytics.com 
     *.googleapis.com ${process.env.NEXT_PUBLIC_BACKEND_BASE}
     *.facebook.com ${process.env.NEXT_PUBLIC_ASSET_PUBLIC_BUCKET_HOST} 
-    ${process.env.NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST}  *.razorpay.com ;
+    ${process.env.NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST} *.razorpay.com
+    localhost:3002;
     script-src 'self' 'unsafe-eval' 'unsafe-inline'
     razorpay.com *.razorpay.com 
     googletagmanager.com *.googletagmanager.com 
@@ -20,7 +21,7 @@ const cspHeader = `
     ${process.env.NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST} *.gstatic.com *.googleapis.com;
     font-src 'self' fonts.gstatic.com;
     object-src 'none';
-    media-src 'self';
+    media-src 'self' https://d26o1mly6i4gjg.cloudfront.net;
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
@@ -40,30 +41,30 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: '**',
+        protocol: "https",
+        hostname: "**",
       },
       {
-        protocol: 'http',
-        hostname: '**',
+        protocol: "http",
+        hostname: "**",
       },
     ],
   },
   sassOptions: {
-    includePaths: [path.join(__dirname, '../../libs/shared/src/assets/style')],
+    includePaths: [path.join(__dirname, "../../libs/shared/src/assets/style")],
   },
   async headers() {
     return [
       {
-        source: '/(.*)',
+        source: "/(.*)",
         headers: [
           {
-            key: 'Content-Security-Policy',
-            value: cspHeader.replace(/\n/g, ''),
+            key: "Content-Security-Policy",
+            value: cspHeader.replace(/\n/g, ""),
           },
           {
-            key: 'Strict-Transport-Security',
-            value: 'max-age=63072000; includeSubDomains; preload',
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
           },
         ],
       },

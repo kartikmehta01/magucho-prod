@@ -1,0 +1,80 @@
+.mainContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: fit-content;
+  height: 48px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1001;
+  cursor: pointer;
+  font-family: var(--font-oxanium);
+
+  h3 {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 480px) {
+    width: fit-content;
+    height: 40px;
+    h3 {
+      font-size: 12px;
+    }
+  }
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  padding: 0 10px;
+  overflow: hidden;
+}
+
+.buttonBackground {
+  position: absolute;
+  inset: 0;
+  background-color: black;
+  transition: background-color 0.3s ease-in-out;
+  border: 0.1px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+}
+
+.buttonBackgroundRed {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.buttonText {
+  color: white;
+  position: relative;
+  z-index: 10;
+  gap: 5px;
+
+  @media (max-width: 480px) {
+    font-size: 15px;
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+}

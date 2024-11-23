@@ -17,6 +17,8 @@ import SlotOptionTable from '@/features/AssetDetails/components/Slots';
 import TabberWithTitles from '../TabberWithTitles';
 import VendorSchedule from '@/features/ui_v2/Schedule/VendorSchedule';
 import { useGetAssetDetailsQuery } from '@/service/vendorApiServices/assetActionsManagement';
+import Inventory from '@/features/AssetDetails/components/Inventory';
+import ProductExperience from '@/features/AssetDetails/components/ProductExperience';
 
 interface IAssetInformationProps {
   name: string;
@@ -48,20 +50,35 @@ const AssetInformation = ({
     }
   }, [data]);
 
-  const showTabs = useCallback((): boolean => {
-    if (
-      role === ROLES.vendor &&
-      (assetData?.status === StatusManagementAction.APPROVED ||
+  const productTabs = [
+    AssetTabsType.info,
+    AssetTabsType.booking,
+    AssetTabsType.inventory,
+  ];
+
+  const showTabs = useCallback(
+    (tab: AssetTabsType): boolean => {
+      let showTab = false;
+      if (assetType === AssestTypes.PRODUCT && productTabs.includes(tab)) {
+        showTab = true;
+      } else if (assetType !== AssestTypes.PRODUCT) {
+        showTab = true;
+      }
+      if (
+        role === ROLES.vendor &&
+        (assetData?.status === StatusManagementAction.APPROVED ||
         assetData?.status === StatusManagementAction.EXPIRED ||
         assetData?.status === StatusManagementAction.PUBLISHED ||
         assetData?.status === StatusManagementAction.UNLISTED)
-    ) {
-      return true;
-    } else if (role === ROLES.admin) {
-      return true;
-    }
-    return false;
-  }, [role, assetData]);
+      ) {
+        return true && showTab;
+      } else if (role === ROLES.admin) {
+        return true && showTab;
+      }
+      return false;
+    },
+    [role, assetData],
+  );
 
   const tabs = [
     {
@@ -78,9 +95,31 @@ const AssetInformation = ({
       },
     },
     {
+      label: 'Product Experience',
+      id: AssetTabsType.product_experience,
+      isVisible: assetType === AssestTypes.EXPERIENCE,
+      render: (): React.ReactNode => {
+        return <ProductExperience experienceId={assetData?.id as string} typeOfAsset={assetType} slug={slug} role={role} />;
+      },
+    },
+    {
+      label: 'Bookings',
+      id: AssetTabsType.booking,
+      isVisible: showTabs(AssetTabsType.booking),
+      render: (): React.ReactNode => {
+        return (
+          <BookingTable
+            role={role}
+            assetId={assetData?.id}
+            removeHeaderKey={['assetName', 'assetType', 'assetImage']}
+          />
+        );
+      },
+    },
+    {
       label: 'Pricing Options',
       id: AssetTabsType.pricing_option,
-      isVisible: showTabs(),
+      isVisible: showTabs(AssetTabsType.pricing_option),
       render: (): React.ReactNode => {
         return (
           <PriceOptionTable
@@ -95,7 +134,7 @@ const AssetInformation = ({
     {
       label: 'Slots',
       id: AssetTabsType.slot,
-      isVisible: showTabs(),
+      isVisible: showTabs(AssetTabsType.slot),
       render: (): React.ReactNode => {
         return (
           <SlotOptionTable
@@ -110,7 +149,7 @@ const AssetInformation = ({
     {
       label: 'Schedule',
       id: AssetTabsType.schedule,
-      isVisible: showTabs(),
+      isVisible: showTabs(AssetTabsType.schedule),
       render: (): React.ReactNode => {
         return (
           <VendorSchedule
@@ -125,29 +164,15 @@ const AssetInformation = ({
     {
       label: 'Sharing',
       id: AssetTabsType.sharing,
-      isVisible: showTabs(),
+      isVisible: showTabs(AssetTabsType.sharing),
       render: (): React.ReactNode => {
         return <AssetRequest typeOfAsset={assetType} slug={slug} role={role} />;
       },
     },
     {
-      label: 'Bookings',
-      id: AssetTabsType.booking,
-      isVisible: showTabs(),
-      render: (): React.ReactNode => {
-        return (
-          <BookingTable
-            role={role}
-            assetId={assetData?.id}
-            removeHeaderKey={['assetName', 'assetType', 'assetImage']}
-          />
-        );
-      },
-    },
-    {
       label: 'Refunds',
       id: AssetTabsType.refunds,
-      isVisible: showTabs(),
+      isVisible: showTabs(AssetTabsType.refunds),
       render: (): React.ReactNode => {
         return <BookingRefundTable assetId={assetData?.id} role={role} />;
       },
@@ -155,7 +180,7 @@ const AssetInformation = ({
     {
       label: 'Review & Ratings',
       id: AssetTabsType.review_rating,
-      isVisible: showTabs(),
+      isVisible: showTabs(AssetTabsType.review_rating),
       render: (): React.ReactNode => {
         return (
           <RatingTable
@@ -169,7 +194,8 @@ const AssetInformation = ({
     {
       label: 'Certificate',
       id: AssetTabsType.certificate,
-      isVisible: assetType === AssestTypes.TRAINING && showTabs(),
+      isVisible:
+        assetType === AssestTypes.TRAINING && showTabs(AssetTabsType.certificate),
       render: (): React.ReactNode => {
         return (
           <GenerateCertificate
@@ -178,6 +204,21 @@ const AssetInformation = ({
             assetName={assetData?.name as string}
             companyName={assetData?.companyName as string}
             role={role}
+          />
+        );
+      },
+    },
+    // products section for only asset type experience
+    {
+      label: 'Inventory',
+      id: AssetTabsType.inventory,
+      isVisible: assetType === AssestTypes.PRODUCT,
+      render: (): React.ReactNode => {
+        return (
+          <Inventory
+            role={role}
+            assetId={assetData?.id as string}
+            assetName={assetData?.name as string}
           />
         );
       },

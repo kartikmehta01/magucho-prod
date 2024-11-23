@@ -45,6 +45,14 @@ export const actionLabels: {
     label: 'Generate Certificate',
     color: 'black',
   },
+  [BookingActions.MARK_AS_COMPLETED]: {
+    label: 'Mark as Completed',
+    color: 'black',
+  },
+  [BookingActions.MARK_AS_NOT_COMPLETED]: {
+    label: 'Not Completed',
+    color: 'black',
+  },
   [BookingActions.NONE]: {
     label: 'NONE',
     color: 'black',
@@ -71,6 +79,14 @@ export const BookingTableHeaders: ReadonlyArray<
         />
       );
     },
+  },
+  {
+    label: 'Vendor Name',
+    name: 'vendorName',
+    sortable: false,
+    width: '10%',
+    filterType: TableFilterType.text,
+    type: ColumnType.text,
   },
   {
     name: 'bookingNumber',

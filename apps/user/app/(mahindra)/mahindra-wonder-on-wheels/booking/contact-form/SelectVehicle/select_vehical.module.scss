@@ -1,0 +1,270 @@
+.mainDiv {
+  width: 100%;
+  height: 100%;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 1rem;
+  width: 64px;
+  height: 48px;
+  background-color: transparent;
+  border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+}
+
+.title {
+  margin-top: 1.5rem;
+
+  h1 {
+    font-family: var(--font-oxanium);
+    color: rgba(173, 184, 203, 1);
+    font-weight: 400;
+    font-size: 48px;
+
+    @media (max-width: 600px) {
+      font-size: 28px;
+    }
+  }
+
+  p {
+    font-family: var(--font-poppins);
+    color: var(--foreground-secondary, rgba(173, 184, 193, 1));
+    font-weight: 400;
+    font-size: 16px;
+
+    @media (max-width: 600px) {
+      font-size: 12px;
+    }
+  }
+}
+
+.carsContainer {
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+
+  @media screen and (max-width: 800px) {
+    flex-direction: column;
+    height: auto;
+    gap: 2rem;
+  }
+
+  .car1 {
+    width: 50%;
+    border: 0.3px solid rgba(140, 155, 169, 1);
+    border-radius: 16px;
+    background-color: rgba(0, 0, 0, 0.25);
+    padding: 1rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease-in-out;
+
+    &.reserved {
+      transition: all 0.3s ease-in-out; /* Smooth transition */
+      border: 1px solid #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+      background-color:rgba(255, 255, 255, 0.25);
+    }
+
+    @media screen and (max-width: 1088px) {
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      flex-direction: column;
+    }
+
+    .car_image_container {
+      max-width: 40%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .car_image {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .car_text {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      h1 {
+        font-family: var(--font-oxanium);
+        font-weight: 500;
+        font-size: 36px;
+        margin: 0;
+
+        @media (max-width: 750px) {
+          font-size: 22px;
+        }
+
+        @media (max-width: 1054px) {
+          font-size: 28px;
+        }
+
+        @media (max-width: 950px) {
+          font-size: 24px;
+        }
+      }
+
+      p {
+        font-family: var(--font-poppins);
+        font-weight: 200;
+        font-size: 12px;
+        margin: 0;
+      }
+
+      .car_text_top {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding-top: 0px;
+        padding-bottom: 8px;
+        margin: 0;
+      }
+
+      .button {
+        width: 100%;
+        height: 48px;
+        border-radius: 2px;
+        background-color: rgba(140, 155, 169, 0.1);
+        color: #fff;
+        border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+        font-family: var(--font-oxanium);
+        font-weight: 500;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 1rem;
+        transition: all 0.3s ease-in-out;
+
+        // &.reserved {
+        //   border: 1px solid #ffffff;
+        //   box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        // }
+      }
+
+      /* Hide the button on small screens */
+      @media (max-width: 520px) {
+        .button {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+.nextButton {
+  cursor: pointer;
+  width: 401px;
+  height: 48px;
+  margin-top: 3rem;
+  background-color: #a92518;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  h1 {
+    font-family: var(--font-oxanium);
+    font-weight: 500;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  @media (max-width: 844px) {
+    cursor: pointer;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+  }
+}
+
+.car_container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.button2 {
+  width: 100%;
+  height: 48px;
+  border-radius: 2px;
+  background-color: rgba(140, 155, 169, 0.1);
+  color: #fff;
+  border: 0.3px solid var(--button-stroke, rgba(255, 255, 255, 0.3));
+  font-family: var(--font-oxanium);
+  font-weight: 500;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 1rem;
+
+  // &.reserved {
+  //   border: 1px solid #ffffff;
+  //   box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  // }
+
+  @media (min-width: 520px) {
+    display: none;
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  width: 5%;
+  height: 5%;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.cars {
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+  flex-direction: row;
+  gap: 1rem;
+  display: flex;
+
+  @media (max-width: 843px) {
+    flex-direction: column;
+  }
+}

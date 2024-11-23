@@ -7,6 +7,7 @@ import ExperienceTableListing from '@/features/experience/components/ExperienceT
 import { ROLES } from '@/features/authentication/types';
 import TabberWithTitles from '@/components/TabberWithTitles';
 import TrainingTableListing from '@/features/training/components/TrainingTableListing';
+import ProductTableListing from '@/features/product/components/ProductTableListing';
 import { VENDOR_ENDPOINTS } from 'constants/endpoints';
 import { useGetCategoryOptionsMutation } from '@/service/categoryApi';
 import useResponse from 'hooks/useResponse';
@@ -48,6 +49,18 @@ export default function AssetManagment() {
             categoryOptions={data}
             role={ROLES.vendor}
             createLink={VENDOR_ENDPOINTS.ASSET_MANAGMENT.CREATE.TRAINING}
+          />
+        );
+      },
+    },
+    {
+      label: AssestTypes.PRODUCT,
+      id: AssestTypes.PRODUCT,
+      render: (): React.ReactNode => {
+        return (
+          <ProductTableListing
+            role={ROLES.vendor}
+            createLink={VENDOR_ENDPOINTS.ASSET_MANAGMENT.CREATE.PRODUCT} 
           />
         );
       },
