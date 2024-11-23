@@ -279,7 +279,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       selectedPincode
     );
     if (waitlistResponse.success) {
-      router.push("/wonder-on-wheels/booking/contact-form/waitlist");
+      router.push("/mahindra-wonder-on-wheels/booking/contact-form/waitlist");
     }
   };
 
