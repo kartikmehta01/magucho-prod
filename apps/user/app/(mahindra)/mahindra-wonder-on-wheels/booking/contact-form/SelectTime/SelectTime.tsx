@@ -326,7 +326,7 @@ export default function SelectTime({
         <div className={styles.buttonContainer}>
           {/* <CustomButton text="Skip" onClick={handleSkip} isLoading={submitLoading} forwardArrow={false}/> */}
           <CustomButton
-            text="Submit"
+            text="Confirm Booking"
             onClick={handleSubmit}
             isLoading={submitLoading}
           />

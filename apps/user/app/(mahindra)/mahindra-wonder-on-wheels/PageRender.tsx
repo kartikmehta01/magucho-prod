@@ -1,6 +1,9 @@
 "use client";
 import "assets/style/styles";
-import { MAHINDRA_CAROUSEL_VIDEO3, MAHINDRA_CAROUSEL_VIDEO4 } from "../../../assets";
+import {
+  MAHINDRA_CAROUSEL_VIDEO3,
+  MAHINDRA_CAROUSEL_VIDEO4,
+} from "../../../assets";
 import logo from "../../../assets/logo.png";
 import carIcon from "../../../assets/car.png";
 import { useRouter } from "next/navigation";
@@ -12,13 +15,16 @@ import VideoCarousel from "./Home/video_carousel";
 import TestDriveComponent from "./Home/TestDrive";
 import ContactUsMahindra from "./Home/ContactUs";
 import MahindraLaunchFooter from "./Home/Footer";
-import { IoIosArrowForward, IoIosVolumeHigh, IoIosVolumeMute } from "react-icons/io";
+import {
+  IoIosArrowForward,
+  IoIosVolumeHigh,
+  IoIosVolumeMute,
+} from "react-icons/io";
 import Invite_code from "./(invite_code)/Invite_code";
 // import first_image from "../../../assets/1_image.png";
 import { useAppContext } from "provider/StoreProvider";
 import TopCornerButton from "./Home/AnimatedButton/TopCornerButton";
 import { GoMute, GoUnmute } from "react-icons/go";
-
 
 const MahindraLaunchPage = () => {
   const router = useRouter();
@@ -79,7 +85,7 @@ const MahindraLaunchPage = () => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-          setIsMobileVideoInView(entry.isIntersecting);
+        setIsMobileVideoInView(entry.isIntersecting);
       },
       { threshold: 0.6 }
     );
@@ -185,7 +191,7 @@ const MahindraLaunchPage = () => {
             style={{
               display: "flex",
               justifyContent: "flex-end",
-              width: "100",
+              width: "100%",
             }}
           >
             {/* Book Drive */}
@@ -194,7 +200,7 @@ const MahindraLaunchPage = () => {
               <img src={carIcon.src} alt="car" />
             </div> */}
             <TopCornerButton
-              text={bookingNumber ? "View Booking" : "Book Drive"}
+              text={bookingNumber ? "View Booking" : "Reserve Now"}
               onClick={
                 bookingNumber ? moveToBookingDetails : handleReserveClick
               }
@@ -208,7 +214,6 @@ const MahindraLaunchPage = () => {
           >
             <div className={styles.contentContainer}>
               <img src={logo.src} alt="Logo" className={styles.logo} />
-              <h1>INTRODUCING</h1>
               <motion.h2
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -230,7 +235,7 @@ const MahindraLaunchPage = () => {
                   delay: 0.2,
                 }}
               >
-                Exclusive Invite Only Experiential Drive
+                An Exclusive Personal Invitation to Experience
               </motion.p>
               <motion.h3
                 initial={{ opacity: 0, y: 30 }}
@@ -241,7 +246,7 @@ const MahindraLaunchPage = () => {
                   delay: 0.2,
                 }}
               >
-                Mahindra’s Electric Origin SUVs
+                Mahindra’s Electric Origin SUVs 
                 <br />
               </motion.h3>
               {!bookingNumber && (
@@ -346,7 +351,7 @@ const MahindraLaunchPage = () => {
                       }}
                     />
                     <span className={styles.buttonText}>
-                      RESERVE YOUR SPOT NOW
+                      RESERVE YOUR EXPERIENCE
                       <IoIosArrowForward style={{ marginLeft: "10px" }} />
                     </span>
                   </button>
@@ -365,7 +370,10 @@ const MahindraLaunchPage = () => {
               className={styles.firstImage}
             />
           </div> */}
-          <motion.section className={styles.videoSectionWeb} onClick={() => setMute(!mute)}>
+          <motion.section
+            className={styles.videoSectionWeb}
+            onClick={() => setMute(!mute)}
+          >
             <motion.div
               className={styles.videoContainer}
               initial={{ width: "850px", height: "508px" }} // Initial dimensions
@@ -383,8 +391,16 @@ const MahindraLaunchPage = () => {
                 cursor: "pointer",
               }}
             >
-              <div className={styles.muteIcon} onClick={() => setMute(!mute)} style={{ position: "absolute", bottom: "20px", right: "20px" }}>
-                {mute ? <GoMute style={{ color: "#fff", fontSize: "28px" }} /> : <GoUnmute style={{ color: "#fff", fontSize: "28px" }} />}
+              <div
+                className={styles.muteIcon}
+                onClick={() => setMute(!mute)}
+                style={{ position: "absolute", bottom: "20px", right: "20px" }}
+              >
+                {mute ? (
+                  <GoMute style={{ color: "#fff", fontSize: "28px" }} />
+                ) : (
+                  <GoUnmute style={{ color: "#fff", fontSize: "28px" }} />
+                )}
               </div>
               <video
                 ref={videoRef}
@@ -404,7 +420,10 @@ const MahindraLaunchPage = () => {
               </video>
             </motion.div>
           </motion.section>
-          <motion.section className={styles.videoSectionMobile} onClick={() => setMobileMute(!mobileMute)}>
+          <motion.section
+            className={styles.videoSectionMobile}
+            onClick={() => setMobileMute(!mobileMute)}
+          >
             <motion.div
               className={styles.videoContainer}
               initial={{ scale: 0.8 }} // Initial dimensions
@@ -421,8 +440,16 @@ const MahindraLaunchPage = () => {
                 position: "relative",
               }}
             >
-              <div className={styles.muteIcon} onClick={() => setMobileMute(!mobileMute)} style={{ position: "absolute", bottom: "20px", right: "20px" }}>
-                {mobileMute ? <GoMute style={{ color: "#fff", fontSize: "28px" }} /> : <GoUnmute style={{ color: "#fff", fontSize: "28px" }} />}
+              <div
+                className={styles.muteIcon}
+                onClick={() => setMobileMute(!mobileMute)}
+                style={{ position: "absolute", bottom: "20px", right: "20px", zIndex: 100, cursor: "pointer" }}
+              >
+                {mobileMute ? (
+                  <GoMute style={{ color: "#fff", fontSize: "28px" }} />
+                ) : (
+                  <GoUnmute style={{ color: "#fff", fontSize: "28px" }} />
+                )}
               </div>
               <video
                 ref={mobileVideoRef}

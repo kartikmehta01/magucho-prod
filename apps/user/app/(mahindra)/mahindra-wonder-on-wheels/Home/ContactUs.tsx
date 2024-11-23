@@ -18,7 +18,7 @@ const ContactUsMahindra = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            Got Questions? <br /> We’re here to help!
+            Got Questions? We’re here to help!
           </motion.h1>
           <p>
             Have any query about the experiential drives or want us to book your

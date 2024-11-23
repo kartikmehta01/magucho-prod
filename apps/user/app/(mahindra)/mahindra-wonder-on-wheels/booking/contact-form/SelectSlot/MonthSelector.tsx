@@ -88,8 +88,8 @@ export const MonthSelector = ({
   };
 
   return (
-    <div className={styles.monthSelector} style={{position: "relative"}} ref={ref}>
-      <div className={styles.monthSelectorOption} onClick={() => setDropdownOpen(!dropdownOpen)} >
+    <div className={styles.monthSelector} style={{position: "relative"}} ref={ref} onClick={() => setDropdownOpen(!dropdownOpen)}>
+      <div className={styles.monthSelectorOption} >
         <div>{selectedMonth}</div>
       </div>
       {dropdownOpen && (
