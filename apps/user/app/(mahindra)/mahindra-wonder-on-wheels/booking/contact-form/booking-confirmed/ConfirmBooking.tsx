@@ -40,7 +40,7 @@ const ConformBooking: React.FC<BookingProps> = ({isRescheduled=false}) => {
       )}
       <div className={styles.buttonContainer}>
         <Link
-          href={`/wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${bookingNo}`}
+          href={`/mahindra-wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${bookingNo}`}
           className={styles.viewButton}
         >
           <CustomButton text="View Booking details" />
@@ -49,7 +49,7 @@ const ConformBooking: React.FC<BookingProps> = ({isRescheduled=false}) => {
 
       <div
         className={styles.goBackButton}
-        onClick={() => router.push("/wonder-on-wheels")}
+        onClick={() => router.push("/mahindra-wonder-on-wheels")}
       >
         <h1>
           BACK TO HOME <IoIosArrowForward />

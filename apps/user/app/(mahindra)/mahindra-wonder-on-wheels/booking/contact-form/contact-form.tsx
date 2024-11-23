@@ -63,7 +63,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
         const inviteCodeValidation = await validateInviteCode(campaignCode!);
         if (!inviteCodeValidation) {
           alert("Invite code expired, please try again");
-          router.push("/wonder-on-wheels");
+          router.push("/mahindra-wonder-on-wheels");
           setCampaignCode(null);
         }
       }
@@ -149,7 +149,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
     <div className={styles.mainDiv}>
       <p
         className={styles.backButton}
-        onClick={() => router.push("/wonder-on-wheels")}
+        onClick={() => router.push("/mahindra-wonder-on-wheels")}
       >
         <IoIosArrowBack />
       </p>
