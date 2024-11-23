@@ -240,7 +240,8 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
               <div className={styles.tandcContainer}>
                 <div
                   className={styles.checkbox}
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     setIsTandCChecked(!isTandCChecked);
                     setTandcError(false);
                   }}
@@ -262,11 +263,14 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                 </div>
                 <div className={styles.tandc}>
                   <span>I agree to the website's </span>
-                  <Link href="/terms-and-conditions.html">
+                  <Link href="/terms-and-conditions.html" target="_blank">
                     Terms & Conditions
                   </Link>{" "}
                   <span>and</span>{" "}
-                  <Link href="/privacy-policy.html">Privacy Policy</Link>.{" "}
+                  <Link href="/privacy-policy.html" target="_blank">
+                    Privacy Policy
+                  </Link>
+                  .{" "}
                   <span className={styles.tandc}>
                     I also consent to being contacted by Mahindra & Mahindra and
                     its associates regarding my expressed interest, through
