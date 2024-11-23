@@ -37,7 +37,7 @@ const ExplorerShowcase = () => {
               viewport={{ once: false }}
             >
               <img src={be6e_logo.src} alt="BE_text" className={styles.be_text} />
-              <p className={styles.description} style={{ width: "85%" }}>
+              <p className={styles.description} style={{ width: "100%" }}>
                 A racing inspired Electric Origin SUV ready to beat everyone
                 with its bold, athletic performance.
               </p>
