@@ -1,34 +1,13 @@
 "use client";
 import React from "react";
-import styles from "./conformBooking.module.scss";
+import styles from "./contactSuccess.module.scss";
 import successIcon from "../../../../../../assets/success.png";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
-interface BookingProps {
-  bookingData: {
-    scheduledFrom: string;
-    scheduledTo: string;
-    userDetails: {
-      firstName: string;
-      email: string;
-      phone: string;
-    };
-    deliveryLocation: {
-      address: string;
-      city: string;
-      state: string;
-    };
-    experienceAndQuantity: Array<{
-      quantity: number;
-      scheduleId: string;
-    }>;
-  };
-}
-
-const ConformBooking: React.FC<BookingProps> = () => {
+const ContactSuccess: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const bookingNo = searchParams.get("bookingNo");
@@ -40,17 +19,13 @@ const ConformBooking: React.FC<BookingProps> = () => {
   return (
     <div className={styles.mainDiv}>
       <img src={successIcon.src} alt="success" className={styles.successIcon} />
-      <h1 className={styles.mainHeading}>
-        Your waitlist request has been confirmed!
-      </h1>
+      <h1 className={styles.mainHeading}>Thank you!</h1>
       <p className={styles.subHeading}>
-      Thank you for your interest!
-      <br /> <br />
-      Please note we don’t guarantee serviceability in the requested pincode. <br /> We will notify you if this experience becomes available in your area.
+        We look forward to hosting you!
       </p>
       <div
         className={styles.goBackButton}
-        onClick={() => router.push("/mahindra-launch")}
+        onClick={() => router.push("/wonder-on-wheels")}
       >
         <h1>
           BACK TO HOME <IoIosArrowForward />
@@ -60,4 +35,4 @@ const ConformBooking: React.FC<BookingProps> = () => {
   );
 };
 
-export default ConformBooking;
+export default ContactSuccess;

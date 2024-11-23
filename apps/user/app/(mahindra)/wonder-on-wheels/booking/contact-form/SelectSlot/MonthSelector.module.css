@@ -1,0 +1,68 @@
+.monthSelector {
+    font-size: 16px;
+    font-family: var(--font-oxanium);
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    outline: none;
+    color: white;
+    appearance: none;
+    padding: 10px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    position: relative;
+    align-items: center;
+    @media (max-width: 768px) {
+        font-size: 14px;
+        padding: 4px 8px;
+        gap: 5px;
+    }
+}
+
+.monthSelectorOption {
+    font-family: var(--font-oxanium);
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    appearance: none;
+    display: flex;
+    position: relative;
+
+    @media (max-width: 768px) {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+}
+
+.dropdownMenu {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.dropdownItem {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.dropdownItem:hover {
+    background-color: #dfdede;
+    color: #000;
+}
+
+.dropdownItem:first-child {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}

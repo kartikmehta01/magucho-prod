@@ -170,7 +170,7 @@ export default function SelectTime({
         // add booking number to local storage
         localStorage.setItem("bookingNumber", response.bookingNumber || "");
         router.push(
-          "/mahindra-launch/booking/contact-form/booking-confirmed?bookingNo=" +
+          "/wonder-on-wheels/booking/contact-form/booking-confirmed?bookingNo=" +
             response.bookingNumber
         );
       } else {

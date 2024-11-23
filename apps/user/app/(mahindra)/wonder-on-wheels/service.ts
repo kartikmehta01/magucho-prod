@@ -96,7 +96,7 @@ export async function completeBooking(payload: any): Promise<{ success: boolean,
             // } else {
             //     alert("Invite code expired, please try again");
             //     setCampaignCode(null);
-            //     router.push("/mahindra-launch");
+            //     router.push("/wonder-on-wheels");
             //     setErrorMessage("Booking failed, please try again");
             // }
         } else {
@@ -107,7 +107,7 @@ export async function completeBooking(payload: any): Promise<{ success: boolean,
             };
             // alert("Invite code expired, please try again");
             // setCampaignCode(null);
-            // router.push("/mahindra-launch");
+            // router.push("/wonder-on-wheels");
             // setErrorMessage("Booking failed, please try again");
         }
         throw new Error("Booking failed");

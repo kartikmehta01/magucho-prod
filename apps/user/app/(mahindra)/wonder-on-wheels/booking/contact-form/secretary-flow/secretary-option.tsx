@@ -61,7 +61,7 @@ export default function SecretaryOption({
       });
     }
 
-    router.push("/mahindra-launch/booking/contact-form/success");
+    router.push("/wonder-on-wheels/booking/contact-form/success");
   };
 
   const shareLink = async () => {

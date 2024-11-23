@@ -18,7 +18,7 @@ const NotAllowed: React.FC = () => {
       </div>
       <button
         className={styles.continueButton}
-        onClick={() => router.push("/mahindra-launch")}
+        onClick={() => router.push("/wonder-on-wheels")}
       >
         Go Back
         <IoIosArrowForward />

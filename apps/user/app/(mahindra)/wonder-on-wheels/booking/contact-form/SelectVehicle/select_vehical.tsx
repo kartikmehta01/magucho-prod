@@ -55,7 +55,7 @@ const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         const inviteCodeValidation = await validateInviteCode(campaignCode!);
         if (!inviteCodeValidation) {
           alert("Invite code expired, please try again");
-          router.push("/mahindra-launch");
+          router.push("/wonder-on-wheels");
           setCampaignCode(null);
         }
       }

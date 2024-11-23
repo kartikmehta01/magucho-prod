@@ -137,12 +137,12 @@ const MahindraLaunchPage = () => {
   // }, [isInView]);
 
   const handleReserveClick = () => {
-    router.push("/mahindra-launch/booking/contact-form");
+    router.push("/wonder-on-wheels/booking/contact-form");
   };
 
   const moveToBookingDetails = () => {
     router.push(
-      "/mahindra-launch/booking/contact-form/booking-details?bookingNo=" +
+      "/wonder-on-wheels/booking/contact-form/booking-details?bookingNo=" +
         bookingNumber
     );
   };

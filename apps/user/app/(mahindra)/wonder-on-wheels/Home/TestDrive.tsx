@@ -147,7 +147,7 @@ const TestDriveComponent = ({
                 <button
                   className={styles.button}
                   onClick={() =>
-                    router.push("/mahindra-launch/booking/contact-form")
+                    router.push("/wonder-on-wheels/booking/contact-form")
                   }
                   onMouseEnter={() => setIsHovered(true)}
                   onMouseLeave={() => setIsHovered(false)}

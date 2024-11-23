@@ -37,6 +37,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   // raw data
   const [data, setData] = useState<ProductExperience[]>([]);
+  const [isRightArrowDisabled, setIsRightArrowDisabled] = useState<boolean>(false);
+  const [isLeftArrowDisabled, setIsLeftArrowDisabled] = useState<boolean>(false);
 
   // loading state
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -103,6 +105,21 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     tomorrow.setUTCHours(tomorrow.getUTCHours() + 5, 30);
     const start = selectedDate || tomorrow;
 
+    const currentMonth = start.toLocaleString("en-US", { month: "long" });
+    console.log("currentMonth", currentMonth);
+
+    const minDate = currentMonth === "December" ? new Date(2024, 11, 8) : new Date(2025, 0, 1);
+    const currentDate = new Date();
+    const effectiveStartDate = currentDate >= minDate ? currentDate : minDate;
+    effectiveStartDate.setUTCHours(effectiveStartDate.getUTCHours() + 5); 
+    effectiveStartDate.setUTCMinutes(effectiveStartDate.getUTCMinutes() + 30);
+    if(start <= effectiveStartDate) {
+      setIsLeftArrowDisabled(true);
+    }
+    else {
+      setIsLeftArrowDisabled(false);
+    }
+
     // Calculate the last day of the start date's month
     const lastDayOfMonth = new Date(start.getFullYear(), start.getMonth() + 1, 0);
     lastDayOfMonth.setUTCHours(lastDayOfMonth.getUTCHours() + 5);
@@ -115,8 +132,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     console.log("start", start, "end", end, "lastDayOfMonth", lastDayOfMonth);
 
     // If the calculated end date exceeds the last day of the month, cap it to the month's last day
-    if (end > lastDayOfMonth) {
+    if (end >= lastDayOfMonth) {
+      setIsRightArrowDisabled(true);
       end = lastDayOfMonth;
+    }
+    else {
+      setIsRightArrowDisabled(false);
     }
 
     setStartDate(start);
@@ -574,7 +595,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             style={{ backgroundImage: `url(${slot_bg.src})` }}
           >
             <div className={styles.dates}>
-              <h1 style={{ fontSize: "20px", fontFamily: "var(--font-oxanium)" }}>
+              {/* <h1 style={{ fontSize: "20px", fontFamily: "var(--font-oxanium)" }}>
                 {selectedDate
                   ? selectedDate.toLocaleString("en-US", {
                       month: "long",
@@ -584,8 +605,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       month: "long",
                       year: "numeric",
                     })}
-              </h1>
-
+              </h1> */}
+              <div style={{position: "relative"}}>
               <MonthSelector
                 onMonthChange={(start, end) => {
                   console.log("start",start, "end",end);
@@ -595,13 +616,14 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   console.log("selectedDate",start);
                 }}
               />
-
+              </div>
               <div className={styles.moveButtons}>
-                {selectedDate &&
+                {!isLeftArrowDisabled && selectedDate &&
                   selectedDate.toDateString() !==
                     new Date(
                       new Date().setUTCDate(new Date().getUTCDate() + 1)
                     ).toDateString() && (
+
                     <div
                       className={styles.moveButton}
                       onClick={() => {
@@ -615,6 +637,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       <IoIosArrowBack />
                     </div>
                   )}
+                {!isRightArrowDisabled && (
                 <div
                   className={styles.moveButton}
                   onClick={() => {
@@ -627,6 +650,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 >
                   <IoIosArrowForward />
                 </div>
+                )}
               </div>
             </div>
             <div
@@ -677,7 +701,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   });
                   const isCurrentDate =
                     date.toDateString() === new Date().toDateString();
-
+                    
+                  if(endDate && date > endDate) return null;
                   return (
                     <div
                       key={index}
