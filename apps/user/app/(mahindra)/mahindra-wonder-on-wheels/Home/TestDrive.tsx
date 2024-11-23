@@ -73,7 +73,7 @@ const TestDriveComponent = ({
           >
             <p>
               Wonder on wheels is an immersive drive experience crafted to get
-              your review on our eSUVs – it is not a sales pitch.
+              your review on our eSUVs.
             </p>
           </motion.div>
         </div>
@@ -96,7 +96,7 @@ const TestDriveComponent = ({
                 <div className={styles.featuresText}>
                   <h1>Exclusive Invitation</h1>
                   <p>
-                    Limited and by invite only exclusive experiential drives
+                    Limited and by invite only experiential drives
                     hand-picked for those who move the world.
                   </p>
                 </div>
@@ -135,8 +135,8 @@ const TestDriveComponent = ({
                 <div className={styles.featuresText}>
                   <h1>Immersive product experience</h1>
                   <p>
-                    A 90 minute long unique & immersive experience delivered by
-                    a product expert that can be also be customized to your
+                    A 90 minute unique & immersive experience delivered by
+                    a product expert that can also be customized to your
                     preference.
                   </p>
                 </div>
@@ -244,7 +244,7 @@ const TestDriveComponent = ({
                     }}
                   />
                   <span className={styles.buttonText}>
-                    RESERVE YOUR SPOT NOW
+                    RESERVE YOUR EXPERIENCE
                     <IoIosArrowForward style={{ marginLeft: "10px" }} />
                   </span>
                 </button>

@@ -62,6 +62,18 @@
       font-weight: 300;
     }
   }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 300;
+    color: #ACBAC5;
+  }
+
+  @media (max-width: 822px) {
+    h3 {
+      font-size: 12px;
+    }
+  }
 }
 
 
@@ -86,7 +98,7 @@
   .button {
     text-align: center;
     font-size: 15px;
-    padding: 10px 20px;
+    padding: 5px 20px;
     border-radius: 4px;
     background-color: #3e515e;
   }
