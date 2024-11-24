@@ -25,15 +25,9 @@ import CustomButton from "../../../Home/AnimatedButton/Button";
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   // date state
   const { campaignCode, setCampaignCode } = useAppContext();
-  const [selectedDate, setSelectedDate] = useState<Date | null>(() => {
-    const tomorrow = new Date();
-    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
-    tomorrow.setUTCHours(tomorrow.getUTCHours() + 5);
-    tomorrow.setUTCMinutes(tomorrow.getUTCMinutes() + 30);
-    return tomorrow;
-  });
-  const [startDate, setStartDate] = useState<Date>(new Date());
-  const [endDate, setEndDate] = useState<Date>(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [startDate, setStartDate] = useState<Date | null >(null);
+  const [endDate, setEndDate] = useState<Date | null>(null);
 
   // raw data
   const [data, setData] = useState<ProductExperience[]>([]);
@@ -100,6 +94,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   //fetching the start and end date
   useEffect(() => {
     // user should be only able to select the date from tommorrow
+    if(!selectedDate) return;
+    
     const tomorrow = new Date();
     tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
     tomorrow.setUTCHours(tomorrow.getUTCHours() + 5, 30);
@@ -176,6 +172,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   //fetching the available slots
   const fetchAvailableSlots = async () => {
+    if(!startDate || !endDate || !pincode || !campaignCode) return;
     try {
       endDate.setUTCHours(endDate.getUTCHours() - 5);
       endDate.setUTCMinutes(endDate.getUTCMinutes() - 30);

@@ -42,7 +42,6 @@ const validationSchema = yup.object().shape({
 });
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
-  const [isTandCChecked, setIsTandCChecked] = useState(false);
   const [tandcError, setTandcError] = useState(false);
   const router = useRouter();
   const [formData, setFormData] = useState({
@@ -54,6 +53,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
   const [isLoading, setIsLoading] = useState(false);
   const { campaignCode, setCampaignCode } = useAppContext();
   const { isSecretaryFlow, setIsSecretaryFlow } = useAppContext();
+  const [isTandCChecked, setIsTandCChecked] = useState(isSecretaryFlow);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -242,6 +242,9 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                   className={styles.checkbox}
                   onClick={(e) => {
                     e.stopPropagation();
+                    if (isSecretaryFlow) {
+                      return;
+                    }
                     setIsTandCChecked(!isTandCChecked);
                     setTandcError(false);
                   }}
