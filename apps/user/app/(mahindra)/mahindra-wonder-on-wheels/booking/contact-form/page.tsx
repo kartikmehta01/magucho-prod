@@ -58,8 +58,6 @@ const ContactPage = () => {
       case 1:
         return <ContactForm onNext={handleNext} />;
       case 2:
-        return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
-      case 3:
         return (
           <SecretaryOption
             onNext={handleNext}
@@ -70,6 +68,8 @@ const ContactPage = () => {
             setTotalSteps={setTotalSteps}
           />
         );
+      case 3:
+        return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
       case 4:
         return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
       case 5:
@@ -126,7 +126,8 @@ const ContactPage = () => {
                   key={index + 1}
                   className={styles.rectangle}
                   style={{
-                    backgroundColor: index + 1 <= currentStep ? "white" : "gray",
+                    backgroundColor:
+                      index + 1 <= currentStep ? "white" : "gray",
                   }}
                 ></div>
               ))}
