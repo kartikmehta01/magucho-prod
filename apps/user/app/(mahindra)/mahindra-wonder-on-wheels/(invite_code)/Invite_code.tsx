@@ -21,7 +21,7 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
   useEffect(() => {
     const codeFromParams = searchParams.get("code");
     if (codeFromParams) {
-      setCode(codeFromParams.split(""));
+      setCode(codeFromParams.split("?")[0].toUpperCase().split("").slice(0, 6));
     }
   }, []);
 
