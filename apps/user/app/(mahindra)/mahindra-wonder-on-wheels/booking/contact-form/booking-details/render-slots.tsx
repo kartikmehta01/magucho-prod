@@ -7,9 +7,9 @@ import AvailableCars from "../SelectSlot/AvailableCars";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
 import SelectTime from "../SelectTime/SelectTime";
+import SelectVehical from "../SelectVehicle/select_vehical";
 import TopCornerButton from "../../../Home/AnimatedButton/TopCornerButton";
-
-const TotalSteps = 2;
+import SelectLocation from "../SelectLocation/SelectLocation";
 
 const RenderSlots = ({
   bookingData,
@@ -21,13 +21,13 @@ const RenderSlots = ({
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
   const [isSecretary, setIsSecretary] = useState(false);
-  const [totalSteps, setTotalSteps] = useState(2);
+  const [totalSteps, setTotalSteps] = useState(4);
 
   const handleNext = (key: string, data = null) => {
-    // if (data) {
-    //   setBookingData({ [key]: data });
-    //   localStorage.setItem(key, JSON.stringify(data));
-    // }
+    if (data) {
+      // setBookingData({ [key]: data });
+      localStorage.setItem(key, JSON.stringify(data));
+    }
     setCurrentStep((prevStep) => prevStep + 1);
   };
 
@@ -41,8 +41,12 @@ const RenderSlots = ({
   const renderSteps = () => {
     switch (currentStep) {
       case 1:
-        return <AvailableCars onNext={handleNext} onPrev={handlePrev} />;
+        return <SelectVehical onNext={handleNext} onPrev={handlePrev} preSelectedVehicle={new Set(bookingData.products.map((product: any) => product.productName.toLowerCase().split(" ").join("-")))} />;
       case 2:
+        return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
+      case 3:
+        return <AvailableCars onNext={handleNext} onPrev={handlePrev} />;
+      case 4:
         return (
           <SelectTime
             onNext={handleNext}
@@ -60,17 +64,32 @@ const RenderSlots = ({
     scheduledTo: string,
     pickupTime?: string | null
   ) => {
+    const vehiclesData = localStorage.getItem("vehiclesData")
+    const parsedVehiclesData = vehiclesData ? JSON.parse(vehiclesData) : null;
+    const locationData = localStorage.getItem("locationData")
+    const parsedLocationData = locationData ? JSON.parse(locationData) : null;
     const bookingDataToSend = {
       bookingNumber: bookingData.bookingNumber,
-      experienceAndQuantity: bookingData.products.map((product: any) => ({
-        productId: product.productId,
-        quantity: product.quantity,
+      experienceAndQuantity: parsedVehiclesData.map((product: any) => ({
+        productId: product.id,
+        quantity: product.count,
       })),
       isMultiDay: isMultiDay,
       slotType: slotType,
       scheduledFrom: scheduledFrom,
       scheduledTo: scheduledTo,
       pickupTime: pickupTime,
+      deliveryLocation: {
+        city: parsedLocationData.city,
+        country: parsedLocationData.country,
+        state: parsedLocationData.state,
+        address: parsedLocationData.address,  
+        pincode: parsedLocationData.pincode,
+        latitude: parsedLocationData.lat,
+        longitude: parsedLocationData.lng,
+        street: parsedLocationData.street,
+        houseNumber: parsedLocationData.houseNumber,
+      }
     };
 
     try {
@@ -116,7 +135,6 @@ const RenderSlots = ({
         </div>
       )}
       <div className={styles.container}>
-        {/* all the forms*/}
         <div
           className={styles.formContainer}
           style={{ maxWidth: "1200px", width: "100%", margin: "0 auto" }}
@@ -130,7 +148,7 @@ const RenderSlots = ({
                   key={index + 1}
                   className={styles.rectangle}
                   style={{
-                    backgroundColor: index + 1 <= currentStep ? "red" : "gray",
+                    backgroundColor: index + 1 <= currentStep ? "white" : "gray",
                   }}
                 ></div>
               ))}
