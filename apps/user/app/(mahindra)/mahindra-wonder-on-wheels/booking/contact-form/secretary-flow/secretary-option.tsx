@@ -251,7 +251,7 @@ export default function SecretaryOption({
                       marginTop: "-20px",
                     }}
                   >
-                    Enter your name
+                    Office Staff Name
                   </span>
                 )}
                 <input
@@ -281,7 +281,7 @@ export default function SecretaryOption({
                       marginTop: "-20px",
                     }}
                   >
-                    Enter your mobile number
+                    Office Staff's WhatsApp Number
                   </span>
                 )}
                 <div className={styles.buttonContainer}>
