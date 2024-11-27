@@ -53,11 +53,11 @@ const BookingDetails = ({
               count: product.quantity,
             }
           })
-          localStorage.setItem("selectedVehicles", JSON.stringify(vehicleData))
+          localStorage.setItem("vehiclesData", JSON.stringify(vehicleData))
           const locationData = {
             pincode: data.data.pincode,
           }
-          localStorage.setItem("locationData", JSON.stringify(locationData))
+          // localStorage.setItem("locationData", JSON.stringify(locationData))
           setCampaignCode(data.data.campaignCode);
           setBookingData(data.data);
         } catch (error) {
