@@ -74,24 +74,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   //Access of the vehical for the previous page
   const { vehicles, setVehicles } = useAppContext();
 
-  //Data from local storage
-  // const FormData =
-  //   typeof window !== "undefined" ? localStorage.getItem("FormData") : null;
-  // const campainCode =
-  //   typeof window !== "undefined" ? localStorage.getItem("campainCode") : null;
-  // const selectedVehicles =
-  //   typeof window !== "undefined"
-  //     ? localStorage.getItem("selectedVehicles")
-  //     : null;
-  // // const parsedFormData = FormData ? JSON.parse(FormData) : null;
-  // const parsedSelectedVehicles = selectedVehicles
-  //   ? JSON.parse(selectedVehicles)
-  //   : null;
-
-  // console.log(campainCode);
-  // console.log(parsedSelectedVehicles);
-
-  //fetching the start and end date
+  
   useEffect(() => {
     // user should be only able to select the date from tommorrow
     if(!selectedDate) return;

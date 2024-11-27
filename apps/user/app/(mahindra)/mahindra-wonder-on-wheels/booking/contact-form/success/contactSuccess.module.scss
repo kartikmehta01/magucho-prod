@@ -53,12 +53,12 @@
   color: var(--input-success, rgba(25, 168, 37, 1));
 
   @media (max-width: 700px) {
-    font-size: 32px;
+    font-size: 45px;
     line-height: 48px;
   }
 
   @media (max-width: 500px) {
-    font-size: 24px;
+    font-size: 32px;
     line-height: 32px;
   }
 }
@@ -71,11 +71,11 @@
   color: white;
 
   @media (max-width: 700px) {
-    font-size: 15px;
+    font-size: 18px;
   }
 
   @media (max-width: 500px) {
-    font-size: 12px;
+    font-size: 16px;
   }
 }
 
@@ -130,5 +130,24 @@
     color: #da726e;
     display: flex;
     margin-top: 6rem;
+  }
+}
+
+.shareButton {
+  width: 100%;
+  align-self: center;
+  @media (min-width: 568px) {
+    display: none;
+  }
+}
+
+.copyButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 568px) {
+    display: none;
   }
 }
