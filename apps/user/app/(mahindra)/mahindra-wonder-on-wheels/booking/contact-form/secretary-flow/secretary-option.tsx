@@ -36,6 +36,9 @@ export default function SecretaryOption({
     secretaryMobile: "",
   });
   const router = useRouter();
+  const [error, setError] = useState("");
+  const savedFormData = localStorage.getItem("contactData");
+  const parsedFormData = savedFormData ? JSON.parse(savedFormData) : null;
 
   const handleChange = (e: any) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -46,8 +49,21 @@ export default function SecretaryOption({
     secretaryMobile: "",
   };
 
+  useEffect(() => {
+    if (error !== "") {
+      if (parsedFormData?.mobilePrimary != formData.secretaryMobile) {
+        setError("");
+      }
+    }
+  }, [error, formData.secretaryMobile]);
+
   const handleSubmit = async (e: any) => {
     e.preventDefault();
+
+    if (parsedFormData?.mobilePrimary === formData.secretaryMobile) {
+      setError("Guest number can not be same as the office number");
+      return;
+    }
 
     if (!generatedLink) {
       await generateLink();
@@ -61,7 +77,9 @@ export default function SecretaryOption({
       });
     }
 
-    router.push("/mahindra-wonder-on-wheels/booking/contact-form/success");
+    router.push(
+      `/mahindra-wonder-on-wheels/booking/contact-form/success?state=101&name=${formData.secretaryName.split(" ")[0]}`
+    );
   };
 
   const shareLink = async () => {
@@ -75,9 +93,11 @@ export default function SecretaryOption({
     if (url === "") {
       return;
     }
-    navigator.share({
-      url,
-    });
+    localStorage.setItem("generatedLink", url);
+    router.push("/mahindra-wonder-on-wheels/booking/contact-form/success");
+    // navigator.share({
+    //   url,
+    // });
   };
 
   const copyLink = async () => {
@@ -90,13 +110,11 @@ export default function SecretaryOption({
     }
     navigator.clipboard.writeText(url);
     setLinkCopied(true);
+    localStorage.setItem("generatedLink", url);
     router.push("/mahindra-wonder-on-wheels/booking/contact-form/success");
   };
 
   const generateLink = async () => {
-    const savedFormData = localStorage.getItem("contactData");
-    const parsedFormData = savedFormData ? JSON.parse(savedFormData) : null;
-
     if (!parsedFormData) {
       toast.error("Please fill the form first");
       return;
@@ -211,6 +229,9 @@ export default function SecretaryOption({
                 <CustomButton text="Share" />
               </div>
             </div>
+            <div className={styles.shareButton} onClick={shareLink}>
+              <CustomButton text="Confirm" />
+            </div>
             <div className={styles.orText}>
               <div className={styles.orLine}></div>
               OR
@@ -283,12 +304,21 @@ export default function SecretaryOption({
                   </span>
                 )}
                 <div className={styles.buttonContainer}>
-                  <CustomButton
-                    type="submit"
-                    text="Submit"
-                    onClick={() => handleSubmit}
-                    isLoading={false}
-                  />
+                  {error !== "" && (
+                    <div style={{ color: "#A92518", fontSize: "12px" }}>
+                      {error}
+                    </div>
+                  )}
+                  <div className={styles.button}>
+                    <CustomButton
+                      type="submit"
+                      text="Submit"
+                      onClick={() => handleSubmit}
+                      isLoading={false}
+                      validation={error !== ""}
+                      validationMessage={error}
+                    />
+                  </div>
                 </div>
               </form>
             </div>

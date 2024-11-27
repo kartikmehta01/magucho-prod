@@ -21,16 +21,18 @@ interface Vehicle {
   description: string;
   count: number;
   projectedRangeText: string;
+  
 }
 
-const SelectVehicle = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
+const SelectVehicle = ({ onNext, onPrev, preSelectedVehicle }: { onNext: any; onPrev: any, preSelectedVehicle?: Set<string> }) => {
   const [data, setData] = useState<any>(null);
   const router = useRouter();
   const [selectedVehicles, setSelectedVehicles] = useState<Set<string>>(
-    new Set()
+    preSelectedVehicle ?? new Set()
   );
   const { campaignCode, setCampaignCode, vehicles, setVehicles } = useAppContext();
   const [errorMessage, setErrorMessage] = useState<string>("");
+  console.log("preSelectedVehicle", preSelectedVehicle);
 
   const fetchData = async (
     campainCode: string | null,
