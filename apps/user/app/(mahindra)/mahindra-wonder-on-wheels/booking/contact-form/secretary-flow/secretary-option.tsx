@@ -90,9 +90,7 @@ export default function SecretaryOption({
     }
     navigator.clipboard.writeText(url);
     setLinkCopied(true);
-    setTimeout(() => {
-      setLinkCopied(false);
-    }, 2000);
+    router.push("/mahindra-wonder-on-wheels/booking/contact-form/success");
   };
 
   const generateLink = async () => {
