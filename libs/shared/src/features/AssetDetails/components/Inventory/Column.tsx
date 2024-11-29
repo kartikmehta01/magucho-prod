@@ -54,12 +54,12 @@ export const InventoryTableHeaders: ReadonlyArray<ColumnDefinition<InventoryItem
     type: ColumnType.numeric,
     precision: 0,
   },
-  {
-    name: 'name',
-    label: 'Product name',
-    width: '25%',
-    type: ColumnType.text,
-  },
+  // {
+  //   name: 'name',
+  //   label: 'Product name',
+  //   width: '25%',
+  //   type: ColumnType.text,
+  // },
   {
     name: 'status',
     label: 'Status',

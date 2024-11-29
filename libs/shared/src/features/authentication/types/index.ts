@@ -28,6 +28,7 @@ export type NewPassword = {
 };
 export enum ROLES {
   user = 'USER',
+  companyAdmin = 'COMPANY_ADMIN',
   vendor = 'VENDOR',
   admin = 'ADMIN',
   mentor = 'MENTOR',

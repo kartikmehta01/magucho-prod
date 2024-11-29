@@ -22,7 +22,11 @@ import UserRequestModal from '@/features/referral/components/modals/UserRequestM
 export const actionLabels: {
   [key in BookingActions]: TableActionDescriptor;
 } = {
-  [BookingActions.VIEW]: {
+  [BookingActions.MODIFY_BOOKING]: {
+    label: 'Modify Booking',
+    color: 'black',
+  },
+  [BookingActions.VIEW_DETAILS]: {
     label: 'View Details',
     color: 'black',
     isParamLink: true,
@@ -65,7 +69,7 @@ export const BookingTableHeaders: ReadonlyArray<
   {
     name: 'assetImage',
     label: '',
-    width: '8%',
+    width: '120px',
     type: ColumnType.custom,
     isShowTooltip: false,
     render: (item: BookedAssetResp) => {
@@ -84,14 +88,22 @@ export const BookingTableHeaders: ReadonlyArray<
     label: 'Vendor Name',
     name: 'vendorName',
     sortable: false,
-    width: '10%',
+    width: '150px',
+    filterType: TableFilterType.text,
+    type: ColumnType.text,
+  },
+  {
+    label: 'Booked Product ID',
+    name: 'inventoryIdentifier',
+    sortable: false,
+    width: '150px',
     filterType: TableFilterType.text,
     type: ColumnType.text,
   },
   {
     name: 'bookingNumber',
     label: 'Booking Number',
-    width: '13%',
+    width: '150px',
     type: ColumnType.custom,
     filterType: TableFilterType.text,
     render: (item: BookedAssetResp): React.ReactNode => {
@@ -105,7 +117,7 @@ export const BookingTableHeaders: ReadonlyArray<
   {
     name: 'bookingDate',
     label: 'Booking Date',
-    width: '14%',
+    width: '150px',
     type: ColumnType.date,
     isTime: true,
     sortable: true,
@@ -113,26 +125,26 @@ export const BookingTableHeaders: ReadonlyArray<
   {
     name: 'assetName',
     label: 'Asset Name',
-    width: '15%',
+    width: '150px',
     type: ColumnType.text,
     sortable: true,
     filterType: TableFilterType.text,
   },
-  {
-    name: 'assetType',
-    label: 'Asset Type',
-    width: '10%',
-    type: ColumnType.custom,
-    render: (item: BookedAssetResp) => {
-      return <>{capitalizeFirstLetter(item?.assetType)}</>;
-    },
-    filterType: TableFilterType.select,
-    options: AssetTypeOptions,
-  },
+  // {
+  //   name: 'assetType',
+  //   label: 'Asset Type',
+  //   width: '10%',
+  //   type: ColumnType.custom,
+  //   render: (item: BookedAssetResp) => {
+  //     return <>{capitalizeFirstLetter(item?.assetType)}</>;
+  //   },
+  //   filterType: TableFilterType.select,
+  //   options: AssetTypeOptions,
+  // },
   {
     name: 'fullName',
     label: 'User Name',
-    width: '10%',
+    width: '150px',
     type: ColumnType.custom,
     sortable: true,
     filterType: TableFilterType.text,
@@ -149,7 +161,7 @@ export const BookingTableHeaders: ReadonlyArray<
   {
     name: 'phoneNumber',
     label: 'Phone Number',
-    width: '15%',
+    width: '150px',
     type: ColumnType.text,
     isShowTooltip: false,
     sortable: true,
@@ -158,7 +170,7 @@ export const BookingTableHeaders: ReadonlyArray<
   {
     name: 'status',
     label: 'Status',
-    width: '10%',
+    width: '150px',
     filterType: TableFilterType.select,
     options: BookingStatusOptions,
     type: ColumnType.custom,
@@ -177,20 +189,32 @@ export const BookingTableHeaders: ReadonlyArray<
   },
   {
     name: 'schedule',
-    label: 'Scheduled From - To',
-    width: '15%',
+    label: 'Scheduled From ',
+    width: '150px',
     isShowTooltip: false,
     type: ColumnType.custom,
     render: (item: BookedAssetResp) => {
       return (
-        <>{generateLabel(item?.schedule?.startDate, item?.schedule?.endDate)}</>
+        <>{generateLabel(item?.schedule?.startDate) + ' - ' + item?.schedule?.startTime}</>
+      );
+    },
+  },
+  {
+    name: 'scheduleTo',
+    label: 'Scheduled To',
+    width: '150px',
+    isShowTooltip: false,
+    type: ColumnType.custom,
+    render: (item: BookedAssetResp) => {
+      return (
+        <>{generateLabel(item?.schedule?.endDate) + ' - ' + item?.schedule?.endTime}</>
       );
     },
   },
   {
     name: 'id',
     label: 'Actions',
-    width: '5%',
+    width: '120px',
     isShowTooltip: false,
     type: ColumnType.custom,
     render: actionsRenderer<BookedAssetResp, BookingActions>(actionLabels),
