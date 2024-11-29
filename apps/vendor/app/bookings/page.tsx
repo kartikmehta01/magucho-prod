@@ -39,7 +39,7 @@ export default function BookingPage() {
       </div>
       <div className="tab-content">
         <div className="vendor-table-scroll">
-          <BookingTable role={ROLES.vendor} removeHeaderKey={['phoneNumber']} />
+          <BookingTable role={ROLES.vendor} removeHeaderKey={[]} />
         </div>
       </div>
     </>

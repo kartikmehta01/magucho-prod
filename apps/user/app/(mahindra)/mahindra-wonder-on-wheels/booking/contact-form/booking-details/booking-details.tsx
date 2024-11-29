@@ -30,7 +30,6 @@ const BookingDetails = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { setCampaignCode } = useAppContext();
 
-
   useEffect(() => {
     const fetchBookingData = async () => {
       if (bookingNo) {
@@ -51,13 +50,12 @@ const BookingDetails = ({
               id: product.productId,
               name: product.productName,
               count: product.quantity,
-            }
-          })
-          localStorage.setItem("vehiclesData", JSON.stringify(vehicleData))
+            };
+          });
+          localStorage.setItem("vehiclesData", JSON.stringify(vehicleData));
           const locationData = {
             pincode: data.data.pincode,
-          }
-          // localStorage.setItem("locationData", JSON.stringify(locationData))
+          };
           setCampaignCode(data.data.campaignCode);
           setBookingData(data.data);
         } catch (error) {
@@ -69,7 +67,6 @@ const BookingDetails = ({
     };
     fetchBookingData();
   }, [bookingNo]);
-
 
   return (
     <>
@@ -125,8 +122,7 @@ const BookingDetails = ({
                     drive.
                   </p>
                 ) : (
-                  <p className={styles.contactDetails}>
-                  </p>
+                  <p className={styles.contactDetails}></p>
                 )}
                 <div className={styles.bookingDetails}>
                   <p className={styles.bookingDetailsTitle}>Booking ID</p>
@@ -142,11 +138,27 @@ const BookingDetails = ({
                             alt={product.productName}
                             className={styles.vehicleImage}
                           />
-                          <div className={styles.vehicleDetails}>
-                            <p className={styles.label}>Vehicle</p>
-                            <p className={styles.vehicleModel}>
-                              {product.productName}
-                            </p>
+                          <div className={styles.vehicleDetailsContainer}>
+                            <div className={styles.vehicleDetails}>
+                              <p className={styles.label}>Vehicle</p>
+                              <p className={styles.vehicleModel}>
+                                {product.productName}
+                              </p>
+                            </div>
+                            <div className={styles.deliveryDate}>
+                              <div className={styles.pickupDate}>
+                                <p className={styles.label}>Pickup Date</p>
+                                <p className={styles.deliveryLocationText}>
+                                  {product?.deliveryDate}
+                                </p>
+                              </div>
+                              <div className={styles.deliveryTime}>
+                                <p className={styles.label}>Pickup Time</p>
+                                <p className={styles.deliveryLocationText}>
+                                  {product?.deliveryTime}
+                                </p>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       )
@@ -154,20 +166,6 @@ const BookingDetails = ({
                   </div>
                 )}
                 <div className={styles.deliveryDetails}>
-                  <div className={styles.deliveryDate}>
-                    <div className={styles.pickupDate}>
-                      <p className={styles.label}>Pickup Date</p>
-                      <p className={styles.deliveryLocationText}>
-                        {bookingData?.deliveryDate}
-                      </p>
-                    </div>
-                    <div className={styles.deliveryTime}>
-                      <p className={styles.label}>Pickup Time</p>
-                      <p className={styles.deliveryLocationText}>
-                        {bookingData?.deliveryTime}
-                      </p>
-                    </div>
-                  </div>
                   <div className={styles.deliveryLocation}>
                     <p className={styles.label}>Pickup Location</p>
                     <p className={styles.deliveryLocationText}>
@@ -203,9 +201,9 @@ const BookingDetails = ({
           </div>
         )}
         {isModalOpen && (
-        <CancelBookingModal
-          isModalOpen={isModalOpen}
-          setIsModalOpen={setIsModalOpen}
+          <CancelBookingModal
+            isModalOpen={isModalOpen}
+            setIsModalOpen={setIsModalOpen}
             bookingNumber={bookingNo || ""}
           />
         )}

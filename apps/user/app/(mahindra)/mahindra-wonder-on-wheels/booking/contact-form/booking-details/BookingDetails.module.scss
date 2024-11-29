@@ -93,7 +93,7 @@
 
 .displayDataBox {
   width: 100%;
-  max-width: 830px;
+  max-width: 900px;
   display: flex;
   flex-direction: column;
   border-radius: 10px;
@@ -156,7 +156,8 @@
   gap: 16px;
   width: 100%;
   padding-top: 19px;
-  @media (max-width: 800px) {
+  flex-direction: row;
+  @media (max-width: 900px) {
     flex-direction: column;
   }
 }
@@ -178,6 +179,7 @@
 .vehicleModel {
   margin-bottom: 0;
   font-size: 32px;
+  width: 100%;
 
   @media (max-width: 700px) {
     font-size: 24px;
@@ -186,7 +188,7 @@
 
 .vehicleDetails {
   display: flex;
-  width: 50%;
+  width: 100%;
   flex-direction: column;
   justify-content: center;
 }
@@ -194,7 +196,7 @@
 .vehicleImage {
   display: flex;
   max-width: 100%;
-  width: 200px;
+  width: 210px;
   height: auto;
   border-radius: 8px;
 
@@ -215,7 +217,7 @@
 }
 
 .deliveryLocationText {
-  font-size: 16px;
+  font-size: 14px;
   max-width: 400px;
 
   @media (max-width: 700px) {
@@ -227,11 +229,6 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-
-  @media (max-width: 700px) {
-    gap: 20px;
-    flex-direction: row;
-  }
 }
 
 .deliveryDetails {
@@ -283,4 +280,11 @@
   align-items: center;
   justify-content: center;
   width: 100%;
+}
+
+.vehicleDetailsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
 }

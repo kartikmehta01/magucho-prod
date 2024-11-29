@@ -117,7 +117,8 @@ export interface RefundRequestDetailsBody extends BasicRequestParmsWithId {
 }
 
 export enum BookingActions {
-  VIEW = 'VIEW_DETAILS',
+  VIEW_DETAILS = 'VIEW_DETAILS',
+  MODIFY_BOOKING = 'MODIFY_BOOKING',
   MARK_AS_COMPLETED = 'MARK_AS_COMPLETED',
   STARTED = 'STARTED',
   COMPLETED = 'COMPLETED',
@@ -340,6 +341,8 @@ export interface BookedAssetResp extends Identifiable {
   isGift?: true;
   comment?: string;
   schedule: BookedAssetSchedule;
+  scheduleFrom: string | Date;
+  scheduleTo: string | Date;
   options: BookedAssetPriceOption[];
   companyName?: string;
   companySlug?: string;
@@ -356,6 +359,8 @@ export interface BookedAssetResp extends Identifiable {
   failureRemarks?: string;
   failureReason?: string;
   vendorName?: string;
+  inventoryIdentifier?: string;
+  mentorName?: string;
 }
 
 export interface BookingFeedback {

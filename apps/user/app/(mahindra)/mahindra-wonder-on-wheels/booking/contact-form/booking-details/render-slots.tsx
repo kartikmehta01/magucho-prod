@@ -60,25 +60,26 @@ const RenderSlots = ({
   const handleSubmit = async (
     isMultiDay: boolean,
     slotType: string,
-    scheduledFrom: string,
-    scheduledTo: string,
-    pickupTime?: string | null
-  ) => {
-    const vehiclesData = localStorage.getItem("vehiclesData")
+    scheduledFrom: string[],
+    scheduledTo: string[],
+    pickupTime: string[]
+  ): Promise<boolean> => {
+    const vehiclesData = localStorage.getItem("vehiclesData");
     const parsedVehiclesData = vehiclesData ? JSON.parse(vehiclesData) : null;
-    const locationData = localStorage.getItem("locationData")
+    const locationData = localStorage.getItem("locationData");
     const parsedLocationData = locationData ? JSON.parse(locationData) : null;
     const bookingDataToSend = {
       bookingNumber: bookingData.bookingNumber,
-      experienceAndQuantity: parsedVehiclesData.map((product: any) => ({
+      experienceAndQuantity: parsedVehiclesData.map((product: any,index:number) => ({
         productId: product.id,
         quantity: product.count,
+        scheduledFrom:scheduledFrom[index],
+        scheduledTo:scheduledTo[index],
+        pickupTime:pickupTime[index]
       })),
       isMultiDay: isMultiDay,
       slotType: slotType,
-      scheduledFrom: scheduledFrom,
-      scheduledTo: scheduledTo,
-      pickupTime: pickupTime,
+
       deliveryLocation: {
         city: parsedLocationData.city,
         country: parsedLocationData.country,
@@ -112,8 +113,10 @@ const RenderSlots = ({
       );
       const result = await response.json();
       console.log("Booking rescheduled successfully:", result);
+      return true;
     } catch (error) {
       console.error("Error rescheduling booking:", error);
+      return false;
     }
   };
 
