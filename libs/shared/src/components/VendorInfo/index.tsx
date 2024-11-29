@@ -75,6 +75,13 @@ const VendorInfo = ({ role }: { role: ROLES }) => {
   const [urlInfo, setUrlInfo] = useState({
     VENDOR:
       VENDOR_ENDPOINTS.PROFILE_SUBMITTED_DETAILS + '?requestId=' + requestId,
+    COMPANY_ADMIN: requestId
+      ? VENDOR_ENDPOINTS.PROFILE_SUBMITTED_DETAILS + '?requestId=' + requestId
+      : ADMIN_ENDPOINTS.VENDOR_MANAGEMENT.INFO +
+        '?companyId=' +
+        compId +
+        '&vendorId=' +
+        vendorId,
     ADMIN: requestId
       ? ADMIN_ENDPOINTS.VENDOR_MANAGEMENT.INFO + '?requestId=' + requestId
       : ADMIN_ENDPOINTS.VENDOR_MANAGEMENT.INFO +
@@ -104,6 +111,13 @@ const VendorInfo = ({ role }: { role: ROLES }) => {
     return {
       VENDOR:
         VENDOR_ENDPOINTS.PROFILE_SUBMITTED_DETAILS + '?requestId=' + requestId,
+      COMPANY_ADMIN: requestId
+        ? VENDOR_ENDPOINTS.PROFILE_SUBMITTED_DETAILS + '?requestId=' + requestId
+        : VENDOR_ENDPOINTS.PROFILE_SUBMITTED_DETAILS +
+          '?companyId=' +
+          compId +
+            '&vendorId=' +
+            vendorId,
       ADMIN: requestId
         ? ADMIN_ENDPOINTS.VENDOR_MANAGEMENT.INFO + '?requestId=' + requestId
         : ADMIN_ENDPOINTS.VENDOR_MANAGEMENT.INFO +

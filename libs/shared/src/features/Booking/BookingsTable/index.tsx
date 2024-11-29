@@ -249,13 +249,8 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
         setIsCompletedFeedback(action === BookingActions.MARK_AS_COMPLETED);
         setShowFeedbackModal(true);
       } else if (action === BookingActions.MODIFY_BOOKING) {
-        // if current site url has qa then baseUrl will be https://qa.magucho.com
-        // else baseUrl will be https://magucho.com 
-        // handle local host as well 
-
-        const currentUrl = window.location.href;
-        const baseUrl = currentUrl.includes('qa') || currentUrl.includes('localhost') ? 'https://qa.magucho.com' : 'https://magucho.com';
-        const url = `${baseUrl}/mahindra-wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${booking.bookingNumber}`;
+        const BaseURL = String(process.env.NEXT_PUBLIC_APP_URL);
+        const url = `${BaseURL}/mahindra-wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${booking.bookingNumber}`;
 
         window.open(url, '_blank');
 
