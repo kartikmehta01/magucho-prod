@@ -248,6 +248,12 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
         setFeedbackBookingId(booking.id);
         setIsCompletedFeedback(action === BookingActions.MARK_AS_COMPLETED);
         setShowFeedbackModal(true);
+      } else if (action === BookingActions.MODIFY_BOOKING) {
+        const BaseURL = String(process.env.NEXT_PUBLIC_APP_URL);
+        const url = `${BaseURL}/mahindra-wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${booking.bookingNumber}`;
+
+        window.open(url, '_blank');
+
       } else {
         setPendingAction(action);
         setBookingItem(booking);

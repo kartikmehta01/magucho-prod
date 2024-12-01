@@ -141,16 +141,13 @@ const RefundDetailModal = memo(
                 <Col className="title-details">
                   Refund Type :{' '}
                   <span className="value-details">
-                    {' '}
-                    {(
+                    {refundTypeActionStatus ? (
                       <TableStatusText
-                        backgroundColor={
-                          refundTypeActionStatus?.backgroundColor
-                        }
-                        color={refundTypeActionStatus?.color}
-                        label={refundTypeActionStatus?.label}
+                        backgroundColor={refundTypeActionStatus.backgroundColor}
+                        color={refundTypeActionStatus.color}
+                        label={refundTypeActionStatus.label}
                       />
-                    ) ?? '-'}
+                    ) : '-'}
                   </span>
                 </Col>
                 <Col className="title-details">

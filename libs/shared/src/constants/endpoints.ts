@@ -361,6 +361,9 @@ export const APIS_ENDPOINTS = {
     getAssetUrl: '/aws/get-s3-signed-url',
   },
   vendorInventory: '/vendor-inventory',
+  vendor: {
+    GET_ALL: '/vendor/get-all-vendors',
+  },
   submitProductExperienceFeedback: '/order/product-experience-feedback',
   cancelProductExperienceFeedback: '/order/product-experience-booking/:id/cancel',
   assignBookingToMentor: '/bookings/:id/assign-mentor',

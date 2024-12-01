@@ -52,7 +52,7 @@ const AssetInformation = ({
 
   const productTabs = [
     AssetTabsType.info,
-    AssetTabsType.booking,
+    // AssetTabsType.booking,
     AssetTabsType.inventory,
   ];
 
