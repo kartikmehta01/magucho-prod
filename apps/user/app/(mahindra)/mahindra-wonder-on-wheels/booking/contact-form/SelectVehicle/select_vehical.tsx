@@ -62,7 +62,9 @@ const SelectVehicle = ({ onNext, onPrev, preSelectedVehicle }: { onNext: any; on
         }
       }
     };
-    checkInviteCode();
+    if(!preSelectedVehicle){
+      checkInviteCode();
+    }
   }, [campaignCode]);
 
   useEffect(() => {
