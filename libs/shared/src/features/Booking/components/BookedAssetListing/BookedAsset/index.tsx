@@ -1,18 +1,20 @@
-import { CAMERA, TIME } from '@/assets/images';
+import { ARROWRIGHT, CAMERA, TIME } from "@/assets/images";
 import {
   generateLabel,
   getFormattedTimeForView,
   statusLabels,
-} from '@/features/Booking/constant/static';
+} from "@/features/Booking/constant/static";
 
-import { APPLICATION_ENDPOINTS } from 'constants/endpoints';
-import { BookedAssetResp } from '@/features/Booking/types';
-import { CALANDERTODAY } from '@/assets/images';
-import ImageWithPlaceholder from '@/elements/ImageWithPlaceholder';
-import Link from 'next/link';
-import { ROLES } from '@/features/authentication/types';
-import { TableStatusText } from '@/components/Table/TableStatusText';
-import { getStatusLabel } from 'lib/helper/functional';
+import { APPLICATION_ENDPOINTS } from "constants/endpoints";
+import { BookedAssetResp } from "@/features/Booking/types";
+import { CALANDERTODAY } from "@/assets/images";
+import ImageWithPlaceholder from "@/elements/ImageWithPlaceholder";
+import Link from "next/link";
+import { ROLES } from "@/features/authentication/types";
+import { TableStatusText } from "@/components/Table/TableStatusText";
+import { getStatusLabel } from "lib/helper/functional";
+import "./index.scss";
+import Button from "react-bootstrap/esm/Button";
 
 export default function BookedAsset({
   item,
@@ -26,15 +28,8 @@ export default function BookedAsset({
   const statusAction = getStatusLabel(statusLabels, item.status);
 
   return (
-    <Link
-      className="list"
-      href={`${
-        role === ROLES.user
-          ? APPLICATION_ENDPOINTS.BOOKINGS
-          : APPLICATION_ENDPOINTS.VENDOR_MOBILE_BOOKINGS
-      }/${item.bookingNumber}`}
-    >
-      <div className="list-image">
+    <div className="asset-container-link">
+      {/* <div className="list-image">
         <ImageWithPlaceholder
           src={item?.assetImage ?? CAMERA}
           alt="Camera"
@@ -92,7 +87,56 @@ export default function BookedAsset({
             label={statusAction.label}
           />
         </p>
+      </div> */}
+
+      <div className="asset-container">
+        <div className="top-section">
+          <div className="booking-id">
+            <h3>BOOKING ID</h3>
+            <p>{item.bookingNumber}</p>
+          </div>
+          <Link
+            href={`${
+              role === ROLES.user
+                ? APPLICATION_ENDPOINTS.BOOKINGS
+                : APPLICATION_ENDPOINTS.VENDOR_MOBILE_BOOKINGS
+            }/${item.bookingNumber}`}
+            className="details-link"
+          >
+            Details{" "}
+            <ImageWithPlaceholder
+              src={ARROWRIGHT}
+              alt="Arrow Right"
+              width={14}
+              height={14}
+            />
+          </Link>
+        </div>
+        <div className="image-section">
+          <ImageWithPlaceholder
+            src={item?.assetImage ?? CAMERA}
+            alt="Camera"
+            width={100}
+            height={70}
+            className="asset-image"
+          />
+          <div className="asset-name">
+            <p>VEHICLE</p>
+            <h3>{item.assetName}</h3>
+          </div>
+        </div>
+        <div className="button-container">
+          <button className="modify-booking-button">Modify Booking</button>
+
+          <button className="start-ride-button">
+            <Link
+              href={`${APPLICATION_ENDPOINTS.START_RIDE}?bookingNumber=${item.bookingNumber}`}
+            >
+              Start Ride{" "}
+            </Link>
+          </button>
+        </div>
       </div>
-    </Link>
+    </div>
   );
 }

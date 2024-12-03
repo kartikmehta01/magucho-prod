@@ -58,3 +58,4 @@ const BookedAssetListing = ({
 };
 
 export default withAuth<IBookedAssetListingProps>(BookedAssetListing);
+
