@@ -1,0 +1,129 @@
+.asset-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 15px;
+  border-radius: 20px;
+  background-color: #FAFAFA;
+}
+
+
+
+.asset-container-link {
+    margin: 5px 0px;
+}
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.booking-id {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #000000;
+
+    h3 {
+        font-size: 12px;
+        font-weight: 300;
+        color: #ACBAC5;
+    }   
+
+    p {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 22px;
+    }
+}
+
+
+.details-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &:active {
+        text-decoration: none;
+    }
+
+    &:visited {
+        text-decoration: none;
+    }
+
+    &:focus {
+        text-decoration: none;
+    }
+}
+
+.asset-image {
+  border-radius: 10px !important;
+}
+
+.asset-name {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #000000;
+
+  p {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+.image-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.button-container {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+button{
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modify-booking-button{
+    background-color: #FFFFFF;
+    color: #000000;
+    border: 1px solid #000000;
+}
+
+.start-ride-button {
+  background-color: #000000;
+  color: #FFFFFF;  
+  border: 1px solid #000000;
+
+  a {
+    text-decoration: none;
+    color: #FFFFFF;
+  }
+}
