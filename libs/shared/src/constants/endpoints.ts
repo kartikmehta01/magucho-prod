@@ -422,6 +422,7 @@ export const APPLICATION_ENDPOINTS = {
   VENDOR_MOBILE_BOOKINGS: '/mobile-bookings',
   CONCIERGE: '/concierge',
   COMANY_DETAILS: '/company/:slug',
+  START_RIDE: '/mobile-bookings/start-ride',
 };
 
 export const VENDOR_ENDPOINTS = {

@@ -135,8 +135,8 @@ const TestDriveComponent = ({
                 <div className={styles.featuresText}>
                   <h1>Immersive product experience</h1>
                   <p>
-                    A 90 minute unique & immersive experience delivered by
-                    a product expert that can also be customized to your
+                    2 hours unique & immersive experience delivered by a
+                    product expert that can also be customized to your
                     preference.
                   </p>
                 </div>
