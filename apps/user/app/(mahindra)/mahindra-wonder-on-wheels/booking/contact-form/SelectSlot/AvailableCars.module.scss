@@ -93,6 +93,10 @@
     width: 340px;
     padding: 5px 3px;
   }
+  @media (max-width: 420px) {
+    width: 320px;
+    gap: 0px;
+  }
 
 
   .button {
@@ -101,15 +105,22 @@
     padding: 5px 20px;
     border-radius: 4px;
     background-color: #3e515e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
 
   @media (max-width: 822px) {
     .button {
       font-size: 12px;
-      padding: 0.5rem 1rem;
+      padding: 5px 10px;
+      gap: 0px;
     }
   }
+
+
 }
 
 .avlaibleCarsContainer {

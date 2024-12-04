@@ -101,7 +101,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const start = selectedDate || tomorrow;
 
     const currentMonth = start.toLocaleString("en-US", { month: "long" });
-    console.log("currentMonth", currentMonth);
+    // console.log("currentMonth", currentMonth);
 
     const minDate =
       currentMonth === "December"
@@ -126,7 +126,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     let end = new Date(start);
     end.setUTCDate(start.getUTCDate() + 5);
 
-    console.log("start", start, "end", end, "lastDayOfMonth", lastDayOfMonth);
+    // console.log("start", start, "end", end, "lastDayOfMonth", lastDayOfMonth);
     if (end >= lastDayOfMonth) {
       setIsRightArrowDisabled(true);
       end = lastDayOfMonth;
@@ -272,14 +272,14 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         };
       }
     );
-    console.log("groupedData", groupedData);
+    // console.log("groupedData", groupedData);
     return groupedData;
   };
 
   const displayData = processSlots(data).filter(
     (group) => group.slotType === selectedTab
   );
-  console.log("displayData", displayData);
+  // console.log("displayData", displayData);
 
   const short_test_drive_count = (
     date: Date,
@@ -376,9 +376,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     handleSlotsCallback();
   }, [handleSlotsCallback]);
 
-  useEffect(() => {
-    console.log("selectedSlotsArray", selectedSlotsArray);
-  }, [selectedSlotsArray]);
 
   const handleSlotSelection = (
     date: Date,
@@ -464,7 +461,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     isMultiDay: boolean,
     timeOfDay?: "morning" | "evening",
   ) => {
-    console.log("data", data);
     const transformedSlots = data.flatMap((product) =>
       product.productName === vehicle && isMultiDay === product.isMultiDay
         ? product.slots
@@ -526,7 +522,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   width: tab === "multi-day" ? "55%" : "45%",
                 }}
               >
-                <div>{tab === "multi-day" ? "Long Drive" : "Short Drive"}</div>
+                <div>{tab === "multi-day" ? "Long Drive (Unaided)" : "Short Drive (Aided)"}</div>
                 <div
                   style={{ fontSize: "12px", fontWeight: "300", marginTop: "" }}
                 >
@@ -553,11 +549,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
               <div style={{ position: "relative" }}>
                 <MonthSelector
                   onMonthChange={(start, end) => {
-                    console.log("start", start, "end", end);
+                    // console.log("start", start, "end", end);
                     start.setUTCHours(start.getUTCHours() + 5);
                     start.setUTCMinutes(start.getUTCMinutes() + 30);
                     setSelectedDate(start);
-                    console.log("selectedDate", start);
+                    // console.log("selectedDate", start);
                   }}
                 />
               </div>
@@ -699,10 +695,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         "BE 6e",
                                         true
                                       );
-                                      console.log(
-                                        "transformedSlots",
-                                        transformedSlots
-                                      );
+                                      // console.log(
+                                      //   "transformedSlots",
+                                      //   transformedSlots
+                                      // );
                                       handleSlotSelection(
                                         date,
                                         transformedSlots,
@@ -763,10 +759,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         "XEV 9e",
                                         true
                                       );
-                                      console.log(
-                                        "transformedSlots",
-                                        transformedSlots
-                                      );
+                                      // console.log(
+                                      //   "transformedSlots",
+                                      //   transformedSlots
+                                      // );
                                       handleSlotSelection(
                                         date,
                                         transformedSlots,
@@ -869,10 +865,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                           false,
                                           "morning",
                                         );
-                                        console.log(
-                                          "transformedSlots",
-                                          transformedSlots
-                                        );
+                                        // console.log(
+                                        //   "transformedSlots",
+                                        //   transformedSlots
+                                        // );
                                         handleSlotSelection(
                                           date,
                                           transformedSlots,
@@ -953,10 +949,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                           false,
                                           "morning",
                                         );
-                                        console.log(
-                                          "transformedSlots",
-                                          transformedSlots
-                                        );
+                                        // console.log(
+                                        //   "transformedSlots",
+                                        //   transformedSlots
+                                        // );
                                         handleSlotSelection(
                                           date,
                                           transformedSlots,
@@ -1058,10 +1054,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                           false,
                                           "evening",
                                         );
-                                        console.log(
-                                          "transformedSlots",
-                                          transformedSlots
-                                        );
+                                        // console.log(
+                                        //   "transformedSlots",
+                                        //   transformedSlots
+                                        // );
                                         handleSlotSelection(
                                           date,
                                           transformedSlots,
@@ -1143,10 +1139,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                           false,
                                           "evening",
                                         );
-                                        console.log(
-                                          "transformedSlots",
-                                          transformedSlots
-                                        );
+                                        // console.log(
+                                        //   "transformedSlots",
+                                        //   transformedSlots
+                                        // );
                                         handleSlotSelection(
                                           date,
                                           transformedSlots,
