@@ -57,42 +57,42 @@ const ContactPage = () => {
     switch (currentStep) {
       case 1:
         return <ContactForm onNext={handleNext} />;
+      // case 2:
+      //   return (
+      //     <SecretaryOption
+      //       onNext={handleNext}
+      //       onPrev={handlePrev}
+      //       isSecretary={isSecretary}
+      //       setIsSecretary={setIsSecretary}
+      //       totalSteps={totalSteps}
+      //       setTotalSteps={setTotalSteps}
+      //     />
+      //   );
       case 2:
-        return (
-          <SecretaryOption
-            onNext={handleNext}
-            onPrev={handlePrev}
-            isSecretary={isSecretary}
-            setIsSecretary={setIsSecretary}
-            totalSteps={totalSteps}
-            setTotalSteps={setTotalSteps}
-          />
-        );
-      case 3:
         return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
-      case 4:
+      case 3:
         return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
-      case 5:
+      case 4:
         return <AvailableCars onNext={handleNext} onPrev={handlePrev} />;
-      case 6:
+      case 5:
         return <SelectTime onNext={handleNext} onPrev={handlePrev} />;
     }
   };
 
-  const secretaryRenderSteps = () => {
-    switch (currentStep) {
-      case 1:
-        return <ContactForm onNext={handleNext} />;
-      case 2:
-        return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
-      case 3:
-        return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
-      case 4:
-        return <AvailableCars onNext={handleNext} onPrev={handlePrev} />;
-      case 5:
-        return <SelectTime onNext={handleNext} onPrev={handlePrev} />;
-    }
-  };
+  // const secretaryRenderSteps = () => {
+  //   switch (currentStep) {
+  //     case 1:
+  //       return <ContactForm onNext={handleNext} />;
+  //     case 2:
+  //       return <SelectVehical onNext={handleNext} onPrev={handlePrev} />;
+  //     case 3:
+  //       return <SelectLocation onNext={handleNext} onPrev={handlePrev} />;
+  //     case 4:
+  //       return <AvailableCars onNext={handleNext} onPrev={handlePrev} />;
+  //     case 5:
+  //       return <SelectTime onNext={handleNext} onPrev={handlePrev} />;
+  //   }
+  // };
 
   return (
     <div className={styles.mainDiv}>
@@ -142,7 +142,8 @@ const ContactPage = () => {
           </div>
 
           <div className={styles.form}>
-            {isSecretaryFlow ? secretaryRenderSteps() : renderSteps()}
+            {/* {isSecretaryFlow ? secretaryRenderSteps() : renderSteps()} */}
+            {renderSteps()}
           </div>
         </div>
       </div>
