@@ -15,47 +15,49 @@ import { validateInviteCode } from "../../service";
 import CustomButton from "../../Home/AnimatedButton/Button";
 import Link from "next/link";
 
-const validationSchema = yup.object().shape({
-  name: yup.string().required("Name is required"),
-  mobilePrimary: yup
+const guestValidationSchema = yup.object().shape({
+  guestName: yup.string().required("Name is required"),
+  guestMobile: yup
     .string()
     .matches(/^[1-9][0-9]{9}$/, "Mobile number must be 10 digits")
-    .required("Primary mobile is required"),
-  mobileSecondary: yup
+    .required("Mobile number is required"),
+  guestEmail: yup.string().email("Invalid email").required("Email is required"),
+});
+
+const reserverValidationSchema = yup.object().shape({
+  reserverName: yup.string().required("Name is required"),
+  reserverMobile: yup
     .string()
-    .test(
-      "mobile-secondary-validation",
-      "Mobile number must be 10 digits",
-      function (value) {
-        if (!value || value === "") return true; // Allow empty secondary numbers
-        return /^[1-9][0-9]{9}$/.test(value || "");
-      }
-    )
-    .test(
-      "mobile-secondary-unique",
-      "Secondary mobile number must be different from the primary number",
-      function (value) {
-        return value !== this.parent.mobilePrimary; // Compare with mobilePrimary
-      }
-    ),
-  email: yup.string().email("Invalid email").required("Email is required"),
+    .matches(/^[1-9][0-9]{9}$/, "Mobile number must be 10 digits")
+    .required("Mobile number is required"),
+  reserverEmail: yup
+    .string()
+    .email("Invalid email")
+    .required("Email is required"),
 });
 
 const ContactForm = ({ onNext }: { onNext: any }) => {
   const [tandcError, setTandcError] = useState(false);
   const router = useRouter();
-  const [formData, setFormData] = useState({
-    name: "",
-    mobilePrimary: "",
-    mobileSecondary: "",
-    email: "",
+  const [guestFormData, setGuestFormData] = useState({
+    guestName: "",
+    guestMobile: "",
+    guestEmail: "",
+  });
+  const [reserverFormData, setReserverFormData] = useState({
+    reserverName: "",
+    reserverMobile: "",
+    reserverEmail: "",
   });
   const [isLoading, setIsLoading] = useState(false);
   const { campaignCode, setCampaignCode } = useAppContext();
   const { isSecretaryFlow, setIsSecretaryFlow } = useAppContext();
   const [isTandCChecked, setIsTandCChecked] = useState(isSecretaryFlow);
-
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [sameAsAbove, setSameAsAbove] = useState(false);
+  const [guestErrors, setGuestErrors] = useState<Record<string, string>>({});
+  const [reserverErrors, setReserverErrors] = useState<Record<string, string>>(
+    {}
+  );
 
   useEffect(() => {
     const checkInviteCode = async () => {
@@ -72,73 +74,120 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
   }, [campaignCode]);
 
   useEffect(() => {
-    const formData = localStorage.getItem("FormData");
-    if (formData) {
-      const parsedFormData = JSON.parse(formData);
-      setFormData({
-        name: parsedFormData.name || "",
-        mobilePrimary: parsedFormData.mobilePrimary || "",
-        mobileSecondary: parsedFormData.mobileSecondary || "",
-        email: parsedFormData.email || "" ,
+    const savedData = localStorage.getItem("FormData");
+    if (savedData) {
+      const parsedData = JSON.parse(savedData);
+      setGuestFormData({
+        guestName: parsedData.guestName || "",
+        guestMobile: parsedData.guestMobile || "",
+        guestEmail: parsedData.guestEmail || "",
+      });
+      setReserverFormData({
+        reserverName: parsedData.reserverName || "",
+        reserverMobile: parsedData.reserverMobile || "",
+        reserverEmail: parsedData.reserverEmail || "",
       });
     }
   }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  useEffect(() => {
+    if (sameAsAbove) {
+      setReserverFormData({
+        reserverName: guestFormData.guestName,
+        reserverMobile: guestFormData.guestMobile,
+        reserverEmail: guestFormData.guestEmail,
+      });
+    }
+  }, [sameAsAbove, guestFormData]);
+
+  const handleGuestChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    let updatedValue = value;
 
-    // Allow only digits for mobile numbers and pincode
-    if (name === "mobilePrimary" || name === "mobileSecondary") {
-      let digitsOnlyValue = value.replace(/\D/g, "");
-
-      if (
-        (name === "mobilePrimary" || name === "mobileSecondary") &&
-        digitsOnlyValue.startsWith("0")
-      ) {
-        digitsOnlyValue = digitsOnlyValue.slice(1); // Remove leading zero
+    if (name === "guestMobile") {
+      updatedValue = value.replace(/\D/g, "");
+      if (updatedValue.startsWith("0")) {
+        updatedValue = updatedValue.slice(1);
       }
-
-      setFormData({ ...formData, [name]: digitsOnlyValue });
-    } else {
-      setFormData({ ...formData, [name]: value });
     }
 
-    // Clear error when user starts typing
-    if (errors[name]) {
-      setErrors({ ...errors, [name]: "" });
+    setGuestFormData({ ...guestFormData, [name]: updatedValue });
+    if (guestErrors[name]) {
+      setGuestErrors({ ...guestErrors, [name]: "" });
+    }
+
+    if (sameAsAbove) {
+      const reserverKey = name.replace("guest", "reserver");
+      setReserverFormData((prev) => ({ ...prev, [reserverKey]: updatedValue }));
     }
   };
 
-  const addUserDataToLocalStorage = (data: any) => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("FormData", JSON.stringify(data));
-      // Set expiry time to 60 minutes from now
-      const expiryTime = new Date().getTime() + 60 * 60 * 1000;
-      localStorage.setItem("FormDataExpiry", expiryTime.toString());
+  const handleReserverChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!sameAsAbove) {
+      const { name, value } = e.target;
+      let updatedValue = value;
+
+      if (name === "reserverMobile") {
+        updatedValue = value.replace(/\D/g, "");
+        if (updatedValue.startsWith("0")) {
+          updatedValue = updatedValue.slice(1);
+        }
+      }
+
+      setReserverFormData({ ...reserverFormData, [name]: updatedValue });
+      if (reserverErrors[name]) {
+        setReserverErrors({ ...reserverErrors, [name]: "" });
+      }
     }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     if (!isTandCChecked) {
       setTandcError(true);
       return;
     }
+
     try {
       setIsLoading(true);
-      await validationSchema.validate(formData, { abortEarly: false });
-      addUserDataToLocalStorage(formData);
-      onNext("contactData", formData);
+      await guestValidationSchema.validate(guestFormData, {
+        abortEarly: false,
+      });
+
+      if (!sameAsAbove) {
+        await reserverValidationSchema.validate(reserverFormData, {
+          abortEarly: false,
+        });
+      }
+
+      const combinedData = {
+        ...guestFormData,
+        ...reserverFormData,
+      };
+
+      localStorage.setItem("FormData", JSON.stringify(combinedData));
+      const expiryTime = new Date().getTime() + 60 * 60 * 1000;
+      localStorage.setItem("FormDataExpiry", expiryTime.toString());
+
+      onNext("contactData", combinedData);
     } catch (err) {
       if (err instanceof yup.ValidationError) {
-        const validationErrors: Record<string, string> = {};
+        const errors: Record<string, string> = {};
         err.inner.forEach((error) => {
           if (error.path) {
-            validationErrors[error.path] = error.message;
+            if (error.path.startsWith("guest")) {
+              setGuestErrors((prev) => ({
+                ...prev,
+                [error.path as string]: error.message,
+              }));
+            } else {
+              setReserverErrors((prev) => ({
+                ...prev,
+                [error.path as string]: error.message,
+              }));
+            }
           }
         });
-        setErrors(validationErrors);
       }
     } finally {
       setIsLoading(false);
@@ -154,87 +203,120 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
         <IoIosArrowBack />
       </p>
       <div className={styles.container}>
-        {/* This is the form container */}
         <div className={styles.formContainer}>
-          <h1>Drop your details here!</h1>
+          <h1 className={styles.title}>Drop your details here!</h1>
 
           <form onSubmit={handleSubmit}>
-            <input
-              type="text"
-              name="name"
-              disabled={isSecretaryFlow}
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Guest Full Name *"
-            />
-            {errors.name ? (
-              <span
-                style={{
-                  color: "#A92518",
-                  fontSize: "12px",
-                  marginTop: "-20px",
-                }}
+            <div className={styles.singleForm}>
+              <h1
+                style={{ paddingBottom: "10px" }}
+                className={styles.formHeading}
               >
-                {errors.name}
+                RESERVE FOR (GUEST)
+              </h1>
+              <input
+                type="text"
+                name="guestName"
+                value={guestFormData.guestName}
+                onChange={handleGuestChange}
+                placeholder="Guest Full Name *"
+                disabled={isSecretaryFlow}
+              />
+              <span style={{ color: "#A92518", fontSize: "12px" }}>
+                {guestErrors.guestName}
               </span>
-            ) : (
-              <span
-                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
+
+              <input
+                type="text"
+                name="guestMobile"
+                value={guestFormData.guestMobile.slice(0, 10)}
+                onChange={handleGuestChange}
+                placeholder="Whatsapp Number *"
+                maxLength={10}
+                disabled={isSecretaryFlow}
+              />
+              <span style={{ color: "#A92518", fontSize: "12px" }}>
+                {guestErrors.guestMobile}
+              </span>
+
+              <input
+                type="text"
+                name="guestEmail"
+                value={guestFormData.guestEmail}
+                onChange={handleGuestChange}
+                placeholder="Email ID *"
+                disabled={isSecretaryFlow}
+              />
+              <span style={{ color: "#A92518", fontSize: "12px" }}>
+                {guestErrors.guestEmail}
+              </span>
+
+              <p className={styles.note}>
+                *Please note we will verify the guest's license before the
+                drive.
+              </p>
+            </div>
+
+            <div className={styles.singleForm}>
+              <h1 className={styles.formHeading}>RESERVE BY</h1>
+              <div
+                className={styles.sameAsAbove}
+                onClick={() => !isSecretaryFlow && setSameAsAbove(!sameAsAbove)}
               >
-                Guest participating in the experience
+                {sameAsAbove ? (
+                  <IoMdCheckbox style={{ width: "20px", height: "20px" }} />
+                ) : (
+                  <div
+                    style={{
+                      width: "20px",
+                      height: "20px",
+                      border: "1px solid gray",
+                      backgroundColor: "transparent",
+                    }}
+                  />
+                )}
+                <p style={{ fontFamily: "var(--font-poppins)" }}>
+                  Same as above
+                </p>
+              </div>
+
+              <input
+                type="text"
+                name="reserverName"
+                value={reserverFormData.reserverName}
+                onChange={handleReserverChange}
+                placeholder="Full Name *"
+                disabled={sameAsAbove || isSecretaryFlow}
+              />
+              <span style={{ color: "#A92518", fontSize: "12px" }}>
+                {reserverErrors.reserverName}
               </span>
-            )}
-            <input
-              type="text"
-              name="mobilePrimary"
-              value={formData.mobilePrimary.slice(0, 10)}
-              disabled={isSecretaryFlow}
-              onChange={handleChange}
-              placeholder="Guest Whatsapp Number *"
-              maxLength={10}
-            />
-            {errors.mobilePrimary ? (
-              <span
-                style={{
-                  color: "#A92518",
-                  fontSize: "12px",
-                  marginTop: "-20px",
-                }}
-              >
-                {errors.mobilePrimary}
+
+              <input
+                type="text"
+                name="reserverMobile"
+                value={reserverFormData.reserverMobile.slice(0, 10)}
+                onChange={handleReserverChange}
+                placeholder="Whatsapp Number *"
+                maxLength={10}
+                disabled={sameAsAbove || isSecretaryFlow}
+              />
+              <span style={{ color: "#A92518", fontSize: "12px" }}>
+                {reserverErrors.reserverMobile}
               </span>
-            ) : (
-              <span
-                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
-              >
-                Participating guest’s contact detail
+
+              <input
+                type="text"
+                name="reserverEmail"
+                value={reserverFormData.reserverEmail}
+                onChange={handleReserverChange}
+                placeholder="Email ID *"
+                disabled={sameAsAbove || isSecretaryFlow}
+              />
+              <span style={{ color: "#A92518", fontSize: "12px" }}>
+                {reserverErrors.reserverEmail}
               </span>
-            )}
-            <input
-              type="text"
-              name="email"
-              value={formData.email}
-              disabled={isSecretaryFlow}
-              onChange={handleChange}
-              placeholder="Guest Email ID *"
-            />
-            {errors.email ? (
-              <span
-                style={{
-                  color: "#A92518",
-                  fontSize: "12px",
-                  marginTop: "-20px",
-                }}
-              >
-                {errors.email}
-              </span>
-            ) : (
-              <span
-                style={{ color: "gray", fontSize: "12px", marginTop: "-20px" }}
-              >
-                Participating guest’s email ID
-              </span>
-            )}
+            </div>
 
             <div className={styles.buttonContainer}>
               <div className={styles.tandcContainer}>
@@ -242,9 +324,7 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                   className={styles.checkbox}
                   onClick={(e) => {
                     e.stopPropagation();
-                    if (isSecretaryFlow) {
-                      return;
-                    }
+                    if (isSecretaryFlow) return;
                     setIsTandCChecked(!isTandCChecked);
                     setTandcError(false);
                   }}
@@ -275,9 +355,17 @@ const ContactForm = ({ onNext }: { onNext: any }) => {
                   </Link>
                   .{" "}
                   <span className={styles.tandc}>
-                    I also consent to being contacted by Mahindra & Mahindra and
-                    its associates regarding my expressed interest, through
-                    phone calls, WhatsApp, or other communication channels.
+                    <div>
+                      I also consent to being contacted by Mahindra & Mahindra
+                      and its associates regarding my expressed interest,
+                      through phone calls, WhatsApp, or other communication
+                      channels.
+                    </div>
+                    <div style={{ marginTop: "10px" }}>
+                      Where a booking is made by a person on behalf of another:
+                      I am authorized to act as the lawful agent to make this
+                      booking on behalf of the Guest named herein.
+                    </div>
                   </span>
                 </div>
               </div>

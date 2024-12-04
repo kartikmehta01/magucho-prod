@@ -181,11 +181,13 @@ export default function SelectTime({
         isMultiDay: parsedSlots[0].isMultiDay,
         slotType: parsedSlots[0].slotType,
         userDetails: {
-          firstName: parsedFormData.name,
-          email: parsedFormData.email,
-          phone: parsedFormData.mobilePrimary,
-          pincode: parsedLocation.pincode,
-          alternatePhone: parsedFormData.mobileSecondary || undefined,
+          guestName: parsedFormData.guestName,
+          guestEmail: parsedFormData.guestEmail,
+          guestMobile: parsedFormData.guestMobile,
+          // pincode: parsedLocation.pincode,
+          reserverName: parsedFormData.reserverName,
+          reserverEmail: parsedFormData.reserverEmail,
+          reserverPhone: parsedFormData.reserverMobile,
         },
         deliveryLocation: {
           city: parsedLocation.city,
@@ -203,7 +205,7 @@ export default function SelectTime({
       };
 
       const response = await completeBooking(payload);
-      // console.log("response", response);
+      console.log("response", response);
 
       if (response.success) {
         // add booking number to local storage
