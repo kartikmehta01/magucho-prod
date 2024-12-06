@@ -1,13 +1,55 @@
 import "../index.scss";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useVerifyOTPMutation, useResendOTPMutation } from '../../../../../store/apiServices/driveExperienceApi';
 
-export default function OtpScreen() {   
-    const handleResendOtp = () => {
-        console.log("Resend OTP");
+export default function OtpScreen(
+    {
+        onNext
+    }: {
+        onNext: () => void
     }
-
-    const [otp, setOtp] = useState<string[]>(Array(6).fill(''));
+) {   
+    const params = useSearchParams();
+    const bookingNumber = params.get("bookingNumber");
+    const [verifyOTP] = useVerifyOTPMutation();
+    const [resendOTP] = useResendOTPMutation();
+    const [otp, setOtp] = useState<string[]>(Array(4).fill(''));
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    const handleVerifyOtp = async () => {
+        if (bookingNumber) {
+            if (otp.join('') === '' || otp.join('').length < 4) {
+                setError('Please enter a valid OTP');
+                return;
+            }
+            try {
+                setIsLoading(true);
+                const response = await verifyOTP({ 
+                    bookingNumber, 
+                    otp: otp.join('') 
+                });
+                if ('data' in response) {
+                    onNext();
+                } else {
+                    setError('Invalid OTP');
+                }
+            } catch (error) {
+                setError('Invalid OTP');
+            } finally {
+                setIsLoading(false);
+            }
+
+        }
+    };
+
+    const handleResendOtp = async () => {
+        if (bookingNumber) {
+            await resendOTP(bookingNumber);
+        }
+    }
 
     const handleOtpChange = (index: number, value: string) => {
         if(value!='' && (value<'0' || value>'9')){
@@ -17,7 +59,7 @@ export default function OtpScreen() {
         newOtp[index] = value;
         setOtp(newOtp);
 
-        if (value && index < 5) {
+        if (value && index < 3) {
             const nextInput = document.querySelector<HTMLInputElement>(`input[data-index="${index + 1}"]`);
             if (nextInput) {
                 nextInput.focus();
@@ -50,7 +92,7 @@ export default function OtpScreen() {
                     proceed.
                 </p>
                 <div className="otp-input-container">
-                    {Array.from({ length: 6 }).map((_, index) => (
+                    {Array.from({ length: 4 }).map((_, index) => (
                         <input
                             key={index}
                             type="text"
@@ -64,12 +106,22 @@ export default function OtpScreen() {
                         />
                     ))}
                 </div>
+                {error && <div className="error-message" style={{ color: 'red', fontSize: '14px' }}>{error}</div>}
                 <div className="resend-otp-container">
                     <span>Didn't receive the OTP?</span>{" "}
                     <span className="resend-otp-button" onClick={handleResendOtp}>
                         Resend
                     </span>
                 </div>
+            </div>
+            <div className="next-button-container">
+                <button
+                    className="next-button"
+                    onClick={handleVerifyOtp}
+                    disabled={isLoading}
+                >
+                    {isLoading ? 'Verifying...' : 'Next'}
+                </button>
             </div>
         </div>
     );

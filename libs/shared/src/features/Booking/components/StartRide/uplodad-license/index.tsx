@@ -1,74 +1,108 @@
+import { useSearchParams } from "next/navigation";
+import { useUploadDrivingLicenseMutation } from '../../../../../store/apiServices/driveExperienceApi';
 import ImageWithPlaceholder from "@/elements/ImageWithPlaceholder";
-
-
 import { CAMERA } from "@/assets/images";
+import { ImageUpload, UploadCategory } from "@/types";
+import UploadImagesWithoutRepeter from "@/components/UploadImages/WithoutRepeter";
+import { useState } from "react";
+import { showToast } from "@/toast";
 
-export default function UploadLicense() {
+export default function UploadLicense(
+  {
+    onNext
+  }: {
+    onNext: () => void
+  }
+) {
+  const params = useSearchParams();
+  const bookingNumber = params.get("bookingNumber");
+  const [uploadLicense] = useUploadDrivingLicenseMutation();
+  const [image, setImage] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
-    const handleUploadLicense = async () => {
-        try {
-            const image = await openCamera(); // Function to open camera and capture image
-            console.log("Image captured:", image);
-            // Further processing of the captured image can be done here
-        } catch (error) {
-            console.error("Error capturing image:", error);
-        }
-    }
+  const handleImageChange = (item: ImageUpload) => {
+    setImage(item.publicUrl);
+  }
 
-    const openCamera = (): Promise<Blob> => {
-        return new Promise((resolve, reject) => {
-            // Ensure MediaDevices API is available
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                return reject(new Error("Camera access is not supported in this browser."));
-            }
-    
-            // Request video stream
-            navigator.mediaDevices.getUserMedia({ video: true })
-                .then((stream: MediaStream) => {
-                    const video = document.createElement("video");
-                    video.srcObject = stream;
-                    video.play();
-    
-                    const captureButton = document.createElement("button");
-                    captureButton.innerText = "Capture";
-    
-                    // Add video and button to DOM
-                    document.body.appendChild(video);
-                    document.body.appendChild(captureButton);
-    
-                    captureButton.addEventListener("click", () => {
-                        const canvas = document.createElement("canvas");
-                        canvas.width = video.videoWidth;
-                        canvas.height = video.videoHeight;
-    
-                        const context = canvas.getContext("2d");
-                        if (!context) {
-                            reject(new Error("Canvas context is not available."));
-                            return;
-                        }
-    
-                        context.drawImage(video, 0, 0, canvas.width, canvas.height);
-    
-                        // Stop video stream and clean up DOM
-                        stream.getTracks().forEach(track => track.stop());
-                        video.remove();
-                        captureButton.remove();
-    
-                        // Return the captured image as a Blob
-                        canvas.toBlob((blob) => {
-                            if (blob) {
-                                resolve(blob);
-                            } else {
-                                reject(new Error("Failed to capture image."));
-                            }
-                        }, "image/png");
-                    });
-                })
-                .catch((error: Error) => {
-                    reject(new Error(`Camera access failed: ${error.message}`));
-                });
+  const handleDeleteImage = () => {
+    setImage(null);
+  }
+
+  const handleUploadLicense = async () => {
+    try {
+      setIsLoading(true);
+      if (bookingNumber && image) {
+        const response = await uploadLicense({
+          bookingNumber,
+          licenseUrl: image
         });
-    };
+        if ('data' in response) {
+          onNext();
+        } else {
+          showToast('Something went wrong', 'error');
+        }
+      }
+      setIsLoading(false);
+    } catch (error) {
+      console.error("Error uploading license:", error);
+      showToast('Something went wrong', 'error');
+    }
+  }
+
+  // const openCamera = (): Promise<Blob> => {
+  //     return new Promise((resolve, reject) => {
+  //         // Ensure MediaDevices API is available
+  //         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+  //             return reject(new Error("Camera access is not supported in this browser."));
+  //         }
+
+  //         // Request video stream
+  //         navigator.mediaDevices.getUserMedia({ video: true })
+  //             .then((stream: MediaStream) => {
+  //                 const video = document.createElement("video");
+  //                 video.srcObject = stream;
+  //                 video.play();
+
+  //                 const captureButton = document.createElement("button");
+  //                 captureButton.innerText = "Capture";
+
+  //                 // Add video and button to DOM
+  //                 document.body.appendChild(video);
+  //                 document.body.appendChild(captureButton);
+
+  //                 captureButton.addEventListener("click", () => {
+  //                     const canvas = document.createElement("canvas");
+  //                     canvas.width = video.videoWidth;
+  //                     canvas.height = video.videoHeight;
+
+  //                     const context = canvas.getContext("2d");
+  //                     if (!context) {
+  //                         reject(new Error("Canvas context is not available."));
+  //                         return;
+  //                     }
+
+  //                     context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+  //                     // Stop video stream and clean up DOM
+  //                     stream.getTracks().forEach(track => track.stop());
+  //                     video.remove();
+  //                     captureButton.remove();
+
+  //                     // Return the captured image as a Blob
+  //                     canvas.toBlob((blob) => {
+  //                         if (blob) {
+  //                             resolve(blob);
+  //                         } else {
+  //                             reject(new Error("Failed to capture image."));
+  //                         }
+  //                     }, "image/png");
+  //                 });
+  //             })
+  //             .catch((error: Error) => {
+  //                 reject(new Error(`Camera access failed: ${error.message}`));
+  //             });
+  //     });
+  // };
 
   return (
     <div className="upload-license-container">
@@ -80,13 +114,40 @@ export default function UploadLicense() {
         </p>
 
         <div className="upload-license-button-container" onClick={() => handleUploadLicense()}>
-          <ImageWithPlaceholder
+          {/* <ImageWithPlaceholder
             src={CAMERA}
             alt="upload"
             width={40}
             height={40}
+          /> */}
+
+          <UploadImagesWithoutRepeter
+            title="Upload Driving License"
+            required={true}
+            multiple={false}
+            errors={{}}
+            listOfImages={image ? [{ publicUrl: image, fileName: "license", basePath: "" }] : []}
+            addUpdateImageData={handleImageChange}
+            deleteImageData={handleDeleteImage}
+            UploadCategory={UploadCategory.CUSTOMER_FEEDBACK}
           />
-          <p>Click here to capture photo</p>
+          {/* <p>Click here to capture photo</p> */}
+        </div>
+        <div className="next-button-container">
+          <button 
+            className="decline-button" 
+            onClick={onNext}
+            disabled={isLoading}
+          >
+            Skip
+          </button>
+          <button
+            className="next-button"
+            onClick={handleUploadLicense}
+            disabled={isLoading}
+          >
+            {isLoading ? 'Verifying...' : 'Next'}
+          </button>
         </div>
       </div>
     </div>
