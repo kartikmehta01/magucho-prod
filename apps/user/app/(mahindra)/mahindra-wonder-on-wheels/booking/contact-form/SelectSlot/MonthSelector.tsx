@@ -44,7 +44,7 @@ export const MonthSelector = ({
     
   useEffect(() => {
     const today = new Date();
-    const minDate = new Date(2024, 11, 8); // 8 Dec 2023
+    const minDate = new Date(2024, 11, 10); // 8 Dec 2024
     const startDate = today > minDate ? today : minDate;
     const endDate = new Date(2025, 0, 31); // 31 Jan 2024
     const months: string[] = [];
@@ -66,7 +66,7 @@ export const MonthSelector = ({
     let start: Date;
     let end: Date;
     if (month.includes("December 2024")) {
-      const minDate = new Date(2024, 11, 8); // 8 Dec 2024
+      const minDate = new Date(2024, 11, 10); // 8 Dec 2024
       start = today > minDate ? today : minDate; // max(today, 8 Dec)
       end = new Date(2024, 11, 31); // 31 Dec 2024
     } else if (month.includes("January 2025")) {

@@ -505,7 +505,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             </h3>
           </div>
 
-          <div className={styles.buttons}>
+          {/* <div className={styles.buttons}>
             {availableTabs.map((tab) => (
               <div
                 key={tab}
@@ -532,7 +532,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 </div>
               </div>
             ))}
-          </div>
+          </div> */}
           <div className={styles.avlaibleCarsContainer}>
             <div className={styles.dates}>
               {/* <h1 style={{ fontSize: "20px", fontFamily: "var(--font-oxanium)" }}>
