@@ -185,7 +185,7 @@ const SelectVehicle = ({ onNext, onPrev, preSelectedVehicle }: { onNext: any; on
         <div className={styles.title}>
           <h1>Select an eSUV for your experience</h1>
           <p>
-          You can choose either the BE 6e or XEV 9e or both
+          You can choose either the BE 6 or XEV 9e or both
           </p>
         </div>
 
