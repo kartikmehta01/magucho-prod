@@ -5,7 +5,7 @@ import blue_car from "../../../../assets/11.png";
 import arrow1 from "../../../../assets/arrow.png";
 import arrow2 from "../../../../assets/arrow_down.png";
 import { motion } from "framer-motion";
-import be6e_logo from "../../../../assets/be_6e_logo_he.png";
+import be6e_logo from "../../../../assets/be_6_logo_he.png";
 import xuv_logo from "../../../../assets/xev_9e_logo_he.png";
 
 const ExplorerShowcase = () => {

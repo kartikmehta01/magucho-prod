@@ -6,7 +6,7 @@ import xuv from "../../../../../../assets/Xuv_icon2.png";
 import be05 from "../../../../../../assets/be05_icon2.png";
 import { useAppContext } from "provider/StoreProvider";
 import slot_bg from "../../../../../../assets/slots_bg.png";
-import be6e_logo from "../../../../../../assets/be_6e_logo_he.png";
+import be6e_logo from "../../../../../../assets/be_6_logo_he.png";
 import xuv_logo from "../../../../../../assets/xev_9e_logo_he.png";
 import { MonthSelector } from "./MonthSelector";
 

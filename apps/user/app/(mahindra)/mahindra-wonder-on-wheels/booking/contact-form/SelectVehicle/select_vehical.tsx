@@ -93,7 +93,7 @@ const SelectVehicle = ({ onNext, onPrev, preSelectedVehicle }: { onNext: any; on
             name: fetchedData.data.find(
               (product: any) => product.slug === "be-6e"
             )
-              ? "BE 6e"
+              ? "BE 6"
               : fetchedData.data.find(
                   (product: any) => product.slug === "be-6e"
                 )?.name,
