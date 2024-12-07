@@ -116,11 +116,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     } else {
       setIsLeftArrowDisabled(false);
     }
-    const lastDayOfMonth = new Date(
-      start.getFullYear(),
-      start.getMonth() + 1,
-      0
-    );
+    // const lastDayOfMonth = new Date(
+    //   start.getFullYear(),
+    //   start.getMonth() + 1,
+    //   0
+    // );
+    const lastDayOfMonth = new Date(2024, 11, 17);
     lastDayOfMonth.setUTCHours(lastDayOfMonth.getUTCHours() + 5);
     lastDayOfMonth.setUTCMinutes(lastDayOfMonth.getUTCMinutes() + 30);
     let end = new Date(start);
