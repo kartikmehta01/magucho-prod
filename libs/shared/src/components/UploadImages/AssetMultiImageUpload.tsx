@@ -1,7 +1,7 @@
 'use client';
 
 import { ADD, TAGCLOSE } from '@/assets/images';
-import { ActionType, ImageUpload } from '@/types';
+import { ActionType, ImageUpload, UploadCategory } from '@/types';
 import { Button, Col, Form, Row } from '@/React-Bootstrap';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -25,6 +25,7 @@ type AssetMultiImageUploadProps = {
   isViewOnly?: boolean;
   setNumberOfImageSection?: React.Dispatch<React.SetStateAction<number>>;
   numberOfImageSection?: number;
+  uploadCategory: UploadCategory;
 };
 
 export default function AssetMultiImageUpload({
@@ -39,6 +40,7 @@ export default function AssetMultiImageUpload({
   required = false,
   item,
   isViewOnly = false,
+  uploadCategory = UploadCategory.ASSET_IMAGE,
 }: AssetMultiImageUploadProps) {
   const [listOfImages, setListOfImages] = useState<ImageUpload[]>([]);
   const [showImageUpload, setShowImageUpload] = useState<boolean>(false);
@@ -235,6 +237,7 @@ export default function AssetMultiImageUpload({
         </Form.Group>
       </Col>
       <ImageUploadWithCroper
+        UploadCategory={uploadCategory}
         groupTag={groupTag}
         show={showImageUpload}
         hide={() => setShowImageUpload(false)}

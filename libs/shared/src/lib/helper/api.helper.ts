@@ -74,3 +74,17 @@ export const createPostRequest = <T>(
     };
   };
 };
+
+export const createPutRequest = <T>(params: IQueryParams): QueryFunction<T> => {
+  return (body) => {
+    return {
+      url: createURLWithProps(body, params.endpoint),
+      method: 'PUT',
+      headers: {
+        'Content-type': 'application/json; charset=UTF-8',
+        ...params.headers,
+      },
+      body,
+    };
+  };
+};

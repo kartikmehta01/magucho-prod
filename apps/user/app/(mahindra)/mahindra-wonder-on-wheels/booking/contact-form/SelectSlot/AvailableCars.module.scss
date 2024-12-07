@@ -127,6 +127,7 @@
   width: 100%;
   height: 100%;
   margin-top: 7px;
+  max-width: 1000px;
   background: rgba(0, 0, 0, 0.25);
   border: 0.3px solid #8c9ba9;
   backdrop-filter: blur(26.5px);
@@ -179,12 +180,13 @@
 
 .daysOfWeek {
   display: flex;
-  width: 100%;
+  width: auto;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 10px;
+  gap: 20px;
   padding-bottom: 15px;
   overflow-x: scroll;
+  max-width: 1000px;
 
   .day {
     text-align: left;
@@ -202,6 +204,7 @@
   @media (max-width: 822px) {
     overflow-x: scroll;
   }
+
 }
 
 .avlaibleCars {

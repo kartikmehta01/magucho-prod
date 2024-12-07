@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { ROLES } from "@/features/authentication/types";
 import withAuth from "hooks/withAuth";
@@ -12,7 +12,8 @@ import OtpScreen from "./otp-screen";
 import UploadLicense from "./uplodad-license";
 import TermsAndConditions from "./terms-and-conditions";
 import Success from "./success";
-
+import { useInitializeMutation, useGetBybookingNumberQuery, useUpdateStatusMutation, DriveExperience } from '../../../../store/apiServices/driveExperienceApi';
+import moment from "moment";
 interface IStartDriveProps {
   role: ROLES;
 }
@@ -24,6 +25,31 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
   const router = useRouter();
   const totalPages = 3;
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
+  const [bookingCompletionDateTime, setBookingCompletionDateTime] = useState<Date>(new Date());
+
+  const [initialize] = useInitializeMutation();
+  const [updateStatus] = useUpdateStatusMutation();
+  const { data: driveExperience } = useGetBybookingNumberQuery(bookingNumber || '', {
+    skip: !bookingNumber
+  });
+
+  useEffect(() => {
+    if (bookingNumber) {
+      initialize(bookingNumber);
+    }
+  }, [bookingNumber]);
+
+  useEffect(() => {
+    console.log('driveExperience', driveExperience);
+    if (driveExperience && 'data' in driveExperience && (driveExperience.data as DriveExperience).status === 'STARTED') {
+      setIsSuccess(true);
+      // 90 minutes from drive started at
+      const driveStartedAt = (driveExperience.data as DriveExperience).driveStartedAt;
+      console.log('driveStartedAt', driveStartedAt);
+      const driveCompletedAt = moment(driveStartedAt).add(90, 'minutes').toDate();
+      setBookingCompletionDateTime(driveCompletedAt);
+    }
+  }, [driveExperience]);
 
   const handleBack = () => {
     if (page === 1) {
@@ -32,6 +58,21 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
       setPage((prev) => prev - 1);
     }
   };
+
+  const handleReject = () => {
+    console.log('reject');
+  }
+
+  const handleSuccess = async () => {
+    if (bookingNumber) {
+      await updateStatus({ bookingNumber, status: 'STARTED' });
+      setIsSuccess(true);
+    }
+  };
+
+  const handleNext = () => {
+    setPage((prev) => prev + 1);
+  }
 
   return (
     <div className="test-ride-container">
@@ -73,45 +114,46 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
         </div>
       )}
 
-      {page === 1 && !isSuccess && <OtpScreen />}
-      {page === 2 && !isSuccess && <UploadLicense />}
-      {page === 3 && !isSuccess && <TermsAndConditions />}
+      {page === 1 && !isSuccess && <OtpScreen onNext={handleNext}/>}
+      {page === 2 && !isSuccess && <UploadLicense onNext={handleNext}/>}
+      {page === 3 && !isSuccess && <TermsAndConditions onNext={handleSuccess} onReject={handleReject}/>}
 
       {!isSuccess ? (
         <div className="next-button-container">
-          {page !== 3 && (
+          {/* {page !== 3 && (
             <button
               className="next-button"
               onClick={() => setPage((prev) => prev + 1)}
             >
               Next
             </button>
-          )}
-          {page === 3 && (
+          )} */}
+          {/* {page === 3 && (
             <div className="accept-button-container">
               <button className="decline-button" onClick={() => handleBack()}>
                 Decline
               </button>
               <button
                 className="accept-button"
-                onClick={() => setIsSuccess(true)}
+                onClick={handleSuccess}
               >
                 Accept
               </button>
             </div>
-          )}
+          )} */}
         </div>
       ) : (
         <Success
-          time={new Date().toLocaleTimeString("en-US", {
+          time={bookingCompletionDateTime?.toLocaleTimeString("en-US", {
             hour: "2-digit",
             minute: "2-digit",
           })}
-          date={new Date().toLocaleDateString("en-US", {
+          date={bookingCompletionDateTime?.toLocaleDateString("en-US", {
             month: "long",
             day: "numeric",
             year: "numeric",
           })}
+          bookingNumber={bookingNumber || ''}
         />
       )}
     </div>

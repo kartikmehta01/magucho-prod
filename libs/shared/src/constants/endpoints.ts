@@ -423,6 +423,7 @@ export const APPLICATION_ENDPOINTS = {
   CONCIERGE: '/concierge',
   COMANY_DETAILS: '/company/:slug',
   START_RIDE: '/mobile-bookings/start-ride',
+  END_RIDE: '/mobile-bookings/end-ride',
 };
 
 export const VENDOR_ENDPOINTS = {
