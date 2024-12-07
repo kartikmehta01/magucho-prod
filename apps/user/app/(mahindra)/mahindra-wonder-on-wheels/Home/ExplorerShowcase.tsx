@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./ExplorerShowcase.module.scss";
-import gray_car from "../../../../assets/18.png";
+import gray_car from "../../../../assets/be_6_car.png";
 import blue_car from "../../../../assets/11.png";
 import arrow1 from "../../../../assets/arrow.png";
 import arrow2 from "../../../../assets/arrow_down.png";

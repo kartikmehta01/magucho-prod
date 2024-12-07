@@ -4,7 +4,7 @@ import {
   AiOutlineMinus,
   AiOutlineLoading3Quarters,
 } from "react-icons/ai";
-import car1 from "../../../../../../assets/18.png";
+import car1 from "../../../../../../assets/be_6_car.png";
 import car2 from "../../../../../../assets/11.png";
 import styles from "./select_vehical.module.scss";
 import { useState, useEffect } from "react";
