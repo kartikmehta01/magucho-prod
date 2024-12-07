@@ -6,7 +6,7 @@ import xuv from "../../../../../../assets/Xuv_icon2.png";
 import be05 from "../../../../../../assets/be05_icon2.png";
 import { useAppContext } from "provider/StoreProvider";
 import slot_bg from "../../../../../../assets/slots_bg.png";
-import be6e_logo from "../../../../../../assets/be_6e_logo_he.png";
+import be6e_logo from "../../../../../../assets/be_6_logo_he.png";
 import xuv_logo from "../../../../../../assets/xev_9e_logo_he.png";
 import { MonthSelector } from "./MonthSelector";
 
@@ -298,7 +298,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const be05Slots: any =
       name === "XEV 9e"
         ? currentDateSlots?.products["XEV 9e Test Drive Experience (3 Hours)"]
-        : currentDateSlots?.products["BE 6e Test Drive Experience (3 Hours)"];
+        : currentDateSlots?.products["BE 6 Test Drive Experience (3 Hours)"];
     if (!be05Slots) {
       return 0;
     }
@@ -329,7 +329,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
             "XEV 9e Extended Test Drive Experience (2 Days)"
           ]
         : currentDateSlots?.products[
-            "BE 6e Extended Test Drive Experience (2 Days)"
+            "BE 6 Extended Test Drive Experience (2 Days)"
           ];
 
     if (!vehical) {
@@ -384,7 +384,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     products: ProductExperience[],
     isMultiDay?: boolean,
     timeOfDay?: "morning" | "evening",
-    vehicle?: "XEV 9e" | "BE 6e"
+    vehicle?: "XEV 9e" | "BE 6"
   ) => {
     setErrorMessage("");
 
@@ -445,20 +445,20 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const isShortTestDriveValid = (
     date: Date,
     slot: "morning" | "evening",
-    vehicle: "XEV 9e" | "BE 6e"
+    vehicle: "XEV 9e" | "BE 6"
   ) => {
     const count1 = short_test_drive_count(date, vehicle, slot);
     return count1 > 0;
   };
 
-  const isLongTestDriveValid = (date: Date, vehicle: "XEV 9e" | "BE 6e") => {
+  const isLongTestDriveValid = (date: Date, vehicle: "XEV 9e" | "BE 6") => {
     const count1 = long_test_drive_count(date, vehicle);
     return count1 > 0;
   };
 
   const filteredData = (
     date: Date,
-    vehicle: "XEV 9e" | "BE 6e",
+    vehicle: "XEV 9e" | "BE 6",
     isMultiDay: boolean,
     timeOfDay?: "morning" | "evening",
   ) => {
@@ -666,21 +666,21 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                           <div
                             className={`${styles.avlaibleCars}`}
                           >
-                            {isVehicleSelected("BE 6e") &&
+                            {isVehicleSelected("BE 6") &&
                               (isLoading ? (
                                 <div className={styles.shimmerEffect}></div>
                               ) : (
                                 <>
                                   <div
                                     className={`${styles.xuv700} ${
-                                      !isLongTestDriveValid(date, "BE 6e")
+                                      !isLongTestDriveValid(date, "BE 6")
                                         ? styles.disableSlot
                                         : ""
                                     }
                                     ${
                                       selectedSlotsArray.filter(
                                         (slot) =>
-                                          slot.productName === "BE 6e" &&
+                                          slot.productName === "BE 6" &&
                                           new Date(slot.start).toDateString() ===
                                             date.toDateString()
                                       ).length > 0
@@ -688,12 +688,12 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         : ""
                                     }`}
                                     onClick={() => {
-                                      if (!isLongTestDriveValid(date, "BE 6e")) {
+                                      if (!isLongTestDriveValid(date, "BE 6")) {
                                         return;
                                       }
                                       const transformedSlots = filteredData(
                                         date,
-                                        "BE 6e",
+                                        "BE 6",
                                         true
                                       );
                                       // console.log(
@@ -708,24 +708,24 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                           ? true
                                           : false,
                                         undefined,
-                                        "BE 6e"
+                                        "BE 6"
                                       );
                                     }}
                                   >
                                     <img
                                       src={be6e_logo.src}
-                                      alt="BE 6e"
+                                      alt="BE 6"
                                       className={styles.image}
                                     />
                                     <div
                                       className={
-                                        long_test_drive_count(date, "BE 6e") ===
+                                        long_test_drive_count(date, "BE 6") ===
                                         0
                                           ? styles.numberNotAvailable
                                           : styles.number
                                       }
                                     >
-                                      {long_test_drive_count(date, "BE 6e")}
+                                      {long_test_drive_count(date, "BE 6")}
                                     </div>
                                   </div>
                                 </>
@@ -822,7 +822,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               </div>
                             </div>
                             <div className={`${styles.avlaibleCars}`}>
-                              {isVehicleSelected("BE 6e") &&
+                              {isVehicleSelected("BE 6") &&
                                 (isLoading ? (
                                   <div className={styles.shimmerEffect}></div>
                                 ) : (
@@ -834,7 +834,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         !isShortTestDriveValid(
                                           date,
                                           "morning",
-                                          "BE 6e"
+                                          "BE 6"
                                         )
                                           ? styles.disableSlot
                                           : ""
@@ -842,7 +842,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                               ${
                                 selectedSlotsArray.filter(
                                   (slot) =>
-                                    slot.productName === "BE 6e" &&
+                                    slot.productName === "BE 6" &&
                                     new Date(slot.start).toDateString() ===
                                       date.toDateString() &&
                                     slot.timeOfDay === "morning"
@@ -855,14 +855,14 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                           !isShortTestDriveValid(
                                             date,
                                             "morning",
-                                            "BE 6e"
+                                            "BE 6"
                                           )
                                         ) {
                                           return;
                                         }
                                         const transformedSlots = filteredData(
                                           date,
-                                          "BE 6e",
+                                          "BE 6",
                                           false,
                                           "morning",
                                         );
@@ -878,13 +878,13 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                             ? false
                                             : true,
                                           "morning",
-                                          "BE 6e"
+                                          "BE 6"
                                         );
                                       }}
                                     >
                                       <img
                                         src={be6e_logo.src}
-                                        alt="BE 6e"
+                                        alt="BE 6"
                                         className={styles.image}
                                       />
 
@@ -892,7 +892,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         className={
                                           short_test_drive_count(
                                             date,
-                                            "BE 6e",
+                                            "BE 6",
                                             "morning"
                                           ) === 0
                                             ? styles.numberNotAvailable
@@ -901,7 +901,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                       >
                                         {short_test_drive_count(
                                           date,
-                                          "BE 6e",
+                                          "BE 6",
                                           "morning"
                                         )}
                                       </div>
@@ -1013,7 +1013,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                             `}
                             >
                               {/* evening slot */}
-                              {isVehicleSelected("BE 6e") && (
+                              {isVehicleSelected("BE 6") && (
                                 <>
                                   {isLoading ? (
                                     <div className={styles.shimmerEffect}></div>
@@ -1023,7 +1023,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         !isShortTestDriveValid(
                                           date,
                                           "evening",
-                                          "BE 6e"
+                                          "BE 6"
                                         )
                                           ? styles.disableSlot
                                           : ""
@@ -1031,7 +1031,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                 ${
                                   selectedSlotsArray.filter(
                                     (slot) =>
-                                      slot.productName === "BE 6e" &&
+                                      slot.productName === "BE 6" &&
                                       new Date(slot.start).toDateString() ===
                                         date.toDateString() &&
                                       slot.timeOfDay === "evening"
@@ -1044,14 +1044,14 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                           !isShortTestDriveValid(
                                             date,
                                             "evening",
-                                            "BE 6e"
+                                            "BE 6"
                                           )
                                         ) {
                                           return;
                                         }
                                         const transformedSlots = filteredData(
                                           date,
-                                          "BE 6e",
+                                          "BE 6",
                                           false,
                                           "evening",
                                         );
@@ -1067,13 +1067,13 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                             ? false
                                             : true,
                                           "evening",
-                                          "BE 6e"
+                                          "BE 6"
                                         );
                                       }}
                                     >
                                       <img
                                         src={be6e_logo.src}
-                                        alt="BE 6e"
+                                        alt="BE 6"
                                         className={styles.image}
                                       />
 
@@ -1081,7 +1081,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                         className={
                                           short_test_drive_count(
                                             date,
-                                            "BE 6e",
+                                            "BE 6",
                                             "evening"
                                           ) === 0
                                             ? styles.numberNotAvailable
@@ -1090,7 +1090,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                       >
                                         {short_test_drive_count(
                                           date,
-                                          "BE 6e",
+                                          "BE 6",
                                           "evening"
                                         )}
                                       </div>
