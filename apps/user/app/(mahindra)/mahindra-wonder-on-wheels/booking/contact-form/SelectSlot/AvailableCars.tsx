@@ -105,7 +105,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
     const minDate =
       currentMonth === "December"
-        ? new Date(2024, 11, 8)
+        ? new Date(2024, 11, 10)
         : new Date(2025, 0, 1);
     const currentDate = new Date();
     const effectiveStartDate = currentDate >= minDate ? currentDate : minDate;
