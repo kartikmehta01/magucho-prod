@@ -87,15 +87,15 @@ const SelectVehicle = ({ onNext, onPrev, preSelectedVehicle }: { onNext: any; on
         setVehicles([
           {
             productId: fetchedData.data.find(
-              (product: any) => product.slug === "be-6e"
+              (product: any) => product.slug === "be-6"
             )?.id,
-            slug: "be-6e",
+            slug: "be-6",
             name: fetchedData.data.find(
-              (product: any) => product.slug === "be-6e"
+              (product: any) => product.slug === "be-6"
             )
               ? "BE 6"
               : fetchedData.data.find(
-                  (product: any) => product.slug === "be-6e"
+                  (product: any) => product.slug === "be-6"
                 )?.name,
             image: car1.src,
             range: "Up to 440 mi",
