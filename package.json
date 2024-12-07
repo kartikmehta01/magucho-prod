@@ -10,6 +10,7 @@
     "@fancyapps/ui": "^5.0.36",
     "@greatsumini/react-facebook-login": "^3.3.3",
     "@hookform/resolvers": "^3.9.0",
+    "@mui/material": "^6.1.10",
     "@next/font": "^14.2.15",
     "@nx/next": "16.7.1",
     "@react-google-maps/api": "^2.20.3",

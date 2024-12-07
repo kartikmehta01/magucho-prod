@@ -53,6 +53,7 @@ import { HeroSectionManagementApi } from './apiServices/adminApiServices/heroSec
 import { VendorInventoryAPI } from './apiServices/vendorInventoryApi';
 import { productExperienceAPI } from './apiServices/productExperienceApi';
 import { mentorApi } from './apiServices/mentorApi';
+import { driveExperienceApi } from './apiServices/driveExperienceApi';
 
 
 const rootReducer = combineReducers({
@@ -104,6 +105,7 @@ const rootReducer = combineReducers({
   [payoutAPI.reducerPath]: payoutAPI.reducer,
   [userAddressAPI.reducerPath]: userAddressAPI.reducer,
   [mentorApi.reducerPath]: mentorApi.reducer,
+  [driveExperienceApi.reducerPath]: driveExperienceApi.reducer,
 });
 
 const persistConfig = {
@@ -207,7 +209,8 @@ export const setupStore = () => {
         .concat([userAddressAPI.middleware])
         .concat(VendorInventoryAPI.middleware)
         .concat(productExperienceAPI.middleware)
-        .concat(mentorApi.middleware),
+        .concat(mentorApi.middleware)
+        .concat(driveExperienceApi.middleware),
   });
 };
 
