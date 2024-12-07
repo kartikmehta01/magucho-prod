@@ -1,19 +1,13 @@
 import { useSearchParams } from "next/navigation";
-import { useUploadDrivingLicenseMutation } from '../../../../../store/apiServices/driveExperienceApi';
+import { useUploadDrivingLicenseMutation } from "../../../../../store/apiServices/driveExperienceApi";
 import ImageWithPlaceholder from "@/elements/ImageWithPlaceholder";
-import { CAMERA } from "@/assets/images";
+import { CAMERA, CLOSE, DELETE } from "@/assets/images";
 import { ImageUpload, UploadCategory } from "@/types";
 import UploadImagesWithoutRepeter from "@/components/UploadImages/WithoutRepeter";
 import { useState } from "react";
 import { showToast } from "@/toast";
 
-export default function UploadLicense(
-  {
-    onNext
-  }: {
-    onNext: () => void
-  }
-) {
+export default function UploadLicense({ onNext }: { onNext: () => void }) {
   const params = useSearchParams();
   const bookingNumber = params.get("bookingNumber");
   const [uploadLicense] = useUploadDrivingLicenseMutation();
@@ -21,12 +15,12 @@ export default function UploadLicense(
   const [isLoading, setIsLoading] = useState(false);
 
   const handleImageChange = (item: ImageUpload) => {
-    setImage(item.publicUrl);
-  }
+    setImage(item.preview ?? item.publicUrl);
+  };
 
   const handleDeleteImage = () => {
     setImage(null);
-  }
+  };
 
   const handleUploadLicense = async () => {
     try {
@@ -34,20 +28,20 @@ export default function UploadLicense(
       if (bookingNumber && image) {
         const response = await uploadLicense({
           bookingNumber,
-          licenseUrl: image
+          licenseUrl: image,
         });
-        if ('data' in response) {
+        if ("data" in response) {
           onNext();
         } else {
-          showToast('Something went wrong', 'error');
+          showToast("Something went wrong", "error");
         }
       }
       setIsLoading(false);
     } catch (error) {
       console.error("Error uploading license:", error);
-      showToast('Something went wrong', 'error');
+      showToast("Something went wrong", "error");
     }
-  }
+  };
 
   // const openCamera = (): Promise<Blob> => {
   //     return new Promise((resolve, reject) => {
@@ -109,11 +103,11 @@ export default function UploadLicense(
       <div className="content">
         <h1>Upload Driving License</h1>
         <p>
-          For verification purposes, please upload a clear image of the guest{`’`}s
-          driving license.
+          For verification purposes, please upload a clear image of the guest
+          {`’`}s driving license.
         </p>
 
-        <div className="upload-license-button-container" onClick={() => handleUploadLicense()}>
+        <div className="upload-license-button-container">
           {/* <ImageWithPlaceholder
             src={CAMERA}
             alt="upload"
@@ -126,16 +120,30 @@ export default function UploadLicense(
             required={true}
             multiple={false}
             errors={{}}
-            listOfImages={image ? [{ publicUrl: image, fileName: "license", basePath: "" }] : []}
+            listOfImages={[]}
             addUpdateImageData={handleImageChange}
             deleteImageData={handleDeleteImage}
             UploadCategory={UploadCategory.CUSTOMER_FEEDBACK}
           />
           {/* <p>Click here to capture photo</p> */}
         </div>
+        {image && (
+          <div className="image-preview-container">
+            <div onClick={handleDeleteImage} className="delete-button">
+              <ImageWithPlaceholder
+                src={CLOSE}
+                alt="close"
+                width={22}
+                height={22}
+                color="#000"
+              />
+            </div>
+            <img src={image} alt="license" className="license-image" />
+          </div>
+        )}
         <div className="next-button-container">
-          <button 
-            className="decline-button" 
+          <button
+            className="decline-button"
             onClick={onNext}
             disabled={isLoading}
           >
@@ -146,7 +154,7 @@ export default function UploadLicense(
             onClick={handleUploadLicense}
             disabled={isLoading}
           >
-            {isLoading ? 'Verifying...' : 'Next'}
+            {isLoading ? "Verifying..." : "Next"}
           </button>
         </div>
       </div>
