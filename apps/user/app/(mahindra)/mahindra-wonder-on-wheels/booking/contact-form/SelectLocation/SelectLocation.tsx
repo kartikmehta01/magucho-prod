@@ -273,10 +273,11 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       return;
     }
     const waitlistResponse = await addToWaitlist(
-      parsedFormData.name,
-      parsedFormData.email,
-      parsedFormData.mobilePrimary,
-      selectedPincode
+      parsedFormData.guestName,
+      parsedFormData.guestEmail,
+      parsedFormData.guestMobile,
+      selectedPincode,
+      parsedFormData.reserverMobile
     );
     if (waitlistResponse.success) {
       router.push("/mahindra-wonder-on-wheels/booking/contact-form/waitlist");
