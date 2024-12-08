@@ -4,68 +4,64 @@
   gap: 20px;
   padding: 20px 15px;
   border-radius: 20px;
-  background-color: #FAFAFA;
+  background-color: #fafafa;
 }
 
-
-
 .asset-container-link {
-    margin: 5px 0px;
+  margin: 5px 0px;
 }
 
 .top-section {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
 .booking-id {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    color: #000000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #000000;
 
-    h3 {
-        font-size: 12px;
-        font-weight: 300;
-        color: #ACBAC5;
-    }   
+  h3 {
+    font-size: 12px;
+    font-weight: 300;
+    color: #acbac5;
+  }
 
-    p {
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 500;
-        font-size: 16px;
-        line-height: 22px;
-    }
+  p {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 22px;
+  }
 }
 
-
 .details-link {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    color: #000000;
-    font-size: 14px;
-    font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
     text-decoration: none;
+  }
 
+  &:active {
+    text-decoration: none;
+  }
 
-    &:hover {
-        text-decoration: none;
-    }
+  &:visited {
+    text-decoration: none;
+  }
 
-    &:active {
-        text-decoration: none;
-    }
-
-    &:visited {
-        text-decoration: none;
-    }
-
-    &:focus {
-        text-decoration: none;
-    }
+  &:focus {
+    text-decoration: none;
+  }
 }
 
 .asset-image {
@@ -95,35 +91,79 @@
   gap: 10px;
 }
 
-
 .button-container {
   display: flex;
   gap: 10px;
   width: 100%;
 }
 
-button{
-    width: 100%;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 15px;
-    font-size: 14px;
-    font-weight: 600;
+button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.modify-booking-button{
-    background-color: #FFFFFF;
-    color: #000000;
-    border: 1px solid #000000;
-}
-
-.start-ride-button {
-  background-color: #000000;
-  color: #FFFFFF;  
+.modify-booking-button {
+  background-color: #ffffff;
+  color: #000000;
   border: 1px solid #000000;
 
   a {
     text-decoration: none;
-    color: #FFFFFF;
+    color: #000000;
+
+    &:visited {
+      text-decoration: none;
+      color: #000000;
+    }
+
+    &:hover {
+      text-decoration: none;
+      color: #000000;
+    }
+
+    &:active {
+      text-decoration: none;
+      color: #000000;
+    }
+
+    &:focus {
+      text-decoration: none;
+      color: #000000;
+    }
+  }
+}
+
+.start-ride-button {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+
+  a {
+    text-decoration: none;
+    color: #ffffff;
+
+    &:visited {
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    &:hover {
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    &:active {
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    &:focus {
+      text-decoration: none;
+      color: #ffffff;
+    }
   }
 }

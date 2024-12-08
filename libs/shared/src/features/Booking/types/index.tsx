@@ -316,6 +316,7 @@ export interface BookedAssetResp extends Identifiable {
   fullName: string;
   status: BookingStatus;
   assetName: string;
+  pickupTime?: string;
   assetImage: string;
   invoiceNumber: string;
   assetPrimaryImage?: string;
