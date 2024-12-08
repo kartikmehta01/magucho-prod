@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useSubmitFeedbackMutation } from "../../../../../../store/apiServices/driveExperienceApi";
+import { useEffect, useState } from "react";
+import { DriveExperience, useSubmitFeedbackMutation } from "../../../../../../store/apiServices/driveExperienceApi";
 import Image from "next/image";
 import EmptyStarIcon from "@/assets/images/vendor/feedback_start_empty.svg";
 import RatedStarIcon from "@/assets/images/vendor/feedback_start_rated.svg";
@@ -10,6 +10,7 @@ import ImageWithPlaceholder from "@/elements/ImageWithPlaceholder";
 interface Props {
   onNext: () => void;
   bookingNumber: string;
+  bookingDriveExperience: DriveExperience | null;
 }
 const VEHICLE_ATTRIBUTES = [
   { key: "exteriorFront", label: "Exterior Design - Front" },
@@ -36,7 +37,7 @@ const VEHICLE_ATTRIBUTES = [
   { key: "adas", label: "ADAS" },
 ];
 
-const CustomerFeedback = ({ onNext, bookingNumber }: Props) => {
+const CustomerFeedback = ({ onNext, bookingNumber, bookingDriveExperience }: Props) => {
   const [submitFeedback] = useSubmitFeedbackMutation();
   const [feedback, setFeedback] = useState({
     vehicleName: "",
@@ -50,6 +51,31 @@ const CustomerFeedback = ({ onNext, bookingNumber }: Props) => {
     otherVehicles: "",
     additionalFeedback: "",
   });
+
+  useEffect(() => {
+    if (bookingDriveExperience?.feedback?.questions) {
+      const feedbackData = bookingDriveExperience.feedback.questions.reduce((acc, { key, answer }) => {
+        if (key === 'overallRating' || key === 'wowRating') {
+          return { ...acc, [key]: parseInt(answer) || 0 };
+        }
+        if (key === 'rangeAnxiety' || key === 'likelyToPurchase') {
+          return { ...acc, [key]: answer === 'Yes' ? true : answer === 'No' ? false : null };
+        }
+        if (VEHICLE_ATTRIBUTES.some(attr => attr.key === key)) {
+          return {
+            ...acc,
+            attributes: {
+              ...acc.attributes,
+              [key]: parseInt(answer) || 0
+            }
+          };
+        }
+        return { ...acc, [key]: answer };
+      }, feedback);
+
+      setFeedback(feedbackData);
+    }
+  }, [bookingDriveExperience]);
 
   const handleSubmit = async () => {
     const questions = [
@@ -251,7 +277,7 @@ const CustomerFeedback = ({ onNext, bookingNumber }: Props) => {
         <div className="rating-section">
           <h2>Please rate the vehicle attributes, wherever applicable</h2>
           {VEHICLE_ATTRIBUTES.map((attr) => (
-            <div className="attribute-rating">
+            <div key={attr.key} className="attribute-rating">
               <label>{attr.label}</label>
               {renderStarRating(feedback.attributes[attr.key], (rating) =>
                 setFeedback((prev) => ({

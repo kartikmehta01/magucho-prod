@@ -8,6 +8,7 @@ import { ARROWBACK, CLOSE } from "@/assets/images";
 import ImageWithPlaceholder from "@/elements/ImageWithPlaceholder";
 import "./../index.scss";
 import {
+    DriveExperience,
   useGetBybookingNumberQuery,
   useUpdateStatusMutation,
 } from "../../../../../store/apiServices/driveExperienceApi";
@@ -46,12 +47,18 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
   ];
 
   const [updateStatus] = useUpdateStatusMutation();
-  const { data: driveExperience } = useGetBybookingNumberQuery(
-    bookingNumber || "",
-    {
-      skip: !bookingNumber,
+  const [driveExperience, setDriveExperience] = useState<DriveExperience | null>(null);
+  const { data: driveExperienceData } = useGetBybookingNumberQuery(bookingNumber || "", {
+    skip: !bookingNumber
+  });
+
+  useEffect(() => {
+    console.log(currentStep);
+    // Update drive experience when data changes
+    if (bookingNumber && driveExperienceData && 'data' in driveExperienceData) {
+      setDriveExperience(driveExperienceData.data as DriveExperience);
     }
-  );
+  }, [currentStep, driveExperienceData, bookingNumber]);
 
   const handleBack = () => {
     if (currentStep === "confirmation") {
@@ -123,6 +130,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
           <Consent
             onNext={handleNextStep}
             bookingNumber={bookingNumber || ""}
+            bookingDriveExperience={driveExperience}
           />
         );
       case "images":
@@ -138,6 +146,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
               );
             }}
             bookingNumber={bookingNumber || ""}
+            bookingDriveExperience={driveExperience || ({} as DriveExperience)}
           />
         );
       case "feedback":
@@ -145,6 +154,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
           <CustomerFeedback
             onNext={handleNextStep}
             bookingNumber={bookingNumber || ""}
+            bookingDriveExperience={driveExperience}
           />
         );
       case "referral":
