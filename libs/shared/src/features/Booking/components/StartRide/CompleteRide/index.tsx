@@ -31,14 +31,13 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
   const driveComplete = params.get("driveComplete") === "true";
   const [currentStep, setCurrentStep] = useState<
     "confirmation" | "consent" | "images" | "feedback" | "referral" | "success"
-  >("confirmation");
+  >("images");
 
   const [incompleteStep, setIncompleteStep] = useState<
     "confirmation" | "incomplete"
   >("confirmation");
 
   const mapOfSteps = [
-    "confirmation",
     "images",
     "consent",
     "feedback",
@@ -61,7 +60,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
   }, [currentStep, driveExperienceData, bookingNumber]);
 
   const handleBack = () => {
-    if (currentStep === "confirmation") {
+    if (currentStep === "images") {
       router.back();
     } else {
       const prevStep =
@@ -176,31 +175,30 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
   };
 
   const renderIncompleteStep = () => {
-    switch (incompleteStep) {
-      case "confirmation":
-        return (
-          <div className="content">
-            <h2>{driveComplete ? "Complete Ride" : "Incomplete Ride"}</h2>
-            <p>
-              Are you sure you want to{" "}
-              {driveComplete ? "complete" : "mark as incomplete"} this ride?
-            </p>
+    // switch (incompleteStep) {
+    //   // case "confirmation":
+    //   //   return (
+    //   //     <div className="content">
+    //   //       <h2>{driveComplete ? "Complete Ride" : "Incomplete Ride"}</h2>
+    //   //       <p>
+    //   //         Are you sure you want to{" "}
+    //   //         {driveComplete ? "complete" : "mark as incomplete"} this ride?
+    //   //       </p>
 
-            <div className="next-button-container">
-              <div className="accept-button-container">
-                <button className="decline-button" onClick={handleBack}>
-                  Cancel
-                </button>
-                <button className="accept-button" onClick={handleComplete}>
-                  {driveComplete ? "Complete" : "Incomplete"}
-                </button>
-              </div>
-            </div>
-          </div>
-        );
-      case "incomplete":
+    //   //       <div className="next-button-container">
+    //   //         <div className="accept-button-container">
+    //   //           <button className="decline-button" onClick={handleBack}>
+    //   //             Cancel
+    //   //           </button>
+    //   //           <button className="accept-button" onClick={handleComplete}>
+    //   //             {driveComplete ? "Complete" : "Incomplete"}
+    //   //           </button>
+    //   //         </div>
+    //   //       </div>
+    //   //     </div>
+    //   //   );
+    //   case "incomplete":
         return <TestDriveIncomplete />;
-    }
   };
 
   return (
