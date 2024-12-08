@@ -16,6 +16,7 @@ import UploadCustomerImages from "./upload-customer-images";
 import ReferralMessage from "./referral-message";
 import Consent from "./consent";
 import Success from "./success";
+import TestDriveIncomplete from "./test-drive-incomplete";
 
 interface ICompleteRideProps {
   role: ROLES;
@@ -29,6 +30,10 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
   const driveComplete = params.get("driveComplete") === "true";
   const [currentStep, setCurrentStep] = useState<
     "confirmation" | "consent" | "images" | "feedback" | "referral" | "success"
+  >("confirmation");
+
+  const [incompleteStep, setIncompleteStep] = useState<
+    "confirmation" | "incomplete"
   >("confirmation");
 
   const mapOfSteps = [
@@ -65,15 +70,9 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
   const handleComplete = async () => {
     if (bookingNumber) {
       if (driveComplete) {
-        // If completing the ride, move to next steps
         handleNextStep();
       } else {
-        // If marking as incomplete, update status directly
-        await updateStatus({
-          bookingNumber,
-          status: "INCOMPLETE",
-        });
-        setCurrentStep("success");
+        setIncompleteStep("incomplete");
       }
     }
   };
@@ -96,7 +95,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
     }
   };
 
-  const renderStep = () => {
+  const renderCompleteStep = () => {
     switch (currentStep) {
       case "confirmation":
         return (
@@ -166,6 +165,34 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
     }
   };
 
+  const renderIncompleteStep = () => {
+    switch (incompleteStep) {
+      case "confirmation":
+        return (
+          <div className="content">
+            <h2>{driveComplete ? "Complete Ride" : "Incomplete Ride"}</h2>
+            <p>
+              Are you sure you want to{" "}
+              {driveComplete ? "complete" : "mark as incomplete"} this ride?
+            </p>
+
+            <div className="next-button-container">
+              <div className="accept-button-container">
+                <button className="decline-button" onClick={handleBack}>
+                  Cancel
+                </button>
+                <button className="accept-button" onClick={handleComplete}>
+                  {driveComplete ? "Complete" : "Incomplete"}
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      case "incomplete":
+        return <TestDriveIncomplete />;
+    }
+  };
+
   return (
     <div className="test-ride-container">
       <div className="icons">
@@ -195,7 +222,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
         </div>
       </div>
 
-      {currentStep !== "success" && (
+      {currentStep !== "success" && driveComplete && (
         <div className="page-indicator">
           {Array.from({ length: mapOfSteps.length }).map((_, index) => (
             <div
@@ -205,8 +232,9 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
           ))}
         </div>
       )}
-      {renderStep()}
 
+      {driveComplete && renderCompleteStep()}
+      {!driveComplete && renderIncompleteStep()}
     </div>
   );
 };
