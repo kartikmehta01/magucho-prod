@@ -18,12 +18,15 @@ export default function BookedDetailCardHeader({
   schedule,
   status,
   typeOfAsset,
+  pickupTime,
 }: {
   assetName: string;
   schedule: BookedAssetSchedule;
   status: BookingStatus;
   typeOfAsset: AssestTypes;
+  pickupTime?: string;
 }) {
+  const pickupTimeString = pickupTime ? pickupTime : schedule.startTime ? `${schedule.startTime}` : null;
   return (
     <div className="list list-header">
       <div className="list-image">
@@ -55,8 +58,8 @@ export default function BookedDetailCardHeader({
               height={16}
             />
           )}
-          {schedule.startTime &&
-            getFormattedTimeForView(schedule.startTime, schedule.endTime)}
+          {pickupTimeString &&
+            getFormattedTimeForView(pickupTimeString, schedule.endTime)}
           <TableStatusText
             backgroundColor={
               statusBackgroundColorMap[status] ||

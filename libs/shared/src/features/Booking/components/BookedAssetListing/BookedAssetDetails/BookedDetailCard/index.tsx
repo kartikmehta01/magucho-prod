@@ -40,6 +40,7 @@ export default function BookedDetailCard({
           schedule={bookedAsset.schedule}
           status={bookedAsset.status}
           typeOfAsset={bookedAsset.assetType}
+          pickupTime={bookedAsset.pickupTime}
         />
         <ul className="disc-list">
           <li>Booking Number: {bookedAsset.bookingNumber}</li>

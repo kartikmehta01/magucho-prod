@@ -14,9 +14,23 @@ import TermsAndConditions from "./terms-and-conditions";
 import Success from "./success";
 import { useInitializeMutation, useGetBybookingNumberQuery, useUpdateStatusMutation, DriveExperience } from '../../../../store/apiServices/driveExperienceApi';
 import moment from "moment";
+import React, { createContext, useContext} from 'react';
 interface IStartDriveProps {
   role: ROLES;
 }
+
+// Create a context for the image URL
+const ImageContext = createContext<{ imageUrl: string | null; setImageUrl: (url: string | null) => void } | undefined>(undefined);
+
+// Custom hook to use the ImageContext
+export const useImageContext = () => {
+  const context = useContext(ImageContext);
+  if (context === undefined) {
+    throw new Error('useImageContext must be used within an ImageProvider');
+  }
+  return context;
+};
+
 
 const StartRideComponent = ({ role }: IStartDriveProps) => {
   const params = useSearchParams();
@@ -26,6 +40,7 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
   const totalPages = 3;
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const [bookingCompletionDateTime, setBookingCompletionDateTime] = useState<Date>(new Date());
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
 
   const [initialize] = useInitializeMutation();
   const [updateStatus] = useUpdateStatusMutation();
@@ -75,6 +90,7 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
   }
 
   return (
+    <ImageContext.Provider value={{ imageUrl, setImageUrl }}>
     <div className="test-ride-container">
       <div className="icons">
 
@@ -99,7 +115,7 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
             height={24}
             className="close-icon"
             color="#000"
-            onClick={() => router.back()}
+            onClick={() => router.push('/mobile-bookings')}
           />
         </div>
       </div>
@@ -157,6 +173,7 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
         />
       )}
     </div>
+    </ImageContext.Provider>
   );
 };
 

@@ -6,6 +6,8 @@
   gap: 25px;
   position: relative;
   height: 100vh;
+  padding-bottom: 65px;
+  overflow: hidden;
 }
 
 .icons {
@@ -45,6 +47,8 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  overflow-y: scroll;
+  height: 100%;
 
   h1 {
     font-size: 24px;
@@ -56,6 +60,10 @@
     font-weight: 400;
   }
 
+  h3 {
+    font-size: 16px;
+    font-weight: 500;
+  }
 
 }
 
@@ -115,6 +123,7 @@
         padding: 10px 0;
         width: 100%;
         border-radius: 20px;
+        text-align: center;
         border: 1px solid #000;
     }
   }
@@ -348,5 +357,188 @@
   img{
     width: 15px;
     height: 15px;
+  }
+}
+
+.customer-images-container{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: hidden;
+}
+
+.all-images-container{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: scroll;
+
+  .image-preview-container{
+    min-height: 210px;
+    max-height: 210px;
+    min-width: 250px;
+    max-width: 250px;
+  }
+}
+
+.rating-section{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 10px;
+  label{
+    font-size: 12px;
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+  h2{
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .attribute-rating{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    label{
+      font-size: 12px;
+      font-weight: 400;
+      margin-bottom: 0px;
+    }
+  }
+}
+
+.form-group{
+  input{
+    width: 90%;
+    border: 1px solid #C9C9C9;
+    border-radius: 10px;
+    padding: 10px 15px;
+    outline: none;
+
+    &:focus{
+      border: 1px solid #000;
+    }
+  }
+  textarea{
+    width: 90%;
+    border: 1px solid #C9C9C9;
+    border-radius: 10px;
+    padding: 10px 15px;
+    outline: none;
+
+    &:focus{
+      border: 1px solid #000;
+    }
+  }
+}
+
+.yes-no-buttons{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  gap: 10px;
+  .yes, .no{
+    border-radius: 8px;
+    padding: 10px 40px;
+    outline: none;
+    background-color: #fff;
+  }
+
+  svg{
+    margin-right: 6px;
+    height: 15px;
+    width: 15px;
+  }
+  .yes{
+    border: 1px solid #00B341;
+    color: #00B341;
+    &.selected{
+      background-color: #00B341;
+      color: #fff;
+    }
+  }
+  .no{
+    border: 1px solid #FF453A;
+    color: #FF453A;
+    &.selected{
+      background-color: #FF453A;
+      color: #fff;
+    } 
+  }
+}
+
+.feedback-form{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.consent-item{
+  display: flex;
+  gap: 10px;
+  
+  .consent-content{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    h3{
+      font-size: 14px;
+      font-weight: 700;
+    }
+    p{
+      font-size: 14px;
+      font-weight: 400;
+    }
+  }
+
+}
+
+.social-handles{
+  display: flex;
+  flex-direction: column;
+
+  h3{
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+}
+
+.reason-list{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .list-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    .radio-button{
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid #000;
+      padding: 2px;
+
+      .selected{
+        width: 100%;
+        height: 100%;
+        background-color: #000;
+        border-radius: 50%;
+      }
+    }
+  }
+
+  textarea{
+    width: 100%;
+    outline: none;
+    border: 1px solid #C9C9C9;
+    border-radius: 10px;
+    padding: 10px 15px;
+
+    &:focus{
+      border: 1px solid #000;
+    }
   }
 }
