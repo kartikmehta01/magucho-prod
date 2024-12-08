@@ -160,7 +160,7 @@ const UploadImagesWithoutRepeter = ({
             className="image-container c-pointer btn-with-no-style"
             onClick={() => onAddClick(nonDeleteImages?.length ?? 0)}
           >
-            {multiple === false ? (
+            {multiple === false || title === 'Upload Customer Images' ? (
               <span className="material-symbols-outlined big-upload-icon">
                 <Icon name="upload" height={40} width={40} />
               </span>
