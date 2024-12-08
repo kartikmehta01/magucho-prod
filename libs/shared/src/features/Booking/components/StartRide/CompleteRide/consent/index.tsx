@@ -1,5 +1,6 @@
 import Checkbox from "@/elements/CheckBox";
 import {
+  DriveExperience,
   useUpdateMediaConsentMutation,
   useUpdateSocialMediaHandlesMutation,
 } from "@/service/driveExperienceApi";
@@ -9,9 +10,11 @@ import Switch from "react-switch";
 export default function Consent({
   onNext,
   bookingNumber,
+  bookingDriveExperience,
 }: {
   onNext: () => void;
   bookingNumber: string;
+  bookingDriveExperience: DriveExperience | null;
 }) {
   const [updateMediaConsent] = useUpdateMediaConsentMutation();
   const [updateSocialHandles] = useUpdateSocialMediaHandlesMutation();
@@ -22,6 +25,27 @@ export default function Consent({
     linkedin: "",
     twitter: "",
   });
+
+  useEffect(() => {
+    console.log("bookingDriveExperience", bookingDriveExperience);
+    if (bookingDriveExperience && bookingDriveExperience.socialMediaHandles && bookingDriveExperience.socialMediaHandles.length > 0) {
+      setSocialMediaHandles((prev) => ({
+        ...prev,
+        ...bookingDriveExperience.socialMediaHandles.reduce((acc, handle) => {
+            acc[handle.network.toLowerCase()] = handle.handle;
+            return acc;
+          }, {} as Record<string, string>)
+      }));
+    }
+
+    if (bookingDriveExperience) {
+      setConsentState({
+        socialMedia: bookingDriveExperience?.mediaConsent?.socialMedia || false,
+      promotionalMaterial:
+          bookingDriveExperience?.mediaConsent?.promotionalMaterial || false,
+      });
+    }
+  }, [bookingDriveExperience]);
 
   const consentList = [
     {
@@ -48,10 +72,10 @@ export default function Consent({
 
   const handleSubmit = async () => {
     if (!consentState.socialMedia && !consentState.promotionalMaterial) {
-      setError(true);
+      onNext();
       return;
     }
-    await updateMediaConsent({
+    const mediaConsentResponse = await updateMediaConsent({
       bookingNumber,
       socialMedia: consentState.socialMedia,
       promotionalMaterial: consentState.promotionalMaterial,
@@ -64,12 +88,23 @@ export default function Consent({
         handle,
       }));
 
+    let socialHandlesResponse;
     if (formattedHandles.length > 0) {
-      await updateSocialHandles({
+      socialHandlesResponse = await updateSocialHandles({
         bookingNumber,
         handles: formattedHandles,
       });
     }
+
+    if (
+      "error" in mediaConsentResponse ||
+      (socialHandlesResponse && "error" in socialHandlesResponse)
+    ) {
+      setError(true);
+      return;
+    }
+
+    onNext();
   };
 
   useEffect(() => {

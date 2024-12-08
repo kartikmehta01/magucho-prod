@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useUploadMediaMutation } from "../../../../../../store/apiServices/driveExperienceApi";
+import { DriveExperience, useUploadMediaMutation } from "../../../../../../store/apiServices/driveExperienceApi";
 import "./../../index.scss";
 import UploadImagesWithoutRepeter from "@/components/UploadImages/WithoutRepeter";
 import { ActionType, ImageUpload, UploadCategory } from "@/types";
@@ -11,10 +11,18 @@ interface Props {
   onNext: () => void;
   onSkip: () => void;
   bookingNumber: string;
+  bookingDriveExperience: DriveExperience | null;
 }
 
-const UploadCustomerImages = ({ onNext, onSkip, bookingNumber }: Props) => {
-  const [images, setImages] = useState<ImageUpload[]>([]);
+const UploadCustomerImages = ({ onNext, onSkip, bookingNumber, bookingDriveExperience }: Props) => {
+  const [images, setImages] = useState<ImageUpload[]>(
+    bookingDriveExperience?.customerMedia?.images.map((img) => ({
+      publicUrl: img,
+      preview: img,
+      fileName: "",
+      basePath: "",
+    })) || []
+  );
   const [uploadMedia] = useUploadMediaMutation();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -25,12 +33,8 @@ const UploadCustomerImages = ({ onNext, onSkip, bookingNumber }: Props) => {
   };
 
   const handleDeleteImage = (item: ImageUpload) => {
-    const index = images.findIndex((img) => img.publicUrl === item.publicUrl);
-    if (index !== -1) {
-      const newImages = [...images];
-      newImages.splice(index, 1);
-      setImages(newImages);
-    }
+    // delete image from images array
+    setImages(images.filter((img) => img.publicUrl !== item.publicUrl));
   };
 
   const handleNext = async () => {
@@ -67,8 +71,8 @@ const UploadCustomerImages = ({ onNext, onSkip, bookingNumber }: Props) => {
         />
       </div>
       <div className="all-images-container">
-      {images.map((img) => (
-        <div className="image-preview-container" key={img.publicUrl}>
+      {images.map((img, index) => (
+        <div className="image-preview-container" key={`${img.publicUrl}-${index}`}>
           <div onClick={() => handleDeleteImage(img)} className="delete-button">
             <ImageWithPlaceholder
               src={CLOSE}
