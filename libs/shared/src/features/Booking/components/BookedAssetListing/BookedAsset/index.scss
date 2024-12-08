@@ -167,3 +167,17 @@ button {
     }
   }
 }
+
+.status {
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  justify-content: flex-end;
+  &.success {
+    color: #0f7147;
+  }
+  &.cancel {
+    color: #FF0000;
+  }
+}
+
