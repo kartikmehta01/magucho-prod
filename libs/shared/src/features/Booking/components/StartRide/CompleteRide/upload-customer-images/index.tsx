@@ -1,28 +1,31 @@
-import { useState } from 'react';
-import { useUploadMediaMutation } from '../../../../../../store/apiServices/driveExperienceApi';
-import './../../index.scss';
+import { useEffect, useState } from "react";
+import { useUploadMediaMutation } from "../../../../../../store/apiServices/driveExperienceApi";
+import "./../../index.scss";
 import UploadImagesWithoutRepeter from "@/components/UploadImages/WithoutRepeter";
-import { ImageUpload, UploadCategory } from "@/types";
+import { ActionType, ImageUpload, UploadCategory } from "@/types";
 import { showToast } from "@/toast";
+import { CLOSE } from "@/assets/images";
+import ImageWithPlaceholder from "@/elements/ImageWithPlaceholder";
 
 interface Props {
   onNext: () => void;
+  onSkip: () => void;
   bookingNumber: string;
 }
 
-const UploadCustomerImages = ({ onNext, bookingNumber }: Props) => {
-  const [images, setImages] = useState<string[]>([]);
+const UploadCustomerImages = ({ onNext, onSkip, bookingNumber }: Props) => {
+  const [images, setImages] = useState<ImageUpload[]>([]);
   const [uploadMedia] = useUploadMediaMutation();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleImageChange = (item: ImageUpload) => {
     const newImages = [...images];
-    newImages.push(item.publicUrl);
+    newImages.push(item);
     setImages(newImages);
   };
 
   const handleDeleteImage = (item: ImageUpload) => {
-    const index = images.findIndex(img => img === item.publicUrl);
+    const index = images.findIndex((img) => img.publicUrl === item.publicUrl);
     if (index !== -1) {
       const newImages = [...images];
       newImages.splice(index, 1);
@@ -35,49 +38,72 @@ const UploadCustomerImages = ({ onNext, bookingNumber }: Props) => {
       setIsLoading(true);
       await uploadMedia({
         bookingNumber,
-        images,
-        videos: []
+        images: images.map((img) => img.publicUrl),
+        videos: [],
       });
       onNext();
       setIsLoading(false);
     } catch (error) {
       console.error("Error uploading images:", error);
-      showToast('Something went wrong', 'error');
+      showToast("Something went wrong", "error");
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="upload-images-container">
+    <div className="customer-images-container">
       <h2>Customer images</h2>
       <p>Please capture images of the customer with the vehicle</p>
+      <div className="upload-license-button-container">
+        <UploadImagesWithoutRepeter
+          title="Upload Customer Images"
+          required={true}
+          multiple={true}
+          errors={{}}
+          listOfImages={[]}
+          addUpdateImageData={handleImageChange}
+          deleteImageData={handleDeleteImage}
+          UploadCategory={UploadCategory.CUSTOMER_FEEDBACK}
+        />
+      </div>
+      <div className="all-images-container">
+      {images.map((img) => (
+        <div className="image-preview-container" key={img.publicUrl}>
+          <div onClick={() => handleDeleteImage(img)} className="delete-button">
+            <ImageWithPlaceholder
+              src={CLOSE}
+              alt="close"
+              width={22}
+              height={22}
+              color="#000"
+            />
+          </div>
+          <img
+            src={img.preview || img.publicUrl}
+            alt="customer"
+            className="license-image"
+          />
+        </div>
+      ))}
+      </div>
 
-      <UploadImagesWithoutRepeter
-        title="Upload Customer Images"
-        required={true}
-        multiple={true}
-        errors={{}}
-        listOfImages={images.map(img => ({ publicUrl: img, fileName: "customer", basePath: "" }))}
-        addUpdateImageData={handleImageChange}
-        deleteImageData={handleDeleteImage}
-        UploadCategory={UploadCategory.CUSTOMER_FEEDBACK}
-      />
-
-      <div className="button-container">
-        <button 
-          className="skip-button" 
-          onClick={onNext}
-          disabled={isLoading}
-        >
-          Skip
-        </button>
-        <button 
-          className="next-button" 
-          onClick={handleNext}
-          disabled={isLoading || images.length === 0}
-        >
-          {isLoading ? 'Uploading...' : 'Next'}
-        </button>
+      <div className="next-button-container">
+        <div className="accept-button-container">
+          <button
+            className="decline-button"
+            onClick={onSkip}
+            disabled={isLoading}
+          >
+            Skip
+          </button>
+          <button
+            className="accept-button"
+            onClick={handleNext}
+            disabled={isLoading || images.length === 0}
+          >
+            {isLoading ? "Uploading..." : "Next"}
+          </button>
+        </div>
       </div>
     </div>
   );

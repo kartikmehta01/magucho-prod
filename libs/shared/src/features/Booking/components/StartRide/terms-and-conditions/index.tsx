@@ -50,9 +50,9 @@ export default function TermsAndConditions(
         </p>
         <div className="next-button-container">
           <div className="accept-button-container">
-            <button className="decline-button" onClick={onReject}>
+            <Link href="/mobile-bookings" className="decline-button" onClick={onReject}>
               Decline
-            </button>
+            </Link>
             <button
               className="accept-button"
               onClick={handleAcceptTerms}

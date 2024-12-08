@@ -4,22 +4,27 @@ import ImageWithPlaceholder from "@/elements/ImageWithPlaceholder";
 import { CAMERA, CLOSE, DELETE } from "@/assets/images";
 import { ImageUpload, UploadCategory } from "@/types";
 import UploadImagesWithoutRepeter from "@/components/UploadImages/WithoutRepeter";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { showToast } from "@/toast";
+import { useImageContext } from "..";
 
 export default function UploadLicense({ onNext }: { onNext: () => void }) {
   const params = useSearchParams();
   const bookingNumber = params.get("bookingNumber");
   const [uploadLicense] = useUploadDrivingLicenseMutation();
-  const [image, setImage] = useState<string | null>(null);
+  const { imageUrl, setImageUrl } = useImageContext();
+  const [image, setImage] = useState<string | null>(imageUrl ?? null);
   const [isLoading, setIsLoading] = useState(false);
+  const [publicUrl, setPublicUrl] = useState<string | null>(imageUrl ?? null);
 
   const handleImageChange = (item: ImageUpload) => {
     setImage(item.preview ?? item.publicUrl);
+    setPublicUrl(item.publicUrl);
   };
 
   const handleDeleteImage = () => {
     setImage(null);
+    setPublicUrl(null);
   };
 
   const handleUploadLicense = async () => {
@@ -28,9 +33,10 @@ export default function UploadLicense({ onNext }: { onNext: () => void }) {
       if (bookingNumber && image) {
         const response = await uploadLicense({
           bookingNumber,
-          licenseUrl: image,
+          licenseUrl: publicUrl ?? "",
         });
         if ("data" in response) {
+          setImageUrl(publicUrl ?? "");
           onNext();
         } else {
           showToast("Something went wrong", "error");
@@ -42,8 +48,6 @@ export default function UploadLicense({ onNext }: { onNext: () => void }) {
       showToast("Something went wrong", "error");
     }
   };
-
-  // const openCamera = (): Promise<Blob> => {
   //     return new Promise((resolve, reject) => {
   //         // Ensure MediaDevices API is available
   //         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -108,13 +112,6 @@ export default function UploadLicense({ onNext }: { onNext: () => void }) {
         </p>
 
         <div className="upload-license-button-container">
-          {/* <ImageWithPlaceholder
-            src={CAMERA}
-            alt="upload"
-            width={40}
-            height={40}
-          /> */}
-
           <UploadImagesWithoutRepeter
             title="Upload Driving License"
             required={true}
@@ -141,21 +138,16 @@ export default function UploadLicense({ onNext }: { onNext: () => void }) {
             <img src={image} alt="license" className="license-image" />
           </div>
         )}
+
         <div className="next-button-container">
-          <button
-            className="decline-button"
-            onClick={onNext}
-            disabled={isLoading}
-          >
-            Skip
-          </button>
-          <button
-            className="next-button"
-            onClick={handleUploadLicense}
-            disabled={isLoading}
-          >
-            {isLoading ? "Verifying..." : "Next"}
-          </button>
+          <div className="accept-button-container">
+            <button className="decline-button" onClick={onNext}>
+              Skip
+            </button>
+            <button className="accept-button" onClick={handleUploadLicense}>
+              Next
+            </button>
+          </div>
         </div>
       </div>
     </div>

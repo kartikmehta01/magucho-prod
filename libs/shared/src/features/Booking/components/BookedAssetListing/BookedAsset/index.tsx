@@ -96,10 +96,11 @@ export default function BookedAsset({
             <p>{item.bookingNumber}</p>
           </div>
           <Link
-            href={`${role === ROLES.user
+            href={`${
+              role === ROLES.user
                 ? APPLICATION_ENDPOINTS.BOOKINGS
                 : APPLICATION_ENDPOINTS.VENDOR_MOBILE_BOOKINGS
-              }/${item.bookingNumber}`}
+            }/${item.bookingNumber}`}
             className="details-link"
           >
             Details{" "}
@@ -124,47 +125,47 @@ export default function BookedAsset({
             <h3>{item.assetName}</h3>
           </div>
         </div>
-        {
-          item.status === 'STARTED' && (
-            <div className="button-container">
-              <button className="modify-booking-button">
-                <Link
-                  href={`${APPLICATION_ENDPOINTS.END_RIDE}?bookingNumber=${item.bookingNumber}?driveComplete=false`}
-                >
-                  Drive Incomplete
-                </Link>
-              </button>
+        {item.status === "STARTED" && (
+          <div className="button-container">
+            <button className="modify-booking-button">
+              <Link
+                href={`${APPLICATION_ENDPOINTS.END_RIDE}?bookingNumber=${item.bookingNumber}&driveComplete=false`}
+              >
+                Drive Incomplete
+              </Link>
+            </button>
 
-              <button className="start-ride-button">
-                <Link
-                  href={`${APPLICATION_ENDPOINTS.END_RIDE}?bookingNumber=${item.bookingNumber}?driveComplete=true`}
-                >
-                  Drive Complete
-                </Link>
-              </button>
-            </div>
-          )
-        }
-        {
-          item.status === 'PENDING' && (
-            <div className="button-container">
-              <button className="modify-booking-button"
-                onClick={() => {
-                  const BaseURL = String(process.env.NEXT_PUBLIC_APP_URL);
-                  const url = `${BaseURL}/mahindra-wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${item.bookingNumber}`;
-                  window.open(url, '_blank');
-                }}
-              >Modify Booking</button>
+            <button className="start-ride-button">
+              <Link
+                href={`${APPLICATION_ENDPOINTS.END_RIDE}?bookingNumber=${item.bookingNumber}&driveComplete=true`}
+              >
+                Drive Complete
+              </Link>
+            </button>
+          </div>
+        )}
+        {item.status === "PENDING" && (
+          <div className="button-container">
+            <button
+              className="modify-booking-button"
+              onClick={() => {
+                const BaseURL = String(process.env.NEXT_PUBLIC_APP_URL);
+                const url = `${BaseURL}/mahindra-wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${item.bookingNumber}`;
+                window.open(url, "_blank");
+              }}
+            >
+              Modify Booking
+            </button>
 
-              <button className="start-ride-button">
-                <Link
-                  href={`${APPLICATION_ENDPOINTS.START_RIDE}?bookingNumber=${item.bookingNumber}`}
-                >
-                  Start Ride{" "}
-                </Link>
-              </button>
-            </div>
-          )}
+            <button className="start-ride-button">
+              <Link
+                href={`${APPLICATION_ENDPOINTS.START_RIDE}?bookingNumber=${item.bookingNumber}`}
+              >
+                Start Ride{" "}
+              </Link>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
