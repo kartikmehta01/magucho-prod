@@ -1,26 +1,29 @@
-import { AssestTypes, PaginationWithoutArgs } from '@/types';
+import { AssestTypes, PaginationWithoutArgs } from "@/types";
 import {
   BookedAssetResp,
   BookingPossibleFilters,
-} from '@/features/Booking/types';
-import Select, { OptionsProps } from '@/elements/Select';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+} from "@/features/Booking/types";
+import Select, { OptionsProps } from "@/elements/Select";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { APIS_ENDPOINTS } from 'constants/endpoints';
-import { AssetTypesFiltersWithoutAll } from 'constants/static';
-import BookedAsset from '../BookedAsset';
-import BookingFilterBy from '../BookingFilterBy';
-import BookingFilters from '../BookingFilters';
-import DesktopBooking from '../../DesktopBooking';
-import EmptyList from '@/components/EmptyList';
-import InfiniteScroller from '@/features/pagination/components/InfiniteScroller';
-import { ROLES } from '@/features/authentication/types';
-import { setPageLoader } from '@/segments/loading.Slice';
-import { useAppDispatch } from 'hooks/storeHook';
-import { useGetAllBookingsMutation } from '@/service/bookingApi';
-import useListShow from 'hooks/useListShow';
-import usePagination from '@/features/pagination/hooks/usePagination';
-import useResponse from 'hooks/useResponse';
+import { APIS_ENDPOINTS } from "constants/endpoints";
+import { AssetTypesFiltersWithoutAll } from "constants/static";
+import BookedAsset from "../BookedAsset";
+import BookingFilterBy from "../BookingFilterBy";
+import BookingFilters from "../BookingFilters";
+import DesktopBooking from "../../DesktopBooking";
+import EmptyList from "@/components/EmptyList";
+import InfiniteScroller from "@/features/pagination/components/InfiniteScroller";
+import { ROLES } from "@/features/authentication/types";
+import { setPageLoader } from "@/segments/loading.Slice";
+import { useAppDispatch } from "hooks/storeHook";
+import { useGetAllBookingsMutation } from "@/service/bookingApi";
+import useListShow from "hooks/useListShow";
+import usePagination from "@/features/pagination/hooks/usePagination";
+import useResponse from "hooks/useResponse";
+import DateRangePicker from "@/elements/ui_v2/DateRangePicker";
+import { ICustomDates } from "@/features/ui_v2/Schedule/types";
+import "./index.scss";
 
 export default function AllBookedAsset({
   dateRangeOptions,
@@ -37,20 +40,41 @@ export default function AllBookedAsset({
 }) {
   const dispatch = useAppDispatch();
   const [filterValue, setFilterValue] = useState<BookingPossibleFilters>(
-    role === ROLES.user ? { assetType: AssestTypes.EXPERIENCE } : {},
+    role === ROLES.user ? { assetType: AssestTypes.EXPERIENCE } : {}
   );
   const [getAllBookings, response] = useGetAllBookingsMutation();
-  const [sortTableFilter, setSortTableFilter] = useState<string>('');
+  const [sortTableFilter, setSortTableFilter] = useState<string>("");
 
   const autoScrollRef = useRef<HTMLDivElement>(null);
   const scrollToTop = useCallback(() => {
     if (autoScrollRef?.current) {
       autoScrollRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
+        behavior: "smooth",
+        block: "nearest",
       });
     }
   }, [autoScrollRef]);
+
+  const [isDateRangePickerOpen, setIsDateRangePickerOpen] = useState(false);
+  const datePickerRef = useRef<HTMLDivElement>(null);
+
+  const handleCloseOutside = useCallback((event: MouseEvent) => {
+    const target = event.target as HTMLElement;
+    if (datePickerRef.current && !datePickerRef.current.contains(target)) {
+      setIsDateRangePickerOpen(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener('mousedown', handleCloseOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleCloseOutside);
+    };
+  }, [handleCloseOutside]);
+
+  const [dateRange, setDateRange] = useState<
+    [ICustomDates, ICustomDates] | ICustomDates
+  >([null, null]);
 
   const { flatList } = useListShow<BookedAssetResp>({
     data: response.data?.data,
@@ -118,47 +142,47 @@ export default function AllBookedAsset({
       }),
       ...(filterValue.search && { search: filterValue.search?.trim() }),
       ...checkFilterValue({
-        key: 'bookingDateRange',
+        key: "bookingDateRange",
         value: filterValue?.bookingDateRange,
         role,
       }),
       ...checkFilterValue({
-        key: 'fullName',
+        key: "fullName",
         value: filterValue?.fullName?.trim(),
         role,
       }),
       ...checkFilterValue({
-        key: 'bookingStartDate',
+        key: "bookingStartDate",
         value: filterValue?.bookingStartDate as string,
         role,
       }),
       ...checkFilterValue({
-        key: 'bookingEndDate',
+        key: "bookingEndDate",
         value: filterValue?.bookingEndDate as string,
         role,
       }),
       ...checkFilterValue({
-        key: 'scheduleDateRange',
+        key: "scheduleDateRange",
         value: filterValue?.scheduleDateRange,
         role,
       }),
       ...checkFilterValue({
-        key: 'scheduleEndDate',
+        key: "scheduleEndDate",
         value: filterValue?.scheduleEndDate as string,
         role,
       }),
       ...checkFilterValue({
-        key: 'assetType',
+        key: "assetType",
         value: filterValue?.assetType as string,
         role,
       }),
       ...checkFilterValue({
-        key: 'scheduleStartDate',
+        key: "scheduleStartDate",
         value: filterValue?.scheduleStartDate as string,
         role,
       }),
       ...checkFilterValue({
-        key: 'status',
+        key: "status",
         value: filterValue?.status,
         role,
       }),
@@ -182,12 +206,23 @@ export default function AllBookedAsset({
     sortTableFilter,
   ]);
 
+  useEffect(() => {
+    if (dateRange && Array.isArray(dateRange)) {
+      const [startDate, endDate] = dateRange;
+      setFilterValue((prev) => ({
+        ...prev,
+        bookingStartDate: startDate ? startDate.toISOString() : undefined,
+        bookingEndDate: endDate ? endDate.toISOString() : undefined,
+      }));
+    }
+  }, [dateRange]);
+
   const { setPageInfo, setFuncArgs, next } =
     usePagination<PaginationWithoutArgs>(
       getAllBookings,
       filterArgs,
       undefined,
-      false,
+      false
     );
 
   useEffect(() => {
@@ -207,7 +242,6 @@ export default function AllBookedAsset({
     <>
       <div className="container">
         <div className="inner-title-container">
-          <h2 className="inner-page-title ps-lg-0">Your bookings</h2>
           {role === ROLES.user && !forMobile ? (
             <div className="filter-small">
               <span className="title-text">Filter by</span>
@@ -228,6 +262,27 @@ export default function AllBookedAsset({
           ) : null}
         </div>
       </div>
+      {forMobile && (
+        <div className="filter-container">
+          <h2 className="">Your bookings</h2>
+          <button
+            onClick={() => setIsDateRangePickerOpen(!isDateRangePickerOpen)}
+            className="filter-button"
+          >
+            Date
+          </button>
+          {isDateRangePickerOpen && (
+            <div className="calendar-filter-container" ref={datePickerRef}>
+              <DateRangePicker
+                startDate={Array.isArray(dateRange) ? dateRange[0] : null}
+                endDate={Array.isArray(dateRange) ? dateRange[1] : null}
+                onChange={setDateRange}
+              />
+            </div>
+          )}
+        </div>
+      )}
+
       {forMobile ? (
         <>
           {flatList?.length ? (
@@ -271,7 +326,7 @@ export default function AllBookedAsset({
                   height="500px"
                   extraClass="vendor-booking-scrollbar"
                 >
-                  <div ref={autoScrollRef} style={{ position: 'absolute' }} />
+                  <div ref={autoScrollRef} style={{ position: "absolute" }} />
                   {flatList?.map((item: BookedAssetResp) => (
                     <BookedAsset
                       role={role}

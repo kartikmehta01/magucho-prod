@@ -1,6 +1,7 @@
 import { ARROWRIGHT, CAMERA, TIME } from "@/assets/images";
 import {
   generateLabel,
+  getFormattedDateForView,
   getFormattedTimeForView,
   statusLabels,
 } from "@/features/Booking/constant/static";
@@ -26,6 +27,11 @@ export default function BookedAsset({
   if (!item) return null;
 
   const statusAction = getStatusLabel(statusLabels, item.status);
+  const pickupTimeString = item.pickupTime
+    ? item.pickupTime
+    : item.schedule.startTime
+      ? `${item.schedule.startTime}`
+      : null;
 
   return (
     <div className="asset-container-link">
@@ -131,7 +137,7 @@ export default function BookedAsset({
               <Link
                 href={`${APPLICATION_ENDPOINTS.START_RIDE}?bookingNumber=${item.bookingNumber}`}
               >
-               Drive In Progress
+                Drive In Progress
               </Link>
             </button>
           </div>
@@ -158,13 +164,26 @@ export default function BookedAsset({
             </button>
           </div>
         )}
-        {item.status !== "PENDING" && item.status !== "STARTED" && (
-          <div
-            className={`status ${item.status === "COMPLETED" ? "success" : "cancel"}`}
-          >
-            {item.status}
+        <div className="status-container">
+          <div className="">
+            {item.schedule.startDate &&
+              getFormattedDateForView(
+                item.schedule.startDate,
+                item.schedule.endDate
+              )}
+            <br />
+
+            {pickupTimeString &&
+              getFormattedTimeForView(pickupTimeString, item.schedule.endTime)}
           </div>
-        )}
+          {item.status !== "PENDING" && item.status !== "STARTED" && (
+            <div
+              className={`status ${item.status === "COMPLETED" ? "success" : "cancel"}`}
+            >
+              {item.status}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
