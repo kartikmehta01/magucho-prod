@@ -38,11 +38,11 @@ export default function TermsAndConditions(
         <p>
           Before proceeding to click on the “ACCEPT” button, please carefully
           read and accept our{" "}
-          <Link href="/terms-and-conditions" style={{ fontWeight: 600, color: "#000" }}>
+          <Link href="https://magucho.com/terms-and-conditions.html" target="_blank" style={{ fontWeight: 600, color: "#000" }}>
             Terms{" "}
           </Link>{" "}
           and{" "}
-          <Link href="/privacy-policy" style={{ fontWeight: 600, color: "#000" }}>
+          <Link href="https://magucho.com/privacy-policy.html" target="_blank" style={{ fontWeight: 600, color: "#000" }}>
             Privacy Policy
           </Link>{" "}
           If you do not agree to abide by these terms and policies, please do
