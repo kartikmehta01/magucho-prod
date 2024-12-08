@@ -4,7 +4,7 @@
   gap: 20px;
   padding: 20px 15px;
   border-radius: 20px;
-  background-color: #fafafa;
+  background-color: #f4f1f1;
 }
 
 .asset-container-link {
@@ -171,8 +171,6 @@ button {
 .status {
   font-size: 14px;
   font-weight: 600;
-  display: flex;
-  justify-content: flex-end;
   &.success {
     color: #0f7147;
   }
@@ -181,3 +179,8 @@ button {
   }
 }
 
+.status-container{
+  display: flex;
+  justify-content:space-between;
+  gap: 10px;
+}
