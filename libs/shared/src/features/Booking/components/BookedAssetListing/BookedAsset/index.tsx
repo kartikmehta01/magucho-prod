@@ -127,19 +127,11 @@ export default function BookedAsset({
         </div>
         {item.status === "STARTED" && (
           <div className="button-container">
-            <button className="modify-booking-button">
-              <Link
-                href={`${APPLICATION_ENDPOINTS.END_RIDE}?bookingNumber=${item.bookingNumber}&driveComplete=false`}
-              >
-                Drive Incomplete
-              </Link>
-            </button>
-
             <button className="start-ride-button">
               <Link
-                href={`${APPLICATION_ENDPOINTS.END_RIDE}?bookingNumber=${item.bookingNumber}&driveComplete=true`}
+                href={`${APPLICATION_ENDPOINTS.START_RIDE}?bookingNumber=${item.bookingNumber}`}
               >
-                Drive Complete
+               Drive In Progress
               </Link>
             </button>
           </div>
@@ -164,6 +156,13 @@ export default function BookedAsset({
                 Start Ride{" "}
               </Link>
             </button>
+          </div>
+        )}
+        {item.status !== "PENDING" && item.status !== "STARTED" && (
+          <div
+            className={`status ${item.status === "COMPLETED" ? "success" : "cancel"}`}
+          >
+            {item.status}
           </div>
         )}
       </div>
