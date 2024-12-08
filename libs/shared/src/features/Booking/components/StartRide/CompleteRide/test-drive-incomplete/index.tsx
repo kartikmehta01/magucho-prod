@@ -5,12 +5,22 @@ export default function TestDriveIncomplete() {
   const [selectedReason, setSelectedReason] = useState("");
   const [otherReason, setOtherReason] = useState("");
   const router = useRouter();
+  const [error, setError] = useState("");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const reason = selectedReason === "other" ? otherReason : selectedReason;
+    const reason = selectedReason === "Other" ? otherReason : selectedReason;
     if (reason.length > 0) {
       router.push("/mobile-bookings");
+    }
+    else
+    {
+        if(selectedReason === ""){
+            setError("Please select a reason");
+        }
+        else if(otherReason === ""){
+            setError("Please enter your reason");
+        }
     }
   };
 
@@ -40,23 +50,27 @@ export default function TestDriveIncomplete() {
           </div>
         ))}
 
-        {/* Other reason text input */}
         {selectedReason === "Other" && (
           <textarea
             placeholder="Type here..."
             value={otherReason}
-            onChange={(e) => setOtherReason(e.target.value)}
+            onChange={(e) => {setOtherReason(e.target.value) 
+                if(e.target.value.length > 0){
+                    setError("");
+                }
+            }}
             className="w-full p-3 border rounded-lg mt-2"
             rows={4}
           />
         )}
-
-        {/* Next button */}
+        
         <div className="next-button-container">
+        {error && <p style={{color: "red", fontSize: "12px"}}>{error}</p>}
           <button className="next-button" onClick={(e) => handleSubmit(e as any)}>
             Submit
           </button>
         </div>
+        
       </form>
     </div>
   );
