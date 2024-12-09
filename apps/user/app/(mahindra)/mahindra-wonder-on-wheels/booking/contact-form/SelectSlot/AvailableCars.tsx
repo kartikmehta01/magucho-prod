@@ -442,18 +442,22 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     onNext();
   };
 
+
   const isShortTestDriveValid = (
     date: Date,
     slot: "morning" | "evening",
     vehicle: "XEV 9e" | "BE 6"
   ) => {
     if(slot === "morning"){
-      const date = new Date().toLocaleString();
-      let hour = parseInt(date.split(" ")[1].split(":")[0]);
-      if(date.split(" ")[2] === "PM"){
-        hour += 12;
+      const newDate = new Date();
+      let hour = newDate.getHours();
+      if(newDate.getMinutes() >= 30){
+        hour += 1;
       }
-      if(hour >= 18){
+      newDate.setDate(newDate.getDate() + 1);
+      console.log("tomorrow", newDate);
+      console.log("date", date);
+      if(hour >= 18 && newDate.toDateString() === date.toDateString()){
         return false;
       }
     }
@@ -561,9 +565,11 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 <MonthSelector
                   onMonthChange={(start, end) => {
                     // console.log("start", start, "end", end);
+                    console.log("start", start);
+                    const newDate= new Date(start);
+                    setSelectedDate(newDate);
                     start.setUTCHours(start.getUTCHours() + 5);
                     start.setUTCMinutes(start.getUTCMinutes() + 30);
-                    setSelectedDate(start);
                     // console.log("selectedDate", start);
                   }}
                 />
@@ -868,6 +874,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                             "BE 6"
                                           )
                                         ) {
+                              
                                           return;
                                         }
                                         const transformedSlots = filteredData(
