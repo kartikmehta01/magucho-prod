@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { DriveExperience, useUploadMediaMutation } from "../../../../../../store/apiServices/driveExperienceApi";
 import "./../../index.scss";
 import UploadImagesWithoutRepeter from "@/components/UploadImages/WithoutRepeter";
@@ -6,6 +6,9 @@ import { ActionType, ImageUpload, UploadCategory } from "@/types";
 import { showToast } from "@/toast";
 import { CLOSE } from "@/assets/images";
 import ImageWithPlaceholder from "@/elements/ImageWithPlaceholder";
+import { IMAGE_UPLOAD_SUPPORTED_EXTENSION, MAX_IMAGE_UPLOAD_SIZE } from "@/constants";
+import { getParsedFileName } from "@/features/vendor/constants/helper";
+import { useFileUpload } from "hooks/useFileUpload";
 
 interface Props {
   onNext: () => void;
@@ -25,6 +28,9 @@ const UploadCustomerImages = ({ onNext, onSkip, bookingNumber, bookingDriveExper
   );
   const [uploadMedia] = useUploadMediaMutation();
   const [isLoading, setIsLoading] = useState(false);
+  const [tempImage, setTempImage] = useState<string | null>(null);
+  const [tempFileName, setTempFileName] = useState<string | null>(null);
+  const [tempContentType, setTempContentType] = useState<string | null>(null);
 
   const handleImageChange = (item: ImageUpload) => {
     const newImages = [...images];
@@ -36,6 +42,43 @@ const UploadCustomerImages = ({ onNext, onSkip, bookingNumber, bookingDriveExper
     // delete image from images array
     setImages(images.filter((img) => img.publicUrl !== item.publicUrl));
   };
+
+  const onChange = (e: any) => {
+    e.preventDefault();
+    let files;
+    if (e.dataTransfer) {
+      files = e.dataTransfer.files;
+    } else if (e.target) {
+      files = e.target.files;
+    }
+    const fileSizeInMb = files[0].size / 10 ** 6;
+    const fileType: string = files[0].name.split(".").pop();
+    if (
+      !IMAGE_UPLOAD_SUPPORTED_EXTENSION.includes(fileType.toLocaleUpperCase())
+    ) {
+      return;
+    } else if (fileSizeInMb <= MAX_IMAGE_UPLOAD_SIZE) {
+      const reader = new FileReader();
+      let prevImage = "";
+      reader.onload = () => {
+        prevImage = reader.result as any;
+        setTempImage(prevImage);
+      };
+      let fileName = getParsedFileName(files[0].name);
+      let contentType = files[0]?.type;
+      let contentTypeForLocalUse = files[0]?.type;
+      reader.readAsDataURL(files[0]);
+      setTempFileName(fileName);
+      setTempContentType(contentType);
+    } else {
+    }
+  };
+
+  useEffect(() => {
+    if (tempImage) {
+      uploadImage();
+    }
+  }, [tempImage]);
 
   const handleNext = async () => {
     try {
@@ -53,22 +96,61 @@ const UploadCustomerImages = ({ onNext, onSkip, bookingNumber, bookingDriveExper
       setIsLoading(false);
     }
   };
+  const { uploadBase64FileToS3Bucket } = useFileUpload();
+
+  const uploadImage = useCallback(async () => {
+    if (!tempImage || !tempFileName || !tempContentType) return;
+    try {
+      const uploadedData = await uploadBase64FileToS3Bucket({
+        base64: tempImage,
+        fileName: tempFileName as string,
+        uploadCategory: UploadCategory.CUSTOMER_FEEDBACK,
+        contentType: tempContentType as string,
+        });
+        const { preview, original: uploadedImage } = uploadedData;
+        const url = new URL(uploadedImage as string);
+        const imageDataToSet: ImageUpload = {
+            publicUrl: String(uploadedImage),
+            basePath:
+                url.pathname[0] === "/"
+                    ? url?.pathname?.slice(1)?.replace(tempFileName as string, "")
+                    : url?.pathname,
+              fileName: tempFileName as string,
+            groupTag: "default",
+            actionType: ActionType.CREATE,
+            alt: "magucho",
+            isPrimary: false,
+            preview: preview,
+        };
+        handleImageChange(imageDataToSet);
+        setTempImage(null);
+        setTempFileName(null);
+        setTempContentType(null);
+    } catch (err) {
+        console.error("Error uploading image:", err);
+    }
+  }, [tempContentType, tempFileName, tempImage, uploadBase64FileToS3Bucket]);
+
+
+  useEffect(() => {
+    console.log(images);
+  }, [images]);
 
   return (
     <div className="customer-images-container">
       <h2>Customer images</h2>
       <p>Please capture images of the customer with the vehicle</p>
-      <div className="upload-license-button-container">
-        <UploadImagesWithoutRepeter
-          title="Upload Customer Images"
-          required={true}
-          multiple={true}
-          errors={{}}
-          listOfImages={[]}
-          addUpdateImageData={handleImageChange}
-          deleteImageData={handleDeleteImage}
-          UploadCategory={UploadCategory.CUSTOMER_FEEDBACK}
-        />
+      <div className="divToUploadImage">
+          <label>
+            Click To Upload Image
+            <span>Max file size allowed is {MAX_IMAGE_UPLOAD_SIZE} MB</span>
+          </label>
+          <input
+            id="fileUpload"
+            type="file"
+            accept="image/*"
+            onChange={onChange}
+          />
       </div>
       <div className="all-images-container">
       {images.map((img, index) => (

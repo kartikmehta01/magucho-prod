@@ -56,6 +56,10 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
 
   useEffect(() => {
     console.log('driveExperience', driveExperience);
+    if (driveExperience && 'data' in driveExperience) {
+      setImageUrl((driveExperience.data as DriveExperience).drivingLicenseUrl || null);
+      console.log('imageUrl', (driveExperience.data as DriveExperience).drivingLicenseUrl);
+    }
     if (driveExperience && 'data' in driveExperience && (driveExperience.data as DriveExperience).status === 'STARTED') {
       setIsSuccess(true);
       // 90 minutes from drive started at

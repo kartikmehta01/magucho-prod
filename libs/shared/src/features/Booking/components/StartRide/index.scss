@@ -327,14 +327,22 @@
 }
 
 .image-preview-container{
-  width: 250px;
-  height: 210px;
+  width: 100%;
+  height: auto;
+  padding: 10px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
   border-radius: 10px;
-  border: 1px solid #252525;
+  img{
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    padding: none;
+    margin: none;
+  }
 }
 .license-image{
   width: 100%;
@@ -378,6 +386,12 @@
     max-height: 210px;
     min-width: 250px;
     max-width: 250px;
+    overflow: hidden;
+    img{
+      object-fit: contain;
+      width: 100%;
+      height: auto;
+    }
   }
 }
 
@@ -598,4 +612,42 @@
   right: 0;
   bottom: 0;
   background-color: #000000ab;
+}
+
+.divToUploadImage {
+  position: relative;
+  height: 250px;
+  width: 100%;
+  text-align: center;
+  background: #979393;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 10px;
+  label{
+    margin-bottom: 0;
+    text-align: center;
+    font-size: 12px;
+    span {
+      font-size: 0.6rem;
+      display: block;
+      margin-top: 5px;
+    }
+  }
+  input {
+    z-index: 1111;
+    height: 100%;
+    opacity: 0;
+    width: 100%;
+    cursor: pointer;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
+
+.upload-license-container{
+  overflow-y: scroll;
 }

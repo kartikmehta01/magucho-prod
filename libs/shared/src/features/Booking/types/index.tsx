@@ -125,7 +125,8 @@ export enum BookingActions {
   CANCELLED = 'CANCELLED',
   GENERATE_CERTIFICATE = 'GENERATE_CERTIFICATE',
   NONE = 'NONE',
-  MARK_AS_NOT_COMPLETED = 'MARK_AS_NOT_COMPLETED'
+  MARK_AS_NOT_COMPLETED = 'MARK_AS_NOT_COMPLETED',
+  ASSIGN_MENTOR = 'ASSIGN_MENTOR',
 }
 
 // REQUESTED = 'REQUESTED',  to ISSUE_RAISED = 'ISSUE_RAISED',
@@ -362,6 +363,10 @@ export interface BookedAssetResp extends Identifiable {
   vendorName?: string;
   inventoryIdentifier?: string;
   mentorName?: string;
+  assignedMentorId?: string;
+  secretaryPhone?: string;
+  secretaryName?: string;
+  secretaryId?: string;
 }
 
 export interface BookingFeedback {

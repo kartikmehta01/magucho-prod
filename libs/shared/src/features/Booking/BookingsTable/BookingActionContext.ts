@@ -33,6 +33,8 @@ export class BookingListActionsContext
         );
       case BookingActions.CANCELLED:
         return booking.status === BookingStatus.CONFIRMED;
+      case BookingActions.ASSIGN_MENTOR:
+        return booking.status === BookingStatus.PENDING;
       case BookingActions.MARK_AS_COMPLETED:
         return booking.status !== BookingStatus.COMPLETED && booking.status !== BookingStatus.FAILED && booking.status !== BookingStatus.CANCELLED;
       case BookingActions.MARK_AS_NOT_COMPLETED:
