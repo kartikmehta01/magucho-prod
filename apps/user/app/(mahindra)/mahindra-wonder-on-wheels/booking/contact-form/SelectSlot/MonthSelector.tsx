@@ -63,6 +63,7 @@ export const MonthSelector = ({
 
   const updateDatesForMonth = (month: string) => {
     const today = new Date();
+    today.setDate(today.getDate() + 1);
     let start: Date;
     let end: Date;
     if (month.includes("December 2024")) {

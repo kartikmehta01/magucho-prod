@@ -73,6 +73,15 @@ export const mentorApi = createApi({
       }),
       invalidatesTags: ['Mentor'],
     }),
+
+    // Assign mentor
+    assignMentor: builder.mutation<void, { bookingId: string; mentorId: string }>({
+      query: ({ bookingId, mentorId }) => ({
+        url: APIS_ENDPOINTS.assignBookingToMentor.replace(':bookingId', bookingId).replace(':mentorId', mentorId),
+        method: 'POST',
+      }),
+      invalidatesTags: ['Mentor'],
+    }),
   }),
 });
 
@@ -82,4 +91,5 @@ export const {
   useCreateMentorMutation,
   useUpdateMentorMutation,
   useDeleteMentorMutation,
+  useAssignMentorMutation,
 } = mentorApi;

@@ -40,6 +40,7 @@ import useResponse from 'hooks/useResponse';
 import { usePathname, useSearchParams } from 'next/navigation';
 import CustomerFeedbackModal from './Modals/CustomerFeedbackModal';
 import BookingNotCompletedReasonModal from './Modals/BookingNotCompletedReasonModal';
+import AssignMentorModal from './Modals/AssignMentorModal';
 
 interface IBookingTable {
   role: ROLES;
@@ -65,6 +66,8 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [feedbackBookingId, setFeedbackBookingId] = useState('');
   const [isCompletedFeedback, setIsCompletedFeedback] = useState(true);
+  const [showAssignMentorModal, setShowAssignMentorModal] = useState(false);
+  const [assignMentorBooking, setAssignMentorBooking] = useState<BookedAssetResp>();
 
   const onSortChange = useCallback(
     (name: keyof BookedAssetResp, order: SortOrder) => {
@@ -248,6 +251,9 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
         setFeedbackBookingId(booking.id);
         setIsCompletedFeedback(action === BookingActions.MARK_AS_COMPLETED);
         setShowFeedbackModal(true);
+      } else if (action === BookingActions.ASSIGN_MENTOR) {
+        setAssignMentorBooking(booking);
+        setShowAssignMentorModal(true);
       } else if (action === BookingActions.MODIFY_BOOKING) {
         const BaseURL = String(process.env.NEXT_PUBLIC_APP_URL);
         const url = `${BaseURL}/mahindra-wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${booking.bookingNumber}`;
@@ -375,6 +381,14 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
         isCompleted={isCompletedFeedback}
         updateRefetch={handleStatusUpdateCallback}
       />
+      {assignMentorBooking && (
+        <AssignMentorModal
+          show={showAssignMentorModal}
+          onHide={() => setShowAssignMentorModal(false)}
+          booking={assignMentorBooking}
+          updateRefetch={handleStatusUpdateCallback}
+        />
+      )}
       <BookingNotCompletedReasonModal
         show={showFeedbackModal && !isCompletedFeedback}
         onHide={() => setShowFeedbackModal(false)}

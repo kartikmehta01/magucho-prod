@@ -1,5 +1,5 @@
 import { ActionStateReader } from '@/components/Table/ActionContext';
-import { BookedAssetResp, BookingActions } from '../types';
+import { BookedAssetResp, BookingActions, BookingStatus } from '../types';
 
 // This kind of component will belongs to its own table
 export class BookingListActionsContextAdmin
@@ -17,6 +17,8 @@ export class BookingListActionsContextAdmin
         return false;
       case BookingActions.MARK_AS_COMPLETED:
         return true; //isProductExperience(booking);
+      case BookingActions.ASSIGN_MENTOR:
+        return booking.status === BookingStatus.PENDING;
       case BookingActions.NONE:
         return false;
       default:
