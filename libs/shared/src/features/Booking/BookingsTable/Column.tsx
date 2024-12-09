@@ -53,6 +53,10 @@ export const actionLabels: {
     label: 'Mark as Completed',
     color: 'black',
   },
+  [BookingActions.ASSIGN_MENTOR]: {
+    label: 'Assign Mentor',
+    color: 'black',
+  },
   [BookingActions.MARK_AS_NOT_COMPLETED]: {
     label: 'Not Completed',
     color: 'black',
@@ -188,6 +192,14 @@ export const BookingTableHeaders: ReadonlyArray<
     },
   },
   {
+    name: 'mentorName',
+    label: 'Mentor Name',
+    width: '150px',
+    type: ColumnType.text,
+    sortable: true,
+    filterType: TableFilterType.text,
+  },
+  {
     name: 'schedule',
     label: 'Scheduled From ',
     width: '150px',
@@ -195,7 +207,7 @@ export const BookingTableHeaders: ReadonlyArray<
     type: ColumnType.custom,
     render: (item: BookedAssetResp) => {
       return (
-        <>{generateLabel(item?.schedule?.startDate) + ' - ' + item?.schedule?.startTime}</>
+        <>{generateLabel(item?.schedule?.startDate) + ' - ' + item.pickupTime || item?.schedule?.startTime}</>
       );
     },
   },
