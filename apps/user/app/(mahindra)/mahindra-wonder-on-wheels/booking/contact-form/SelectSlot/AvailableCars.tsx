@@ -447,6 +447,16 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     slot: "morning" | "evening",
     vehicle: "XEV 9e" | "BE 6"
   ) => {
+    if(slot === "morning"){
+      const date = new Date().toLocaleString();
+      let hour = parseInt(date.split(" ")[1].split(":")[0]);
+      if(date.split(" ")[2] === "PM"){
+        hour += 12;
+      }
+      if(hour >= 18){
+        return false;
+      }
+    }
     const count1 = short_test_drive_count(date, vehicle, slot);
     return count1 > 0;
   };
