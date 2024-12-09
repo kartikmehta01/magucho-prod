@@ -362,6 +362,9 @@ export interface BookedAssetResp extends Identifiable {
   vendorName?: string;
   inventoryIdentifier?: string;
   mentorName?: string;
+  secretaryPhone?: string;
+  secretaryName?: string;
+  secretaryId?: string;
 }
 
 export interface BookingFeedback {

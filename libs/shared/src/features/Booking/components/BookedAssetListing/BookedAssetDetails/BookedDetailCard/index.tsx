@@ -44,18 +44,28 @@ export default function BookedDetailCard({
         />
         <ul className="disc-list">
           <li>Booking Number: {bookedAsset.bookingNumber}</li>
+          <li>Contact Name(Booked By): {bookedAsset.secretaryName || bookedAsset.billingFirstName}</li>
+          <li>
+            Contact Number(Booked By): <span style={{color: 'blue', cursor: 'pointer', textDecoration: 'underline'}} onClick={() => {
+              window.open(`tel:${bookedAsset.secretaryPhone || bookedAsset.contactNumber}`, '_blank');
+            }}>{bookedAsset.secretaryPhone || bookedAsset.contactNumber}</span>
+          </li>
+
+          <hr className="grey-divider" />
+
           <li>
             Guest Name: {bookedAsset.billingFirstName}{' '}
             {bookedAsset.billingLastName}
           </li>
           {bookedAsset.comment && <li>Remarks: {bookedAsset.comment}</li>}
           <li>
-            Contact Email:{' '}
+            Guest Email:{' '}
             <a href={`mailto:${bookedAsset.email}`} title="Email">
               {bookedAsset.email}
             </a>
           </li>
-          <li>Contact Phone: {bookedAsset.contactNumber}</li>
+          <li>Guest Phone: {bookedAsset.contactNumber}</li>
+
           <li>Date of booking: {generateLabel(bookedAsset.bookingDate)}</li>
           {bookedAsset.options.map((item, index) => (
             <li key={index}>
