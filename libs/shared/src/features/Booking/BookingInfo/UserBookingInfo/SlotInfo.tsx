@@ -3,7 +3,7 @@ import { BookedAssetSchedule } from '../../types';
 import { generateLabel } from '../../constant/static';
 import { get12HourFormatedTime } from 'lib/helper/functional';
 
-const SlotInfo = ({ schedule }: { schedule: BookedAssetSchedule }) => {
+const SlotInfo = ({ schedule, pickupTime }: { schedule: BookedAssetSchedule, pickupTime?: string }) => {
   return (
     <div className="invoice-section top-full-section slots-container">
       <h4>Slot Information</h4>
@@ -18,7 +18,7 @@ const SlotInfo = ({ schedule }: { schedule: BookedAssetSchedule }) => {
       </p>
       <p>
         <span>Start Time:</span>
-        <span>{get12HourFormatedTime(schedule?.startTime)}</span>
+        <span>{get12HourFormatedTime(pickupTime || schedule?.startTime)}</span>
       </p>
       <p>
         <span>End Time:</span>
