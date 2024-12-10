@@ -38,7 +38,7 @@ const BookingInfoUser = ({
               {capitalizeFirstLetter(bookingItem?.assetType as string)} Details
             </h4>
             <BookingAssetDetails bookingItem={bookingItem} />
-            <SlotInfo schedule={bookingItem?.schedule} />
+            <SlotInfo schedule={bookingItem?.schedule} pickupTime={bookingItem?.pickupTime} />
           </div>
 
           <BookingActionButtons

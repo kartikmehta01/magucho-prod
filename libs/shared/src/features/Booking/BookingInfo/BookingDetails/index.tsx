@@ -33,6 +33,7 @@ const BookingDeatils = ({
             companyName={bookingItem?.companyName}
             companyId={bookingItem?.companyId}
             isGstRegisteredVendor={bookingItem?.isGstRegisteredVendor}
+            pickupTime={bookingItem?.pickupTime}
           />
         </div>
       </div>

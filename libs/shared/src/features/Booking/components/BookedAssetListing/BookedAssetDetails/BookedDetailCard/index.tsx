@@ -44,9 +44,9 @@ export default function BookedDetailCard({
         />
         <ul className="disc-list">
           <li>Booking Number: {bookedAsset.bookingNumber}</li>
-          <li>Contact Name(Booked By): {bookedAsset.secretaryName || bookedAsset.billingFirstName}</li>
+          <li>Contact Name(Reserved By): {bookedAsset.secretaryName || bookedAsset.billingFirstName}</li>
           <li>
-            Contact Number(Booked By): <span style={{color: 'blue', cursor: 'pointer', textDecoration: 'underline'}} onClick={() => {
+            Contact Number(Reserved By): <span style={{color: 'blue', cursor: 'pointer', textDecoration: 'underline'}} onClick={() => {
               window.open(`tel:${bookedAsset.secretaryPhone || bookedAsset.contactNumber}`, '_blank');
             }}>{bookedAsset.secretaryPhone || bookedAsset.contactNumber}</span>
           </li>
