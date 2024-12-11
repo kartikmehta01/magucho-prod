@@ -15,7 +15,7 @@ type AssignMentorModalProps = {
 };
 
 const AssignMentorModal = memo(({ show, onHide, booking, updateRefetch }: AssignMentorModalProps) => {
-  const [selectedMentor, setSelectedMentor] = useState<MentorResp | null>(null);
+  const [selectedMentor, setSelectedMentor] = useState<{value: string, label: string} | null>(null);
 
   const [getMentors, { data, isLoading, error }] = useGetMentorsMutation();
 
@@ -27,7 +27,9 @@ const AssignMentorModal = memo(({ show, onHide, booking, updateRefetch }: Assign
       limit: 1000
     }).then((response) => {
       if ('data' in response) {
-        setSelectedMentor(response.data?.data?.find((mentor: MentorResp) => mentor.id === booking.assignedMentorId) || null);
+        const mentors = response.data?.data;
+        const selectedMentor = mentors?.find((mentor: MentorResp) => mentor.id === booking.assignedMentorId);
+        setSelectedMentor({value: selectedMentor?.id || '', label: selectedMentor?.fullName || ''});
         console.log('Mentors response:', response.data?.data);
       }
     }).catch((err) => {
@@ -37,7 +39,7 @@ const AssignMentorModal = memo(({ show, onHide, booking, updateRefetch }: Assign
 
   const handleSelectChange = useCallback((selectedOption: any) => {
     // console.log('Selected mentor:', selectedOption);
-    setSelectedMentor(mentors.find((mentor: MentorResp) => mentor.id === selectedOption.value) || null);
+    setSelectedMentor({value: selectedOption.value, label: selectedOption.label});
   }, []);
 
   const mentors = data?.data || [];
@@ -47,7 +49,7 @@ const AssignMentorModal = memo(({ show, onHide, booking, updateRefetch }: Assign
     if (selectedMentor) {
       assignBooking({
         bookingId: booking.bookingNumber,
-        mentorId: selectedMentor.id
+        mentorId: selectedMentor.value
       }).then((response) => {
         if ('data' in response) {
           console.log('Assign mentor response:', response.data?.data);
@@ -81,7 +83,7 @@ const AssignMentorModal = memo(({ show, onHide, booking, updateRefetch }: Assign
               }))}
               value={
                 selectedMentor
-                  ? { value: selectedMentor.id, label: selectedMentor?.fullName }
+                  ? selectedMentor
                   : null
               }
               onChange={handleSelectChange}
