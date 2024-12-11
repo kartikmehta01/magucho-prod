@@ -3,6 +3,7 @@ import { AssestTypes } from 'types/asset';
 import { BookingTotal } from '@/features/Booking/types';
 import { FieldErrors } from 'react-hook-form';
 import { Identifiable } from 'types/table';
+import { User } from 'types/user';
 
 export enum StatusType {
   AVAILABLE = 'AVAILABLE',
@@ -355,6 +356,8 @@ export interface InventoryItem {
   availableTo: Date;
   metadata?: Record<string, any>;
   status: VendorInventoryItemStatus;
+  assignedMentorId: string;
+  assignedMentor: User;
   bookingCount: number;
 }
 

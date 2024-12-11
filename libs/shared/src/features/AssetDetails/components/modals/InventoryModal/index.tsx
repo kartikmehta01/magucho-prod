@@ -1,13 +1,16 @@
 import { Button, Form, Modal } from '@/React-Bootstrap';
 import { useForm } from 'react-hook-form';
 import Input from '@/elements/Input';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Icon from '@/components/Icon';
 import { 
   useCreateInventoryItemMutation,
   useUpdateInventoryItemMutation 
 } from '@/service/vendorInventoryApi';
 import { showToast } from '@/toast';
+import Select from 'react-select';
+import { useGetMentorsMutation } from '@/service/mentorApi';
+import { MentorResp } from '../../../../Mentors/types/index';
 
 interface InventoryModalProps {
   show: boolean;
@@ -39,12 +42,36 @@ export default function InventoryModal({
     metadata ? Object.entries(metadata).map(([key, value]) => ({ key, value: String(value) })) : []
   );
 
+  const [mentors, setMentors] = useState<MentorResp[]>([]);
+  const [selectedMentor, setSelectedMentor] = useState<MentorResp | null>(
+    inventoryItem?.mentor || null
+  );
+  
+  const [getMentors] = useGetMentorsMutation();
+
+  useEffect(() => {
+    getMentors({
+      page: 1,
+      limit: 1000
+    }).unwrap()
+      .then((response) => {
+        setMentors(response.data || []);
+      })
+      .catch((err) => {
+        console.error('Error fetching mentors:', err);
+      });
+  }, [getMentors]);
+
   const addMetadataField = () => {
     setMetadataFields([...metadataFields, { key: '', value: '' }]);
   };
 
   const removeMetadataField = (index: number) => {
     setMetadataFields(metadataFields.filter((_, i) => i !== index));
+  };
+
+  const handleMentorSelect = (selectedOption: any) => {
+    setSelectedMentor(mentors.find((mentor) => mentor.id === selectedOption.value) || null);
   };
 
   const onSubmit = async (data: any) => {
@@ -60,16 +87,23 @@ export default function InventoryModal({
         data.metadata = transformedMetadata;
       }
 
+      // Add mentor ID to the submission data
+      const submissionData = {
+        ...data,
+        productId: assetId,
+        assignedMentorId: selectedMentor?.id
+      };
+
       if (inventoryItem) {
         await updateInventoryItem({ 
           id: inventoryItem.id, 
-          body: {...data, productId: assetId}
+          body: submissionData
         }).unwrap();
         showToast('Inventory updated successfully', 'success');
       } else {
         await createInventoryItem({ 
           productId: assetId, 
-          body: {...data, productId: assetId}
+          body: submissionData
         }).unwrap();
         showToast('Inventory created successfully', 'success');
       }
@@ -130,6 +164,24 @@ export default function InventoryModal({
             required={true}
           />
 
+          <Form.Group className="mb-3">
+            <Form.Label>Assign Mentor</Form.Label>
+            <Select
+              options={mentors.map((mentor) => ({
+                value: mentor.id,
+                label: mentor.fullName,
+              }))}
+              value={
+                selectedMentor
+                  ? { value: selectedMentor.id, label: selectedMentor.fullName }
+                  : null
+              }
+              onChange={handleMentorSelect}
+              placeholder="Select a mentor..."
+              isClearable
+            />
+          </Form.Group>
+
           <div className="mb-3">
             <div className="d-flex justify-content-between align-items-center mb-3">
               <label className="form-label">Additional Information</label>
@@ -178,7 +230,11 @@ export default function InventoryModal({
         </Modal.Body>
 
         <Modal.Footer>
-          <Button variant="primary" type="submit">
+          <Button 
+            variant="primary" 
+            type="submit"
+            className="modal-btn"
+          >
             Save
           </Button>
         </Modal.Footer>

@@ -8,6 +8,10 @@ export interface MentorResp {
     phoneNumber: string;
     email?: string;
     bookingsCount?: number;
+    assignedInventoryItems?: {
+        id: string;
+        identifier: string;
+    }[];
     status: string;
 } 
 

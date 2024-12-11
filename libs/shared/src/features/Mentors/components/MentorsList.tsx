@@ -20,7 +20,7 @@ export default function MentorsList() {
   useEffect(() => {
     getMentors({
       page: 1,
-      limit: 10
+      limit: 10000
     }).then((response) => {
       if ('data' in response) {
         console.log('Mentors response:', response.data?.data);

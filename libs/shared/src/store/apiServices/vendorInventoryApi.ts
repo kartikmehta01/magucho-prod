@@ -1,7 +1,7 @@
 import { APIS_ENDPOINTS } from '../../constants/endpoints';
 import { baseQuery } from '.';
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { Response } from '@/types';
+import { Response, User } from '@/types';
 
 interface InventoryItem {
   id: string;
@@ -14,6 +14,8 @@ interface InventoryItem {
   bookingCount: number;
   createdAt: Date;
   updatedAt: Date;
+  assignedMentorId: string;
+  assignedMentor: User;
 }
 
 export enum VendorInventoryItemStatus {
