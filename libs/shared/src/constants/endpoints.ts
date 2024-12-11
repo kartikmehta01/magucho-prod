@@ -424,6 +424,7 @@ export const APPLICATION_ENDPOINTS = {
   COMANY_DETAILS: '/company/:slug',
   START_RIDE: '/mobile-bookings/start-ride',
   END_RIDE: '/mobile-bookings/end-ride',
+  MODIFY_BOOKING: '/mobile-bookings/modify-booking',
 };
 
 export const VENDOR_ENDPOINTS = {
