@@ -367,6 +367,15 @@ export interface BookedAssetResp extends Identifiable {
   secretaryPhone?: string;
   secretaryName?: string;
   secretaryId?: string;
+  deliveryDetails?: DeliveryDetails;
+}
+
+export interface DeliveryDetails {
+  address: string;
+  pincode: string;
+  alternatePhone?: string;
+  deliveryLatitude?: number;
+  deliveryLongitude?: number;
 }
 
 export interface BookingFeedback {

@@ -1,3 +1,4 @@
+import { BookedAssetResp } from '@/features/Booking/types';
 import { baseQuery } from '.';
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { createGetRequest, createPostRequest, createPutRequest } from 'lib/helper/api.helper';
@@ -145,6 +146,13 @@ export const driveExperienceApi = createApi({
       })(filters),
       providesTags: ['DriveExperience'],
     }),
+ 
+    updatePickupTime: builder.mutation<BookedAssetResp, { bookingNumber: string; pickupTime: string }>({
+      query: ({ bookingNumber, pickupTime }) => createPutRequest({ 
+        endpoint: `order/product-experience-booking/${bookingNumber}/update-pickup-time` 
+      })({ pickupTime }),
+      invalidatesTags: ['DriveExperience'],
+    }),
   }),
 });
 
@@ -162,4 +170,5 @@ export const {
   useGetBybookingNumberQuery,
   useGetAllQuery,
   useResendOTPMutation,
+  useUpdatePickupTimeMutation
 } = driveExperienceApi; 
