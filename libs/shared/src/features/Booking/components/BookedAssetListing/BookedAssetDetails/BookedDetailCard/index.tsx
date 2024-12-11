@@ -53,6 +53,23 @@ export default function BookedDetailCard({
 
           <hr className="grey-divider" />
 
+          {bookedAsset.deliveryDetails && (
+            <>
+              <li><span style={{fontWeight: 'bold'}}>Delivery Address:</span> {bookedAsset.deliveryDetails.address}</li>
+              {bookedAsset.deliveryDetails.deliveryLatitude && bookedAsset.deliveryDetails.deliveryLongitude && (
+                <a 
+                  style={{color: 'blue', cursor: 'pointer', textDecoration: 'underline'}}
+                  href={`https://www.google.com/maps/search/?api=1&query=${bookedAsset.deliveryDetails.deliveryLatitude},${bookedAsset.deliveryDetails.deliveryLongitude}`} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                >
+                  View on Map
+                </a>
+              )}
+              <hr className="grey-divider" />
+            </>
+          )}
+
           <li>
             Guest Name: {bookedAsset.billingFirstName}{' '}
             {bookedAsset.billingLastName}
