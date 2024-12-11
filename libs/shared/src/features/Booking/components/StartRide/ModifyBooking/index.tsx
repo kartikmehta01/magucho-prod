@@ -65,7 +65,6 @@ const ModifyBooking = () => {
     try {
       setIsLoading(true);
       setError(null);
-      console.log(selectedTime);
         if(selectedTime.split(':')[0] === '' || selectedTime.split(':')[1] === '' || selectedTime.split(':')[1] === 'undefined'){
             setError("Please select a time");
             return;
