@@ -21,9 +21,36 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
   useEffect(() => {
     const codeFromParams = searchParams.get("code");
     if (codeFromParams) {
-      setCode(codeFromParams.split("?")[0].toUpperCase().split("").slice(0, 6));
+      const formattedCode = codeFromParams.split("?")[0].toUpperCase().split("").slice(0, 6);
+      setCode(formattedCode);
+      
+      if (formattedCode.length === 6) {
+        trackCodeVisit(formattedCode.join(""));
+      }
     }
   }, []);
+
+  const trackCodeVisit = async (codeString: string) => {
+    try {
+      await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/campaigns/campaign-code-visit-count/${codeString}`,
+        { method: 'PUT' }
+      );
+    } catch (error) {
+      console.error('Error tracking code visit:', error);
+    }
+  };
+
+  const trackBookingStarted = async (codeString: string) => {
+    try {
+      await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/campaigns/campaign-code-booking-started/${codeString}`,
+        { method: 'PUT' }
+      );
+    } catch (error) {
+      console.error('Error tracking booking started:', error);
+    }
+  };
 
   const handleKeyPress = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Enter") {
@@ -80,6 +107,8 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
       const result = await response.json();
 
       if (result.data?.status === "valid") {
+        await trackBookingStarted(codeString);
+        
         setMessage("Code is valid. Proceeding...");
         setCampaignCode(codeString);
         if (updateData && result.data.assignedUser) {
