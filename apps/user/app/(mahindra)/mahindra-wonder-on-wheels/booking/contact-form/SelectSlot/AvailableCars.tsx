@@ -23,7 +23,7 @@ import { useRouter } from "next/navigation";
 import CustomButton from "../../../Home/AnimatedButton/Button";
 
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
-  // date state
+  const coolDownHour = 18;
   const { campaignCode, setCampaignCode } = useAppContext();
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [startDate, setStartDate] = useState<Date | null>(null);
@@ -287,11 +287,15 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     name: string,
     slot: "morning" | "evening"
   ) => {
-    const targetDateString = new Date(date).toISOString().split("T")[0];
+    if(!checkCoolDownHour(date)){
+      return 0;
+    }
+    const targetDateString = new Date(date);
     const currentDateSlots = displayData[0].slots.find(
-      (slot) =>
-        new Date(slot.date).toISOString().split("T")[0] === targetDateString
+      (s) =>
+        new Date(s.date).toDateString() === targetDateString.toDateString()
     );
+
     if (!currentDateSlots) {
       return 0;
     }
@@ -350,7 +354,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const slotsData = await fetchAvailableSlots();
     if (slotsData) {
       setData(slotsData);
-      console.log(slotsData);
+      // console.log(slotsData);
       const processedData = processSlots(slotsData);
       setTabData(processedData);
       setAvailableTabs(
@@ -376,7 +380,6 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   useEffect(() => {
     handleSlotsCallback();
   }, [handleSlotsCallback]);
-
 
   const handleSlotSelection = (
     date: Date,
@@ -438,28 +441,34 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     const sortedSelectedSlotsArray = [...selectedSlotsArray].sort((a, b) =>
       a.productName.localeCompare(b.productName)
     );
-    localStorage.setItem("selectedSlots", JSON.stringify(sortedSelectedSlotsArray));
+    localStorage.setItem(
+      "selectedSlots",
+      JSON.stringify(sortedSelectedSlotsArray)
+    );
     onNext();
   };
 
+  const checkCoolDownHour = (
+    date: Date) => {
+    const newDate = new Date();
+    let hour = newDate.getHours();
+    if (newDate.getMinutes() >= 30) {
+      hour += 1;
+    }
+    newDate.setDate(newDate.getDate() + 1);
+    if (hour >= coolDownHour && newDate.toDateString() === date.toDateString()) {
+      return false;
+    }
+    return true;
+  };
 
   const isShortTestDriveValid = (
     date: Date,
     slot: "morning" | "evening",
     vehicle: "XEV 9e" | "BE 6"
   ) => {
-    if(slot === "morning"){
-      const newDate = new Date();
-      let hour = newDate.getHours();
-      if(newDate.getMinutes() >= 30){
-        hour += 1;
-      }
-      newDate.setDate(newDate.getDate() + 1);
-      console.log("tomorrow", newDate);
-      console.log("date", date);
-      if(hour >= 18 && newDate.toDateString() === date.toDateString()){
-        return false;
-      }
+    if(!checkCoolDownHour(date)){
+      return false;
     }
     const count1 = short_test_drive_count(date, vehicle, slot);
     return count1 > 0;
@@ -474,7 +483,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
     date: Date,
     vehicle: "XEV 9e" | "BE 6",
     isMultiDay: boolean,
-    timeOfDay?: "morning" | "evening",
+    timeOfDay?: "morning" | "evening"
   ) => {
     const transformedSlots = data.flatMap((product) =>
       product.productName === vehicle && isMultiDay === product.isMultiDay
@@ -484,10 +493,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 (timeOfDay === "morning"
                   ? new Date(slot.start).getHours() < 12
                   : timeOfDay === "evening"
-                  ? new Date(slot.start).getHours() >= 12
-                  : true) &&
-                new Date(slot.start).toDateString() === date.toDateString()
-                && slot.type === selectedTab
+                    ? new Date(slot.start).getHours() >= 12
+                    : true) &&
+                new Date(slot.start).toDateString() === date.toDateString() &&
+                slot.type === selectedTab
             ) // Only morning slots
             .map((slot) => ({
               ...slot,
@@ -565,8 +574,8 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                 <MonthSelector
                   onMonthChange={(start, end) => {
                     // console.log("start", start, "end", end);
-                    console.log("start", start);
-                    const newDate= new Date(start);
+                    // console.log("start", start);
+                    const newDate = new Date(start);
                     setSelectedDate(newDate);
                     start.setUTCHours(start.getUTCHours() + 5);
                     start.setUTCMinutes(start.getUTCMinutes() + 30);
@@ -679,9 +688,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       </div>
                       <div>
                         {selectedTab === "multi-day" ? (
-                          <div
-                            className={`${styles.avlaibleCars}`}
-                          >
+                          <div className={`${styles.avlaibleCars}`}>
                             {isVehicleSelected("BE 6") &&
                               (isLoading ? (
                                 <div className={styles.shimmerEffect}></div>
@@ -697,7 +704,9 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                       selectedSlotsArray.filter(
                                         (slot) =>
                                           slot.productName === "BE 6" &&
-                                          new Date(slot.start).toDateString() ===
+                                          new Date(
+                                            slot.start
+                                          ).toDateString() ===
                                             date.toDateString()
                                       ).length > 0
                                         ? styles.selected
@@ -761,14 +770,18 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                       selectedSlotsArray.filter(
                                         (slot) =>
                                           slot.productName === "XEV 9e" &&
-                                          new Date(slot.start).toDateString() ===
+                                          new Date(
+                                            slot.start
+                                          ).toDateString() ===
                                             date.toDateString()
                                       ).length > 0
                                         ? styles.selected
                                         : ""
                                     }`}
                                     onClick={() => {
-                                      if (!isLongTestDriveValid(date, "XEV 9e")) {
+                                      if (
+                                        !isLongTestDriveValid(date, "XEV 9e")
+                                      ) {
                                         return;
                                       }
                                       const transformedSlots = filteredData(
@@ -874,14 +887,13 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                             "BE 6"
                                           )
                                         ) {
-                              
                                           return;
                                         }
                                         const transformedSlots = filteredData(
                                           date,
                                           "BE 6",
                                           false,
-                                          "morning",
+                                          "morning"
                                         );
                                         // console.log(
                                         //   "transformedSlots",
@@ -965,7 +977,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                           date,
                                           "XEV 9e",
                                           false,
-                                          "morning",
+                                          "morning"
                                         );
                                         // console.log(
                                         //   "transformedSlots",
@@ -1070,7 +1082,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                           date,
                                           "BE 6",
                                           false,
-                                          "evening",
+                                          "evening"
                                         );
                                         // console.log(
                                         //   "transformedSlots",
@@ -1155,7 +1167,7 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                                           date,
                                           "XEV 9e",
                                           false,
-                                          "evening",
+                                          "evening"
                                         );
                                         // console.log(
                                         //   "transformedSlots",
