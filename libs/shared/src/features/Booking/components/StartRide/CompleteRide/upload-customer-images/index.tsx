@@ -4,7 +4,7 @@ import "./../../index.scss";
 import UploadImagesWithoutRepeter from "@/components/UploadImages/WithoutRepeter";
 import { ActionType, ImageUpload, UploadCategory } from "@/types";
 import { showToast } from "@/toast";
-import { CLOSE } from "@/assets/images";
+import { CLOSE, ARROWBACK } from "@/assets/images";
 import ImageWithPlaceholder from "@/elements/ImageWithPlaceholder";
 import { IMAGE_UPLOAD_SUPPORTED_EXTENSION, MAX_IMAGE_UPLOAD_SIZE } from "@/constants";
 import { getParsedFileName } from "@/features/vendor/constants/helper";
@@ -138,39 +138,64 @@ const UploadCustomerImages = ({ onNext, onSkip, bookingNumber, bookingDriveExper
 
   return (
     <div className="customer-images-container">
+      <div className="icons">
+        <div className="back-icon">
+          <ImageWithPlaceholder
+            src={ARROWBACK}
+            alt="back"
+            width={24}
+            height={24}
+            className="back-icon"
+            color="#000"
+            onClick={() => window.history.back()}
+          />
+        </div>
+        <div className="close-icon">
+          <ImageWithPlaceholder
+            src={CLOSE}
+            alt="close"
+            width={24}
+            height={24}
+            className="close-icon"
+            color="#000"
+            onClick={() => window.location.href = '/mobile-bookings'}
+          />
+        </div>
+      </div>
+
       <h2>Customer images</h2>
       <p>Please capture images of the customer with the vehicle</p>
       <div className="divToUploadImage">
-          <label>
-            Click To Upload Image
-            <span>Max file size allowed is {MAX_IMAGE_UPLOAD_SIZE} MB</span>
-          </label>
-          <input
-            id="fileUpload"
-            type="file"
-            accept="image/*"
-            onChange={onChange}
-          />
+        <label>
+          Click To Upload Image
+          <span>Max file size allowed is {MAX_IMAGE_UPLOAD_SIZE} MB</span>
+        </label>
+        <input
+          id="fileUpload"
+          type="file"
+          accept="image/*"
+          onChange={onChange}
+        />
       </div>
       <div className="all-images-container">
-      {images.map((img, index) => (
-        <div className="image-preview-container" key={`${img.publicUrl}-${index}`}>
-          <div onClick={() => handleDeleteImage(img)} className="delete-button">
-            <ImageWithPlaceholder
-              src={CLOSE}
-              alt="close"
-              width={22}
-              height={22}
-              color="#000"
+        {images.map((img, index) => (
+          <div className="image-preview-container" key={`${img.publicUrl}-${index}`}>
+            <div onClick={() => handleDeleteImage(img)} className="delete-button">
+              <ImageWithPlaceholder
+                src={CLOSE}
+                alt="close"
+                width={22}
+                height={22}
+                color="#000"
+              />
+            </div>
+            <img
+              src={img.preview || img.publicUrl}
+              alt="customer"
+              className="license-image"
             />
           </div>
-          <img
-            src={img.preview || img.publicUrl}
-            alt="customer"
-            className="license-image"
-          />
-        </div>
-      ))}
+        ))}
       </div>
 
       <div className="next-button-container">

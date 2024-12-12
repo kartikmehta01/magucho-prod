@@ -27,6 +27,7 @@ interface ISlotCard {
   vendorId?: string;
   companyId?: string;
   isGstRegisteredVendor?: boolean;
+  pickupTime?: string;
 }
 
 const SlotCard = ({
@@ -47,10 +48,11 @@ const SlotCard = ({
   vendorId,
   companyId,
   isGstRegisteredVendor,
+  pickupTime,
 }: ISlotCard) => {
   return (
     <div className="booking-summery-container">
-      <SlotInfo schedule={schedule} />
+      <SlotInfo schedule={schedule} pickupTime={pickupTime} />
       <div className="invoice-section">
         <h4>{capitalizeFirstLetter(assetType)} Details</h4>
         <div className="image-with-text">

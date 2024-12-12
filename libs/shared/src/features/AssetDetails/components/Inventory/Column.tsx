@@ -77,6 +77,17 @@ export const InventoryTableHeaders: ReadonlyArray<ColumnDefinition<InventoryItem
     },
   },
   {
+    name: 'assignedMentor',
+    label: 'Assigned Mentor',
+    type: ColumnType.custom,
+    render: (row: InventoryItem): React.ReactNode => {
+      return (
+        row.assignedMentor &&
+        row.assignedMentor?.firstName + ' ' + row.assignedMentor?.lastName
+      ) || 'Not Assigned';
+    },
+  },
+  {
     name: 'id',
     label: 'Actions',
     width: '20%',

@@ -146,13 +146,12 @@ export default function BookedAsset({
           <div className="button-container">
             <button
               className="modify-booking-button"
-              onClick={() => {
-                const BaseURL = String(process.env.NEXT_PUBLIC_APP_URL);
-                const url = `${BaseURL}/mahindra-wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${item.bookingNumber}`;
-                window.open(url, "_blank");
-              }}
             >
-              Modify Booking
+              <Link
+                href={`${APPLICATION_ENDPOINTS.MODIFY_BOOKING}?bookingNumber=${item.bookingNumber}`}
+              >
+                Modify Booking
+              </Link>
             </button>
 
             <button className="start-ride-button">

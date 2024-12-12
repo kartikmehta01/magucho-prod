@@ -44,18 +44,45 @@ export default function BookedDetailCard({
         />
         <ul className="disc-list">
           <li>Booking Number: {bookedAsset.bookingNumber}</li>
+          <li>Contact Name(Reserved By): {bookedAsset.secretaryName || bookedAsset.billingFirstName}</li>
+          <li>
+            Contact Number(Reserved By): <span style={{color: 'blue', cursor: 'pointer', textDecoration: 'underline'}} onClick={() => {
+              window.open(`tel:${bookedAsset.secretaryPhone || bookedAsset.contactNumber}`, '_blank');
+            }}>{bookedAsset.secretaryPhone || bookedAsset.contactNumber}</span>
+          </li>
+
+          <hr className="grey-divider" />
+
+          {bookedAsset.deliveryDetails && (
+            <>
+              <li><span style={{fontWeight: 'bold'}}>Delivery Address:</span> {bookedAsset.deliveryDetails.address}</li>
+              {bookedAsset.deliveryDetails.deliveryLatitude && bookedAsset.deliveryDetails.deliveryLongitude && (
+                <a 
+                  style={{color: 'blue', cursor: 'pointer', textDecoration: 'underline'}}
+                  href={`https://www.google.com/maps/search/?api=1&query=${bookedAsset.deliveryDetails.deliveryLatitude},${bookedAsset.deliveryDetails.deliveryLongitude}`} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                >
+                  View on Map
+                </a>
+              )}
+              <hr className="grey-divider" />
+            </>
+          )}
+
           <li>
             Guest Name: {bookedAsset.billingFirstName}{' '}
             {bookedAsset.billingLastName}
           </li>
           {bookedAsset.comment && <li>Remarks: {bookedAsset.comment}</li>}
           <li>
-            Contact Email:{' '}
+            Guest Email:{' '}
             <a href={`mailto:${bookedAsset.email}`} title="Email">
               {bookedAsset.email}
             </a>
           </li>
-          <li>Contact Phone: {bookedAsset.contactNumber}</li>
+          <li>Guest Phone: {bookedAsset.contactNumber}</li>
+
           <li>Date of booking: {generateLabel(bookedAsset.bookingDate)}</li>
           {bookedAsset.options.map((item, index) => (
             <li key={index}>
