@@ -208,7 +208,14 @@ export default function AllBookedAsset({
 
   useEffect(() => {
     if (dateRange && Array.isArray(dateRange)) {
-      const [startDate, endDate] = dateRange;
+      let [startDate, endDate] = dateRange;
+      if(!startDate){
+        return;
+      }
+      if(startDate &&(!endDate || startDate==endDate)){
+        endDate = new Date(startDate.getTime() + 24 * 60 * 60 * 1000 - 1);
+      }
+      console.log(startDate, endDate);
       setFilterValue((prev) => ({
         ...prev,
         bookingStartDate: startDate ? startDate.toISOString() : undefined,
@@ -238,6 +245,7 @@ export default function AllBookedAsset({
   useEffect(() => {
     setFuncArgs(filterArgs);
   }, [filterArgs]);
+
   return (
     <>
       <div className="container">
