@@ -15,6 +15,7 @@ import { getColumns, getIdFromStatus } from '../constant/static';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   useCancelBookingMutation,
+  useDownloadAllBookingsReportCSVMutation,
   useGetAllBookingsMutation,
   useGetBookingMasterDataQuery,
   useUpdateBookingStatusMutation,
@@ -41,6 +42,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import CustomerFeedbackModal from './Modals/CustomerFeedbackModal';
 import BookingNotCompletedReasonModal from './Modals/BookingNotCompletedReasonModal';
 import AssignMentorModal from './Modals/AssignMentorModal';
+import { Button } from '@/React-Bootstrap';
 
 interface IBookingTable {
   role: ROLES;
@@ -50,6 +52,7 @@ interface IBookingTable {
 
 const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
   const [getAllBookings, response] = useGetAllBookingsMutation();
+  const [downloadAllBookingsReportCSV, responseDownloadAllBookingsReportCSV] = useDownloadAllBookingsReportCSVMutation();
   const [sortTableFilter, setSortTableFilter] = useState<TableSortValueType>(
     {},
   );
@@ -128,7 +131,7 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
     return {
       url: APIS_ENDPOINTS.bookings,
       wantDataOnly: false,
-      limit: 10,
+      limit: 30,
       page: 1,
       ...(Object.keys(filterValue).length && {
         where: JSON.stringify(filterValue),
@@ -246,7 +249,7 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
 
   const handleAction = useCallback(
     (action: BookingActions, booking: BookedAssetResp): void => {
-      if (action === BookingActions.MARK_AS_COMPLETED || 
+      if (action === BookingActions.MARK_AS_COMPLETED ||
         action === BookingActions.MARK_AS_NOT_COMPLETED) {
         setFeedbackBookingId(booking.id);
         setIsCompletedFeedback(action === BookingActions.MARK_AS_COMPLETED);
@@ -316,6 +319,31 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
             : new BookingListActionsContext()
         }
       >
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '10px' }}>
+          <Button
+            className="modal-btn"
+            variant="primary"
+            onClick={async () => {
+              const data = await downloadAllBookingsReportCSV({
+                ...filterArgs,
+                url: APIS_ENDPOINTS.bookingsReport,
+              });
+
+              if ('data' in data && 'data' in data.data && data.data.data && ('data' in data.data.data)) {
+              
+                // Create blob from CSV data and trigger download
+                const blob = new Blob([data.data.data.data], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', data.data.data.filename || 'bookings.csv');
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                window.URL.revokeObjectURL(url);
+              }
+            }}>Download</Button>
+          </div>
         <Table
           onSortChange={onSortChange}
           onFilterChange={onFilterChange}
@@ -334,8 +362,8 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
       </ActionStateContext.Provider>
 
       {pageInfo?.totalCount &&
-      pageInfo.currentPage &&
-      pageInfo.totalPage > 1 ? (
+        pageInfo.currentPage &&
+        pageInfo.totalPage > 1 ? (
         <PaginationList
           totalCount={pageInfo?.totalCount}
           limit={pageInfo?.limit}
@@ -374,7 +402,7 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
           pendingAction === BookingActions.GENERATE_CERTIFICATE
         }
       />
-       <CustomerFeedbackModal
+      <CustomerFeedbackModal
         show={showFeedbackModal && isCompletedFeedback}
         onHide={() => setShowFeedbackModal(false)}
         bookingId={feedbackBookingId}

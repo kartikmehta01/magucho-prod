@@ -82,6 +82,14 @@ export const mentorApi = createApi({
       }),
       invalidatesTags: ['Mentor'],
     }),
+
+    // Get mentor details
+    getMentorDetails: builder.query<MentorResp, string>({
+      query: (id) => ({
+        url: APIS_ENDPOINTS.MENTOR.GET_BY_ID.replace(':id', id),
+        method: 'GET',
+      }),
+    }),
   }),
 });
 
@@ -92,4 +100,5 @@ export const {
   useUpdateMentorMutation,
   useDeleteMentorMutation,
   useAssignMentorMutation,
+  useGetMentorDetailsQuery,
 } = mentorApi;
