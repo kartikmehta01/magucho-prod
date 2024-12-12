@@ -207,19 +207,17 @@ export default function AllBookedAsset({
   ]);
 
   useEffect(() => {
-    if (dateRange && Array.isArray(dateRange)) {
-      let [startDate, endDate] = dateRange;
-      if(!startDate){
+    if (dateRange && !Array.isArray(dateRange)) {
+      let startDate = dateRange;
+      if (!startDate) {
         return;
       }
-      if(startDate &&(!endDate || startDate==endDate)){
-        endDate = new Date(startDate.getTime() + 24 * 60 * 60 * 1000 - 1);
-      }
+      let endDate = new Date(startDate.getTime() + 24 * 60 * 60 * 1000 - 1);
       console.log(startDate, endDate);
       setFilterValue((prev) => ({
         ...prev,
-        bookingStartDate: startDate ? startDate.toISOString() : undefined,
-        bookingEndDate: endDate ? endDate.toISOString() : undefined,
+        bookingStartDate: startDate.toISOString(),
+        bookingEndDate: endDate.toISOString(),
       }));
     }
   }, [dateRange]);
@@ -246,6 +244,13 @@ export default function AllBookedAsset({
     setFuncArgs(filterArgs);
   }, [filterArgs]);
 
+  const handleDateChange = (date: ICustomDates | [ICustomDates, ICustomDates]) => {
+    if(Array.isArray(date)){
+      setDateRange(date);
+    }else{
+      setDateRange(date);
+    }
+  };
   return (
     <>
       <div className="container">
@@ -282,9 +287,10 @@ export default function AllBookedAsset({
           {isDateRangePickerOpen && (
             <div className="calendar-filter-container" ref={datePickerRef}>
               <DateRangePicker
+                selectsRange={false}
                 startDate={Array.isArray(dateRange) ? dateRange[0] : null}
                 endDate={Array.isArray(dateRange) ? dateRange[1] : null}
-                onChange={setDateRange}
+                onChange={handleDateChange}
               />
             </div>
           )}
