@@ -18,6 +18,7 @@ import ReferralMessage from "./referral-message";
 import Consent from "./consent";
 import Success from "./success";
 import TestDriveIncomplete from "./test-drive-incomplete";
+import TriggerInvite from "./trigger-invite";
 
 interface ICompleteRideProps {
   role: ROLES;
@@ -30,7 +31,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
   const [skippedImages, setSkippedImages] = useState(false);
   const driveComplete = params.get("driveComplete") === "true";
   const [currentStep, setCurrentStep] = useState<
-    "confirmation" | "consent" | "images" | "feedback" | "referral" | "success"
+    "confirmation" | "consent" | "images" | "feedback" | "trigger-invite"| "referral" | "success"
   >("images");
 
   const [incompleteStep, setIncompleteStep] = useState<
@@ -41,6 +42,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
     "images",
     "consent",
     "feedback",
+    "trigger-invite",
     // "referral",
     "success",
   ];
@@ -168,6 +170,14 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
           <Success
             time={new Date().toLocaleTimeString()}
             date={new Date().toLocaleDateString()}
+            bookingNumber={bookingNumber || ""}
+          />
+        );
+      case "trigger-invite":
+        return (
+          <TriggerInvite
+            onNext={handleNextStep}
+            onSkip={handleNextStep}
             bookingNumber={bookingNumber || ""}
           />
         );
