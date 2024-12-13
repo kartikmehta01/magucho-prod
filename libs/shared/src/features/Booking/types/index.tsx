@@ -441,6 +441,7 @@ export const BookingStatusOptions = [
   { label: 'Cancelled', value: BookingStatus.CANCELLED },
   { label: 'Completed', value: BookingStatus.COMPLETED },
   { label: 'Started', value: BookingStatus.STARTED },
+  { label: 'Pending', value: BookingStatus.PENDING },
   { label: 'No Show', value: BookingStatus.NO_SHOW },
 ];
 

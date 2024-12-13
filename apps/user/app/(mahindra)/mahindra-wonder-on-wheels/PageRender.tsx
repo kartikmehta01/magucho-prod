@@ -370,7 +370,7 @@ const MahindraLaunchPage = () => {
               className={styles.firstImage}
             />
           </div> */}
-          <motion.section
+          {/* <motion.section
             className={styles.videoSectionWeb}
             onClick={() => setMute(!mute)}
           >
@@ -468,11 +468,12 @@ const MahindraLaunchPage = () => {
                 Your browser does not support the video tag.
               </video>
             </motion.div>
-          </motion.section>
+          </motion.section> */}
+
         </div>
         <ExplorerShowcase />
         {/* <Carousel /> */}
-        <VideoCarousel />
+        {/* <VideoCarousel /> */}
         <div className={styles.BlackBox}></div>
         <TestDriveComponent bookingNumber={bookingNumber} />
         {/* <SpecsComponent /> */}

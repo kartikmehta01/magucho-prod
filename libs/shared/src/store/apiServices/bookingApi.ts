@@ -94,6 +94,44 @@ export const bookingAPI = createApi({
         },
       }),
     }),
+    downloadAllBookingsReportCSV: builder.mutation<Response<{ data: string; filename: string }>, IGetAllBookingsRequestParams>({
+      query: ({
+        url,
+        search,
+        page,
+        limit,
+        where,
+        sort,
+        bookingDateRange,
+        bookingStartDate,
+        bookingEndDate,
+        scheduleDateRange,
+        scheduleEndDate,
+        scheduleStartDate,
+        status,
+        assetType,
+      }) => ({
+        url: `${url}?${buildUrlWithFilters({
+          search,
+          page,
+          limit,
+          where,
+          status,
+          sort,
+          scheduleDateRange,
+          scheduleEndDate,
+          scheduleStartDate,
+          bookingDateRange,
+          bookingStartDate,
+          bookingEndDate,
+          assetType,
+        })}`,
+        method: 'GET',
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+    }),
     allBookingRefundRequests: builder.mutation<
       Response<RefundRequestHistory[]>,
       {
@@ -342,7 +380,7 @@ export const bookingAPI = createApi({
     }),
     assignBookingToMentor: builder.mutation<Response<BookedAssetHistory[]>, { bookingId: string; mentorId: string }>({
       query: ({ bookingId, mentorId }) => ({
-        url: `${APIS_ENDPOINTS.assignBookingToMentor.replace(':id', bookingId)}?mentorId=${mentorId}`,
+        url: `${APIS_ENDPOINTS.assignBookingToMentor.replace(':bookingId', bookingId)}?mentorId=${mentorId}`,
         method: 'PATCH',
         headers: {
           'Content-type': 'application/json; charset=UTF-8',
@@ -355,6 +393,7 @@ export const bookingAPI = createApi({
 export const {
   useAssetCheckoutMutation,
   useGetAllBookingsMutation,
+  useDownloadAllBookingsReportCSVMutation,
   useGetBookingDateRangeQuery,
   useGetBookingDetailsQuery,
   useGetBookingHistoryQuery,
