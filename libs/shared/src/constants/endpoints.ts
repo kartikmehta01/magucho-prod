@@ -47,6 +47,7 @@ export const APIS_ENDPOINTS = {
   faq: '/faqs',
   serviceLocation: '/home/service-locations',
   bookings: '/bookings',
+  bookingsReport: '/bookings/download-csv',
   bookingsHistory: '/bookings/:id/history',
   bookingsCancellationQuote: '/bookings/:id/cancellation-quote',
   bookingsCancellation: '/bookings/:id/cancel',
@@ -366,12 +367,13 @@ export const APIS_ENDPOINTS = {
   },
   submitProductExperienceFeedback: '/order/product-experience-feedback',
   cancelProductExperienceFeedback: '/order/product-experience-booking/:id/cancel',
-  assignBookingToMentor: '/bookings/:id/assign-mentor',
+  assignBookingToMentor: '/order/product-experience-booking/:bookingId/assign-mentor',
   MENTOR: {
     GET_ALL: 'users/mentors',
     CREATE: 'users/mentors',
     UPDATE: 'users/mentors/:id',
     DELETE: 'users/mentors/:id',
+    GET_BY_ID: 'users/mentors/:id',
     // GET_BOOKINGS: 'bookings/mentors/:id/bookings',
   },
 };

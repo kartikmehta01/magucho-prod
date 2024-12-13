@@ -153,6 +153,12 @@ export const driveExperienceApi = createApi({
       })({ pickupTime }),
       invalidatesTags: ['DriveExperience'],
     }),
+    triggerL2Invite: builder.mutation<DriveExperience, string>({
+      query: (bookingNumber) => createPostRequest({ 
+        endpoint: `order/product-experience-booking/${bookingNumber}/send-l2-invite` 
+      })({}),
+      invalidatesTags: ['DriveExperience'],
+    }),
   }),
 });
 
@@ -170,5 +176,6 @@ export const {
   useGetBybookingNumberQuery,
   useGetAllQuery,
   useResendOTPMutation,
-  useUpdatePickupTimeMutation
+  useUpdatePickupTimeMutation,
+  useTriggerL2InviteMutation
 } = driveExperienceApi; 

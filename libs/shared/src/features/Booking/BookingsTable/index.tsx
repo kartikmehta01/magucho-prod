@@ -15,6 +15,7 @@ import { getColumns, getIdFromStatus } from '../constant/static';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   useCancelBookingMutation,
+  useDownloadAllBookingsReportCSVMutation,
   useGetAllBookingsMutation,
   useGetBookingMasterDataQuery,
   useUpdateBookingStatusMutation,
@@ -41,6 +42,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import CustomerFeedbackModal from './Modals/CustomerFeedbackModal';
 import BookingNotCompletedReasonModal from './Modals/BookingNotCompletedReasonModal';
 import AssignMentorModal from './Modals/AssignMentorModal';
+import { Button } from '@/React-Bootstrap';
 
 interface IBookingTable {
   role: ROLES;
@@ -50,6 +52,7 @@ interface IBookingTable {
 
 const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
   const [getAllBookings, response] = useGetAllBookingsMutation();
+  const [downloadAllBookingsReportCSV, responseDownloadAllBookingsReportCSV] = useDownloadAllBookingsReportCSVMutation();
   const [sortTableFilter, setSortTableFilter] = useState<TableSortValueType>(
     {},
   );
@@ -128,7 +131,7 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
     return {
       url: APIS_ENDPOINTS.bookings,
       wantDataOnly: false,
-      limit: 10,
+      limit: 30,
       page: 1,
       ...(Object.keys(filterValue).length && {
         where: JSON.stringify(filterValue),
@@ -246,7 +249,7 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
 
   const handleAction = useCallback(
     (action: BookingActions, booking: BookedAssetResp): void => {
-      if (action === BookingActions.MARK_AS_COMPLETED || 
+      if (action === BookingActions.MARK_AS_COMPLETED ||
         action === BookingActions.MARK_AS_NOT_COMPLETED) {
         setFeedbackBookingId(booking.id);
         setIsCompletedFeedback(action === BookingActions.MARK_AS_COMPLETED);
@@ -316,6 +319,51 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
             : new BookingListActionsContext()
         }
       >
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '10px' }}>
+          <Button
+            className="modal-btn"
+            variant="primary"
+            onClick={async () => {
+              const data = await downloadAllBookingsReportCSV({
+                ...filterArgs,
+                url: APIS_ENDPOINTS.bookingsReport,
+              });
+
+              if ('data' in data && 'data' in data.data) {
+                // Handle both bookings and drive experiences CSV files
+                const responseData = data.data.data;
+
+                // Download bookings CSV
+                if (responseData?.data) {
+                  const bookingsBlob = new Blob([responseData.data], { type: 'text/csv' });
+                  const bookingsUrl = window.URL.createObjectURL(bookingsBlob);
+                  const bookingsLink = document.createElement('a');
+                  bookingsLink.href = bookingsUrl;
+                  bookingsLink.setAttribute('download', responseData.filename || 'bookings.csv');
+                  document.body.appendChild(bookingsLink);
+                  bookingsLink.click();
+                  bookingsLink.remove();
+                  window.URL.revokeObjectURL(bookingsUrl);
+                }
+
+                // Download drive experiences CSV
+                if (responseData?.driveExperiences?.data) {
+                  const driveExpBlob = new Blob([responseData.driveExperiences.data], { type: 'text/csv' });
+                  const driveExpUrl = window.URL.createObjectURL(driveExpBlob);
+                  const driveExpLink = document.createElement('a');
+                  driveExpLink.href = driveExpUrl;
+                  driveExpLink.setAttribute('download', responseData.driveExperiences.filename || 'drive-experiences.csv');
+                  document.body.appendChild(driveExpLink);
+                  driveExpLink.click();
+                  driveExpLink.remove();
+                  window.URL.revokeObjectURL(driveExpUrl);
+                }
+              }
+            }}
+          >
+            Download
+          </Button>
+        </div>
         <Table
           onSortChange={onSortChange}
           onFilterChange={onFilterChange}
@@ -334,8 +382,8 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
       </ActionStateContext.Provider>
 
       {pageInfo?.totalCount &&
-      pageInfo.currentPage &&
-      pageInfo.totalPage > 1 ? (
+        pageInfo.currentPage &&
+        pageInfo.totalPage > 1 ? (
         <PaginationList
           totalCount={pageInfo?.totalCount}
           limit={pageInfo?.limit}
@@ -374,7 +422,7 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
           pendingAction === BookingActions.GENERATE_CERTIFICATE
         }
       />
-       <CustomerFeedbackModal
+      <CustomerFeedbackModal
         show={showFeedbackModal && isCompletedFeedback}
         onHide={() => setShowFeedbackModal(false)}
         bookingId={feedbackBookingId}
