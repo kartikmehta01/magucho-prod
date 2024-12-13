@@ -18,6 +18,7 @@ import ImageWithPlaceholder from '@/elements/ImageWithPlaceholder';
 import Link from 'next/link';
 import { TableStatusText } from '@/components/Table/TableStatusText';
 import UserRequestModal from '@/features/referral/components/modals/UserRequestModal';
+import { MentorModal } from './Modals/MentorModal';
 
 export const actionLabels: {
   [key in BookingActions]: TableActionDescriptor;
@@ -195,9 +196,12 @@ export const BookingTableHeaders: ReadonlyArray<
     name: 'mentorName',
     label: 'Mentor Name',
     width: '150px',
-    type: ColumnType.text,
+    type: ColumnType.custom,
     sortable: true,
     filterType: TableFilterType.text,
+    render: (item: BookedAssetResp) => {
+      return <MentorModal item={item} />;
+    },
   },
   {
     name: 'schedule',
@@ -205,24 +209,25 @@ export const BookingTableHeaders: ReadonlyArray<
     width: '150px',
     isShowTooltip: false,
     type: ColumnType.custom,
+    sortable: true,
     render: (item: BookedAssetResp) => {
       return (
         <>{generateLabel(item?.schedule?.startDate) + ' - ' + item.pickupTime || item?.schedule?.startTime}</>
       );
     },
   },
-  {
-    name: 'scheduleTo',
-    label: 'Scheduled To',
-    width: '150px',
-    isShowTooltip: false,
-    type: ColumnType.custom,
-    render: (item: BookedAssetResp) => {
-      return (
-        <>{generateLabel(item?.schedule?.endDate) + ' - ' + item?.schedule?.endTime}</>
-      );
-    },
-  },
+  // {
+  //   name: 'scheduleTo',
+  //   label: 'Scheduled To',
+  //   width: '150px',
+  //   isShowTooltip: false,
+  //   type: ColumnType.custom,
+  //   render: (item: BookedAssetResp) => {
+  //     return (
+  //       <>{generateLabel(item?.schedule?.endDate) + ' - ' + item?.schedule?.endTime}</>
+  //     );
+  //   },
+  // },
   {
     name: 'id',
     label: 'Actions',
