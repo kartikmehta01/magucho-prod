@@ -329,21 +329,41 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
                 url: APIS_ENDPOINTS.bookingsReport,
               });
 
-              if ('data' in data && 'data' in data.data && data.data.data && ('data' in data.data.data)) {
-              
-                // Create blob from CSV data and trigger download
-                const blob = new Blob([data.data.data.data], { type: 'text/csv' });
-                const url = window.URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.setAttribute('download', data.data.data.filename || 'bookings.csv');
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-                window.URL.revokeObjectURL(url);
+              if ('data' in data && 'data' in data.data) {
+                // Handle both bookings and drive experiences CSV files
+                const responseData = data.data.data;
+
+                // Download bookings CSV
+                if (responseData?.data) {
+                  const bookingsBlob = new Blob([responseData.data], { type: 'text/csv' });
+                  const bookingsUrl = window.URL.createObjectURL(bookingsBlob);
+                  const bookingsLink = document.createElement('a');
+                  bookingsLink.href = bookingsUrl;
+                  bookingsLink.setAttribute('download', responseData.filename || 'bookings.csv');
+                  document.body.appendChild(bookingsLink);
+                  bookingsLink.click();
+                  bookingsLink.remove();
+                  window.URL.revokeObjectURL(bookingsUrl);
+                }
+
+                // Download drive experiences CSV
+                if (responseData?.driveExperiences?.data) {
+                  const driveExpBlob = new Blob([responseData.driveExperiences.data], { type: 'text/csv' });
+                  const driveExpUrl = window.URL.createObjectURL(driveExpBlob);
+                  const driveExpLink = document.createElement('a');
+                  driveExpLink.href = driveExpUrl;
+                  driveExpLink.setAttribute('download', responseData.driveExperiences.filename || 'drive-experiences.csv');
+                  document.body.appendChild(driveExpLink);
+                  driveExpLink.click();
+                  driveExpLink.remove();
+                  window.URL.revokeObjectURL(driveExpUrl);
+                }
               }
-            }}>Download</Button>
-          </div>
+            }}
+          >
+            Download
+          </Button>
+        </div>
         <Table
           onSortChange={onSortChange}
           onFilterChange={onFilterChange}
