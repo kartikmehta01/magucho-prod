@@ -46,7 +46,7 @@ export const MonthSelector = ({
     const today = new Date();
     const minDate = new Date(2024, 11, 10); // 8 Dec 2024
     const startDate = today > minDate ? today : minDate;
-    const endDate = new Date(2024, 11, 17); // 31 Jan 2024
+    const endDate = new Date(2025, 0, 20); // 20 Jan 2025
     const months: string[] = [];
     const current = new Date(startDate);
     current.setDate(1);
@@ -73,7 +73,7 @@ export const MonthSelector = ({
     } else if (month.includes("January 2025")) {
       const minDate = new Date(2025, 0, 1); // 1 Jan 2025
       start = today > minDate ? today : minDate; // max(today, 1 Jan)
-      end = new Date(2025, 0, 31); // 31 Jan 2025
+      end = new Date(2025, 0, 20); // 20 Jan 2025
     } else {
       start = today;
       end = today;
