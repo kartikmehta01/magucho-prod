@@ -98,22 +98,26 @@ const BookingDetails = ({
               <h1
                 className={styles.bookingConfirmed}
                 style={{
-                  color: bookingData?.status === "CONFIRMED" ? "" : "#DA726E",
+                  color: (bookingData?.status === "CONFIRMED" || bookingData?.status === "COMPLETED") ? "" : "#DA726E",
                 }}
               >
                 {bookingData?.status === "CONFIRMED"
                   ? "Booking Confirmed"
-                  : "Cancelled"}
+                  : bookingData?.status === "COMPLETED"
+                    ? "Booking Completed"
+                    : "Cancelled"}
               </h1>
               <h1
                 className={styles.bookingConfirmedText}
                 style={{
-                  color: bookingData?.status === "CONFIRMED" ? "" : "#DA726E",
+                  color: (bookingData?.status === "CONFIRMED" || bookingData?.status === "COMPLETED") ? "" : "#DA726E",
                 }}
               >
                 {bookingData?.status === "CONFIRMED"
                   ? "Your Wonder on Wheels Experience has been booked successfully!"
-                  : "Your Wonder on Wheels Experience has been cancelled."}
+                  : bookingData?.status === "COMPLETED"
+                    ? "Your Wonder on Wheels Experience has been completed successfully!"
+                    : "Your Wonder on Wheels Experience has been cancelled."}
               </h1>
               <>
                 {bookingData?.status === "CONFIRMED" ? (
