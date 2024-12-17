@@ -1,11 +1,16 @@
 import { APIS_ENDPOINTS } from '../../constants/endpoints';
 import { baseQuery } from '.';
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { Response, User } from '@/types';
+import { Response, TableFilterStoreType, User } from '@/types';
+import { buildUrlWithFilters } from '../../lib/helper/functional';
 
 interface InventoryItem {
   id: string;
   productId: string;
+  productName: string;
+  vendorId: string;
+  vendorName: string;
+  vendorEmail: string;
   identifier: string;
   availableFrom: Date;
   availableTo: Date;
@@ -36,11 +41,40 @@ export const VendorInventoryAPI = createApi({
       }),
     }),
 
-    getAllInventoryItems: builder.query<Response<InventoryItem[]>, { productId: string; vendorId?: string }>({
-      query: ({ productId, vendorId }) => ({
-        url: `${APIS_ENDPOINTS.vendorInventory}/${productId}/items`,
+    getAllInventoryItems: builder.query<Response<InventoryItem[]>, { 
+      filterValue?: TableFilterStoreType;
+      limit?: number;
+      page?: number;
+      where?: string;
+      sort?: string;
+    }>({
+      query: (args) => ({
+        url: `${APIS_ENDPOINTS.vendorInventory}/items?${buildUrlWithFilters(args)}`,
         method: 'GET',
-        params: vendorId ? { vendorId } : undefined,
+      }),
+    }),
+
+    downloadInventoryReportCSV: builder.mutation<Response<{ data: string; filename: string; }>, {
+      limit?: number;
+      page?: number;
+      where?: string;
+      sort?: string;
+    }>({
+      query: (args) => ({
+        url: `${APIS_ENDPOINTS.vendorInventory}/download-csv?${buildUrlWithFilters(args)}`,
+        method: 'GET',
+      }),
+    }),
+
+    fetchInventoryItems: builder.mutation<Response<InventoryItem[]>, {
+      limit?: number;
+      page?: number;
+      where?: string;
+      sort?: string;
+    }>({
+      query: (args) => ({
+        url: `${APIS_ENDPOINTS.vendorInventory}/items?${buildUrlWithFilters(args)}`,
+        method: 'GET',
       }),
     }),
 
@@ -80,6 +114,8 @@ export const VendorInventoryAPI = createApi({
 export const {
   useCreateInventoryItemMutation,
   useGetAllInventoryItemsQuery,
+  useFetchInventoryItemsMutation,
+  useDownloadInventoryReportCSVMutation,
   useUpdateInventoryItemMutation,
   useDeleteInventoryItemMutation,
   useGetAvailableTimeSlotsQuery,

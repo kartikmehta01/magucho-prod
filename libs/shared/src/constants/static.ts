@@ -1224,6 +1224,14 @@ export const statusColors = {
     color: '#FFFFFF',
     backgroundColor: '#00CED1',
   },
+  AVAILABLE: {
+    color: '#FFFFFF',
+    backgroundColor: '#00CED1',
+  },
+  UNAVAILABLE: {
+    color: '#FFFFFF',
+    backgroundColor: '#FF6347',
+  },
 };
 export const AssetStatusLabels: {
   [key in StatusManagementAction]: TableActionDescriptor;

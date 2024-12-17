@@ -1,7 +1,7 @@
-import { Button, Container, Form, Dropdown } from '@/React-Bootstrap';
+import { Button, Container, Form } from '@/React-Bootstrap';
 import { Table } from '@/components/Table';
 import { ROLES } from '@/features/authentication/types';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import InventoryModal from '../modals/InventoryModal';
 import { ActionStateContext } from '@/components/Table/ActionContext';
 import { InventoryTableContext } from './InventoryContext';
@@ -10,9 +10,12 @@ import { InventoryTableHeaders } from './Column';
 import { InventoryItem, InventoryManagementAction } from '../../types';
 import ConfirmationModal from '@/components/ConfirmationModal';
 import { showToast } from '@/toast';
-import { useDeleteInventoryItemMutation, useGetAllInventoryItemsQuery } from '@/service/vendorInventoryApi';
-import { useGetVendorsMutation, VendorResp } from '@/service/vendorApi';
-import React from 'react';
+import { useDeleteInventoryItemMutation, useFetchInventoryItemsMutation, useDownloadInventoryReportCSVMutation } from '@/service/vendorInventoryApi';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { FilterPrefix, TableFilterStoreType, TableSortValueType, PaginationWithoutArgs, SortOrder } from '@/types';
+import { ConvertToFiltersType } from '@/components/Table/TableFilters';
+import usePagination from '@/features/pagination/hooks/usePagination';
+import PaginationList from '@/features/pagination/components/PaginationList';
 
 interface InventoryProps {
   role: ROLES;
@@ -21,50 +24,61 @@ interface InventoryProps {
 }
 
 export default function Inventory({ role, assetId, assetName }: InventoryProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [showModal, setShowModal] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
   const [pendingAction, setPendingAction] = useState<InventoryManagementAction>(InventoryManagementAction.NONE);
   const [selectedItem, setSelectedItem] = useState<InventoryItem | null>(null);
-  const [selectedVendor, setSelectedVendor] = useState<string>('');
-  const [vendors, setVendors] = useState<VendorResp[]>([]);
-  const [inventoryItems, setInventoryItems] = useState<InventoryItem[]>([]);
-  const [vendorSearch, setVendorSearch] = useState('');
+  const [filterValue, setFilterValue] = useState<TableFilterStoreType>({});
+  const [sortTableFilter, setSortTableFilter] = useState<TableSortValueType>({});
+  const [filterArgs, setFilterArgs] = useState({
+    limit: 10,
+    page: 1,
+  });
 
-  const { data: rawInventoryItems, isLoading, refetch } = useGetAllInventoryItemsQuery(
-    {
-      productId: assetId,
-      vendorId: selectedVendor || undefined,
-    },
-    {
-      skip: !selectedVendor,
-    }
-  );
+  const queryArgs = useMemo(() => ({
+    limit: 10,
+    page: filterArgs.page,
+    ...(Object.keys(filterValue).length > 0 && {
+      where: JSON.stringify(filterValue),
+    }),
+    ...(Object.keys(sortTableFilter).length > 0 && {
+      sort: JSON.stringify([sortTableFilter]),
+    }),
+  }), [filterArgs.page, filterValue, sortTableFilter]);
+
+  const [fetchInventoryItems, { data: inventoryData, isLoading }] = useFetchInventoryItemsMutation();
 
   const [deleteInventoryItem] = useDeleteInventoryItemMutation();
 
-  const [getVendors] = useGetVendorsMutation();
+  const [downloadInventoryReportCSV] = useDownloadInventoryReportCSVMutation();
+
+  const { pageInfo, setPageInfo, jump, prev, next } = 
+    usePagination<PaginationWithoutArgs>(fetchInventoryItems, queryArgs);
 
   useEffect(() => {
-    if (selectedVendor) {
-      refetch();
+    setFilterArgs(prev => ({
+      ...prev,
+      page: 1,
+      ...(Object.keys(filterValue).length > 0 && {
+        where: JSON.stringify(filterValue),
+      }),
+      ...(Object.keys(sortTableFilter).length > 0 && {
+        sort: JSON.stringify([sortTableFilter]),
+      }),
+    }));
+  }, [filterValue, sortTableFilter]);
+
+  useEffect(() => {
+    fetchInventoryItems(queryArgs);
+  }, [fetchInventoryItems, queryArgs]);
+
+  useEffect(() => {
+    if (inventoryData) {
+      setPageInfo(inventoryData.pageInfo);
     }
-  }, [selectedVendor, refetch]);
-
-  useEffect(() => {
-    getVendors({
-      limit: 500,
-    }).unwrap().then((res) => {
-      setVendors(res.data || []);
-    });
-  }, []);
-
-  useEffect(() => {
-    if (rawInventoryItems?.data) {
-      setInventoryItems(rawInventoryItems?.data || []);
-    } else {
-      setInventoryItems([]);
-    }
-  }, [rawInventoryItems]);
+  }, [inventoryData]);
 
   const handleAction = (action: InventoryManagementAction, item: InventoryItem) => {
     setSelectedItem(item);
@@ -78,6 +92,7 @@ export default function Inventory({ role, assetId, assetName }: InventoryProps) 
     try {
       if (pendingAction === InventoryManagementAction.DELETE && selectedItem) {
         await deleteInventoryItem(selectedItem.id).unwrap();
+        await fetchInventoryItems(queryArgs);
         showToast('Item deleted successfully', 'success');
       }
     } catch (error) {
@@ -93,109 +108,96 @@ export default function Inventory({ role, assetId, assetName }: InventoryProps) 
     setShowEdit(false);
   };
 
-  const filteredVendors = useMemo(() => {
-    return vendors.filter((vendor) => {
-      const searchTerm = vendorSearch.toLowerCase();
-      const fullName = `${vendor.fullName}`.toLowerCase();
-      const email = vendor.email.toLowerCase();
-      return fullName.includes(searchTerm) || email.includes(searchTerm);
-    });
-  }, [vendors, vendorSearch]);
-
-  const CustomToggle = React.forwardRef<HTMLDivElement, any>(({ onClick }, ref) => {
-    const selectedVendorDetails = vendors.find(v => v.id === selectedVendor);
-    return (
-      <Form.Select
-        ref={ref as any}
-        onClick={(e) => {
-          e.preventDefault();
-          onClick(e);
-        }}
-        value={selectedVendor}
-        className="w-100"
-      >
-        <option>
-          {selectedVendorDetails 
-            ? `${selectedVendorDetails.fullName}`
-            : 'Select Vendor'}
-        </option>
-      </Form.Select>
-    );
-  });
-
-  const CustomMenu = React.forwardRef<HTMLDivElement, any>(
-    ({ style, className }, ref) => {
-      return (
-        <div
-          ref={ref}
-          style={{ ...style, width: 300, maxHeight: 300, overflow: 'auto' }}
-          className={`${className} dropdown-menu`}
-        >
-          <Form.Control
-            autoFocus
-            className="mx-3 my-2 w-auto"
-            placeholder="Search vendors..."
-            value={vendorSearch}
-            onChange={(e) => setVendorSearch(e.target.value)}
-          />
-          <Dropdown.Divider />
-          {filteredVendors.length === 0 ? (
-            <Dropdown.Item disabled>No vendors found</Dropdown.Item>
-          ) : (
-            filteredVendors.map((vendor) => (
-              <Dropdown.Item
-                key={vendor.id}
-                onClick={() => setSelectedVendor(vendor.id)}
-                active={selectedVendor === vendor.id}
-              >
-                ({vendor.email})
-              </Dropdown.Item>
-            ))
-          )}
-        </div>
-      );
+  const onSortChange = (name: keyof InventoryItem, order: SortOrder) => {
+    if (order === SortOrder.none) {
+      setSortTableFilter({});
+      return;
     }
+    setSortTableFilter({ [name]: order });
+  };
+
+  const onFilterChange = useCallback(
+    (name: keyof InventoryItem, val: string) => {
+      setFilterValue((prevData) => {
+        const updatedData = { ...prevData };
+        if (
+          (val === FilterPrefix || val === '') &&
+          updatedData.hasOwnProperty(name)
+        ) {
+          delete updatedData[name];
+        } else if (val === 'true' || val === 'false') {
+          updatedData[name] = val === 'true' ? true : false;
+        } else {
+          updatedData[name] = val;
+        }
+        return updatedData;
+      });
+    },
+    [],
   );
 
   return (
     <Container fluid className="product-table form-card">
-      <div className="header-with-btn mb-4">
-        {/* <h2 className="admin-section-title">Inventory Items</h2> */}
-        {role === ROLES.vendor && (
-          <div className="d-flex align-items-center gap-3">
-            <Dropdown>
-              <Dropdown.Toggle as={CustomToggle} id="vendor-dropdown" />
-              <Dropdown.Menu as={CustomMenu} />
-            </Dropdown>
-          </div>
-        )}
-        {role === ROLES.vendor && (
-          <Button
-            variant="primary"
-            className="me-0"
-            onClick={() => setShowModal(true)}
-          >
-            Add
-          </Button>
-        )}
+      <div className="header-with-btn mb-4 d-flex justify-content-between">
+        <div>
+          {role === ROLES.vendor && (
+            <Button
+              variant="primary"
+              className="me-2"
+              onClick={() => setShowModal(true)}
+            >
+              Add
+            </Button>
+          )}
+        </div>
+        <Button
+          className="modal-btn"
+          variant="primary"
+          onClick={async () => {
+            const data = await downloadInventoryReportCSV(queryArgs);
+            if ('data' in data && data.data?.data) {
+              const responseData = data.data.data;
+              // Download bookings CSV
+              if (responseData?.data) {
+                const inventoryBlob = new Blob([responseData.data], { type: 'text/csv' });
+                const inventoryUrl = window.URL.createObjectURL(inventoryBlob);
+                const inventoryLink = document.createElement('a');
+                inventoryLink.href = inventoryUrl;
+                inventoryLink.setAttribute('download', responseData.filename || 'inventory.csv');
+                document.body.appendChild(inventoryLink);
+                inventoryLink.click();
+                inventoryLink.remove();
+                window.URL.revokeObjectURL(inventoryUrl);
+              }
+            }
+          }}
+        >
+          Download
+        </Button>
       </div>
-
-      <ActionStateContext.Provider value={new InventoryTableContext()}>
-        {isLoading ? (
-          <div>Loading inventory...</div>
-        ) : (
-          <Table
-            columns={getFilteredHeaders({
-              headers: InventoryTableHeaders,
-              filterKey: role === ROLES.admin ? ['id'] : [],
-            })}
-            rows={inventoryItems}
-            onAction={handleAction}
-            isLoading={isLoading}
-          />
-        )}
-      </ActionStateContext.Provider>
-
+      <div style={{ overflowX: 'auto', width: '100%' }}>
+        <div style={{ minWidth: '1350px'}}>
+          <ActionStateContext.Provider value={new InventoryTableContext()}>
+            {isLoading ? (
+              <div style={{ textAlign: 'center', marginTop: '20px' }}>Loading inventory...</div>
+            ) : (
+              <Table
+                columns={getFilteredHeaders({
+                  headers: InventoryTableHeaders,
+                  filterKey: role === ROLES.admin ? ['id'] : [],
+                })}
+                rows={inventoryData?.data || []}
+                onAction={handleAction}
+                onFilterChange={onFilterChange}
+                onSortChange={onSortChange}
+                sortFilter={sortTableFilter}
+                appliedfilters={ConvertToFiltersType(filterValue)}
+                isLoading={isLoading}
+              />
+            )}
+          </ActionStateContext.Provider>
+        </div>
+      </div>
       <ConfirmationModal
         title="Delete Inventory"
         content="Are you sure you want to delete this inventory item?"
@@ -210,12 +212,28 @@ export default function Inventory({ role, assetId, assetName }: InventoryProps) 
           onClose={() => {
             closeModal();
             setShowModal(false);
+            fetchInventoryItems(queryArgs);
           }}
           assetId={assetId}
           assetName={assetName}
           inventoryItem={selectedItem}
         />
       )}
+
+      {pageInfo?.totalCount &&
+        pageInfo.currentPage &&
+        pageInfo.totalPage > 1 ? (
+        <PaginationList
+          totalCount={pageInfo?.totalCount}
+          limit={pageInfo?.limit}
+          siblingCount={1}
+          currentPage={pageInfo?.currentPage}
+          totalPage={pageInfo.totalPage}
+          onNext={next}
+          onPageChange={jump}
+          onPrev={prev}
+        />
+      ) : null}
     </Container>
   );
 }

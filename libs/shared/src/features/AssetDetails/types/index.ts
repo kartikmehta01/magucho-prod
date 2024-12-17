@@ -351,6 +351,10 @@ export enum InventoryManagementAction {
 export interface InventoryItem {
   id: string;
   productId: string;
+  productName: string;
+  vendorId: string;
+  vendorName: string;
+  vendorEmail: string;
   identifier: string;
   availableFrom: Date;
   availableTo: Date;
