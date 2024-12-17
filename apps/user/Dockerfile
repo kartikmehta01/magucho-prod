@@ -11,8 +11,7 @@ ENV NEXT_PUBLIC_BACKEND_URL ${NEXT_PUBLIC_BACKEND_URL}
 ARG NEXT_PUBLIC_APP_GG_APP_ID
 ENV NEXT_PUBLIC_APP_GG_APP_ID ${NEXT_PUBLIC_APP_GG_APP_ID}
 
-
-RUN npm i -g nx --no-cache --no-optional
+RUN yarn global add nx --no-optional
 RUN npm i -g pnpm --no-cache
 
 # install dependencies
