@@ -5,12 +5,15 @@ import { useState, useEffect } from 'react';
 import Icon from '@/components/Icon';
 import { 
   useCreateInventoryItemMutation,
-  useUpdateInventoryItemMutation 
+  useUpdateInventoryItemMutation,
+  useUpdateInventoryItemStatusMutation,
+  VendorInventoryItemStatus
 } from '@/service/vendorInventoryApi';
 import { showToast } from '@/toast';
 import Select from 'react-select';
 import { useGetMentorsMutation } from '@/service/mentorApi';
 import { MentorResp } from '../../../../Mentors/types/index';
+import { useGetVendorsMutation, VendorResp } from '@/service/vendorApi';
 
 interface InventoryModalProps {
   show: boolean;
@@ -31,23 +34,27 @@ export default function InventoryModal({
 }: InventoryModalProps) {
   const [createInventoryItem] = useCreateInventoryItemMutation();
   const [updateInventoryItem] = useUpdateInventoryItemMutation();
-  
+  const [updateInventoryItemStatus] = useUpdateInventoryItemStatusMutation();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
+  const [selectedStatus, setSelectedStatus] = useState<VendorInventoryItemStatus>(
+    inventoryItem?.status || VendorInventoryItemStatus.UNAVAILABLE
+  );
 
   const [metadataFields, setMetadataFields] = useState<Array<{ key: string; value: string }>>(
     metadata ? Object.entries(metadata).map(([key, value]) => ({ key, value: String(value) })) : []
   );
 
   const [mentors, setMentors] = useState<MentorResp[]>([]);
-  const [selectedMentor, setSelectedMentor] = useState<MentorResp | null>(
-    inventoryItem?.mentor || null
-  );
+  const [selectedMentor, setSelectedMentor] = useState<MentorResp | null>(null);
+  const [vendors, setVendors] = useState<VendorResp[]>([]);
+  const [selectedVendor, setSelectedVendor] = useState<VendorResp | null>(null);
   
   const [getMentors] = useGetMentorsMutation();
+  const [getVendors] = useGetVendorsMutation();
 
   useEffect(() => {
     getMentors({
@@ -62,6 +69,26 @@ export default function InventoryModal({
       });
   }, [getMentors]);
 
+  useEffect(() => {
+    if (mentors.length > 0 && inventoryItem?.assignedMentorId) {
+      const mentor = mentors.find((m) => m.id === inventoryItem.assignedMentorId);
+      setSelectedMentor(mentor || null);
+    }
+  }, [mentors, inventoryItem]);
+
+  useEffect(() => {
+    getVendors({
+      page: 1,
+      limit: 1000
+    }).unwrap()
+      .then((response) => {
+        setVendors(response.data || []);
+      })
+      .catch((err) => {
+        console.error('Error fetching vendors:', err);
+      });
+  }, [getVendors]);
+
   const addMetadataField = () => {
     setMetadataFields([...metadataFields, { key: '', value: '' }]);
   };
@@ -72,6 +99,14 @@ export default function InventoryModal({
 
   const handleMentorSelect = (selectedOption: any) => {
     setSelectedMentor(mentors.find((mentor) => mentor.id === selectedOption.value) || null);
+  };
+
+  const handleStatusChange = (selectedOption: any) => {
+    setSelectedStatus(selectedOption.value);
+  };
+
+  const handleVendorSelect = (selectedOption: any) => {
+    setSelectedVendor(vendors.find((vendor) => vendor.id === selectedOption.value) || null);
   };
 
   const onSubmit = async (data: any) => {
@@ -91,7 +126,8 @@ export default function InventoryModal({
       const submissionData = {
         ...data,
         productId: assetId,
-        assignedMentorId: selectedMentor?.id
+        assignedMentorId: selectedMentor?.id,
+        status: selectedStatus
       };
 
       if (inventoryItem) {
@@ -103,7 +139,10 @@ export default function InventoryModal({
       } else {
         await createInventoryItem({ 
           productId: assetId, 
-          body: submissionData
+          body: {
+            ...submissionData,
+            vendorId: selectedVendor?.id
+          }
         }).unwrap();
         showToast('Inventory created successfully', 'success');
       }
@@ -165,6 +204,25 @@ export default function InventoryModal({
           />
 
           <Form.Group className="mb-3">
+            <Form.Label>Assign Vendor</Form.Label>
+            <Select
+              options={vendors.map((vendor) => ({
+                value: vendor.id,
+                label: vendor.fullName + ' (' + vendor.email + ')',
+              }))}
+              value={
+                selectedVendor
+                  ? { value: selectedVendor.id, label: selectedVendor.fullName + ' (' + selectedVendor.email + ')' }
+                  : null
+              }
+              onChange={handleVendorSelect}
+              placeholder="Select a vendor..."
+              isClearable
+              isDisabled={!!inventoryItem}
+            />
+          </Form.Group>
+
+          <Form.Group className="mb-3">
             <Form.Label>Assign Mentor</Form.Label>
             <Select
               options={mentors.map((mentor) => ({
@@ -181,6 +239,18 @@ export default function InventoryModal({
               isClearable
             />
           </Form.Group>
+
+          <Form.Group className="mb-3">
+            <Form.Label>Status</Form.Label>
+            <Select
+              options={Object.values(VendorInventoryItemStatus).map((status) => ({
+                value: status,
+                label: status,
+              }))}
+              value={{ value: selectedStatus, label: selectedStatus }}
+              onChange={handleStatusChange}
+            />
+          </Form.Group> 
 
           <div className="mb-3">
             <div className="d-flex justify-content-between align-items-center mb-3">

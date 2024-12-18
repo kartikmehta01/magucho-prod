@@ -183,11 +183,14 @@ export const BookingTableHeaders: ReadonlyArray<
       const statusAction = getStatusLabel(statusLabels, item.status);
       if (statusAction) {
         return (
-          <TableStatusText
-            backgroundColor={statusAction.backgroundColor}
-            color={statusAction.color}
-            label={statusAction.label}
-          />
+          <div>
+            <TableStatusText
+              backgroundColor={statusAction.backgroundColor}
+              color={statusAction.color}
+              label={statusAction.label}
+            />
+            <div style={{ fontSize: '12px', color: '#808080' }}>{item.failureReason}</div>
+          </div>
         );
       }
     },
