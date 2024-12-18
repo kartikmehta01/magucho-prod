@@ -1,5 +1,5 @@
-import { ColumnDefinition, ColumnType } from '@/types';
-import { InventoryItem, InventoryManagementAction } from '../../types';
+import { ColumnDefinition, ColumnType, TableFilterType } from '@/types';
+import { InventoryItem, InventoryManagementAction, VendorInventoryItemStatus } from '../../types';
 import { TableActionDescriptor, actionsRenderer } from '@/components/Table/ActionRenderers';
 import { TableStatusText } from '@/components/Table/TableStatusText';
 import { AssetStatusLabels, statusColors } from '@/constants';
@@ -44,27 +44,59 @@ export const InventoryTableHeaders: ReadonlyArray<ColumnDefinition<InventoryItem
   {
     name: 'identifier',
     label: 'Identifier',
-    width: '20%',
+    width: '200px',
     type: ColumnType.text,
-  },
-  {
-    name: 'bookingCount',
-    label: 'No. of bookings',
-    width: '15%',
-    type: ColumnType.numeric,
-    precision: 0,
+    filterType: TableFilterType.text,
   },
   // {
-  //   name: 'name',
-  //   label: 'Product name',
-  //   width: '25%',
-  //   type: ColumnType.text,
+  //   name: 'bookingCount',
+  //   label: 'No. of bookings',
+  //   width: '150px',
+  //   type: ColumnType.numeric,
+  //   precision: 0,
   // },
+  {
+    name: 'productName',
+    label: 'Product Name',
+    width: '200px',
+    type: ColumnType.custom,
+    filterType: TableFilterType.text,
+    render: (item: InventoryItem): React.ReactNode => {
+      return item.productName || 'Not Product';
+    },
+  },
+  {
+    name: 'vendorName',
+    label: 'Vendor Name',
+    width: '200px',
+    type: ColumnType.custom,
+    filterType: TableFilterType.text,
+    render: (item: InventoryItem): React.ReactNode => {
+      return (item.vendorName || '-') + ' (' + item.vendorEmail + ')';
+    },
+  },
+  {
+    name: 'assignedMentor',
+    label: 'Assigned Mentor',
+    type: ColumnType.custom,
+    filterType: TableFilterType.text,
+    render: (row: InventoryItem): React.ReactNode => {
+      return (
+        row.assignedMentor &&
+        row.assignedMentor?.firstName + ' ' + row.assignedMentor?.lastName
+      ) || 'Not Assigned';
+    },
+  },
   {
     name: 'status',
     label: 'Status',
-    width: '20%',
+    width: '150px',
     type: ColumnType.custom,
+    filterType: TableFilterType.select,
+    options: Object.values(VendorInventoryItemStatus).map((status) => ({
+      value: status,
+      label: status,
+    })),
     render: (item: InventoryItem): React.ReactNode => {
       const { background, text, label } = getStatusColors(item.status);
       return (
@@ -77,20 +109,9 @@ export const InventoryTableHeaders: ReadonlyArray<ColumnDefinition<InventoryItem
     },
   },
   {
-    name: 'assignedMentor',
-    label: 'Assigned Mentor',
-    type: ColumnType.custom,
-    render: (row: InventoryItem): React.ReactNode => {
-      return (
-        row.assignedMentor &&
-        row.assignedMentor?.firstName + ' ' + row.assignedMentor?.lastName
-      ) || 'Not Assigned';
-    },
-  },
-  {
     name: 'id',
     label: 'Actions',
-    width: '20%',
+    width: '150px',
     type: ColumnType.custom,
     render: actionsRenderer<InventoryItem, InventoryManagementAction>(actionLabels),
   },
