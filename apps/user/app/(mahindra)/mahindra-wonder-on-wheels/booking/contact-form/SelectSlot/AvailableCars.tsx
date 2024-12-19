@@ -23,7 +23,7 @@ import { useRouter } from "next/navigation";
 import CustomButton from "../../../Home/AnimatedButton/Button";
 
 const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
-  const coolDownHour = 16;
+  const coolDownHour = 23;
   const { campaignCode, setCampaignCode } = useAppContext();
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [startDate, setStartDate] = useState<Date | null>(null);
