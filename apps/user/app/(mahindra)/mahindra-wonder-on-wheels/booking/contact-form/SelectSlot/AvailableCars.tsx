@@ -438,6 +438,10 @@ const AvailableCars = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
 
   const onNextHandler = async () => {
     if (selectedSlotsArray.length != selectedVehiclesAndQuantity?.length) {
+      if(selectedVehiclesAndQuantity?.length === 2 && selectedSlotsArray.length === 1){
+        setErrorMessage("Please select a slot for both vehicles");
+        return;
+      }
       setErrorMessage("Please select a slot for your test drive");
       return;
     }
