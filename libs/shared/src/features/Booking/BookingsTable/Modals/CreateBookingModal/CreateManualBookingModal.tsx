@@ -273,7 +273,7 @@ const CreateManualBookingModal = memo(({ show, onHide, updateRefetch }: CreateMa
                                 const selectedDate = moment(e.target.value).format('YYYY-MM-DD');
                                 const currentSlot = formData.slotType;
                                 
-                                let fromDateTime, toDateTime;
+                                let fromDateTime: moment.Moment, toDateTime: moment.Moment;
                                 
                                 if (currentSlot && SLOT_TYPES[currentSlot as keyof typeof SLOT_TYPES]) {
                                     fromDateTime = moment.utc(`${selectedDate} ${SLOT_TYPES[currentSlot as keyof typeof SLOT_TYPES].from}`, 'YYYY-MM-DD HH:mm:ss');
