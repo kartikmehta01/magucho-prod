@@ -9,30 +9,20 @@ export const MentorTableHeaders: ReadonlyArray<ColumnDefinition<MentorResp>> = [
     name: 'fullName',
     label: 'Name',
     width: '25%',
-    type: ColumnType.custom,
-    render: (item: MentorResp): React.ReactNode => {
-      return (
-        <Link href={`${ADMIN_ENDPOINTS.MENTORS}/${item.id}`}>
-          {item.fullName}
-        </Link>
-      );
-    },
+    type: ColumnType.text,
   },
   {
     name: 'phoneNumber',
     label: 'Phone Number',
     width: '20%',
-    filterType: TableFilterType.text,
+    // filterType: TableFilterType.text,
     type: ColumnType.text,
   },
   {
-    name: 'bookingsCount',
-    label: 'Bookings Count',
+    name: 'email',
+    label: 'Email',
     width: '30%',
-    type: ColumnType.custom,
-    render: (item: MentorResp): React.ReactNode => {
-      return item.bookingsCount ? item.bookingsCount : 0;
-    },
+    type: ColumnType.text,
   },
   {
     name: 'id',

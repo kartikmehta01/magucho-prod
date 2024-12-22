@@ -24,6 +24,7 @@ import {
   RefundRequestHistory,
   RefundedPercentageType,
   SubmitProductExperienceFeedbackBody,
+  CreateManualBookingDto,
 } from '@/features/Booking/types';
 import {
   createGetRequest,
@@ -387,6 +388,34 @@ export const bookingAPI = createApi({
         },
       }),
     }),
+    createManualBooking: builder.mutation<Response<BookedAssetResp>, CreateManualBookingDto>({
+      query: (body) => ({
+        url: APIS_ENDPOINTS.createManualBooking,
+        method: 'POST',
+        body,
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+    }),
+    updateInventoryInBooking: builder.mutation<
+      any,
+      {
+        bookingNumber: string;
+        vendorId: string;
+        inventoryIdentifier: string;
+        updateMentor: boolean;
+      }
+    >({
+      query: ({ bookingNumber, vendorId, inventoryIdentifier, updateMentor }) => ({
+        url: `${APIS_ENDPOINTS.updateInventoryInBooking.replace(':bookingNumber', bookingNumber)}`,
+        method: 'PATCH',
+        params: {
+          inventoryIdentifier,
+          updateMentor
+        }
+      }),
+    }),
   }),
 });
 
@@ -414,4 +443,6 @@ export const {
   useSubmitProductExperienceFeedbackMutation,
   useCancelProductExperienceFeedbackMutation,
   useAssignBookingToMentorMutation,
+  useCreateManualBookingMutation,
+  useUpdateInventoryInBookingMutation,
 } = bookingAPI;

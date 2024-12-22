@@ -1,0 +1,27 @@
+.manual-booking-modal {
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    .invalid-feedback {
+        display: block;
+    }
+
+    h6 {
+        color: #495057;
+        font-weight: 600;
+    }
+
+    .react-datepicker-wrapper {
+        width: 100%;
+    }
+}

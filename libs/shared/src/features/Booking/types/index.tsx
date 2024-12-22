@@ -127,6 +127,7 @@ export enum BookingActions {
   NONE = 'NONE',
   MARK_AS_NOT_COMPLETED = 'MARK_AS_NOT_COMPLETED',
   ASSIGN_MENTOR = 'ASSIGN_MENTOR',
+  UPDATE_INVENTORY = 'UPDATE_INVENTORY',
 }
 
 // REQUESTED = 'REQUESTED',  to ISSUE_RAISED = 'ISSUE_RAISED',
@@ -361,7 +362,9 @@ export interface BookedAssetResp extends Identifiable {
   failureRemarks?: string;
   failureReason?: string;
   vendorName?: string;
+  vendorEmail?: string;
   inventoryIdentifier?: string;
+  productId?: string;
   mentorName?: string;
   assignedMentorId?: string;
   secretaryPhone?: string;
@@ -599,4 +602,29 @@ export interface CancelProductExperienceFeedbackBody {
   bookingId: string;
   remarks: string;
   reason: string;
+}
+
+export interface CreateManualBookingDto {
+  experienceAndQuantity: {
+      productId: string;
+      vendorId?: string;
+      scheduledFrom: Date;
+      scheduledTo: Date;
+      identifier?: string;
+      pickupTime: string;
+  };
+  deliveryLocation: {
+      city: string;
+      country: string;
+      state: string;
+      address: string;
+      pincode: string;
+  };
+  userDetails: {
+      guestName: string;
+      guestEmail: string;
+      guestMobile: string;
+  };
+  slotType: string;
+  autoAssignProduct?: boolean;
 }
