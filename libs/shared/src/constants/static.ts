@@ -361,6 +361,11 @@ export const VENDOR_SIDE_BAR_DATA = [
     img: ASSIGNMENT,
   },
   {
+    href: VENDOR_ENDPOINTS.INVENTORY,
+    title: 'Inventory',
+    img: DASHBOARD,
+  },
+  {
     href: VENDOR_ENDPOINTS.BANKING_DETAILS,
     title: 'Banking Details',
     img: MONEY,

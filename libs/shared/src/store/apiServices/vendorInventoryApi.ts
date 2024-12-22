@@ -16,12 +16,25 @@ interface InventoryItem {
   availableTo: Date;
   metadata?: Record<string, any>;
   status: VendorInventoryItemStatus;
-  bookingCount: number;
+  bookings: InventoryItemBooking[];
   createdAt: Date;
   updatedAt: Date;
   assignedMentorId: string;
   assignedMentor: User;
 }
+
+interface InventoryItemBooking {
+    id: string;
+    createdAt: Date;
+    updatedAt: Date;
+    createdById: string;
+    updatedById: string | null;
+    inventoryItemId: string;
+    startDate: Date;
+    endDate: Date;
+    bookingId: string | null;
+}
+
 
 export enum VendorInventoryItemStatus {
   AVAILABLE = 'AVAILABLE',
@@ -108,6 +121,14 @@ export const VendorInventoryAPI = createApi({
         params: { status },
       }),
     }),
+
+    getInventoryIdentifiers: builder.query<string[], { productId: string; vendorId: string }>({
+      query: ({ productId, vendorId }) => ({
+        url: `${APIS_ENDPOINTS.vendorInventory}/identifiers`,
+        method: 'GET',
+        params: { productId, vendorId }
+      }),
+    }),
   }),
 });
 
@@ -120,4 +141,5 @@ export const {
   useDeleteInventoryItemMutation,
   useGetAvailableTimeSlotsQuery,
   useUpdateInventoryItemStatusMutation,
+  useGetInventoryIdentifiersQuery,
 } = VendorInventoryAPI;
