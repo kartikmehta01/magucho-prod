@@ -362,7 +362,19 @@ export interface InventoryItem {
   status: VendorInventoryItemStatus;
   assignedMentorId: string;
   assignedMentor: User;
-  bookingCount: number;
+  bookings: InventoryItemBooking[];
+}
+
+export interface InventoryItemBooking {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+  createdById: string;
+  updatedById: string | null;
+  inventoryItemId: string;
+  startDate: Date;
+  endDate: Date;
+  bookingId: string | null;
 }
 
 export enum VendorInventoryItemStatus {

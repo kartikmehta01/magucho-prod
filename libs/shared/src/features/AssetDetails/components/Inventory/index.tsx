@@ -18,16 +18,16 @@ import usePagination from '@/features/pagination/hooks/usePagination';
 import PaginationList from '@/features/pagination/components/PaginationList';
 import { useGetFilteredProductsMutation } from '@/service/productApi';
 import { ProductListingItem } from '@/features/product/types';
+import { InventoryViewType } from './ViewToggle';
+import CalendarView from './CalendarView';
+import './styles.scss';
 
 interface InventoryProps {
   role: ROLES;
-  assetId: string;
-  assetName: string;
+  view: InventoryViewType;
 }
 
-export default function Inventory({ role }: InventoryProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+export default function Inventory({ role, view }: InventoryProps) {
   const [showModal, setShowModal] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
   const [pendingAction, setPendingAction] = useState<InventoryManagementAction>(InventoryManagementAction.NONE);
@@ -161,6 +161,82 @@ export default function Inventory({ role }: InventoryProps) {
     [],
   );
 
+  const renderView = () => {
+    if (view === InventoryViewType.CALENDAR) {
+      return (
+        <CalendarView 
+          inventoryData={inventoryData?.data}
+          isLoading={isLoading}
+          filterValue={filterValue}
+          onFilterChange={onFilterChange}
+        />
+      );
+    }
+
+    return (
+      <>
+        <div style={{ overflowX: 'auto', width: '100%' }}>
+          <div style={{ minWidth: '1350px'}}>
+            <ActionStateContext.Provider value={new InventoryTableContext()}>
+              {isLoading ? (
+                <div style={{ textAlign: 'center', marginTop: '20px' }}>Loading inventory...</div>
+              ) : (
+                <Table
+                  columns={getFilteredHeaders({
+                    headers: InventoryTableHeaders,
+                    filterKey: role === ROLES.admin ? ['id'] : [],
+                  })}
+                  rows={inventoryData?.data || []}
+                  onAction={handleAction}
+                  onFilterChange={onFilterChange}
+                  onSortChange={onSortChange}
+                  sortFilter={sortTableFilter}
+                  appliedfilters={ConvertToFiltersType(filterValue)}
+                  isLoading={isLoading}
+                />
+              )}
+            </ActionStateContext.Provider>
+          </div>
+        </div>
+        <ConfirmationModal
+          title="Delete Inventory"
+          content="Are you sure you want to delete this inventory item?"
+          open={pendingAction === InventoryManagementAction.DELETE}
+          onClose={closeModal}
+          onYes={handlePendingAction}
+        />
+
+        {(showModal || showEdit) && (
+          <InventoryModal
+            show={showModal || showEdit}
+            onClose={() => {
+              closeModal();
+              setShowModal(false);
+              fetchInventoryItems(queryArgs);
+            }}
+            inventoryItem={selectedItem}
+            products={products}
+          />
+        )}
+
+        {pageInfo?.totalCount &&
+          pageInfo.currentPage &&
+          pageInfo.totalPage > 1 ? (
+          <PaginationList
+            totalCount={pageInfo?.totalCount}
+            limit={pageInfo?.limit}
+            siblingCount={1}
+            currentPage={pageInfo?.currentPage}
+            totalPage={pageInfo.totalPage}
+            onNext={next}
+            onPageChange={jump}
+            onPrev={prev}
+          />
+        ) : null}
+      </>
+    );
+  };
+
   return (
     <Container fluid className="product-table form-card">
       <div className="header-with-btn mb-4 d-flex justify-content-between">
@@ -200,64 +276,7 @@ export default function Inventory({ role }: InventoryProps) {
           Download
         </Button>
       </div>
-      <div style={{ overflowX: 'auto', width: '100%' }}>
-        <div style={{ minWidth: '1350px'}}>
-          <ActionStateContext.Provider value={new InventoryTableContext()}>
-            {isLoading ? (
-              <div style={{ textAlign: 'center', marginTop: '20px' }}>Loading inventory...</div>
-            ) : (
-              <Table
-                columns={getFilteredHeaders({
-                  headers: InventoryTableHeaders,
-                  filterKey: role === ROLES.admin ? ['id'] : [],
-                })}
-                rows={inventoryData?.data || []}
-                onAction={handleAction}
-                onFilterChange={onFilterChange}
-                onSortChange={onSortChange}
-                sortFilter={sortTableFilter}
-                appliedfilters={ConvertToFiltersType(filterValue)}
-                isLoading={isLoading}
-              />
-            )}
-          </ActionStateContext.Provider>
-        </div>
-      </div>
-      <ConfirmationModal
-        title="Delete Inventory"
-        content="Are you sure you want to delete this inventory item?"
-        open={pendingAction === InventoryManagementAction.DELETE}
-        onClose={closeModal}
-        onYes={handlePendingAction}
-      />
-
-      {(showModal || showEdit) && (
-        <InventoryModal
-          show={showModal || showEdit}
-          onClose={() => {
-            closeModal();
-            setShowModal(false);
-            fetchInventoryItems(queryArgs);
-          }}
-          inventoryItem={selectedItem}
-          products={products}
-        />
-      )}
-
-      {pageInfo?.totalCount &&
-        pageInfo.currentPage &&
-        pageInfo.totalPage > 1 ? (
-        <PaginationList
-          totalCount={pageInfo?.totalCount}
-          limit={pageInfo?.limit}
-          siblingCount={1}
-          currentPage={pageInfo?.currentPage}
-          totalPage={pageInfo.totalPage}
-          onNext={next}
-          onPageChange={jump}
-          onPrev={prev}
-        />
-      ) : null}
+      {renderView()}
     </Container>
   );
 }

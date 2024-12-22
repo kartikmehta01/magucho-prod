@@ -19,6 +19,7 @@ import VendorSchedule from '@/features/ui_v2/Schedule/VendorSchedule';
 import { useGetAssetDetailsQuery } from '@/service/vendorApiServices/assetActionsManagement';
 import Inventory from '@/features/AssetDetails/components/Inventory';
 import ProductExperience from '@/features/AssetDetails/components/ProductExperience';
+import { InventoryViewType } from '@/features/AssetDetails/components/Inventory/ViewToggle';
 
 interface IAssetInformationProps {
   name: string;
@@ -217,8 +218,7 @@ const AssetInformation = ({
         return (
           <Inventory
             role={role}
-            assetId={assetData?.id as string}
-            assetName={assetData?.name as string}
+            view={InventoryViewType.LIST}
           />
         );
       },

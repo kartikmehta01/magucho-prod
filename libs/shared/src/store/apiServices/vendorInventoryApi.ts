@@ -16,12 +16,25 @@ interface InventoryItem {
   availableTo: Date;
   metadata?: Record<string, any>;
   status: VendorInventoryItemStatus;
-  bookingCount: number;
+  bookings: InventoryItemBooking[];
   createdAt: Date;
   updatedAt: Date;
   assignedMentorId: string;
   assignedMentor: User;
 }
+
+interface InventoryItemBooking {
+    id: string;
+    createdAt: Date;
+    updatedAt: Date;
+    createdById: string;
+    updatedById: string | null;
+    inventoryItemId: string;
+    startDate: Date;
+    endDate: Date;
+    bookingId: string | null;
+}
+
 
 export enum VendorInventoryItemStatus {
   AVAILABLE = 'AVAILABLE',
