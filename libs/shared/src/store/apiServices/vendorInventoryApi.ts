@@ -108,6 +108,14 @@ export const VendorInventoryAPI = createApi({
         params: { status },
       }),
     }),
+
+    getInventoryIdentifiers: builder.query<string[], { productId: string; vendorId: string }>({
+      query: ({ productId, vendorId }) => ({
+        url: `${APIS_ENDPOINTS.vendorInventory}/identifiers`,
+        method: 'GET',
+        params: { productId, vendorId }
+      }),
+    }),
   }),
 });
 
@@ -120,4 +128,5 @@ export const {
   useDeleteInventoryItemMutation,
   useGetAvailableTimeSlotsQuery,
   useUpdateInventoryItemStatusMutation,
+  useGetInventoryIdentifiersQuery,
 } = VendorInventoryAPI;

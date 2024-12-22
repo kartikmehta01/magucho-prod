@@ -103,6 +103,7 @@ export const APIS_ENDPOINTS = {
     HOME: '/experiences',
     HOME_FIND: '/experiences/find',
   },
+  createManualBooking: '/order/create-manual-booking',
   productExperienceApiEndpoints: {
     GET_COMPANY_PRODUCTS: '/product-experiences/company-products',
     UPDATE_PRODUCT_EXPERIENCE: '/product-experiences/:experienceId/pincodes',
@@ -368,6 +369,7 @@ export const APIS_ENDPOINTS = {
   submitProductExperienceFeedback: '/order/product-experience-feedback',
   cancelProductExperienceFeedback: '/order/product-experience-booking/:id/cancel',
   assignBookingToMentor: '/order/product-experience-booking/:bookingId/assign-mentor',
+  updateInventoryInBooking: '/order/product-experience-booking/:bookingNumber/update-inventory',
   MENTOR: {
     GET_ALL: 'users/mentors',
     CREATE: 'users/mentors',
@@ -489,6 +491,7 @@ export const VENDOR_ENDPOINTS = {
     HOME: '/mentors',
   },
   BOOKINGS: '/bookings',
+  INVENTORY: '/inventory',
   BANKING_DETAILS: '/banking-details',
   REFERRALS: '/referrals',
   REFERRALS_MANAGEMENT: {

@@ -43,6 +43,8 @@ import CustomerFeedbackModal from './Modals/CustomerFeedbackModal';
 import BookingNotCompletedReasonModal from './Modals/BookingNotCompletedReasonModal';
 import AssignMentorModal from './Modals/AssignMentorModal';
 import { Button } from '@/React-Bootstrap';
+import CreateManualBookingModal from './Modals/CreateBookingModal/CreateManualBookingModal';
+import UpdateInventoryModal from './Modals/UpdateInventoryModal';
 
 interface IBookingTable {
   role: ROLES;
@@ -71,6 +73,9 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
   const [isCompletedFeedback, setIsCompletedFeedback] = useState(true);
   const [showAssignMentorModal, setShowAssignMentorModal] = useState(false);
   const [assignMentorBooking, setAssignMentorBooking] = useState<BookedAssetResp>();
+  const [showUpdateInventoryModal, setShowUpdateInventoryModal] = useState(false);
+  const [updateInventoryBooking, setUpdateInventoryBooking] = useState<BookedAssetResp>();
+  const [showCreateManualBookingModal, setShowCreateManualBookingModal] = useState(false);
 
   const onSortChange = useCallback(
     (name: keyof BookedAssetResp, order: SortOrder) => {
@@ -257,6 +262,9 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
       } else if (action === BookingActions.ASSIGN_MENTOR) {
         setAssignMentorBooking(booking);
         setShowAssignMentorModal(true);
+      } else if (action === BookingActions.UPDATE_INVENTORY) {
+        setUpdateInventoryBooking(booking);
+        setShowUpdateInventoryModal(true);
       } else if (action === BookingActions.MODIFY_BOOKING) {
         const BaseURL = String(process.env.NEXT_PUBLIC_APP_URL);
         const url = `${BaseURL}/mahindra-wonder-on-wheels/booking/contact-form/booking-details?bookingNo=${booking.bookingNumber}`;
@@ -323,6 +331,15 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
           <Button
             className="modal-btn"
             variant="primary"
+            onClick={() => {
+              setShowCreateManualBookingModal(true);
+            }}
+          >
+            Create Manual Booking
+          </Button>
+          <Button
+            className="modal-btn"
+            variant="primary"
             onClick={async () => {
               const data = await downloadAllBookingsReportCSV({
                 ...filterArgs,
@@ -364,21 +381,23 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
             Download
           </Button>
         </div>
-        <Table
-          onSortChange={onSortChange}
-          onFilterChange={onFilterChange}
-          sortFilter={sortTableFilter}
-          appliedfilters={ConvertToFiltersType(filterValue)}
-          columns={getColumns(
-            role,
-            removeHeaderKey,
-            BookingTableHeadersAdmin,
-            BookingTableHeaders,
-          )}
-          isLoading={response.isLoading}
-          rows={response?.data?.data as BookedAssetResp[]}
-          onAction={handleAction}
-        />
+        <div style={{ overflowX: 'auto' }}>
+          <Table
+            onSortChange={onSortChange}
+            onFilterChange={onFilterChange}
+            sortFilter={sortTableFilter}
+            appliedfilters={ConvertToFiltersType(filterValue)}
+            columns={getColumns(
+              role,
+              removeHeaderKey,
+              BookingTableHeadersAdmin,
+              BookingTableHeaders,
+            )}
+            isLoading={response.isLoading}
+            rows={response?.data?.data as BookedAssetResp[]}
+            onAction={handleAction}
+          />
+        </div>
       </ActionStateContext.Provider>
 
       {pageInfo?.totalCount &&
@@ -437,10 +456,23 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
           updateRefetch={handleStatusUpdateCallback}
         />
       )}
+      {updateInventoryBooking && (
+        <UpdateInventoryModal
+          show={showUpdateInventoryModal}
+          onHide={() => setShowUpdateInventoryModal(false)}
+          booking={updateInventoryBooking}
+          updateRefetch={handleStatusUpdateCallback}
+        />
+      )}
       <BookingNotCompletedReasonModal
         show={showFeedbackModal && !isCompletedFeedback}
         onHide={() => setShowFeedbackModal(false)}
         bookingId={feedbackBookingId}
+        updateRefetch={handleStatusUpdateCallback}
+      />
+      <CreateManualBookingModal
+        show={showCreateManualBookingModal}
+        onHide={() => setShowCreateManualBookingModal(false)}
         updateRefetch={handleStatusUpdateCallback}
       />
     </>

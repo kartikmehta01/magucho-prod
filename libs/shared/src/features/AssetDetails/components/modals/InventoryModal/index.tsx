@@ -6,7 +6,6 @@ import Icon from '@/components/Icon';
 import { 
   useCreateInventoryItemMutation,
   useUpdateInventoryItemMutation,
-  useUpdateInventoryItemStatusMutation,
   VendorInventoryItemStatus
 } from '@/service/vendorInventoryApi';
 import { showToast } from '@/toast';
@@ -14,27 +13,25 @@ import Select from 'react-select';
 import { useGetMentorsMutation } from '@/service/mentorApi';
 import { MentorResp } from '../../../../Mentors/types/index';
 import { useGetVendorsMutation, VendorResp } from '@/service/vendorApi';
+import { ProductListingItem } from '@/features/product/types';
 
 interface InventoryModalProps {
   show: boolean;
   onClose: () => void;
-  assetId: string;
-  assetName: string;
   inventoryItem?: any;
   metadata?: Record<string, any>;
+  products: ProductListingItem[];
 }
 
 export default function InventoryModal({
   show,
   onClose,
-  assetId,
-  assetName,
   inventoryItem,
   metadata,
+  products,
 }: InventoryModalProps) {
   const [createInventoryItem] = useCreateInventoryItemMutation();
   const [updateInventoryItem] = useUpdateInventoryItemMutation();
-  const [updateInventoryItemStatus] = useUpdateInventoryItemStatusMutation();
   const {
     register,
     handleSubmit,
@@ -52,6 +49,9 @@ export default function InventoryModal({
   const [selectedMentor, setSelectedMentor] = useState<MentorResp | null>(null);
   const [vendors, setVendors] = useState<VendorResp[]>([]);
   const [selectedVendor, setSelectedVendor] = useState<VendorResp | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<ProductListingItem | null>(
+    products.find(p => p.id === inventoryItem?.productId) || null
+  );
   
   const [getMentors] = useGetMentorsMutation();
   const [getVendors] = useGetVendorsMutation();
@@ -75,6 +75,13 @@ export default function InventoryModal({
       setSelectedMentor(mentor || null);
     }
   }, [mentors, inventoryItem]);
+
+  useEffect(() => {
+    if (vendors.length > 0 && inventoryItem?.vendorId) {
+      const vendor = vendors.find((v) => v.id === inventoryItem.vendorId);
+      setSelectedVendor(vendor || null);
+    }
+  }, [vendors, inventoryItem]);
 
   useEffect(() => {
     getVendors({
@@ -109,6 +116,11 @@ export default function InventoryModal({
     setSelectedVendor(vendors.find((vendor) => vendor.id === selectedOption.value) || null);
   };
 
+  const handleProductSelect = (selectedOption: any) => {
+    const product = products.find(p => p.id === selectedOption.value);
+    setSelectedProduct(product || null);
+  };
+
   const onSubmit = async (data: any) => {
     try {
       // Transform metadata array to object
@@ -125,8 +137,10 @@ export default function InventoryModal({
       // Add mentor ID to the submission data
       const submissionData = {
         ...data,
-        productId: assetId,
+        productId: selectedProduct?.id,
+        productName: selectedProduct?.name,
         assignedMentorId: selectedMentor?.id,
+        vendorId: selectedVendor?.id,
         status: selectedStatus
       };
 
@@ -138,7 +152,7 @@ export default function InventoryModal({
         showToast('Inventory updated successfully', 'success');
       } else {
         await createInventoryItem({ 
-          productId: assetId, 
+          productId: selectedProduct!.id, 
           body: {
             ...submissionData,
             vendorId: selectedVendor?.id
@@ -162,17 +176,23 @@ export default function InventoryModal({
         </Modal.Header>
 
         <Modal.Body>
-          <Input
-            type="string"
-            label="Product Name"
-            name="name"
-            value={assetName}
-            disabled={true}
-            register={register}
-            errors={errors}
-            required={true}
-          />
-
+          <Form.Group className="mb-3">
+            <Form.Label>Select Product</Form.Label>
+            <Select
+              options={products.map((product) => ({
+                value: product.id,
+                label: product.name,
+              }))}
+              value={
+                selectedProduct
+                  ? { value: selectedProduct.id, label: selectedProduct.name }
+                  : null
+              }
+              onChange={handleProductSelect}
+              placeholder="Select a product..."
+              isClearable
+            />
+          </Form.Group>
           <Input
             type="string"
             label="Product Identifier (Unique Identifier for the product)"
@@ -218,7 +238,6 @@ export default function InventoryModal({
               onChange={handleVendorSelect}
               placeholder="Select a vendor..."
               isClearable
-              isDisabled={!!inventoryItem}
             />
           </Form.Group>
 

@@ -16,6 +16,8 @@ import { FilterPrefix, TableFilterStoreType, TableSortValueType, PaginationWitho
 import { ConvertToFiltersType } from '@/components/Table/TableFilters';
 import usePagination from '@/features/pagination/hooks/usePagination';
 import PaginationList from '@/features/pagination/components/PaginationList';
+import { useGetFilteredProductsMutation } from '@/service/productApi';
+import { ProductListingItem } from '@/features/product/types';
 
 interface InventoryProps {
   role: ROLES;
@@ -23,7 +25,7 @@ interface InventoryProps {
   assetName: string;
 }
 
-export default function Inventory({ role, assetId, assetName }: InventoryProps) {
+export default function Inventory({ role }: InventoryProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [showModal, setShowModal] = useState(false);
@@ -36,6 +38,9 @@ export default function Inventory({ role, assetId, assetName }: InventoryProps) 
     limit: 10,
     page: 1,
   });
+
+  const [products, setProducts] = useState<ProductListingItem[]>([]);
+  const [getFilteredProducts] = useGetFilteredProductsMutation();
 
   const queryArgs = useMemo(() => ({
     limit: 10,
@@ -79,6 +84,26 @@ export default function Inventory({ role, assetId, assetName }: InventoryProps) 
       setPageInfo(inventoryData.pageInfo);
     }
   }, [inventoryData]);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await getFilteredProducts({
+          page: 1,
+          pageSize: 1000 // Fetch all products, adjust as needed
+        }).unwrap();
+        
+        if (response?.data) {
+          setProducts(response.data);
+        }
+      } catch (error) {
+        console.error('Error fetching products:', error);
+        showToast('Error fetching products', 'error');
+      }
+    };
+
+    fetchProducts();
+  }, [getFilteredProducts]);
 
   const handleAction = (action: InventoryManagementAction, item: InventoryItem) => {
     setSelectedItem(item);
@@ -214,9 +239,8 @@ export default function Inventory({ role, assetId, assetName }: InventoryProps) 
             setShowModal(false);
             fetchInventoryItems(queryArgs);
           }}
-          assetId={assetId}
-          assetName={assetName}
           inventoryItem={selectedItem}
+          products={products}
         />
       )}
 
