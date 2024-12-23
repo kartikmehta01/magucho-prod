@@ -46,7 +46,7 @@
   .timeline {
     display: flex;
     gap: 2px;
-    height: 50px;
+    height: 80px;
     background: #f8f9fa;
     border-radius: 4px;
     padding: 4px;
@@ -155,23 +155,27 @@
 .calendar-daily-view {
   border: 1px solid #dee2e6;
   border-radius: 8px;
-  overflow: hidden;
+  display: flex;
 
-  .inventory-row {
+  .identifiers-column {
+    width: 200px;
+    min-width: 200px;
+    border-right: 1px solid #dee2e6;
+    background: #fff;
     display: flex;
-    border-bottom: 1px solid #dee2e6;
-    min-height: 60px;
+    flex-direction: column;
 
-    &:last-child {
-      border-bottom: none;
-    }
-
-    .identifier-info {
-      width: 200px;
-      min-width: 200px;
+    .inventory-identifier {
+      height: 80px;
       padding: 12px;
-      border-right: 1px solid #dee2e6;
-      background: #fff;
+      border-bottom: 1px solid #dee2e6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      &:last-child {
+        border-bottom: none;
+      }
 
       .identifier {
         font-weight: 500;
@@ -183,17 +187,24 @@
         color: #666;
       }
     }
+  }
 
-    .timeline-container {
-      flex: 1;
-      overflow-x: auto;
-      position: relative;
-      background: #f8f9fa;
+  .timelines-container {
+    flex: 1;
+    overflow-x: auto;
+    background: #f8f9fa;
 
-      .timeline-slots {
+    .timelines-wrapper {
+      min-width: 1200px;
+
+      .inventory-timeline {
+        height: 80px;
         display: flex;
-        min-width: 1200px; // Ensures minimum width for all hours
-        height: 100%;
+        border-bottom: 1px solid #dee2e6;
+
+        &:last-child {
+          border-bottom: none;
+        }
 
         .timeline-slot {
           flex: 1;
@@ -213,7 +224,7 @@
             background: rgba(0, 0, 0, 0.05);
           }
 
-          .hour-label {
+          .hour-label, .day-number {
             font-size: 12px;
             color: #666;
             position: absolute;
@@ -240,7 +251,7 @@
             background: #0d6efd;
             border-color: #0a58ca;
 
-            .hour-label {
+            .hour-label, .day-number {
               color: #fff;
             }
 
@@ -257,9 +268,20 @@
 
           &:hover {
             &::after {
-              white-space: pre-line; // This allows line breaks in the tooltip
+              content: attr(title);
+              position: absolute;
+              top: -25px;
+              left: 50%;
+              transform: translateX(-50%);
+              background: rgba(0, 0, 0, 0.8);
+              color: white;
+              padding: 4px 8px;
+              border-radius: 4px;
+              font-size: 12px;
+              white-space: pre-line;
               text-align: left;
               min-width: 120px;
+              z-index: 1000;
             }
           }
 

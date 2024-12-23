@@ -42,25 +42,33 @@ export default function CalendarView({
     
     return (
       <div className="calendar-daily-view">
-        {inventoryData.map(item => (
-          <div key={item.id} className="inventory-row">
-            <div className="identifier-info">
+        <div className="identifiers-column">
+          {inventoryData.map(item => (
+            <div key={item.id} className="inventory-identifier">
               <div className="identifier">{item.identifier}</div>
               <div className="vendor-info">
                 {item.vendorName} ({item.vendorEmail})
               </div>
             </div>
-            <div className="timeline-container">
-              <div className="timeline-slots">
+          ))}
+        </div>
+        <div className="timelines-container">
+          <div className="timelines-wrapper">
+            {inventoryData.map(item => (
+              <div key={item.id} className="inventory-timeline">
                 {hours.map((hour, index) => {
                   const isBooked = item.bookings?.some(booking => {
-                    const startMoment = moment(booking.startDate);
-                    const endMoment = moment(booking.endDate);
-                    const localStartHour = startMoment.local().hour();
-                    const localEndHour = endMoment.local().hour();
+                    const startMoment = moment(booking.startDate).add(-5, 'hours').add(-30, 'minutes');
+                    const endMoment = moment(booking.endDate).add(-5, 'hours').add(-30, 'minutes');
+                    
+                    const startHour = startMoment.hour();
+                    const endHour = endMoment.hour();
+
+                    console.log('Original UTC:', moment(booking.startDate).hour(), moment(booking.endDate).hour());
+                    console.log('Converted IST:', startHour, endHour);
 
                     return moment(booking.startDate).isSame(currentDate, 'day') && 
-                           hour >= localStartHour && hour < localEndHour;
+                           hour >= startHour && hour < endHour;
                   });
 
                   return (
@@ -69,14 +77,14 @@ export default function CalendarView({
                       className={`timeline-slot ${isBooked ? 'booked' : ''} ${index % 2 === 0 ? 'even' : 'odd'}`}
                       title={`${hour}:00 - ${hour + 1}:00`}
                     >
-                      <span className="hour-label">{hour}</span>
+                      <span className="hour-label">{hour}:00</span>
                     </div>
                   );
                 })}
               </div>
-            </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     );
   };
@@ -89,16 +97,20 @@ export default function CalendarView({
     
     return (
       <div className="calendar-daily-view">
-        {inventoryData.map(item => (
-          <div key={item.id} className="inventory-row">
-            <div className="identifier-info">
+        <div className="identifiers-column">
+          {inventoryData.map(item => (
+            <div key={item.id} className="inventory-identifier">
               <div className="identifier">{item.identifier}</div>
               <div className="vendor-info">
                 {item.vendorName} ({item.vendorEmail})
               </div>
             </div>
-            <div className="timeline-container">
-              <div className="timeline-slots">
+          ))}
+        </div>
+        <div className="timelines-container">
+          <div className="timelines-wrapper">
+            {inventoryData.map(item => (
+              <div key={item.id} className="inventory-timeline">
                 {days.map((day, index) => {
                   const dayBookings = item.bookings?.filter(booking => 
                     moment(booking.startDate).date() === day &&
@@ -107,7 +119,11 @@ export default function CalendarView({
 
                   const bookingsCount = dayBookings.length;
                   const bookingTimes = dayBookings.map(booking => 
-                    `${moment(booking.startDate).format('HH:mm')} - ${moment(booking.endDate).format('HH:mm')}`
+                    {
+                        const startMoment = moment(booking.startDate).add(-5, 'hours').add(-30, 'minutes');
+                        const endMoment = moment(booking.endDate).add(-5, 'hours').add(-30, 'minutes');
+                        return `${startMoment.format('HH:mm')} - ${endMoment.format('HH:mm')}`
+                    }
                   ).join('\n');
 
                   const dayDisplay = day.toString().padStart(2, '0');
@@ -128,9 +144,9 @@ export default function CalendarView({
                   );
                 })}
               </div>
-            </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     );
   };
