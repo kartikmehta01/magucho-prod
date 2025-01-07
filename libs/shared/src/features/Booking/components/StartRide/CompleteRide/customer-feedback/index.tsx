@@ -271,7 +271,7 @@ const CustomerFeedback = ({
                 designation: e.target.value,
               }))
             }
-            placeholder="Vehicle name"
+            placeholder="Customer's Designation"
           />
         </div>
 
@@ -487,7 +487,7 @@ const CustomerFeedback = ({
                 otherVehicles: e.target.value,
               }))
             }
-            placeholder="Vehicle name"
+            placeholder="Other vehicles"
           />
         </div>
 
