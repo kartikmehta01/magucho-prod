@@ -16,6 +16,8 @@ import { TableStatusText } from "@/components/Table/TableStatusText";
 import { getStatusLabel } from "lib/helper/functional";
 import "./index.scss";
 import Button from "react-bootstrap/esm/Button";
+import { useCheckinMutation } from "../../../../../store/apiServices/driveExperienceApi";
+import { toast } from "react-toastify";
 
 export default function BookedAsset({
   item,
@@ -24,6 +26,8 @@ export default function BookedAsset({
   item: BookedAssetResp;
   role?: ROLES;
 }) {
+  const [checkin] = useCheckinMutation();
+
   if (!item) return null;
 
   const statusAction = getStatusLabel(statusLabels, item.status);
@@ -32,6 +36,39 @@ export default function BookedAsset({
     : item.schedule.startTime
       ? `${item.schedule.startTime}`
       : null;
+
+  const handleCheckin = async () => {
+    try {
+      if (!navigator.geolocation) {
+        toast.error("Geolocation is not supported by your browser");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          try {
+            const response = await checkin({
+              bookingNumber: item.bookingNumber,
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+            });
+            if ('error' in response) {
+              toast.error("Failed to checkin");
+            } else {
+              toast.success("Checked in successfully");
+            }
+          } catch (error) {
+            toast.error("Failed to checkin");
+          }
+        },
+        () => {
+          toast.error("Unable to get your location");
+        }
+      );
+    } catch (error) {
+      toast.error("Failed to checkin");
+    }
+  };
 
   return (
     <div className="asset-container-link">
@@ -160,6 +197,13 @@ export default function BookedAsset({
               >
                 Start Ride{" "}
               </Link>
+            </button>
+          </div>
+        )}
+        {item.status === "PENDING" && (
+          <div className="button-container">
+            <button className="checkin-button" onClick={handleCheckin}>
+              Check In
             </button>
           </div>
         )}

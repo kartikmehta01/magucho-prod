@@ -77,6 +77,13 @@ export const driveExperienceApi = createApi({
       invalidatesTags: ['DriveExperience'],
     }),
 
+    checkin: builder.mutation<DriveExperience, { bookingNumber: string; latitude: number; longitude: number }>({
+      query: ({ bookingNumber, latitude, longitude }) => createPutRequest({ 
+        endpoint: `drive-experience/checkin?bookingNumber=${bookingNumber}` 
+      })({ latitude, longitude }),
+      invalidatesTags: ['DriveExperience'],
+    }),
+
     uploadMedia: builder.mutation<DriveExperience, { bookingNumber: string; images: string[]; videos: string[] }>({
       query: ({ bookingNumber, ...body }) => createPostRequest({ 
         endpoint: `drive-experience/upload-media?bookingNumber=${bookingNumber}` 
@@ -177,5 +184,6 @@ export const {
   useGetAllQuery,
   useResendOTPMutation,
   useUpdatePickupTimeMutation,
-  useTriggerL2InviteMutation
+  useTriggerL2InviteMutation,
+  useCheckinMutation
 } = driveExperienceApi; 
