@@ -18,6 +18,8 @@ import "./index.scss";
 import Button from "react-bootstrap/esm/Button";
 import { useCheckinMutation } from "../../../../../store/apiServices/driveExperienceApi";
 import { toast } from "react-toastify";
+import Modal from "react-bootstrap/esm/Modal";
+import { useState } from "react";
 
 export default function BookedAsset({
   item,
@@ -27,6 +29,7 @@ export default function BookedAsset({
   role?: ROLES;
 }) {
   const [checkin] = useCheckinMutation();
+  const [showModal, setShowModal] = useState(false);
 
   if (!item) return null;
 
@@ -37,13 +40,16 @@ export default function BookedAsset({
       ? `${item.schedule.startTime}`
       : null;
 
-  const handleCheckin = async () => {
+  const handleCheckin = async (tryWithoutLocation = false) => {
     try {
-      if (!navigator.geolocation) {
-        toast.error("Geolocation is not supported by your browser");
+      // If geolocation is not supported or we're trying without location
+      if (!navigator.geolocation || tryWithoutLocation) {
+        // Show confirmation dialog before proceeding without location
+        setShowModal(true);
         return;
       }
 
+      // Try to get location
       navigator.geolocation.getCurrentPosition(
         async (position) => {
           try {
@@ -52,6 +58,7 @@ export default function BookedAsset({
               latitude: position.coords.latitude,
               longitude: position.coords.longitude,
             });
+
             if ('error' in response) {
               toast.error("Failed to checkin");
             } else {
@@ -62,15 +69,55 @@ export default function BookedAsset({
           }
         },
         () => {
-          toast.error("Unable to get your location");
-        }
+          // If location permission denied or error getting location
+          // Show confirmation dialog before proceeding without location
+          setShowModal(true);
+        },
+        { timeout: 5000 } // 5 second timeout for getting location
       );
     } catch (error) {
       toast.error("Failed to checkin");
     }
   };
 
+  const handleConfirmCheckin = async () => {
+    try {
+      const response = await checkin({
+        bookingNumber: item.bookingNumber,
+        latitude: null,
+        longitude: null,
+      });
+      
+      if ('error' in response) {
+        toast.error("Failed to checkin");
+      } else {
+        toast.success("Checked in successfully");
+      }
+    } catch (error) {
+      toast.error("Failed to checkin");
+    } finally {
+      setShowModal(false);
+    }
+  };
+
   return (
+    <>
+       <Modal show={showModal} onHide={() => setShowModal(false)} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Location Unavailable</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          Would you like to proceed with check-in without location?
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setShowModal(false)}>
+            Cancel
+          </Button>
+          <Button variant="primary" onClick={handleConfirmCheckin}>
+            Proceed
+          </Button>
+        </Modal.Footer>
+      </Modal>
     <div className="asset-container-link">
       {/* <div className="list-image">
         <ImageWithPlaceholder
@@ -202,7 +249,13 @@ export default function BookedAsset({
         )}
         {item.status === "PENDING" && (
           <div className="button-container">
-            <button className="checkin-button" onClick={handleCheckin}>
+            <button 
+              className="checkin-button" 
+              onClick={(e) => {
+                e.preventDefault();
+                handleCheckin(false);
+              }}
+            >
               Check In
             </button>
           </div>
@@ -229,5 +282,6 @@ export default function BookedAsset({
         </div>
       </div>
     </div>
+    </>
   );
 }

@@ -77,7 +77,11 @@ export const driveExperienceApi = createApi({
       invalidatesTags: ['DriveExperience'],
     }),
 
-    checkin: builder.mutation<DriveExperience, { bookingNumber: string; latitude: number; longitude: number }>({
+    checkin: builder.mutation<DriveExperience, { 
+      bookingNumber: string; 
+      latitude?: number | null; 
+      longitude?: number | null; 
+    }>({
       query: ({ bookingNumber, latitude, longitude }) => createPutRequest({ 
         endpoint: `drive-experience/checkin?bookingNumber=${bookingNumber}` 
       })({ latitude, longitude }),
