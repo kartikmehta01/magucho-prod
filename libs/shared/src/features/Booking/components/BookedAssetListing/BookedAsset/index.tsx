@@ -16,6 +16,10 @@ import { TableStatusText } from "@/components/Table/TableStatusText";
 import { getStatusLabel } from "lib/helper/functional";
 import "./index.scss";
 import Button from "react-bootstrap/esm/Button";
+import { useCheckinMutation } from "../../../../../store/apiServices/driveExperienceApi";
+import { toast } from "react-toastify";
+import Modal from "react-bootstrap/esm/Modal";
+import { useState } from "react";
 
 export default function BookedAsset({
   item,
@@ -24,6 +28,9 @@ export default function BookedAsset({
   item: BookedAssetResp;
   role?: ROLES;
 }) {
+  const [checkin] = useCheckinMutation();
+  const [showModal, setShowModal] = useState(false);
+
   if (!item) return null;
 
   const statusAction = getStatusLabel(statusLabels, item.status);
@@ -33,7 +40,84 @@ export default function BookedAsset({
       ? `${item.schedule.startTime}`
       : null;
 
+  const handleCheckin = async (tryWithoutLocation = false) => {
+    try {
+      // If geolocation is not supported or we're trying without location
+      if (!navigator.geolocation || tryWithoutLocation) {
+        // Show confirmation dialog before proceeding without location
+        setShowModal(true);
+        return;
+      }
+
+      // Try to get location
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          try {
+            const response = await checkin({
+              bookingNumber: item.bookingNumber,
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+            });
+
+            if ('error' in response) {
+              toast.error("Failed to checkin");
+            } else {
+              toast.success("Checked in successfully");
+            }
+          } catch (error) {
+            toast.error("Failed to checkin");
+          }
+        },
+        () => {
+          // If location permission denied or error getting location
+          // Show confirmation dialog before proceeding without location
+          setShowModal(true);
+        },
+        { timeout: 5000 } // 5 second timeout for getting location
+      );
+    } catch (error) {
+      toast.error("Failed to checkin");
+    }
+  };
+
+  const handleConfirmCheckin = async () => {
+    try {
+      const response = await checkin({
+        bookingNumber: item.bookingNumber,
+        latitude: null,
+        longitude: null,
+      });
+      
+      if ('error' in response) {
+        toast.error("Failed to checkin");
+      } else {
+        toast.success("Checked in successfully");
+      }
+    } catch (error) {
+      toast.error("Failed to checkin");
+    } finally {
+      setShowModal(false);
+    }
+  };
+
   return (
+    <>
+       <Modal show={showModal} onHide={() => setShowModal(false)} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Location Unavailable</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          Would you like to proceed with check-in without location?
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setShowModal(false)}>
+            Cancel
+          </Button>
+          <Button variant="primary" onClick={handleConfirmCheckin}>
+            Proceed
+          </Button>
+        </Modal.Footer>
+      </Modal>
     <div className="asset-container-link">
       {/* <div className="list-image">
         <ImageWithPlaceholder
@@ -163,6 +247,19 @@ export default function BookedAsset({
             </button>
           </div>
         )}
+        {item.status === "PENDING" && (
+          <div className="button-container">
+            <button 
+              className="checkin-button" 
+              onClick={(e) => {
+                e.preventDefault();
+                handleCheckin(false);
+              }}
+            >
+              Check In
+            </button>
+          </div>
+        )}
         <div className="status-container">
           <div className="">
             {item.schedule.startDate &&
@@ -185,5 +282,6 @@ export default function BookedAsset({
         </div>
       </div>
     </div>
+    </>
   );
 }
