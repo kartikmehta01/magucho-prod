@@ -275,21 +275,13 @@ export function subtractTimeFromToday(
 export const getPreviousMonthCurrentYear = (): string => {
   const currentDate = moment();
 
-  // Subtract 1 month to get the previous month
-  const previousMonthDate = currentDate.clone().subtract(1, 'month');
-
-  // Extract year and month from previous month date
-  let previousYear = previousMonthDate.format('YYYY');
-  let previousMonth = previousMonthDate.format('MM');
-
-  // If the current month is January, adjust the year and month
+  // If current month is January
   if (currentDate.month() === 0) {
-    previousYear = previousMonthDate.subtract(1, 'year').format('YYYY');
-    previousMonth = '12'; // December
+    return `${currentDate.year() - 1}-12`;
   }
 
-  // Return the previous month's date in the desired format
-  return `${previousYear}-${previousMonth}`;
+  // For all other months
+  return `${currentDate.year()}-${currentDate.format('MM')}`;
 };
 export const getDayOfMonth = ({
   dateString,
