@@ -95,7 +95,11 @@ export const bookingAPI = createApi({
         },
       }),
     }),
-    downloadAllBookingsReportCSV: builder.mutation<Response<{ data: string; filename: string; driveExperiences: { data: string; filename: string } }>, IGetAllBookingsRequestParams>({
+    downloadAllBookingsReportCSV: builder.mutation<Response<{ 
+      data: string; 
+      filename: string; 
+      driveExperiences: { data: string; filename: string } 
+    }>, IGetAllBookingsRequestParams>({
       query: ({
         url,
         search,

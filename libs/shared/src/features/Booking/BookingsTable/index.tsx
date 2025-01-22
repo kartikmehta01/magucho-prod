@@ -45,6 +45,7 @@ import AssignMentorModal from './Modals/AssignMentorModal';
 import { Button } from '@/React-Bootstrap';
 import CreateManualBookingModal from './Modals/CreateBookingModal/CreateManualBookingModal';
 import UpdateInventoryModal from './Modals/UpdateInventoryModal';
+import DownloadReportsModal from './Modals/DownloadReportsModal';
 
 interface IBookingTable {
   role: ROLES;
@@ -76,6 +77,7 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
   const [showUpdateInventoryModal, setShowUpdateInventoryModal] = useState(false);
   const [updateInventoryBooking, setUpdateInventoryBooking] = useState<BookedAssetResp>();
   const [showCreateManualBookingModal, setShowCreateManualBookingModal] = useState(false);
+  const [showDownloadModal, setShowDownloadModal] = useState(false);
 
   const onSortChange = useCallback(
     (name: keyof BookedAssetResp, order: SortOrder) => {
@@ -318,6 +320,47 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
     }
   }, [response]);
 
+  const handleDownloadReport = async (endpoint: string, type: string) => {
+    try {
+      const data = await downloadAllBookingsReportCSV({
+        ...filterArgs,
+        url: endpoint,
+      });
+
+      if ('data' in data && 'data' in data.data) {
+        const responseData = data.data.data;
+
+        if (responseData?.data && (type === "bookings" || type === "combined")) {
+          const blob = new Blob([responseData.data], { type: 'text/csv' });
+          const url = window.URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', responseData.filename || 'report.csv');
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.URL.revokeObjectURL(url);
+        }
+
+        // Handle drive experiences report if available
+        if (responseData?.driveExperiences?.data && type === "driveExperiences") {
+          const driveExpBlob = new Blob([responseData.driveExperiences.data], { type: 'text/csv' });
+          const driveExpUrl = window.URL.createObjectURL(driveExpBlob);
+          const driveExpLink = document.createElement('a');
+          driveExpLink.href = driveExpUrl;
+          driveExpLink.setAttribute('download', responseData.driveExperiences.filename || 'drive-experiences.csv');
+          document.body.appendChild(driveExpLink);
+          driveExpLink.click();
+          driveExpLink.remove();
+          window.URL.revokeObjectURL(driveExpUrl);
+        }
+      }
+    } catch (error) {
+      console.error('Error downloading report:', error);
+      showToast('Failed to download report', 'error');
+    }
+  };
+
   return (
     <>
       <ActionStateContext.Provider
@@ -340,45 +383,9 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
           <Button
             className="modal-btn"
             variant="primary"
-            onClick={async () => {
-              const data = await downloadAllBookingsReportCSV({
-                ...filterArgs,
-                url: APIS_ENDPOINTS.bookingsReport,
-              });
-
-              if ('data' in data && 'data' in data.data) {
-                // Handle both bookings and drive experiences CSV files
-                const responseData = data.data.data;
-
-                // Download bookings CSV
-                if (responseData?.data) {
-                  const bookingsBlob = new Blob([responseData.data], { type: 'text/csv' });
-                  const bookingsUrl = window.URL.createObjectURL(bookingsBlob);
-                  const bookingsLink = document.createElement('a');
-                  bookingsLink.href = bookingsUrl;
-                  bookingsLink.setAttribute('download', responseData.filename || 'bookings.csv');
-                  document.body.appendChild(bookingsLink);
-                  bookingsLink.click();
-                  bookingsLink.remove();
-                  window.URL.revokeObjectURL(bookingsUrl);
-                }
-
-                // Download drive experiences CSV
-                if (responseData?.driveExperiences?.data) {
-                  const driveExpBlob = new Blob([responseData.driveExperiences.data], { type: 'text/csv' });
-                  const driveExpUrl = window.URL.createObjectURL(driveExpBlob);
-                  const driveExpLink = document.createElement('a');
-                  driveExpLink.href = driveExpUrl;
-                  driveExpLink.setAttribute('download', responseData.driveExperiences.filename || 'drive-experiences.csv');
-                  document.body.appendChild(driveExpLink);
-                  driveExpLink.click();
-                  driveExpLink.remove();
-                  window.URL.revokeObjectURL(driveExpUrl);
-                }
-              }
-            }}
+            onClick={() => setShowDownloadModal(true)}
           >
-            Download
+            Download Reports
           </Button>
         </div>
         <div style={{ overflowX: 'auto' }}>
@@ -474,6 +481,11 @@ const BookingTable = ({ role, assetId, removeHeaderKey }: IBookingTable) => {
         show={showCreateManualBookingModal}
         onHide={() => setShowCreateManualBookingModal(false)}
         updateRefetch={handleStatusUpdateCallback}
+      />
+      <DownloadReportsModal
+        show={showDownloadModal}
+        onHide={() => setShowDownloadModal(false)}
+        downloadReport={handleDownloadReport}
       />
     </>
   );
