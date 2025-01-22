@@ -38,6 +38,9 @@ const VEHICLE_ATTRIBUTES = [
   { key: "rHUD", label: "RHUD" },
   { key: "autoPark", label: "Autopark" },
   { key: "adas", label: "ADAS" },
+  { key: "vehicleCleanliness", label: "Cleanliness of the vehicle" },
+  { key: "driveManagerBehavior", label: "Drive Manager behavior" },
+  { key: "driveManagerKnowledge", label: "Drive Manager knowledge" },
 ];
 
 const CustomerFeedback = ({
@@ -61,6 +64,9 @@ const CustomerFeedback = ({
     otherVehicles: "",
     additionalFeedback: "",
     wantToPlaceBooking: null as boolean | null,
+    interestedModel: "",
+    alternateContactName: "",
+    alternateContactNumber: "",
   });
 
   useEffect(() => {
@@ -145,7 +151,7 @@ const CustomerFeedback = ({
       {
         key: "wowRating",
         question:
-          "How would you rate your ‘WOW’ drive experience (explanation of features, duration of drive, vehicle condition)",
+          "How would you rate your 'WOW' drive experience (explanation of features, duration of drive, vehicle condition)",
         answer: feedback.wowRating.toString(),
       },
       {
@@ -177,6 +183,21 @@ const CustomerFeedback = ({
         key: "additionalFeedback",
         question: "Please also share any other feedback:",
         answer: feedback.additionalFeedback,
+      },
+      {
+        key: "interestedModel",
+        question: "Which model are you interested in purchasing?",
+        answer: feedback.interestedModel,
+      },
+      {
+        key: "alternateContactName",
+        question: "Alternate contact name for site visit",
+        answer: feedback.alternateContactName,
+      },
+      {
+        key: "alternateContactNumber",
+        question: "Alternate contact number for site visit",
+        answer: feedback.alternateContactNumber,
       },
     ];
 
@@ -388,7 +409,7 @@ const CustomerFeedback = ({
 
         <div className="form-group">
           <label style={{ fontSize: "14px", fontWeight: "600" }}>
-            How would you rate your ‘WOW’ drive experience (explanation of
+            How would you rate your 'WOW' drive experience (explanation of
             features, duration of drive, vehicle condition)
           </label>
           {renderStarRating(feedback.wowRating, (rating) =>
@@ -579,6 +600,55 @@ const CustomerFeedback = ({
               </svg>
               No
             </button>
+          </div>
+        </div>
+
+        <div className="form-group">
+          <label>Which model are you interested in purchasing?</label>
+          <select
+            value={feedback.interestedModel}
+            onChange={(e) =>
+              setFeedback((prev) => ({
+                ...prev,
+                interestedModel: e.target.value,
+              }))
+            }
+            style={{width: '90%', padding: '10px', borderRadius: '10px', border: '1px solid #ccc', outline: 'none'}}
+          >
+            <option value="">Select Model</option>
+            <option value="BE 6">BE 6</option>
+            <option value="XEV 9e">XEV 9e</option>
+            <option value="both">Both</option>
+          </select>
+        </div>
+
+        <div className="form-group">
+          <label>Our team will reach out for a free site visit. This is a consultation on charger installation feasibility at your location. Please provide alternate contact details for charger installation site visit</label>
+          <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
+            <input
+              type="text"
+              value={feedback.alternateContactName}
+              onChange={(e) =>
+                setFeedback((prev) => ({
+                  ...prev,
+                  alternateContactName: e.target.value,
+                }))
+              }
+              placeholder="Contact Name"
+              style={{ flex: 1 }}
+            />
+            <input
+              type="tel"
+              value={feedback.alternateContactNumber}
+              onChange={(e) =>
+                setFeedback((prev) => ({
+                  ...prev,
+                  alternateContactNumber: e.target.value,
+                }))
+              }
+              placeholder="Contact Number"
+              style={{ flex: 1 }}
+            />
           </div>
         </div>
       </div>

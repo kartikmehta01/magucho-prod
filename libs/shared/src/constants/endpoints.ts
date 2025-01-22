@@ -48,6 +48,7 @@ export const APIS_ENDPOINTS = {
   serviceLocation: '/home/service-locations',
   bookings: '/bookings',
   bookingsReport: '/bookings/download-csv',
+  combinedReport: '/bookings/download-combined-report',
   bookingsHistory: '/bookings/:id/history',
   bookingsCancellationQuote: '/bookings/:id/cancellation-quote',
   bookingsCancellation: '/bookings/:id/cancel',
