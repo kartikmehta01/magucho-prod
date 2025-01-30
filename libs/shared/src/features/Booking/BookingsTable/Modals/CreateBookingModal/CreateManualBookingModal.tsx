@@ -88,6 +88,7 @@ interface FormData {
     };
     slotType: string;
     autoAssignProduct: boolean;
+    campaignCode: string;
 }
 
 const initialFormState: FormData = {
@@ -112,7 +113,8 @@ const initialFormState: FormData = {
         guestMobile: '',
     },
     slotType: '',
-    autoAssignProduct: false
+    autoAssignProduct: false,
+    campaignCode: ''
 };
 
 const CreateManualBookingModal = memo(({ show, onHide, updateRefetch }: CreateManualBookingModalProps) => {
@@ -658,6 +660,19 @@ const CreateManualBookingModal = memo(({ show, onHide, updateRefetch }: CreateMa
                     isInvalid={!!errors.guestMobile}
                 />
                 {errors.guestMobile && <Form.Control.Feedback type="invalid">{errors.guestMobile}</Form.Control.Feedback>}
+            </Form.Group>
+
+            <Form.Group className="mb-3">
+                <Form.Label>Campaign Code</Form.Label>
+                <Form.Control
+                    type="text"
+                    value={formData.campaignCode}
+                    onChange={(e) => setFormData(prev => ({
+                        ...prev,
+                        campaignCode: e.target.value.toUpperCase()
+                    }))}
+                    style={{ textTransform: 'uppercase' }}
+                />
             </Form.Group>
         </>
     );

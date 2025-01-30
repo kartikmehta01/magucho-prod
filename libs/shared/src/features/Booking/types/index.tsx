@@ -628,4 +628,5 @@ export interface CreateManualBookingDto {
   };
   slotType: string;
   autoAssignProduct?: boolean;
+  campaignCode?: string;
 }
