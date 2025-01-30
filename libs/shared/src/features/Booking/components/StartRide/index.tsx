@@ -8,6 +8,8 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { ARROWBACK, BACK, CLOSE } from "@/assets/images";
 import ImageWithPlaceholder from "@/elements/ImageWithPlaceholder";
 import "./index.scss";
+import PickupVehicle from "./pickup-vehicle";
+import VehicleChecklist from "./vehicle-checklist";
 import OtpScreen from "./otp-screen";
 import UploadLicense from "./uplodad-license";
 import TermsAndConditions from "./terms-and-conditions";
@@ -15,6 +17,10 @@ import Success from "./success";
 import { useInitializeMutation, useGetBybookingNumberQuery, useUpdateStatusMutation, DriveExperience } from '../../../../store/apiServices/driveExperienceApi';
 import moment from "moment";
 import React, { createContext, useContext} from 'react';
+import UploadCarImages from "./upload-car-images";
+import CheckInSuccess from "./CheckInCompleted";
+import StartDriveSuccess from "./StartForRide";
+import StartForRide from "./StartForRide";
 interface IStartDriveProps {
   role: ROLES;
 }
@@ -35,9 +41,9 @@ export const useImageContext = () => {
 const StartRideComponent = ({ role }: IStartDriveProps) => {
   const params = useSearchParams();
   const bookingNumber = params.get("bookingNumber");
-  const [page, setPage] = useState<number>(1);
+  const [page, setPage] = useState<number>(0);
   const router = useRouter();
-  const totalPages = 3;
+  const totalPages = 8;
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const [bookingCompletionDateTime, setBookingCompletionDateTime] = useState<Date>(new Date());
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -53,10 +59,44 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
       initialize(bookingNumber);
     }
   }, [bookingNumber]);
-
+  
   useEffect(() => {
-    console.log('driveExperience', driveExperience);
+   
+    console.log('driveExperience1', driveExperience);
+
     if (driveExperience && 'data' in driveExperience) {
+      const driveExperienceData = driveExperience.data as DriveExperience;
+  
+      if(driveExperienceData.termsAccepted){
+        console.log('driveExperienceData.termsAccepted', driveExperienceData.termsAccepted);
+        setPage(9);
+        setIsSuccess(true);
+
+      }else if(driveExperienceData.drivingLicenseUrl != null){
+        setPage(8);
+      }
+      else if(driveExperienceData?.isOtpVerified){
+        setPage(7);
+      }
+      else if (driveExperienceData?.reachedDriveLocation) {
+        setPage(6);
+      }
+      else if (driveExperienceData?.startedForDriveLocation) {
+        setPage(5);
+      }
+      else if (driveExperienceData?.vehicleImages!=null) {
+        setPage(4);
+      }
+      else if (driveExperienceData?.vehicleChecklist?.questions?.length > 0) {
+        setPage(3);
+      }
+      else if (driveExperienceData?.checkinTime != null) {
+
+        setPage(2);
+      }
+      else{
+        setPage(1);
+      }
       setImageUrl((driveExperience.data as DriveExperience).drivingLicenseUrl || null);
       console.log('imageUrl', (driveExperience.data as DriveExperience).drivingLicenseUrl);
     }
@@ -82,6 +122,7 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
     console.log('reject');
   }
 
+
   const handleSuccess = async () => {
     if (bookingNumber) {
       await updateStatus({ bookingNumber, status: 'STARTED' });
@@ -98,21 +139,9 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
     <div className="test-ride-container">
       <div className="icons">
 
-          <div className="back-icon" >
-          {!isSuccess && (
-            <ImageWithPlaceholder
-              src={ARROWBACK}
-              alt="back"
-              width={24}
-              height={24}
-              className="back-icon"
-              color="#000"
-              onClick={() => handleBack()}
-            />
-          )}
-        </div>
+        
         <div className="close-icon">
-          <ImageWithPlaceholder
+         { page !== 0 && <ImageWithPlaceholder
             src={CLOSE}
             alt="close"
             width={24}
@@ -120,10 +149,10 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
             className="close-icon"
             color="#000"
             onClick={() => router.push('/mobile-bookings')}
-          />
+          />}
         </div>
       </div>
-      {!isSuccess && (
+      {!isSuccess && page !== 0 && (
         <div className="page-indicator">
           {Array.from({ length: totalPages }).map((_, index) => (
             <div
@@ -133,11 +162,24 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
           ))}
         </div>
       )}
+        {page === 1 && <PickupVehicle onNext={handleNext} onBack={handleBack}/>}
+            {page === 2 && (
+              <VehicleChecklist
+                onNext={handleNext}
+                onBack={handleBack}
+                bookingNumber={bookingNumber || ""}
+              />
+            )}
+             {page === 3 && <UploadCarImages onNext={handleNext} />}
 
-      {page === 1 && !isSuccess && <OtpScreen onNext={handleNext}/>}
-      {page === 2 && !isSuccess && <UploadLicense onNext={handleNext}/>}
-      {page === 3 && !isSuccess && <TermsAndConditions onNext={handleSuccess} onReject={handleReject}/>}
+             {page === 4 && <CheckInSuccess onNext={handleNext} onBack={handleBack} />}
+             {page===5 && <StartForRide onNext={handleNext} onBack={handleBack}/>}
 
+            {page === 6 && <OtpScreen onNext={handleNext} />}
+            {page === 7 && <UploadLicense onNext={handleNext} />}
+            {page === 8 && (
+              <TermsAndConditions onNext={handleSuccess} onReject={handleBack} />
+            )}
       {!isSuccess ? (
         <div className="next-button-container">
           {/* {page !== 3 && (

@@ -308,6 +308,9 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         pin_code = component.long_name;
       }
     });
+    // Combine Google address with additional details
+  // const combinedAddress = `${selectedAddress?.formatted_address}, ${additionalDetails.doorNo}, ${additionalDetails.area}`.trim();
+
     setSelectedPincode(pin_code);
     const pincodeValidation = await validatePincode(pin_code, campaignCode!);
     if (pincodeValidation.success) {
@@ -317,6 +320,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         country,
         state,
         address: selectedAddress?.formatted_address,
+        // address:combinedAddress,
         pincode: pin_code,
         latitude: selectedLocation.lat,
         longitude: selectedLocation.lng,

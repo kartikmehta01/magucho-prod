@@ -96,8 +96,41 @@ export const useFileUpload = () => {
         }
       });
     }
+   
     return;
   };
 
-  return { uploadBase64FileToS3Bucket, uploadFileToS3Bucket };
+  const uploadAudioToS3Bucket = async ({
+    file,
+    fileName,
+    contentType,
+    uploadCategory,
+  }: useFileUploadProps) => {
+    uploadCategory = uploadCategory ?? UploadCategory.CUSTOMER_FEEDBACK;
+    if (file) {
+      const getPreSingedUrl: any = await getS3AssetuploadURL({
+        uploadCategory,
+        fileName,
+        operationType: OperationType.PUT_OBJECT,
+      });
+      const preSingedUrl = getPreSingedUrl.data;
+      const url = new URL(preSingedUrl);
+      
+      await fetch(preSingedUrl, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': contentType ?? 'audio/mpeg',
+        },
+        body: file,
+      });
+
+      const finalUrl = url.host === process.env.NEXT_PUBLIC_ASSET_PUBLIC_BUCKET_HOST
+        ? process.env.NEXT_PUBLIC_ASSET_BASE_URL + url.pathname
+        : url.origin + url.pathname;
+        
+      return finalUrl;
+    }
+    return undefined;
+  };
+  return { uploadBase64FileToS3Bucket, uploadFileToS3Bucket, uploadAudioToS3Bucket };
 };
