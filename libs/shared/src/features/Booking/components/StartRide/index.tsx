@@ -62,7 +62,7 @@ const StartRideComponent = ({ role }: IStartDriveProps) => {
   
   useEffect(() => {
    
-    console.log('driveExperience1', driveExperience);
+    // console.log('driveExperience1', driveExperience);
 
     if (driveExperience && 'data' in driveExperience) {
       const driveExperienceData = driveExperience.data as DriveExperience;

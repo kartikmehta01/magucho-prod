@@ -60,27 +60,7 @@ export default function UploadLicense({ onNext }: { onNext: () => void }) {
       showToast("Something went wrong", "error");
     }
   };
-  const skipLicense =async () => {
-    try {
-      setIsLoading(true);
-      if (bookingNumber ) {
-        const response = await uploadLicense({
-          bookingNumber,
-          licenseUrl:   "Empty",
-        });
-        console.log('response', response);
-        if ("data" in response) {
-          onNext();
-        } else {
-          showToast("Something went wrong", "error");
-        }
-      }
-      setIsLoading(false);
-    } catch (error) {
-      console.error("Error uploading license:", error);
-      showToast("Something went wrong", "error");
-    }
-  }
+
 
   const onChange = (e: any) => {
     e.preventDefault();
@@ -250,7 +230,7 @@ export default function UploadLicense({ onNext }: { onNext: () => void }) {
 
         <div className="next-button-container">
           <div className="accept-button-container">
-            <button className="decline-button" onClick={skipLicense}>
+            <button className="decline-button" onClick={() => onNext()}>
               Skip
             </button>
             <button className="accept-button" onClick={handleUploadLicense}>

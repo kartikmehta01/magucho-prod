@@ -346,7 +346,7 @@ export default function UploadCarImages({ onNext }: UploadCarImagesProps) {
 
         <div className="next-button-container">
           <div className="accept-button-container">
-            <button className="decline-button" onClick={() => handleSubmit(true)}>
+            <button className="decline-button" onClick={() => onNext()}>
               Skip
             </button>
             <button

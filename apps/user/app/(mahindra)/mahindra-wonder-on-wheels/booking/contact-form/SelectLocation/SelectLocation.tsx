@@ -308,9 +308,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         pin_code = component.long_name;
       }
     });
-    // Combine Google address with additional details
-  // const combinedAddress = `${selectedAddress?.formatted_address}, ${additionalDetails.doorNo}, ${additionalDetails.area}`.trim();
-
+       
     setSelectedPincode(pin_code);
     const pincodeValidation = await validatePincode(pin_code, campaignCode!);
     if (pincodeValidation.success) {

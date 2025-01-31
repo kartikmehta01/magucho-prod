@@ -167,49 +167,55 @@ const VehicleChecklist: React.FC<VehicleChecklistProps> = ({ onNext, onBack, boo
           key: 'model',
           question: 'Model',
           answer: checklist.model,
-          type: 'text'
+          type: 'Vehicle Details'
         },
         {
           key: 'color', 
           question: 'Color',
           answer: checklist.color,
-          type: 'text'
+          type: 'Vehicle Details'
         },
         {
           key: 'odometerReading',
           question: 'Odometer Reading',
           answer: checklist.odometerReading,
-          type: 'number'
+          type: 'Vehicle Details'
         },
         {
           key: 'socReading',
           question: 'SOC Reading',
           answer: checklist.socReading,
-          type: 'number'
+          type: 'Vehicle Details'
         },
-        ...Object.entries(checklist.parameters).map(([key, value,]) => ({
-          key,
-          question: key,
-          answer: value?.toString() || '',
-          type: 'boolean'
-        })),
-        ...Object.entries(checklist.cleanliness).map(([key, value]) => ({
-          key,
-          question: key,
-          answer: value?.toString() || '',
-          type: 'boolean'
-        })),
+        ...Object.entries(checklist.parameters).map(([key, value]) => {
+          const parameter = VEHICLE_PARAMETERS.find(p => p.key === key);
+          return {
+            key,
+            question: parameter?.label || key,
+            answer: value?.toString() || '',
+            type: 'Vehicle Parameters'
+          };
+        }),
+        ...Object.entries(checklist.cleanliness).map(([key, value]) => {
+          const check = CLEANLINESS_CHECKS.find(c => c.key === key);
+          return {
+            key,
+            question: check?.label || key,
+            answer: value?.toString() || '',
+            type: 'Cleanliness'
+          };
+        }),
         {
           key: 'lastIssueResolved',
           question: 'Last Issue Resolved',
           answer: checklist.lastIssueResolved?.toString() || '',
-          type: 'boolean'
+          type: 'Resolution of Issues'
         },
         {
           key: 'remarks',
           question: 'Remarks',
           answer: checklist.remarks,
-          type: 'text'
+          type: 'Resolution of Issues'
         }
       ];
 // console.log(questions);

@@ -19,7 +19,7 @@ import Consent from "./consent";
 import Success from "./success";
 import TestDriveIncomplete from "./test-drive-incomplete";
 import TriggerInvite from "./trigger-invite";
-import VoiceFeedback from "./drive-audio-recording";
+import DriveAudioRecording from "./drive-audio-recording";
 
 interface ICompleteRideProps {
   role: ROLES;
@@ -162,7 +162,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
         );
       case 'voice-feedback':
         return (
-          <VoiceFeedback
+          <DriveAudioRecording
             onNext={handleNextStep}
             bookingNumber={bookingNumber || ""}
           />

@@ -9,7 +9,7 @@ interface Props {
   bookingNumber: string;
 }
 
-const VoiceFeedback = ({ onNext, bookingNumber }: Props) => {
+const DriveAudioRecording = ({ onNext, bookingNumber }: Props) => {
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [audioSrc, setAudioSrc] = useState<string>('');
   const { uploadAudioToS3Bucket } = useFileUpload();
@@ -130,4 +130,4 @@ const VoiceFeedback = ({ onNext, bookingNumber }: Props) => {
   );
 };
 
-export default VoiceFeedback;
+export default DriveAudioRecording;
