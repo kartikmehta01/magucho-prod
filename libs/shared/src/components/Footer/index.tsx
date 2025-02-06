@@ -97,9 +97,11 @@ const Footer = () => {
             />
           </div>
           <p className="copy-text">
-            © Magucho {new Date().getFullYear()}
+            Copyright © {new Date().getFullYear()} We Can Share It Technology and Services Private Limited. All rights reserved.
+            <br />
+            Magucho is a product of We Can Share It Technology and Services Private Limited
             <Link href="/sitemap.xml" title="Sitemap">
-              {'| '}
+              {' | '}
               Sitemap
             </Link>
           </p>

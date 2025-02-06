@@ -19,6 +19,7 @@ import Consent from "./consent";
 import Success from "./success";
 import TestDriveIncomplete from "./test-drive-incomplete";
 import TriggerInvite from "./trigger-invite";
+import DriveAudioRecording from "./drive-audio-recording";
 
 interface ICompleteRideProps {
   role: ROLES;
@@ -31,7 +32,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
   const [skippedImages, setSkippedImages] = useState(false);
   const driveComplete = params.get("driveComplete") === "true";
   const [currentStep, setCurrentStep] = useState<
-    "confirmation" | "consent" | "images" | "feedback" | "trigger-invite"| "referral" | "success"
+    "confirmation" | "consent" | "images" | "feedback" | "voice-feedback" | "trigger-invite"| "referral" | "success"
   >("images");
 
   const [incompleteStep, setIncompleteStep] = useState<
@@ -42,6 +43,7 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
     "images",
     "consent",
     "feedback",
+    "voice-feedback",
     "trigger-invite",
     // "referral",
     "success",
@@ -158,13 +160,14 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
             bookingDriveExperience={driveExperience}
           />
         );
-      case "referral":
+      case 'voice-feedback':
         return (
-          <ReferralMessage
+          <DriveAudioRecording
             onNext={handleNextStep}
             bookingNumber={bookingNumber || ""}
           />
         );
+    
       case "success":
         return (
           <Success
@@ -181,6 +184,14 @@ const CompleteRideComponent = ({ role }: ICompleteRideProps) => {
             bookingNumber={bookingNumber || ""}
           />
         );
+        case "referral":
+          return (
+            <ReferralMessage
+              onNext={handleNextStep}
+              bookingNumber={bookingNumber || ""}
+            />
+          );
+  
     }
   };
 
