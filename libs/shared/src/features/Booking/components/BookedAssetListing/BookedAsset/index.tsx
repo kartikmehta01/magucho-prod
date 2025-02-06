@@ -16,10 +16,10 @@ import { TableStatusText } from "@/components/Table/TableStatusText";
 import { getStatusLabel } from "lib/helper/functional";
 import "./index.scss";
 import Button from "react-bootstrap/esm/Button";
-import { useCheckinMutation } from "../../../../../store/apiServices/driveExperienceApi";
+import { DriveExperience, useCheckinMutation, useGetBybookingNumberQuery } from "../../../../../store/apiServices/driveExperienceApi";
 import { toast } from "react-toastify";
 import Modal from "react-bootstrap/esm/Modal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function BookedAsset({
   item,
@@ -30,6 +30,19 @@ export default function BookedAsset({
 }) {
   const [checkin] = useCheckinMutation();
   const [showModal, setShowModal] = useState(false);
+
+  const [status, setStatus] = useState(() => {
+    switch (item.driveExperienceStatus) {
+      case 'NOT_STARTED':
+        return 'Check In';
+      case 'CHECKED_IN':
+        return 'Start For Drive Location';
+      case 'STARTED_FOR_DRIVE_LOCATION':
+        return 'Start Ride';
+      default:
+        return 'Drive In Progress';
+    }
+  });
 
   if (!item) return null;
 
@@ -227,6 +240,7 @@ export default function BookedAsset({
           </div>
         )}
         {item.status === "PENDING" && (
+         
           <div className="button-container">
             <button
               className="modify-booking-button"
@@ -242,12 +256,13 @@ export default function BookedAsset({
               <Link
                 href={`${APPLICATION_ENDPOINTS.START_RIDE}?bookingNumber=${item.bookingNumber}`}
               >
-                Start Ride{" "}
+                {status}
+                {/* Start Ride{" "} */}
               </Link>
             </button>
           </div>
         )}
-        {item.status === "PENDING" && (
+        {/* {item.status === "PENDING" && (
           <div className="button-container">
             <button 
               className="checkin-button" 
@@ -259,7 +274,7 @@ export default function BookedAsset({
               Check In
             </button>
           </div>
-        )}
+        )} */}
         <div className="status-container">
           <div className="">
             {item.schedule.startDate &&
