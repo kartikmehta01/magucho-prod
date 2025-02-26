@@ -1,5 +1,5 @@
-import MahindraLaunchPage from "./PageRender";
+import { redirect } from 'next/navigation';
 
 export default function Page() {
-  return <MahindraLaunchPage />;
+  redirect('https://www.mahindraelectricsuv.com/test-drive.html');
 }
