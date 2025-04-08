@@ -64,7 +64,7 @@ export default function GoogleAddress({
     apiKey: String(process.env.NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY),
     options: {
       input: '',
-      types: ['geocode'],
+      types: ['establishment', 'geocode'],
       componentRestrictions: { country: 'in' },
     },
   });
