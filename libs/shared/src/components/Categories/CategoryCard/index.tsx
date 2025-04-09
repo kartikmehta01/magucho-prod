@@ -27,7 +27,15 @@ const CategoryCard = ({
         href={APPLICATION_ENDPOINTS.CATAGORY_DETAILS.replace(':slug', slug)}
         className="listing-card"
       >
-        <Card className="c-pointer">
+        <Card 
+          className="c-pointer" 
+          style={{ 
+            boxShadow: '0 0 1px 2px rgba(6, 6, 6, 0.15)',
+            borderRadius: '30px',
+            border: 'none',
+            overflow: 'hidden'
+          }}
+        >
           <CustomImage src={image ?? ''} alt={title} width={262} height={340} />
           <div className="overlay-outer">
             <Card.ImgOverlay>

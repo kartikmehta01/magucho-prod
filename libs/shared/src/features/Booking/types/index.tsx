@@ -371,6 +371,7 @@ export interface BookedAssetResp extends Identifiable {
   secretaryName?: string;
   secretaryId?: string;
   deliveryDetails?: DeliveryDetails;
+  driveExperienceStatus?: string;
 }
 
 export interface DeliveryDetails {

@@ -11,10 +11,48 @@ export interface DriveExperience {
   isOtpVerified: boolean;
   drivingLicenseUrl: string;
   termsAccepted: boolean;
+  checkinTime:string;
   customerMedia: {
     images: string[];
     videos: string[];
   };
+  
+  vehicleChecklist: {
+    questions: {
+      key: string;
+      type: string;
+      question: string;
+      answer: string;
+    }[];
+  };
+  vehicleImages: {
+    images: {
+      key: string;
+      url: string;
+      type: string;
+    }[];
+  };
+  startedForDriveLocation: {
+    latitude: number;
+    longitude: number;
+    timestamp: string;
+  } | null;
+  reachedDriveLocation: {
+    latitude: number;
+    longitude: number;
+    timestamp: string;
+  } | null;
+  
+  driveCompletedLocation: {
+    latitude: number;
+    longitude: number;
+    timestamp: string;
+  } | null;
+  driveStartedLocation: {
+    latitude: number;
+    longitude: number;
+    timestamp: string;
+  } | null;
   mediaConsent: {
     socialMedia: boolean;
     promotionalMaterial: boolean;
@@ -32,7 +70,7 @@ export interface DriveExperience {
     handle: string;
   }[];
   isReferralMessageSent: boolean;
-  status: 'NOT_STARTED' | 'STARTED' | 'COMPLETED' | 'INCOMPLETE';
+  status: string;
   driveStartedAt: Date;
   driveCompletedAt: Date;
 }
@@ -87,6 +125,68 @@ export const driveExperienceApi = createApi({
       })({ latitude, longitude }),
       invalidatesTags: ['DriveExperience'],
     }),
+
+    vehicleChecklist: builder.mutation<DriveExperience, { 
+      bookingNumber: string;
+      questions: {
+        key: string;
+        question: string;
+        answer: string;
+        type: string;
+      }[];
+    }>({
+      query: ({ bookingNumber, questions }) => createPutRequest({ 
+        endpoint: `drive-experience/vehicle-checklist?bookingNumber=${bookingNumber}` 
+      })({ questions }),
+      invalidatesTags: ['DriveExperience'],
+    }),
+
+    vehicleImages: builder.mutation<DriveExperience, { 
+      bookingNumber: string;
+      images: {
+        key: string;
+        type: string;
+        url: string;
+      }[];
+    }>({
+      query: ({ bookingNumber, images }) => createPostRequest({ 
+        endpoint: `drive-experience/vehicle-images?bookingNumber=${bookingNumber}` 
+      })({ images }),
+      invalidatesTags: ['DriveExperience'],
+    }),
+    
+    startedForDriveLocation: builder.mutation<DriveExperience, { 
+      bookingNumber: string;
+      latitude: number;
+      longitude: number;
+    }>({
+      query: ({ bookingNumber, latitude, longitude }) => createPostRequest({ 
+        endpoint: `drive-experience/started-for-drive-location?bookingNumber=${bookingNumber}` 
+      })({ 
+        latitude: Number(latitude), 
+        longitude: Number(longitude)
+      }),
+      invalidatesTags: ['DriveExperience'],
+    }),
+
+    reachedDriveLocation: builder.mutation<DriveExperience, { 
+      bookingNumber: string;
+      latitude: number;
+      longitude: number;
+    }>({
+      query: ({ bookingNumber, latitude, longitude }) => createPostRequest({ 
+        endpoint: `drive-experience/reached-started-location?bookingNumber=${bookingNumber}` 
+      })({ latitude, longitude }),
+      invalidatesTags: ['DriveExperience'],
+    }),
+
+    driveAudioRecording: builder.mutation<DriveExperience, { bookingNumber: string; audioUrl: string }>({
+      query: ({ bookingNumber, audioUrl }) => createPostRequest({ 
+        endpoint: `drive-experience/drive-audio-recording?bookingNumber=${bookingNumber}` 
+      })({ audioUrl }),
+      invalidatesTags: ['DriveExperience'],
+    }),
+
 
     uploadMedia: builder.mutation<DriveExperience, { bookingNumber: string; images: string[]; videos: string[] }>({
       query: ({ bookingNumber, ...body }) => createPostRequest({ 
@@ -189,5 +289,12 @@ export const {
   useResendOTPMutation,
   useUpdatePickupTimeMutation,
   useTriggerL2InviteMutation,
-  useCheckinMutation
+  useCheckinMutation,
+  useVehicleChecklistMutation,
+  useVehicleImagesMutation,
+  useStartedForDriveLocationMutation,
+  useReachedDriveLocationMutation,
+  useDriveAudioRecordingMutation
+
+  
 } = driveExperienceApi; 

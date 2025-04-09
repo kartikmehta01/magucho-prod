@@ -61,6 +61,7 @@ export default function UploadLicense({ onNext }: { onNext: () => void }) {
     }
   };
 
+
   const onChange = (e: any) => {
     e.preventDefault();
     let files;
@@ -229,7 +230,7 @@ export default function UploadLicense({ onNext }: { onNext: () => void }) {
 
         <div className="next-button-container">
           <div className="accept-button-container">
-            <button className="decline-button" onClick={onNext}>
+            <button className="decline-button" onClick={() => onNext()}>
               Skip
             </button>
             <button className="accept-button" onClick={handleUploadLicense}>

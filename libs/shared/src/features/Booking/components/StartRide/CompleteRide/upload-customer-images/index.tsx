@@ -138,7 +138,7 @@ const UploadCustomerImages = ({ onNext, onSkip, bookingNumber, bookingDriveExper
 
   return (
     <div className="customer-images-container">
-      <div className="icons">
+      {/* <div className="icons">
         <div className="back-icon">
           <ImageWithPlaceholder
             src={ARROWBACK}
@@ -161,7 +161,7 @@ const UploadCustomerImages = ({ onNext, onSkip, bookingNumber, bookingDriveExper
             onClick={() => window.location.href = '/mobile-bookings'}
           />
         </div>
-      </div>
+      </div> */}
 
       <h2>Customer images</h2>
       <p>Please capture images of the customer with the vehicle</p>
