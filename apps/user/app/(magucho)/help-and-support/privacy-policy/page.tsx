@@ -140,6 +140,13 @@ export default function PrivacyPolicy() {
       </p>
 
       <p>
+        We respect your privacy and will delete your personal information upon request.
+        If you wish to have your data removed, please email our support team at
+        hello@magucho.com or use the contact form on our website. Once we receive
+        your request, we will delete your data from our systems within 30 days.
+      </p>
+
+      <p>
         If you believe that any information we are holding on you is incorrect
         or incomplete, please write to Ground Floor, Plot 70, Rozka Meo
         Industrial Area, Gurgaon HARYANA 122103. or contact us at or as soon as
