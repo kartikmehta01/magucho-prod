@@ -1071,7 +1071,7 @@ export const EDITABLE_FEILDS = {
     'logo',
     'signature',
   ],
-  vendor: ['firstName', 'lastName', 'contactNumber'],
+  vendor: ['firstName', 'lastName', 'contactNumber','email'],
   proprietorship: [],
 };
 export const bookingStatusColors = {

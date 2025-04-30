@@ -93,13 +93,16 @@ const VendorInfo = ({ role }: { role: ROLES }) => {
     MENTOR: '',
   });
   const refetchCompany = useCallback(() => {
-    if (compId || companyDetails?.id)
+    if (compId || companyDetails?.id) {
+      console.log('Refetching company details for ID:', compId || companyDetails?.id);
       getCompanyDetailsById({
         id: compId || (companyDetails?.id as string),
       });
+    }
   }, [companyId, compId, companyDetails]);
   const refetchVendor = useCallback(() => {
     if (vendorId || vendorDetails?.id) {
+      console.log('Refetching vendor details for ID:', vendorId || vendorDetails?.id);
       getVendorDetails(vendorId ?? (vendorDetails?.id as string));
     }
   }, [vendorId, vendorDetails]);
@@ -229,6 +232,21 @@ const VendorInfo = ({ role }: { role: ROLES }) => {
       }
     }
   }, [response]);
+
+  useEffect(() => {
+    if (responseVendor.isSuccess) {
+      console.log('Vendor details updated, refetching company details');
+      refetchCompany();
+    }
+  }, [responseVendor.isSuccess]);
+
+  useEffect(() => {
+    if (responseCompany.isSuccess) {
+      console.log('Company details updated, refetching vendor details');
+      refetchVendor();
+    }
+  }, [responseCompany.isSuccess]);
+
   useEffect(() => {
     if (
       vendorStatus &&

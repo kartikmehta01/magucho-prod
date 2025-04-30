@@ -64,6 +64,7 @@ export default function ProfileInfoStep2({
     if (setEdit) setEdit(false);
   }, [setEdit]);
   const handleSubmitHandler = handleSubmit((bodyData) => {
+    console.log('Starting update process with data:', bodyData);
     const newbodyData = {
       ...bodyData,
       id: vendorDetails?.id,
@@ -86,35 +87,58 @@ export default function ProfileInfoStep2({
       setIsNameUpdated(true);
     }
     if (vendorDetails?.id) {
-      const { email, id, ...newUpdateDetails } = newbodyData;
+      const changedProperties = findChangedProperties(vendorDetails, bodyData);
       let newJsonData = {
         id: vendorDetails?.id,
-        VendorDetails: findChangedProperties(vendorDetails, newUpdateDetails),
+        VendorDetails: {
+          ...changedProperties,
+          email: bodyData.email,
+          firstName: bodyData.firstName,
+          lastName: bodyData.lastName,
+          contactNumber: bodyData.contactNumber
+        } as UpdateVendorDetailsType
       };
+
+      console.log('Original vendor details:', vendorDetails);
+      console.log('New form data:', bodyData);
+      console.log('Changed properties:', changedProperties);
+      console.log('Final update payload:', newJsonData);
+
+      const isPhoneChanged = user?.contactNumber !== bodyData?.contactNumber;
+      const isEmailChanged = user?.email !== bodyData?.email;
+
       if (
         !setEdit &&
-        user?.contactNumber !== bodyData?.contactNumber &&
-        user?.isPhoneVerified
+        ((isPhoneChanged && user?.isPhoneVerified) || 
+         (isEmailChanged && user?.isEmailVerified))
       ) {
         setShow(true);
         setBody(newJsonData as UpdateVendorDetailsBodyType);
       } else {
         if (
-          Object.keys(findChangedProperties(vendorDetails, bodyData)).length
+          Object.keys(changedProperties).length
         ) {
           if (newJsonData && editableFeilds && editableFeilds?.length) {
             let newBodyData = filterEditableFields<UpdateVendorDetailsType>(
               editableFeilds,
-              newJsonData?.VendorDetails as UpdateVendorDetailsType,
-            ) as any;
+              newJsonData.VendorDetails
+            );
             newJsonData = {
-              VendorDetails: newBodyData,
-              id: newJsonData?.id,
+              VendorDetails: {
+                ...newBodyData,
+                email: bodyData.email,
+                firstName: bodyData.firstName,
+                lastName: bodyData.lastName,
+                contactNumber: bodyData.contactNumber
+              } as UpdateVendorDetailsType,
+              id: newJsonData.id,
             };
             if (!Object.keys(newBodyData)?.length) {
               return handleErrorCallback();
             }
           }
+          console.log('API Endpoint:', '/api/v1/vendor/update');
+          console.log('Data being sent:', newJsonData);
           updateVendorDetails(newJsonData as UpdateVendorDetailsBodyType);
         } else {
           if (next) next();
@@ -127,6 +151,8 @@ export default function ProfileInfoStep2({
   });
   const onYes = (body?: UpdateVendorDetailsBodyType) => {
     if (body) {
+      console.log('API Endpoint (Confirmation Modal):', '/api/v1/vendor/update');
+      console.log('Data being sent (Confirmation Modal):', body);
       updateVendorDetails(body);
     }
   };
@@ -137,6 +163,7 @@ export default function ProfileInfoStep2({
     }
     if (setRefetch) {
       setRefetch(true);
+      console.log('Triggering refetch for both vendor and company details');
     }
     if (setEdit) setEdit(false);
     if (next) next();
