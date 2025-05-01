@@ -197,7 +197,7 @@ export default function SlotOptionTable({
             className="btn btn-primary me-0 modal-btn"
             onClick={() => setShowCreate(true)}
           >
-            + Create
+            + Add Slot
           </Button>
         ) : null}
       </div>
@@ -228,7 +228,7 @@ export default function SlotOptionTable({
           })}
           rows={data?.slice(0, -1) ?? []}
           onAction={handleAction}
-          noDataMessage="No Slots Available Please Click on + Create to Create One"
+          noDataMessage="Looks like you haven’t added a time slot yet. Please specify the time, if this isn't a full-day event."
         />
       </ActionStateContext.Provider>
 
