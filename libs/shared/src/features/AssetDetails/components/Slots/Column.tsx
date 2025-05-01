@@ -36,6 +36,7 @@ export const SlotOptionTableHeaders: ReadonlyArray<
     width: '15%',
     isShowTooltip: false,
     type: ColumnType.custom,
+    sortable: true,
     render: (item: SlotOptionResp): React.ReactNode => {
       return <p>{get12HourTimeLabel(item.startTime) ?? '-'}</p>;
     },
@@ -46,6 +47,7 @@ export const SlotOptionTableHeaders: ReadonlyArray<
     width: '15%',
     isShowTooltip: false,
     type: ColumnType.custom,
+    sortable: true,
     render: (item: SlotOptionResp): React.ReactNode => {
       return <p>{get12HourTimeLabel(item.endTime) ?? '-'}</p>;
     },
@@ -56,6 +58,7 @@ export const SlotOptionTableHeaders: ReadonlyArray<
     width: '10%',
     type: ColumnType.numeric,
     precision: 0,
+    sortable: true,
   },
   {
     name: 'name',
@@ -63,6 +66,7 @@ export const SlotOptionTableHeaders: ReadonlyArray<
     width: '20%',
     type: ColumnType.text,
     transform: transformType.BOLD,
+    sortable: true,
   },
   // {
   //   name: 'isDefault',
@@ -78,6 +82,7 @@ export const SlotOptionTableHeaders: ReadonlyArray<
     label: 'Is All Day',
     width: '10%',
     type: ColumnType.custom,
+    sortable: true,
     render: (item: SlotOptionResp): React.ReactNode => {
       return <p>{`${item.isAllDay}`}</p>;
     },

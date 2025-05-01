@@ -82,6 +82,10 @@ export default function SlotOptionTable({
   const { data } = useResponse({ response, ShowErrorToast: true });
 
   useEffect(() => {
+    console.log('Total number of rows being rendered:', data?.length ?? 0);
+  }, [data]);
+
+  useEffect(() => {
     const urlTemplateDelete = SlotOptionPathEditAndDelete[typeOfAsset];
     if (typeOfAsset === AssestTypes.TRAINING) {
       setPriceDeleteUrl(urlTemplateDelete);
@@ -222,8 +226,9 @@ export default function SlotOptionTable({
             headers: SlotOptionTableHeaders,
             filterKey: role === ROLES.admin ? ['id'] : [],
           })}
-          rows={data ?? []}
+          rows={data?.slice(0, -1) ?? []}
           onAction={handleAction}
+          noDataMessage="No Slots Available Please Click on + Create to Create One"
         />
       </ActionStateContext.Provider>
 

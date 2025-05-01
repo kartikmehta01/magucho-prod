@@ -32,6 +32,7 @@ interface Props<T extends Identifiable, A extends Identifiable = any> {
   isLoading?: boolean;
   scrollable?: boolean;
   tableHeader?: string;
+  noDataMessage?: string;
 }
 
 export function Table<T extends Identifiable, A extends Identifiable>({
@@ -50,6 +51,7 @@ export function Table<T extends Identifiable, A extends Identifiable>({
   scrollable,
   isLoading,
   tableHeader,
+  noDataMessage = 'No Data Found',
 }: Props<T>): React.ReactElement {
   const [containerReference, boundingRectangle] =
     useBoundingRectangle<HTMLTableElement>();
@@ -97,7 +99,7 @@ export function Table<T extends Identifiable, A extends Identifiable>({
                   height: '200px',
                 }}
               >
-                No Data Found
+                {noDataMessage}
               </div>
             )
           )}
