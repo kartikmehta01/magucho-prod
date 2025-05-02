@@ -193,7 +193,7 @@ export default function SlotOptionTable({
             className="btn btn-primary me-0 modal-btn"
             onClick={() => setShowCreate(true)}
           >
-            + Create
+            + Add Slot
           </Button>
         ) : null}
       </div>
@@ -222,7 +222,7 @@ export default function SlotOptionTable({
             headers: SlotOptionTableHeaders,
             filterKey: role === ROLES.admin ? ['id'] : [],
           })}
-          rows={data ?? []}
+          rows={data?.slice(0, -1) ?? []}
           onAction={handleAction}
         />
       </ActionStateContext.Provider>

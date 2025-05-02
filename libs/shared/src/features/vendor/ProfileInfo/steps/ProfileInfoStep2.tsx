@@ -86,10 +86,15 @@ export default function ProfileInfoStep2({
       setIsNameUpdated(true);
     }
     if (vendorDetails?.id) {
-      const { email, id, ...newUpdateDetails } = newbodyData;
+      const changedProperties = findChangedProperties(vendorDetails, bodyData);
       let newJsonData = {
-        id: vendorDetails?.id,
-        VendorDetails: findChangedProperties(vendorDetails, newUpdateDetails),
+        id: vendorDetails?.id,VendorDetails: {
+          ...changedProperties,
+          email: bodyData.email,
+          firstName: bodyData.firstName,
+          lastName: bodyData.lastName,
+          contactNumber: bodyData.contactNumber
+        } as UpdateVendorDetailsType
       };
       if (
         !setEdit &&
@@ -105,11 +110,17 @@ export default function ProfileInfoStep2({
           if (newJsonData && editableFeilds && editableFeilds?.length) {
             let newBodyData = filterEditableFields<UpdateVendorDetailsType>(
               editableFeilds,
-              newJsonData?.VendorDetails as UpdateVendorDetailsType,
-            ) as any;
+              newJsonData.VendorDetails
+             );
             newJsonData = {
-              VendorDetails: newBodyData,
-              id: newJsonData?.id,
+              VendorDetails: {
+                ...newBodyData,
+                email: bodyData.email,
+                firstName: bodyData.firstName,
+                lastName: bodyData.lastName,
+                contactNumber: bodyData.contactNumber
+              } as UpdateVendorDetailsType,
+              id: newJsonData.id,
             };
             if (!Object.keys(newBodyData)?.length) {
               return handleErrorCallback();
