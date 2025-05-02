@@ -97,7 +97,7 @@ export function Table<T extends Identifiable, A extends Identifiable>({
                   height: '200px',
                 }}
               >
-                No Data Found
+                Looks like you haven’t added a time slot yet. Please specify the time, if this isn't a full-day event.
               </div>
             )
           )}
