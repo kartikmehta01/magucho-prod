@@ -61,7 +61,12 @@ const ImageUploadWithCroper = ({
       size="xl"
     >
       <Modal.Header closeButton>
-        <h3 className="modal-inner-title inter-font">{modalTitle}</h3>
+      <h3 className="modal-inner-title inter-font">{modalTitle}</h3>
+  {isFirstImage && (
+    <p className="text-sm text-gray-500">
+      This will appear as the thumbnail for your experience on the Magucho website.
+    </p>
+  )}
       </Modal.Header>
       <Modal.Body>
         <ImageCropper
