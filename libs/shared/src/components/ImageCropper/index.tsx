@@ -21,6 +21,7 @@ interface ImageCropperProps {
   UploadCategory: UploadCategory;
   hideIsPrimary?: boolean;
   isForcedJpeg?: boolean;
+  isFirstImage: boolean;
 }
 
 const ImageCropper = ({
@@ -28,7 +29,7 @@ const ImageCropper = ({
   hide,
   groupTag,
   setImagePath,
-  aspectRatio = 16 / 9,
+  aspectRatio = 262 / 340,
   selectedImage,
   isDefaultPrimary,
   hideAlt,
@@ -36,6 +37,7 @@ const ImageCropper = ({
   hideName,
   UploadCategory,
   isForcedJpeg = false,
+  isFirstImage,
 }: ImageCropperProps) => {
   const [showCroppedDataModal, setShowCroppedDataModal] =
     useState<boolean>(false);
@@ -59,7 +61,7 @@ const ImageCropper = ({
     setShowCroppedDataModal(false);
   }, []);
 
-  if (showCroppedDataModal) {
+  if (showCroppedDataModal ) {
     return (
       <AfterCroperForm
         isDefaultPrimary={isDefaultPrimary}
@@ -82,6 +84,7 @@ const ImageCropper = ({
 
   return (
     <CropperElement
+      isFirstImage={isFirstImage}
       cropImage={cropImage}
       isForcedJpeg={isForcedJpeg}
       aspectRatio={aspectRatio}

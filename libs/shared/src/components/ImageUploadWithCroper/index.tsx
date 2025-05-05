@@ -7,6 +7,7 @@ import { ImageUpload, UploadCategory } from '@/types';
 
 import ImageCropper from '../ImageCropper';
 import { Modal } from '@/React-Bootstrap';
+import { useState, useCallback } from 'react';
 
 export type ImageUploadWithCroperTypes = {
   show: boolean;
@@ -22,6 +23,7 @@ export type ImageUploadWithCroperTypes = {
   hideName?: boolean;
   hideIsPrimary?: boolean;
   isForcedJpeg?: boolean;
+  isFirstImage: boolean;
 };
 
 const ImageUploadWithCroper = ({
@@ -38,7 +40,16 @@ const ImageUploadWithCroper = ({
   hideIsPrimary,
   UploadCategory,
   isForcedJpeg = false,
+  isFirstImage,
 }: ImageUploadWithCroperTypes) => {
+  const [isFirstUpload, setIsFirstUpload] = useState(true);
+
+  // Wrap the setImagePath to track when first upload is done
+  const handleImagePath = useCallback((item: ImageUpload) => {
+    setImagePath(item);
+    setIsFirstUpload(false);  // After first upload, disable cropping
+  }, [setImagePath]);
+
   return (
     <Modal
       show={show}
@@ -58,13 +69,14 @@ const ImageUploadWithCroper = ({
           isForcedJpeg={isForcedJpeg}
           isDefaultPrimary={isDefaultPrimary}
           groupTag={groupTag}
-          setImagePath={setImagePath}
+          setImagePath={handleImagePath}
           aspectRatio={aspectRatio}
           selectedImage={selectedImage}
           hideAlt={hideAlt}
           hideName={hideName}
           hideIsPrimary={hideIsPrimary}
           UploadCategory={UploadCategory}
+          isFirstImage={isFirstUpload}
         />
       </Modal.Body>
     </Modal>
