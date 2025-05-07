@@ -8,10 +8,9 @@ import {
   VENDOR_SIDE_BAR_DATA,
   authType,
 } from '@/constants';
-import { ReactNode, useCallback, useEffect } from 'react';
+import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../../hooks/storeHook';
-import { usePathname, useRouter } from 'next/navigation';
-
+import { useClientRouter } from '../../../hooks/useClientRouter';
 import Header from '@/features/vendor/components/Header';
 import OnboardingLeft from './OnBoardingLeft';
 import ProfileInfoSteps from '@/features/vendor/ProfileInfo';
@@ -31,8 +30,27 @@ interface PageCheckProps {
 }
 
 export default function PageCheck({ children }: PageCheckProps) {
-  const pathname = usePathname();
-  const router = useRouter();
+  const [isClient, setIsClient] = useState(false);
+
+  // Use useEffect to detect if we're on client side
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // If not on client side, return children directly to avoid router issues
+  if (!isClient) {
+    return <>{children}</>;
+  }
+
+  // If on client side, render the client component
+  return <PageCheckWithRouter children={children} />;
+}
+
+// This component only renders on the client side, so we can safely use the router
+function PageCheckWithRouter({ children }: PageCheckProps) {
+  // Use our custom router hook that only runs on client side
+  const { pathname, isReady, push } = useClientRouter();
+  
   const { user, isLoggedIn } = useAppSelector((state) => state.loggedInUser);
   const { vendorStatus, isVendorApproved } = useAppSelector(
     (state) => state.VendorSlice,
@@ -58,6 +76,7 @@ export default function PageCheck({ children }: PageCheckProps) {
       return {} as any;
     }
   }, [token]);
+  
   useEffect(() => {
     if (
       token &&
@@ -80,9 +99,11 @@ export default function PageCheck({ children }: PageCheckProps) {
       ) &&
       vendorStatus !== RequestManagementStatus.SUBMITTED
     ) {
-      router.push(APPLICATION_ENDPOINTS.VENDOR_MOBILE_BOOKINGS);
+      if (isReady) {
+        push(APPLICATION_ENDPOINTS.VENDOR_MOBILE_BOOKINGS);
+      }
     }
-  }, [isLoggedIn, pathname, vendorStatus]);
+  }, [isLoggedIn, pathname, vendorStatus, isReady, dispatch, isVendorApproved, token, push, user.authType]);
 
   if (user.authType === authType.oneTimePassword) {
     return (
@@ -115,7 +136,7 @@ export default function PageCheck({ children }: PageCheckProps) {
               : STEPPER_DATA_VENDOR
           }
           isSubmitted={
-            vendorStatus === RequestManagementStatus.SUBMITTED ?? false
+            vendorStatus === RequestManagementStatus.SUBMITTED
           }
         />
         <Header role={ROLES.vendor} />

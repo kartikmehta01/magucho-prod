@@ -10,7 +10,7 @@ import { setModal } from 'store/segments/modal.Slice';
 import { setTokenHeader } from '@/service/api';
 import { showToast } from '@/toast';
 import { useAppDispatch } from 'hooks/storeHook';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import { useSocialLoginMutation } from '@/features/authentication/services/authApi';
 
@@ -21,7 +21,18 @@ export type SocialLoginProp = {
 export default function SocialLogin({ hide }: SocialLoginProp) {
   const dispatch = useAppDispatch();
   const [socialLogin, response] = useSocialLoginMutation();
+  const [isLoading, setIsLoading] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  
+  // Track component mount state
+  useEffect(() => {
+    setIsMounted(true);
+    return () => setIsMounted(false);
+  }, []);
+  
   const socialGoogleLoginSuccess = (credentialResponse: any) => {
+    if (!isMounted) return;
+    setIsLoading(true);
     socialLogin({
       authToken: credentialResponse.access_token,
       authType: 'GOOGLE',
@@ -29,6 +40,8 @@ export default function SocialLogin({ hide }: SocialLoginProp) {
   };
 
   const socialFacebookLoginSuccess = (response: any) => {
+    if (!isMounted) return;
+    setIsLoading(true);
     socialLogin({
       authToken: response.accessToken,
       authType: 'FACEBOOK',
@@ -36,21 +49,28 @@ export default function SocialLogin({ hide }: SocialLoginProp) {
   };
 
   const onError = () => {
+    if (!isMounted) return;
+    setIsLoading(false);
     showToast('Error login!', 'error');
   };
 
   const login = useGoogleLogin({
     onSuccess: socialGoogleLoginSuccess,
     onError,
+    flow: 'implicit', // Use implicit flow to reduce script dependencies
   });
 
   useEffect(() => {
+    if (!isMounted) return;
+    
     if (response.isError) {
+      setIsLoading(false);
       if ('data' in response.error) {
         showToast(response.error?.data?.message, 'error');
       }
     }
     if (response.isSuccess) {
+      setIsLoading(false);
       setTokenHeader('authOptions:token', response.data.data.accessToken);
       setTokenHeader(
         'authOptions:refreshToken',
@@ -59,7 +79,7 @@ export default function SocialLogin({ hide }: SocialLoginProp) {
       dispatch(loginUser());
       dispatch(setModal(false));
     }
-  }, [response]);
+  }, [response, isMounted]);
 
   return (
     <div className="login-social-links">
@@ -67,8 +87,10 @@ export default function SocialLogin({ hide }: SocialLoginProp) {
         href="#"
         onClick={(e) => {
           e.preventDefault();
-          login();
+          if (!isLoading) login();
         }}
+        className={isLoading ? "disabled" : ""}
+        style={isLoading ? { opacity: 0.6, pointerEvents: 'none' } : {}}
       >
         <CustomImage src={GOOGLE} alt="Google" width={48} height={48} />
       </Link>
@@ -77,7 +99,16 @@ export default function SocialLogin({ hide }: SocialLoginProp) {
         onSuccess={socialFacebookLoginSuccess}
         onFail={onError}
         render={({ onClick }) => (
-          <Link href={'#'} title="Sign in with Facebook" onClick={onClick}>
+          <Link 
+            href={'#'} 
+            title="Sign in with Facebook" 
+            onClick={(e) => {
+              e.preventDefault();
+              if (!isLoading && typeof onClick === 'function') onClick();
+            }}
+            className={isLoading ? "disabled" : ""}
+            style={isLoading ? { opacity: 0.6, pointerEvents: 'none' } : {}}
+          >
             <CustomImage
               src={FACEBOOK_COLOR}
               alt="Facebook"
