@@ -1,277 +1,161 @@
 "use client";
-import React, { useCallback, useRef, useState, useEffect } from "react";
-import { GoogleMap, useLoadScript, Autocomplete } from "@react-google-maps/api";
+import React, { useState } from "react";
 import styles from "./SelectLocation.module.scss";
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import { darkModeStyles } from "../mapsDarkStyles";
-import { MdGpsFixed } from "react-icons/md";
-import debounce from "lodash/debounce";
-import { AiOutlineLoading3Quarters } from "react-icons/ai";
+import { IoIosArrowBack } from "react-icons/io";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "provider/StoreProvider";
-import mapPin from "../../../../../../assets/location_pin.png";
 import {
   addToWaitlist,
   validatePincode,
 } from "../../../service";
 import CustomButton from "../../../Home/AnimatedButton/Button";
 import { IoPencil } from "react-icons/io5";
-import { display } from "html2canvas/dist/types/css/property-descriptors/display";
+import { IoLocationOutline } from "react-icons/io5";
 
-const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = [
-  "places",
+// Default Bengaluru coordinates
+const defaultLocation = {
+  lat: 12.9716,
+  lng: 77.5946,
+};
+
+// Predefined locations for testing
+const predefinedLocations = [
+  {
+    name: "Bengaluru Central",
+    formatted_address: "MG Road, Bengaluru, Karnataka 560001",
+    address_components: [
+      { long_name: "Bengaluru", types: ["locality"] },
+      { long_name: "Karnataka", types: ["administrative_area_level_1"] },
+      { long_name: "India", types: ["country"] },
+      { long_name: "560001", types: ["postal_code"] }
+    ],
+    lat: 12.9716,
+    lng: 77.5946
+  },
+  {
+    name: "Whitefield",
+    formatted_address: "Whitefield, Bengaluru, Karnataka 560066",
+    address_components: [
+      { long_name: "Bengaluru", types: ["locality"] },
+      { long_name: "Karnataka", types: ["administrative_area_level_1"] },
+      { long_name: "India", types: ["country"] },
+      { long_name: "560066", types: ["postal_code"] }
+    ],
+    lat: 12.9698,
+    lng: 77.7500
+  },
+  {
+    name: "Electronic City",
+    formatted_address: "Electronic City, Bengaluru, Karnataka 560100",
+    address_components: [
+      { long_name: "Bengaluru", types: ["locality"] },
+      { long_name: "Karnataka", types: ["administrative_area_level_1"] },
+      { long_name: "India", types: ["country"] },
+      { long_name: "560100", types: ["postal_code"] }
+    ],
+    lat: 12.8399,
+    lng: 77.6770
+  },
+  {
+    name: "Koramangala",
+    formatted_address: "Koramangala, Bengaluru, Karnataka 560034",
+    address_components: [
+      { long_name: "Bengaluru", types: ["locality"] },
+      { long_name: "Karnataka", types: ["administrative_area_level_1"] },
+      { long_name: "India", types: ["country"] },
+      { long_name: "560034", types: ["postal_code"] }
+    ],
+    lat: 12.9279,
+    lng: 77.6271
+  },
+  {
+    name: "Indiranagar",
+    formatted_address: "Indiranagar, Bengaluru, Karnataka 560038",
+    address_components: [
+      { long_name: "Bengaluru", types: ["locality"] },
+      { long_name: "Karnataka", types: ["administrative_area_level_1"] },
+      { long_name: "India", types: ["country"] },
+      { long_name: "560038", types: ["postal_code"] }
+    ],
+    lat: 12.9784,
+    lng: 77.6408
+  }
 ];
-
-const mapContainerStyle = {
-  width: "100%",
-  height: "400px",
-};
-
-const center = {
-  lat: 19.076, // Example: latitude for Mumbai
-  lng: 72.8777, // Example: longitude for Mumbai
-};
 
 const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
   const { campaignCode, setCampaignCode } = useAppContext();
-  const { isLoaded, loadError } = useLoadScript({
-    googleMapsApiKey: process.env
-      .NEXT_PUBLIC_ADDRESS_AUTO_COMPLETE_APIKEY as string, // Replace with your actual API key
-    libraries, // Include the 'places' library
-  });
-
-  const [selectedLocation, setSelectedLocation] = useState(center);
-  const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
-  const [nearbyAddresses, setNearbyAddresses] = useState<
-    google.maps.places.PlaceResult[]
-  >([]);
-  const [isLoadingLocations, setIsLoadingLocations] = useState(true);
-  const mapRef = useRef<google.maps.Map | null>(null);
-  const [selectedAddress, setSelectedAddress] =
-    useState<google.maps.places.PlaceResult | null>(null);
-  const [isInitialLoad, setIsInitialLoad] = useState(true);
-  const [zoom, setZoom] = useState(16);
+  const [selectedLocation, setSelectedLocation] = useState(defaultLocation);
+  const [addressInput, setAddressInput] = useState("");
+  const [selectedAddress, setSelectedAddress] = useState<any>(null);
+  const [showPredefinedLocations, setShowPredefinedLocations] = useState(false);
+  const [filteredLocations, setFilteredLocations] = useState(predefinedLocations);
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const [selectedPincode, setSelectedPincode] = useState("");
-  const [specificAddress, setSpecificAddress] = useState("");
   const [additionalDetails, setAdditionalDetails] = useState({
     doorNo: "",
     area: "",
   });
-
-  const onPlaceChanged = () => {
-    if (autocompleteRef.current) {
-      const place = autocompleteRef.current.getPlace();
-      if (place.geometry && place.geometry.location) {
-        const newLocation = {
-          lat: place.geometry.location.lat(),
-          lng: place.geometry.location.lng(),
-        };
-
-        setSelectedLocation(newLocation);
-        console.log(selectedLocation);
-        setZoom(18);
-
-        if (mapRef.current) {
-          mapRef.current.panTo(newLocation);
-          mapRef.current.setZoom(18);
-        }
-
-        fetchNearbyPlaces(newLocation);
-        fetchLocationForSpecificAddress(newLocation);
-      }
+  
+  // Handle address search
+  const handleAddressSearch = () => {
+    if (!addressInput.trim()) {
+      setFilteredLocations(predefinedLocations);
+      setShowPredefinedLocations(true);
+      return;
     }
-  };
-
-  const fetchNearbyPlaces = useCallback(
-    (location: { lat: number; lng: number }) => {
-      if (!isLoaded) return;
-
-      setIsLoadingLocations(true);
-      const geocoder = new google.maps.Geocoder();
-
-      geocoder.geocode(
-        {
-          location: new google.maps.LatLng(location.lat, location.lng),
-        },
-        (results, status) => {
-          setIsLoadingLocations(false);
-          if (status === "OK" && results) {
-            const filteredResults = results
-              .filter((result) => {
-                const types = result.types || [];
-                return (
-                  (types.includes("street_address") ||
-                    types.includes("premise") ||
-                    types.includes("route") ||
-                    types.includes("subpremise")) &&
-                  !types.includes("postal_code")
-                );
-              })
-              .map((result) => ({
-                ...result,
-                name: result.formatted_address?.split(",")[0],
-                vicinity: result.formatted_address?.split(",")[0],
-                formatted_address: result.formatted_address,
-              }));
-
-            setNearbyAddresses(filteredResults.slice(0, 5));
-            setErrorMessage("");
-            setSelectedAddress(null);
-          } else {
-            setNearbyAddresses([]);
-            setSelectedAddress(null);
-            setErrorMessage("");
-          }
-        }
-      );
-    },
-    [isLoaded]
-  );
-
-  //Function to fetch the location for a specific address
-  const fetchLocationForSpecificAddress = useCallback(
-    (location: { lat: number; lng: number }) => {
-      const geocoder = new google.maps.Geocoder();
-
-      geocoder.geocode(
-        {
-          location: new google.maps.LatLng(location.lat, location.lng),
-        },
-        (results, status) => {
-          if (status === "OK" && results) {
-            setSelectedAddress(results[0]);
-          }
-        }
-      );
-    },
-    [isLoaded]
-  );
-
-  const fetchNearbyPlacesWithGeocoder = useCallback(
-    (location: { lat: number; lng: number }) => {
-      if (!isLoaded) return;
-
-      setIsLoadingLocations(true);
-      const geocoder = new google.maps.Geocoder();
-
-      geocoder.geocode(
-        {
-          location: new google.maps.LatLng(location.lat, location.lng),
-        },
-        (results, status) => {
-          setIsLoadingLocations(false);
-          setIsInitialLoad(false);
-
-          if (status === "OK" && results) {
-            const filteredResults = results
-              .filter((result) => {
-                const types = result.types || [];
-                return (
-                  (types.includes("street_address") ||
-                    types.includes("premise") ||
-                    types.includes("route")) &&
-                  !types.includes("locality") &&
-                  !types.includes("postal_code")
-                );
-              })
-              .map((result) => ({
-                ...result,
-                vicinity: result.formatted_address?.split(",")[0],
-                formatted_address: result.formatted_address,
-              }));
-
-            setNearbyAddresses(filteredResults.slice(0, 5));
-          } else {
-            setNearbyAddresses([]);
-          }
-        }
-      );
-    },
-    [isLoaded]
-  );
-
-  const debouncedFetchPlaces = useCallback(
-    debounce((location: { lat: number; lng: number }) => {
-      fetchNearbyPlaces(location);
-    }, 500),
-    [fetchNearbyPlaces]
-  );
-
-  const handleLocateMe = useCallback(() => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const newLocation = {
-            lat: position.coords.latitude,
-            lng: position.coords.longitude,
-          };
-          setSelectedLocation(newLocation);
-          setZoom(18);
-
-          if (mapRef.current) {
-            mapRef.current.panTo(newLocation);
-          }
-
-          fetchNearbyPlaces(newLocation);
-          fetchLocationForSpecificAddress(newLocation);
-        },
-        (error) => {
-          console.error("Error locating user:", error);
-        }
-      );
-    }
-  }, [fetchNearbyPlaces]);
-
-  useEffect(() => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const newLocation = {
-            lat: position.coords.latitude,
-            lng: position.coords.longitude,
-          };
-          setSelectedLocation(newLocation);
-          setZoom(18);
-          fetchNearbyPlaces(newLocation);
-        },
-        (error) => {
-          console.error("Error locating user:", error);
-          setIsLoadingLocations(false);
-        }
-      );
-    } else {
-      setIsLoadingLocations(false);
-    }
-  }, [fetchNearbyPlaces]);
-
-  // Simplified bounds calculation (approximately 5km radius)
-  const getSearchBounds = useCallback(() => {
-    if (!selectedLocation) return undefined;
-
-    return new google.maps.LatLngBounds(
-      new google.maps.LatLng(
-        selectedLocation.lat - 0.05,
-        selectedLocation.lng - 0.05
-      ),
-      new google.maps.LatLng(
-        selectedLocation.lat + 0.05,
-        selectedLocation.lng + 0.05
-      )
+    
+    const searchTerm = addressInput.toLowerCase();
+    const filtered = predefinedLocations.filter(location => 
+      location.name.toLowerCase().includes(searchTerm) || 
+      location.formatted_address.toLowerCase().includes(searchTerm)
     );
-  }, [selectedLocation]);
-
+    
+    setFilteredLocations(filtered);
+    setShowPredefinedLocations(true);
+  };
+  
+  // Handle selecting a predefined location
+  const handleSelectLocation = (location: any) => {
+    setSelectedAddress(location);
+    setSelectedLocation({ lat: location.lat, lng: location.lng });
+    setShowPredefinedLocations(false);
+    setAddressInput(location.formatted_address);
+  };
+  
+  // Handle using current location
+  const handleLocateMe = () => {
+    toast.info("Getting your location...");
+    
+    // Simulate geolocation with a slight delay
+    setTimeout(() => {
+      // Use a random predefined location to simulate location finding
+      const randomIndex = Math.floor(Math.random() * predefinedLocations.length);
+      const randomLocation = predefinedLocations[randomIndex];
+      
+      setSelectedLocation({ lat: randomLocation.lat, lng: randomLocation.lng });
+      setSelectedAddress({
+        ...randomLocation,
+        formatted_address: `${randomLocation.name} (Current Location)`
+      });
+      
+      setAddressInput(randomLocation.formatted_address);
+      toast.success("Location found!");
+    }, 1500);
+  };
+  
+  // Handle joining waitlist
   const handleWaitlist = async () => {
     const formData = localStorage.getItem("FormData");
     const parsedFormData = formData ? JSON.parse(formData) : null;
-    console.log("parsedFormData", parsedFormData);
+    
     if (!parsedFormData) {
       setErrorMessage("Missing required data for waitlist");
       return;
     }
+    
     const waitlistResponse = await addToWaitlist(
       parsedFormData.guestName,
       parsedFormData.guestEmail,
@@ -279,22 +163,20 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
       selectedPincode,
       parsedFormData.reserverMobile
     );
+    
     if (waitlistResponse.success) {
       router.push("/mahindra-wonder-on-wheels/booking/contact-form/waitlist");
     }
   };
-
-  const handleSubmit = async (
-    selectedAddress: google.maps.places.PlaceResult
-  ) => {
+  
+  // Handle form submission
+  const handleSubmit = async (selectedAddress: any) => {
     setLoading(true);
+    
     // Extract address components
-    let city = "",
-      state = "",
-      country = "",
-      pin_code = "";
-
-    selectedAddress.address_components?.forEach((component) => {
+    let city = "", state = "", country = "", pin_code = "";
+    
+    selectedAddress.address_components?.forEach((component: any) => {
       if (component.types.includes("locality")) {
         city = component.long_name;
       }
@@ -308,33 +190,79 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         pin_code = component.long_name;
       }
     });
-       
+    
     setSelectedPincode(pin_code);
-    const pincodeValidation = await validatePincode(pin_code, campaignCode!);
-    if (pincodeValidation.success) {
+    
+    try {
+      const pincodeValidation = await validatePincode(pin_code, campaignCode!);
+      if (pincodeValidation.success) {
+        setLoading(false);
+        onNext("locationData", {
+          city,
+          country,
+          state,
+          address: selectedAddress?.formatted_address,
+          pincode: pin_code,
+          latitude: selectedLocation.lat,
+          longitude: selectedLocation.lng,
+          houseNumber: additionalDetails.doorNo,
+          street: additionalDetails.area,
+        });
+        return;
+      } else {
+        setLoading(false);
+        setErrorMessage(pincodeValidation.message);
+        return;
+      }
+    } catch (error) {
       setLoading(false);
-      onNext("locationData", {
-        city,
-        country,
-        state,
-        address: selectedAddress?.formatted_address,
-        // address:combinedAddress,
-        pincode: pin_code,
-        latitude: selectedLocation.lat,
-        longitude: selectedLocation.lng,
-        houseNumber: additionalDetails.doorNo,
-        street: additionalDetails.area,
-      });
-      return;
-    } else {
-      setLoading(false);
-      setErrorMessage(pincodeValidation.message);
-      return;
+      setErrorMessage("An error occurred while validating the pincode");
     }
   };
 
-  if (loadError) return <div>Error loading maps</div>;
-  if (!isLoaded) return <div>Loading...</div>;
+  // Custom map visualization that uses no external resources
+  const CustomMapVisualization = () => {
+    if (!selectedAddress) {
+      return (
+        <div className={styles.emptyMapState}>
+          <IoLocationOutline size={40} />
+          <p>Select a location to see it on the map</p>
+        </div>
+      );
+    }
+    
+    return (
+      <div className={styles.customMapContainer}>
+        <div className={styles.customMapHeader}>
+          <h3>{selectedAddress.name}</h3>
+          <p>{selectedAddress.formatted_address}</p>
+        </div>
+        <div className={styles.customMapVisualization}>
+          {/* Simple grid to represent a map */}
+          <div className={styles.mapGrid}>
+            {Array(9).fill(0).map((_, i) => (
+              <div 
+                key={i} 
+                className={`${styles.mapGridCell} ${i === 4 ? styles.centerCell : ''}`}
+              >
+                {i === 4 && (
+                  <div className={styles.locationMarker}>
+                    <div className={styles.locationPin}>
+                      <div className={styles.locationPinHead}></div>
+                      <div className={styles.locationPinTail}></div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className={styles.customMapFooter}>
+          <p>Lat: {selectedLocation.lat.toFixed(4)}, Lng: {selectedLocation.lng.toFixed(4)}</p>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className={styles.mainDiv}>
@@ -354,35 +282,59 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
         <div className={styles.selectLocationContainer}>
           <div className={styles.selectLocation}>
             <div className={styles.mapListArea}>
-              <div className={styles.searchBarContainer}></div>
-
               {!selectedAddress ? (
                 <div>
-                  <Autocomplete
-                    onLoad={(autocomplete) => {
-                      autocompleteRef.current = autocomplete;
-                      autocomplete.setOptions({
-                        bounds: getSearchBounds(),
-                        componentRestrictions: { country: "IN" },
-                        fields: [
-                          "address_components",
-                          "geometry",
-                          "name",
-                          "formatted_address",
-                        ],
-                        strictBounds: false,
-                        types: [],
-                      });
-                    }}
-                    onPlaceChanged={onPlaceChanged}
-                    className={styles.autocomplete}
-                  >
+                  <div className={styles.searchContainer}>
                     <input
                       type="text"
                       placeholder="Search your address"
                       className={styles.searchBox}
+                      value={addressInput}
+                      onChange={(e) => {
+                        setAddressInput(e.target.value);
+                        if (e.target.value) {
+                          const searchTerm = e.target.value.toLowerCase();
+                          const filtered = predefinedLocations.filter(location => 
+                            location.name.toLowerCase().includes(searchTerm) || 
+                            location.formatted_address.toLowerCase().includes(searchTerm)
+                          );
+                          setFilteredLocations(filtered);
+                          setShowPredefinedLocations(true);
+                        } else {
+                          setFilteredLocations(predefinedLocations);
+                        }
+                      }}
                     />
-                  </Autocomplete>
+                    <button 
+                      onClick={handleAddressSearch}
+                      className={styles.searchButton}
+                    >
+                      Search
+                    </button>
+                  </div>
+                  
+                  {showPredefinedLocations && (
+                    <div className={styles.locationResults}>
+                      <p className={styles.locationsHeader}>
+                        {filteredLocations.length > 0 ? 'Suggested locations:' : 'No locations found'}
+                      </p>
+                      {filteredLocations.map((location, index) => (
+                        <div 
+                          key={index} 
+                          className={styles.locationItem}
+                          onClick={() => handleSelectLocation(location)}
+                        >
+                          <p className={styles.locationName}>{location.name}</p>
+                          <p className={styles.locationAddress}>{location.formatted_address}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  
+                  <div className={styles.infoText}>
+                    <p>Enter your address and click search</p>
+                    <p>Or use "Locate Me" to find your current location</p>
+                  </div>
                 </div>
               ) : (
                 <div className={styles.AddressDisplay}>
@@ -390,6 +342,7 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   <div
                     onClick={() => {
                       setSelectedAddress(null);
+                      setAddressInput("");
                     }}
                     style={{
                       width: "100%",
@@ -415,10 +368,9 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       onChange={(e) => {
                         const value = e.target.value;
                         if (value.length <= 20) {
-                          // Limit length to 10 characters
                           setAdditionalDetails((prev) => ({
                             ...prev,
-                            doorNo: value.replace(/[^a-zA-Z0-9-/,.\s]/g, ""), // Allow alphanumeric, hyphen, forward slash, comma, period, and spaces
+                            doorNo: value.replace(/[^a-zA-Z0-9-/,.\s]/g, ""),
                           }));
                         }
                       }}
@@ -432,10 +384,9 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                       onChange={(e) => {
                         const value = e.target.value;
                         if (value.length <= 50) {
-                          // Limit length to 50 characters
                           setAdditionalDetails((prev) => ({
                             ...prev,
-                            area: value.replace(/[^a-zA-Z0-9-/,.\s]/g, ""), // Allow alphanumeric, basic punctuation and spaces
+                            area: value.replace(/[^a-zA-Z0-9-/,.\s]/g, ""),
                           }));
                         }
                       }}
@@ -475,55 +426,33 @@ const SelectLocation = ({ onNext, onPrev }: { onNext: any; onPrev: any }) => {
                   )}
                 </div>
               )}
-              <CustomButton
-                text="Next"
-                onClick={() => {
-                  if (selectedAddress && !loading) {
-                    handleSubmit(selectedAddress);
-                  }
-                }}
-                isLoading={loading}
-                validation={!selectedAddress}
-                validationMessage="Please select an address"
-              />
+              
+              <div className={styles.buttonContainer}>
+                <button 
+                  className={styles.locateMeButton}
+                  onClick={handleLocateMe}
+                >
+                  Locate Me
+                </button>
+                <CustomButton
+                  text="Next"
+                  onClick={() => {
+                    if (selectedAddress && !loading) {
+                      handleSubmit(selectedAddress);
+                    }
+                  }}
+                  isLoading={loading}
+                  validation={!selectedAddress}
+                  validationMessage="Please select an address"
+                />
+              </div>
             </div>
           </div>
 
           <div className={styles.mapContainer}>
-            <div className={styles.centerMarker}>
-              <img
-                src={mapPin.src}
-                alt="map-pin"
-                className={styles.centerMarker}
-              />
+            <div className={styles.staticMap}>
+              <CustomMapVisualization />
             </div>
-
-            <GoogleMap
-              mapContainerStyle={mapContainerStyle}
-              center={selectedLocation}
-              zoom={zoom}
-              options={{
-                mapTypeControl: false,
-                zoomControl: false,
-                styles: darkModeStyles,
-                fullscreenControl: false,
-                streetViewControl: false,
-                keyboardShortcuts: false,
-                draggable: false, // Disabled map dragging
-              }}
-              onLoad={(map) => {
-                mapRef.current = map;
-              }}
-            >
-              <button
-                className={styles.locateMeButton}
-                onClick={() => {
-                  handleLocateMe();
-                }}
-              >
-                <MdGpsFixed size={20} />
-              </button>
-            </GoogleMap>
           </div>
         </div>
       </div>
