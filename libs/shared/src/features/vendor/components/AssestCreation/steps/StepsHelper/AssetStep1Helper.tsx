@@ -747,33 +747,8 @@ export default function AssetStep1Helper({
                 required={true}
                 defaultLocationName="locationname"
                 defaultAddressName="addressdetails"
+                onMapButtonClick={handleShowMapClick}
               />
-              <button 
-                type="button"
-                className="btn btn-light btn-sm"
-                style={{
-                  position: 'absolute',
-                  right: '28px',
-                  top: '28px',
-                  zIndex: 10,
-                  height: '40px',
-                  width: 'auto',
-                  padding: '0 8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backgroundColor: '#f8f9fa',
-                  border: '1px solid #ced4da',
-                  borderRadius: '0.25rem',
-                  fontSize: '12px',
-                  lineHeight: 1,
-                  color: '#0d6efd'
-                }}
-                title="View on map"
-                onClick={handleShowMapClick}
-              >
-                Click for map
-              </button>
             </Row>
           </Col>
           <Col md={4}>

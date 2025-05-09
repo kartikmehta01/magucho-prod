@@ -34,6 +34,7 @@ export default function GoogleAddress({
   externalError = '',
   register,
   manuallyAddAddress,
+  onMapButtonClick,
 }: {
   setAddress: (setableObject: GoogleAddressType | null) => void;
   manuallyAddAddress?: (setableObject: GoogleAddressType) => void;
@@ -52,6 +53,7 @@ export default function GoogleAddress({
   clear?: boolean;
   setClear?: React.Dispatch<React.SetStateAction<boolean>>;
   register?: any;
+  onMapButtonClick?: () => void;
 }) {
   const [searchTerm, setSearchTerm] = useState<string>('');
   const outsideRef = useRef<HTMLDivElement>(null);
@@ -189,6 +191,7 @@ export default function GoogleAddress({
                   manuallyAddAddress(add);
                   setSearchTerm('');
                 }}
+                onMapButtonClick={onMapButtonClick}
               />
             </div>
           )}
