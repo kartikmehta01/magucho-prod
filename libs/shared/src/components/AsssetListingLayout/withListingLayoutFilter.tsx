@@ -22,11 +22,12 @@ function withListingLayoutFilter<T>(
   function WrappedListingComponent(props: T) {
     const [categoryList, setCategoryList] = useState<TagsView[]>();
     const { data } = useGetCategoriesListingQuery({});
+    
     useEffect(() => {
       const categories = data?.data;
       if (categories?.length) {
         setCategoryList(
-          categories?.map((item) => {
+          categories.map((item) => {
             return {
               label: item.name,
               value: item.slug,
@@ -35,6 +36,7 @@ function withListingLayoutFilter<T>(
         );
       }
     }, [data?.data]);
+
     return (
       <FilterProvider>
         <div className="main-container with-subheader">

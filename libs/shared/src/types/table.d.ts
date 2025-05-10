@@ -28,6 +28,7 @@ export interface ColumnDefinitionBase<T> {
   readonly checkable?: boolean;
   readonly currency?: string;
   readonly isPrefix?: boolean;
+  readonly filterRenderer?: React.ComponentType<{ onFilterChange: (value: string) => void }>;
 }
 
 export interface TextColumn<T> extends ColumnDefinitionBase<T> {
@@ -114,6 +115,7 @@ export enum TableFilterType {
   select = 'select',
   number = 'number',
   date = 'date',
+  custom = 'custom',
 }
 
 export type Sorting<T> = { [key in keyof T]: SortOrder };

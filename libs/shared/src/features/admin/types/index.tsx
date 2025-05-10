@@ -331,6 +331,8 @@ export enum CategoryManagementAction {
   EDIT = 'EDIT',
   ADD = 'ADD',
   DELETE = 'DELETE',
+  ENABLE = 'ENABLE',
+  DISABLE = 'DISABLE',
   NONE = 'NONE',
 }
 

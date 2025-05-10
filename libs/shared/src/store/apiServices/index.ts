@@ -13,9 +13,16 @@ export const baseQuery = fetchBaseQuery({
 
   prepareHeaders: async (headers) => {
     const token: any = getAppCookie('authOptions:token');
+    const refreshToken: any = getAppCookie('authOptions:refreshToken');
     let newToken = '';
+    
     try {
-      newToken = await handleTokenExpiration({ accessToken: token as string });
+      if (token) {
+        newToken = await handleTokenExpiration({ 
+          accessToken: token as string,
+          refToken: refreshToken as string
+        });
+      }
     } catch (error) {
       if (token && error) {
         LogoutHandler(true);
@@ -23,8 +30,10 @@ export const baseQuery = fetchBaseQuery({
       }
     }
 
-    if (token || newToken) {
-      headers.set('authorization', `Bearer ${newToken ?? token}`);
+    if (newToken) {
+      headers.set('authorization', `Bearer ${newToken}`);
+    } else if (token) {
+      headers.set('authorization', `Bearer ${token}`);
     }
 
     headers.set('cache', 'no-store');

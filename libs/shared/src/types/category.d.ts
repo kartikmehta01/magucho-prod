@@ -12,11 +12,14 @@ export type CategoryItem = {
   description: string;
   displayPriority: number;
   popularityIndex: number;
+  enabled: boolean;
   images: CategoryUpload[];
 };
 
 export interface CategoryItemWithId extends CategoryItem {
   id: string;
+  isEnabled?: boolean;
+  enabled?: boolean;
 }
 
 export type EditCatRespType = {

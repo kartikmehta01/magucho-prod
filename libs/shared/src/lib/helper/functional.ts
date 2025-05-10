@@ -834,42 +834,40 @@ export async function handleTokenExpiration({
   isForceFullyRefreshToken?: boolean;
   refToken?: string;
 }) {
-  let refreshToken = '';
-  if (refToken) {
-    refreshToken = refToken;
-  } else {
+  let refreshToken = refToken;
+  if (!refreshToken) {
     refreshToken = (await getAppCookie('authOptions:refreshToken')) as string;
   }
 
   const currentTime = Math.floor(Date.now() / 1000);
-  if (accessToken && refreshToken) {
-    if (isForceFullyRefreshToken) {
-      return await refreshAccessToken(refreshToken as string, isSetToken);
-    }
-    const decodedAccessToken: AuthJWT = decodeToken(accessToken);
-    const decodedRefreshToken: AuthJWT = decodeToken(refreshToken as string);
-    if (!decodedRefreshToken || !decodedAccessToken) {
-      throw new Error('New token is empty. Aborting call');
-    }
-    if (decodedAccessToken?.exp > currentTime) {
-      return accessToken;
-    } else if (
-      currentTime >= decodedAccessToken.exp &&
-      currentTime >= decodedRefreshToken.exp
-    ) {
-      throw new Error('New token is empty. Aborting call');
-    } else if (currentTime >= decodedAccessToken.exp) {
-      return await refreshAccessToken(refreshToken as string, isSetToken);
-    }
-  } else if (accessToken) {
-    const decodedAccessToken: AuthJWT = decodeToken(accessToken);
-    if (!decodedAccessToken) {
-      throw new Error('New token is empty. Aborting call');
-    }
-    if (decodedAccessToken?.exp < currentTime) {
-      throw new Error('Expired. Aborting call');
-    }
+  
+  if (!accessToken || !refreshToken) {
+    throw new Error('Missing token. Aborting call');
   }
+
+  if (isForceFullyRefreshToken) {
+    return await refreshAccessToken(refreshToken, isSetToken);
+  }
+
+  const decodedAccessToken: AuthJWT = decodeToken(accessToken);
+  const decodedRefreshToken: AuthJWT = decodeToken(refreshToken);
+
+  if (!decodedRefreshToken || !decodedAccessToken) {
+    throw new Error('Invalid token. Aborting call');
+  }
+
+  if (decodedAccessToken?.exp > currentTime) {
+    return accessToken;
+  }
+
+  if (currentTime >= decodedRefreshToken.exp) {
+    throw new Error('Refresh token expired. Please login again');
+  }
+
+  if (currentTime >= decodedAccessToken.exp) {
+    return await refreshAccessToken(refreshToken, isSetToken);
+  }
+
   return accessToken;
 }
 
@@ -878,8 +876,7 @@ async function refreshAccessToken(
   isSetToken: boolean = true,
 ) {
   try {
-    const url =
-      process.env.NEXT_PUBLIC_API_BASE_URL + APIS_ENDPOINTS.refreshToken;
+    const url = process.env.NEXT_PUBLIC_API_BASE_URL + APIS_ENDPOINTS.refreshToken;
     const response = await fetch(url, {
       method: 'POST',
       headers: {
@@ -889,13 +886,26 @@ async function refreshAccessToken(
         refreshToken: refToken,
       }),
     });
-    const data = await response.json();
-    if (isSetToken) {
-      setAppCookies('authOptions:token', data?.data?.accessToken);
+
+    if (!response.ok) {
+      throw new Error('Failed to refresh token');
     }
-    return data?.data?.accessToken;
+
+    const data = await response.json();
+    if (!data?.data?.accessToken) {
+      throw new Error('Invalid refresh token response');
+    }
+
+    if (isSetToken) {
+      setAppCookies('authOptions:token', data.data.accessToken);
+      if (data.data.refreshToken) {
+        setAppCookies('authOptions:refreshToken', data.data.refreshToken);
+      }
+    }
+
+    return data.data.accessToken;
   } catch (error) {
-    throw new Error(`Error refreshing access token`);
+    throw new Error('Error refreshing access token');
   }
 }
 export function isBookingStartDateTodayOrAfter(startDate: string) {

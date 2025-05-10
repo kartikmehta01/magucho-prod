@@ -160,6 +160,31 @@ export const categoryAPI = createApi({
         }
       },
     }),
+    enableCategory: builder.mutation({
+      query: ({ wantDataOnly, id, isEnabled }) => ({
+        url: `${APIS_ENDPOINTS.categories}/${id}/enable`,
+        method: 'PATCH',
+        body: { isEnabled },
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+      }),
+      transformResponse: async (
+        baseQueryReturnValue:
+          | Response<EditCatRespType>
+          | Promise<Response<EditCatRespType>>,
+        meta,
+        arg,
+      ): Promise<EditCatRespType | Response<EditCatRespType>> => {
+        const resp = await Promise.resolve(baseQueryReturnValue);
+        if (arg.wantDataOnly && resp.data) {
+          return resp.data;
+        } else {
+          return resp;
+        }
+      },
+    }),
   }),
 });
 
@@ -171,4 +196,5 @@ export const {
   useGetCategoryOptionsMutation,
   useDeleteCategoryMutation,
   useCreateCategoryMutation,
+  useEnableCategoryMutation,
 } = categoryAPI;

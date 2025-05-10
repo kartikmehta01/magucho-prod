@@ -12,12 +12,13 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   useDeleteCategoryMutation,
   useGetCategoriesWithIdMutation,
+  useEnableCategoryMutation,
 } from '@/service/categoryApi';
 
 import { Button } from '@/React-Bootstrap';
 import { CategoryManagementAction } from '../../../types';
 import CategoryModal from '../../modal/CategoryModal';
-import { CategoryTableHeaders } from './Column';
+import { CategoryTableHeaders, CategoryTableContext } from './Column';
 import ConfirmationModal from '@/components/ConfirmationModal';
 import { ConvertToFiltersType } from '@/components/Table/TableFilters';
 import PaginationList from '@/features/pagination/components/PaginationList';
@@ -26,6 +27,7 @@ import { Table } from '@/components/Table';
 import { useMemo } from 'react';
 import usePagination from '@/features/pagination/hooks/usePagination';
 import useResponse from 'hooks/useResponse';
+import { ActionStateContext } from '@/components/Table/ActionContext';
 
 export default function CategoryTable() {
   const [listOfElements, setListOfElements] = useState<CategoryItemWithId[]>(
@@ -42,6 +44,7 @@ export default function CategoryTable() {
   const [title, setTitle] = useState<string>('');
   const [content, setContent] = useState<string>('');
   const [deleteCategory, responseOfDel] = useDeleteCategoryMutation();
+  const [enableCategory, responseOfEnable] = useEnableCategoryMutation();
   const [sortTableFilter, setSortTableFilter] = useState<TableSortValueType>(
     {},
   );
@@ -91,6 +94,13 @@ export default function CategoryTable() {
     handleSuccessCallback: handleSuccessCallback,
   });
 
+  const { isLoading: isEnableLoading } = useResponse({
+    response: responseOfEnable,
+    ShowErrorToast: true,
+    ShowSuccessToast: true,
+    handleSuccessCallback: handleSuccessCallback,
+  });
+
   const filterArgs = useMemo(() => {
     setSaveClicked(undefined);
     return {
@@ -119,16 +129,22 @@ export default function CategoryTable() {
     isResponseOnly: true,
   });
 
+  useEffect(() => {
+    if (response.isSuccess) {
+      if ('data' in response.data && response.data.data) {
+        const transformedData = response.data.data.map((item: CategoryItemWithId) => ({
+          ...item,
+          isEnabled: item.enabled
+        }));
+        setListOfElements(transformedData);
+      }
+    }
+  }, [response]);
+
   const handleClose = useCallback(() => {
     setPendingAction(CategoryManagementAction.NONE);
     setRequest(null);
   }, []);
-  useEffect(() => {
-    if (data) {
-      setPageInfo(data?.data?.pageInfo);
-      setListOfElements(data?.data?.data);
-    }
-  }, [data]);
 
   const handleAction = useCallback(
     (action: CategoryManagementAction, request: CategoryItemWithId): void => {
@@ -138,6 +154,18 @@ export default function CategoryTable() {
     },
     [],
   );
+
+  useEffect(() => {
+    const handleStatusChange = (event: CustomEvent) => {
+      const { action, request } = event.detail;
+      handleAction(action, request);
+    };
+
+    window.addEventListener('category-status-change', handleStatusChange as EventListener);
+    return () => {
+      window.removeEventListener('category-status-change', handleStatusChange as EventListener);
+    };
+  }, [handleAction]);
 
   const handleDetails = useCallback((action: string) => {
     switch (action) {
@@ -150,6 +178,14 @@ export default function CategoryTable() {
       case CategoryManagementAction.DELETE:
         setTitle(CATEGORY_ACTION_CONTENT.DELETE.title);
         setContent(CATEGORY_ACTION_CONTENT.DELETE.content);
+        break;
+      case CategoryManagementAction.ENABLE:
+        setTitle('Enable Category');
+        setContent('Would you like to enable this category?');
+        break;
+      case CategoryManagementAction.DISABLE:
+        setTitle('Disable Category');
+        setContent('Would you like to disable this category?');
         break;
       default:
         break;
@@ -168,16 +204,22 @@ export default function CategoryTable() {
       case CategoryManagementAction.DELETE:
         deleteCategory({ id: request?.id });
         break;
+      case CategoryManagementAction.ENABLE:
+        enableCategory({ wantDataOnly: false, id: request?.id, isEnabled: true });
+        break;
+      case CategoryManagementAction.DISABLE:
+        enableCategory({ wantDataOnly: false, id: request?.id, isEnabled: false });
+        break;
       default:
         break;
     }
-  }, [pendingAction, request]);
+  }, [pendingAction, request, deleteCategory, enableCategory]);
   const handleShow = useCallback(() => {
     setRequest(null);
     setPendingAction(CategoryManagementAction.ADD);
   }, []);
   return (
-    <>
+    <ActionStateContext.Provider value={new CategoryTableContext()}>
       <div className="header-container header-with-btn mb-4">
         <h1 className="page-header">Categories</h1>
         <Button className="btn btn-primary me-0" onClick={handleShow}>
@@ -217,12 +259,21 @@ export default function CategoryTable() {
 
       <ConfirmationModal
         YesButtonText={
-          isDeleteLoading ? ButtonTexts.DELETING : ButtonTexts.DELETE
+          isDeleteLoading ? ButtonTexts.DELETING : 
+          isEnableLoading ? ButtonTexts.UPDATING :
+          pendingAction === CategoryManagementAction.DISABLE ? 
+            ButtonTexts.DISABLE :
+          pendingAction === CategoryManagementAction.ENABLE ? 
+            ButtonTexts.ENABLE :
+          ButtonTexts.DELETE
         }
+        NoButtonText="No"
         title={title}
-        disabled={isDeleteLoading}
+        disabled={isDeleteLoading || isEnableLoading}
         content={content}
-        open={pendingAction === CategoryManagementAction.DELETE}
+        open={pendingAction === CategoryManagementAction.DELETE || 
+              pendingAction === CategoryManagementAction.ENABLE || 
+              pendingAction === CategoryManagementAction.DISABLE}
         onClose={closeModal}
         onYes={handlePendingAction}
       />
@@ -235,6 +286,6 @@ export default function CategoryTable() {
         }
         setSaveClicked={setSaveClicked}
       />
-    </>
+    </ActionStateContext.Provider>
   );
 }
