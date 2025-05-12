@@ -5,7 +5,7 @@ import {
 } from '../../../types/table';
 
 import AllCheckboxControl from '@/features/admin/Transactions/Payouts/PayoutTable/AllCheckboxControl';
-import { FilterButton } from '../FilterButton';
+import FilterButton from '../FilterButton';
 import { OptionsProps } from '@/elements/Select';
 import React from 'react';
 import { SortIndicator } from '../SortIndicator';

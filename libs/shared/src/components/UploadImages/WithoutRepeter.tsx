@@ -185,7 +185,8 @@ const UploadImagesWithoutRepeter = ({
         isDefaultPrimary={numberOfNonDeleteImages > 0 ? false : true}
         groupTag={'default'}
         selectedImage={selectedImage}
-        modalTitle={`Image Upload (${position})`}
+        modalTitle={position === 1 ? 'Upload Banner Image' : `Upload additional images`}
+        isFirstImage={position === 1}
         aspectRatio={16 / 9}
         show={showUploadModal}
         hide={() => setShowUploadModal(false)}

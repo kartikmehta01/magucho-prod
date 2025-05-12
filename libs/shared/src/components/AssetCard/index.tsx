@@ -42,23 +42,29 @@ const AssetCard = ({
         })}
         className="listing-card"
       >
-        <div className="card-image">
-          <CustomImage
-            src={assetItem?.primaryImagePublicUrl ?? ''}
-            alt={assetItem.name}
-            width={262}
-            height={340}
-            className="img-fluid"
-          />
-          <BookmarkButton
-            isWishlisted={assetItem.isWishlisted}
-            slug={assetItem.slug}
-            id={assetItem.id ?? assetItem.assetId}
-            typeOfAsset={typeOfAsset ?? (assetItem.assetType as AssestTypes)}
-            Refetch={Refetch}
-            refetchContent={refetchContent}
-          />
-        </div>
+    <div className="card-image" 
+      style={{
+      width: '275px',
+      height: '172px',
+      overflow: 'hidden',
+      position: 'relative',
+      }}>
+      <CustomImage
+        src={assetItem?.primaryImagePublicUrl ?? ''}
+        alt={assetItem.name}
+        width={275}
+        height={172}
+        className="object-contain w-full h-full"
+        />
+      <BookmarkButton
+        isWishlisted={assetItem.isWishlisted}
+        slug={assetItem.slug}
+        id={assetItem.id ?? assetItem.assetId}
+        typeOfAsset={typeOfAsset ?? (assetItem.assetType as AssestTypes)}
+        Refetch={Refetch}
+        refetchContent={refetchContent}
+        />
+    </div>
         <Card.Body>
           <Card.Title>
             <span className="title ellipsis">{assetItem.name}</span>

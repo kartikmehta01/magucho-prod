@@ -1,0 +1,142 @@
+/* Variables we might need */
+$primary-color: #0d6efd;
+$danger-color: #dc3545;
+$gray-200: #e9ecef;
+$gray-600: #6c757d;
+$gray-800: #212529;
+
+.refundRule {
+  margin-bottom: none;
+  padding: none;
+  border-radius: 6px;
+  
+  .ruleHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    
+    .ruleTitle {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: $gray-800;
+      margin: 0;
+    }
+    
+    .removeButton {
+      display: flex;
+      align-items: center;
+      color: $gray-600;
+      cursor: pointer;
+      
+      &:hover {
+        color: $danger-color;
+      }
+      
+      span {
+        margin-right: 6px;
+      }
+    }
+  }
+  
+  .ruleLabels {
+    display: flex;
+    margin-bottom: 6px;
+    
+    .percentageLabel {
+      width: 25%;
+      color: $primary-color;
+      font-weight: 500;
+      font-size: 0.9rem;
+      
+      .required {
+        color: $danger-color;
+      }
+    }
+    
+    .timeLabel {
+      width: 60%;
+      color: $primary-color;
+      font-weight: 500;
+      font-size: 0.9rem;
+      
+      .required {
+        color: $danger-color;
+      }
+    }
+  }
+  
+  .ruleInputs {
+    display: flex;
+    gap: 8px;
+    
+    .percentageInput {
+      width: 25%;
+      
+      input {
+        width: 100%;
+        max-width: 400px;
+      }
+    }
+    
+    .timeInputs {
+      width: 60%;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-right: 8px;
+      
+      .daysDropdown, .hoursDropdown {
+        flex-basis: auto;
+        position: relative;
+        min-width: 110px
+        
+        
+        select {
+          width: 40%;
+          appearance: none;
+          background-color: white !important;
+          color: black;
+          padding: 8px 12px;
+          border: 1px solid #ced4da;
+          border-radius: 4px;
+        }
+      }
+    }
+  }
+}
+
+.addMoreButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $gray-800;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 8px;
+  
+  &:hover {
+    background-color: $primary-color;
+  }
+  
+  .plusIcon {
+    margin-left: 6px;
+    font-size: 1.2rem;
+  }
+}
+
+/* Custom select styling */
+.customSelect {
+  background-color: white !important;
+  border: 1px solid #ced4da;
+  color: black;
+  
+  &:focus {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 0.25rem rgba($primary-color, 0.25);
+  }
+} 

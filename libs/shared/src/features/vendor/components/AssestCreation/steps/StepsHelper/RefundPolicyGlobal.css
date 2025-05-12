@@ -1,0 +1,6 @@
+/* Global styles for select options */
+.form-select option {
+  background-color: white !important;
+  color: black !important;
+  padding: 8px !important;
+} 

@@ -14,11 +14,13 @@ import Icon from '../Icon';
 interface IAutoCompleteManualEntryProps {
   addAddress: (val: GoogleAddressType) => void;
   address: GoogleAddressType | null;
+  onMapButtonClick?: () => void;
 }
 
 const AutoCompleteManualEntry = ({
   addAddress,
   address,
+  onMapButtonClick,
 }: IAutoCompleteManualEntryProps) => {
   const {
     register,
@@ -81,10 +83,18 @@ const AutoCompleteManualEntry = ({
     onHide();
   });
 
+  const handleAddManuallyClick = () => {
+    if (onMapButtonClick) {
+      onMapButtonClick();
+    } else {
+      onShow();
+    }
+  };
+
   return (
     <div className="manually-btn-container">
       <span
-        onClick={onShow}
+        onClick={handleAddManuallyClick}
         className="add-address-btn"
       >
         <Icon name="add" height={18} width={18} /> <span>Add Manually</span>

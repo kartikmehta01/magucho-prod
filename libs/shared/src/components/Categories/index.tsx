@@ -36,7 +36,8 @@ const Category = ({
     page,
     search,
   });
-  const categories = data?.data;
+  
+  const categories = data?.data?.filter(category => category.enabled);
 
   if (isLoading) {
     return <LoadingSpinner extraClass="full-page-spinner" />;

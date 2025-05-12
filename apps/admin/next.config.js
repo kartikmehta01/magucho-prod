@@ -9,14 +9,16 @@ const cspHeader = `
     connect-src 'self' data: *.google-analytics.com 
     *.googleapis.com ${process.env.NEXT_PUBLIC_BACKEND_BASE}
     *.facebook.com ${process.env.NEXT_PUBLIC_ASSET_PUBLIC_BUCKET_HOST} 
-    ${process.env.NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST}  *.razorpay.com ;
+    ${process.env.NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST} *.razorpay.com maps.googleapis.com;
     script-src 'self' 'unsafe-eval' 'unsafe-inline'
     razorpay.com *.razorpay.com 
     googletagmanager.com *.googletagmanager.com 
     *.google.com *.googleapis.com *.gstatic.com
-    *.facebook.net;
-    style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data: ${process.env.NEXT_PUBLIC_ASSET_BASE_URL} ${process.env.NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST};
+    *.facebook.net maps.googleapis.com;
+    style-src 'self' 'unsafe-inline' fonts.googleapis.com *.googleapis.com;
+    img-src 'self' blob: data: ${process.env.NEXT_PUBLIC_ASSET_BASE_URL} ${process.env.NEXT_PUBLIC_ASSET_PRIVATE_BUCKET_HOST}
+    *.gstatic.com *.googleapis.com maps.gstatic.com maps.googleapis.com 
+    khms0.googleapis.com khms1.googleapis.com geo0.ggpht.com geo1.ggpht.com geo2.ggpht.com geo3.ggpht.com;
     font-src 'self' fonts.gstatic.com;
     object-src 'none';
     media-src 'self';

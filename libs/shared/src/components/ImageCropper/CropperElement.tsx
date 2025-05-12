@@ -17,6 +17,7 @@ interface CropperElementProps {
   aspectRatio: number;
   cropImage(croppedImage: string): void;
   isForcedJpeg?: boolean;
+  isFirstImage: boolean;
 }
 
 const CropperElement = ({
@@ -25,6 +26,7 @@ const CropperElement = ({
   cropImage,
   setContentType,
   isForcedJpeg = false,
+  isFirstImage,
 }: CropperElementProps) => {
   const [loading, setLoading] = useState(false);
   const [image, setImage] = useState(null);
@@ -59,7 +61,11 @@ const CropperElement = ({
       setError('');
       const reader = new FileReader();
       reader.onload = () => {
-        setImage(reader.result as any);
+        if (!isFirstImage) {
+          cropImage(reader.result as string); // IMMEDIATE UPLOAD
+        } else {
+          setImage(reader.result as any); // PROCEED TO CROP
+        }
       };
       setFileName(getParsedFileName(files[0].name));
       setContentType(isForcedJpeg ? 'image/jpeg' : files[0]?.type);

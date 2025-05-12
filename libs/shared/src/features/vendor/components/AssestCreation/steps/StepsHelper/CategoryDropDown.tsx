@@ -16,6 +16,7 @@ interface CategoryDropDownProps {
   typeOfAsset?: AssestTypes;
   disabled?: boolean;
 }
+
 export default function CategoryDropDown({
   register,
   errors,
@@ -30,13 +31,14 @@ export default function CategoryDropDown({
   useEffect(() => {
     getCategories({ wantDataOnly: true, page: 1, limit: 100 });
   }, []);
+
   useEffect(() => {
     if (response.isSuccess) {
       const categories = response?.data as CategoryItemWithId[];
 
       if (categories?.length) {
         setCategoryList(
-          categories?.map((item) => {
+          categories.map((item) => {
             return {
               label: item.name,
               value: item.id,
@@ -46,6 +48,7 @@ export default function CategoryDropDown({
       }
     }
   }, [response]);
+
   if (categoryList?.length) {
     return (
       <Select
@@ -64,5 +67,5 @@ export default function CategoryDropDown({
       />
     );
   }
-  // return null;
+  return null;
 }

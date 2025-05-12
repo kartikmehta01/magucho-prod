@@ -7,6 +7,7 @@ import { ImageUpload, UploadCategory } from '@/types';
 
 import ImageCropper from '../ImageCropper';
 import { Modal } from '@/React-Bootstrap';
+import { useState, useCallback } from 'react';
 
 export type ImageUploadWithCroperTypes = {
   show: boolean;
@@ -22,6 +23,7 @@ export type ImageUploadWithCroperTypes = {
   hideName?: boolean;
   hideIsPrimary?: boolean;
   isForcedJpeg?: boolean;
+  isFirstImage: boolean;
 };
 
 const ImageUploadWithCroper = ({
@@ -38,7 +40,16 @@ const ImageUploadWithCroper = ({
   hideIsPrimary,
   UploadCategory,
   isForcedJpeg = false,
+  isFirstImage,
 }: ImageUploadWithCroperTypes) => {
+  const [isFirstUpload, setIsFirstUpload] = useState(true);
+
+  // Wrap the setImagePath to track when first upload is done
+  const handleImagePath = useCallback((item: ImageUpload) => {
+    setImagePath(item);
+    setIsFirstUpload(false);  // After first upload, disable cropping
+  }, [setImagePath]);
+
   return (
     <Modal
       show={show}
@@ -50,7 +61,12 @@ const ImageUploadWithCroper = ({
       size="xl"
     >
       <Modal.Header closeButton>
-        <h3 className="modal-inner-title inter-font">{modalTitle}</h3>
+      <h3 className="modal-inner-title inter-font">{modalTitle}</h3>
+  {isFirstImage && (
+    <p className="text-sm text-gray-500">
+      This will appear as the thumbnail for your experience on the Magucho website.
+    </p>
+  )}
       </Modal.Header>
       <Modal.Body>
         <ImageCropper
@@ -58,13 +74,14 @@ const ImageUploadWithCroper = ({
           isForcedJpeg={isForcedJpeg}
           isDefaultPrimary={isDefaultPrimary}
           groupTag={groupTag}
-          setImagePath={setImagePath}
+          setImagePath={handleImagePath}
           aspectRatio={aspectRatio}
           selectedImage={selectedImage}
           hideAlt={hideAlt}
           hideName={hideName}
           hideIsPrimary={hideIsPrimary}
           UploadCategory={UploadCategory}
+          isFirstImage={isFirstUpload}
         />
       </Modal.Body>
     </Modal>

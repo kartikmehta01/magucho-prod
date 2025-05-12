@@ -21,7 +21,7 @@ import { ADD } from '@/assets/images';
 import { AssestTypes } from '@/types';
 import { AssetStatusModalData } from '@/features/vendor/constants/static';
 import { CREATE_ASSET_STEP_5_REMARKS } from 'constants/vendor.validations';
-import CheckBox from '@/elements/CheckBox';
+import Toggle from '@/elements/Toggle';
 import { Form } from '@/React-Bootstrap';
 import HandleConfirmationStatusChange from '@/components/HandleConfirmationStatusChange';
 import Icon from '@/components/Icon';
@@ -248,71 +248,64 @@ export default function AssetRegistrationStep5({
 
   return (
     <Form className="form-card" onSubmit={onSubmitHandler}>
-      <div className="inner-title d-flex align-item-center justify-content-between">
-        Refund Policy
+      <div className="mb-4">
+        <Toggle
+          name="nonRefundable"
+          register={register}
+          errors={errors}
+          checked={noRefundable}
+          id="refund"
+          onChange={(checked) => toggleRefundable()}
+          label="No Refund Policy"
+          description="By enabling this, no refunds will be issued upon cancellation."
+        />
       </div>
-      <CheckBox
-        name="nonRefundable"
-        register={register}
-        errors={errors}
-        checked={noRefundable}
-        id="refund"
-        onChange={toggleRefundable}
-        className="form-check-padding-l-0"
-        label="No refunds will be issued for cancellations."
-      />
+      
       {!noRefundable && (
-        <>
-          <div className="refund-policy-conf">
-            <div className="divider" />
-            <ul className="enter-number-fields mb-2">
-              {POLICY_CONFIGURATION_GUIDE.map((item) => (
-                <li key={item.key}>{item.text}</li>
-              ))}
-            </ul>
-            <div className="divider" />
+        <div className="mb-5">
+          <div className="refund-policy-section mb-4">
+            <h5 className="section-title">Set Your Refund Policy</h5>
+            <p className="section-description">Customise up to 3 refund rules by defining cancellation periods and refund percentages.</p>
+          
+            <div className="example-rules mb-0">
+              <h6 className="example-title">Example Refund Rules</h6>
+              <ul className="mb-0">
+                <li>Rule 1: Cancel at least 10 days before = 50% refund</li>
+                <li>Rule 2: Cancel within 5 days = 25% refund</li>
+                <li>Rule 3: Cancel within 24 hours = 10% refund</li>
+              </ul>
+            </div>
           </div>
-
-          <div className="d-flex align-items-center mb-3">
-            Refund Rules{' '}
-            {!noRefundable && policyList && policyList.length < 3 && (
-              <span onClick={handleAdd} className="ml-1 c-pointer">
-                <Tooltip id={'add-policies'} content="Add refund rules" />
-                <ImageWithPlaceholder
-                  data-tooltip-id="add-policies"
-                  src={ADD}
-                  alt="Add"
-                  width={24}
-                  height={24}
-                  className="action-btn"
-                />
-              </span>
-            )}
-          </div>
-          <ol className="enter-number-fields mb-3">
-            {policyList &&
-              policyList.map((item) => (
-                <div className="d-flex" key={String(item.order)}>
+          
+          <div className="mb-3">
+            <div className="refund-rules-container">
+              {policyList &&
+                policyList.map((item, index) => (
                   <RefundPolicyItem
+                    key={String(item.order)}
                     register={register}
                     errors={errors}
                     item={item}
+                    onDelete={() => handleDelete(item.order)}
                   />
-                  {policyList?.length > 1 && (
-                    <span
-                      className="ml-1 c-pointer"
-                      onClick={() => handleDelete(item.order)}
-                    >
-                      <Icon name="delete" height={15} width={15} />
-                    </span>
-                  )}
-                </div>
-              ))}
-            {errors?.policies && (
-              <p className="text-danger mt-2">{errors.policies.message}</p>
-            )}
-          </ol>
-        </>
+                ))}
+              {errors?.policies && (
+                <p className="text-danger mt-2">{errors.policies.message}</p>
+              )}
+              
+              {policyList && policyList.length < 3 && (
+                <button 
+                  type="button" 
+                  className="add-more-button mt-3" 
+                  onClick={handleAdd}
+                >
+                  Add More
+                  <span className="plus-icon">+</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
       )}
 
       <div className="mt-3">
@@ -330,6 +323,7 @@ export default function AssetRegistrationStep5({
           )}
         />
       </div>
+      
       <StepperFooter<AssetCreateStepPageProps>
         pre={pre}
         is_submit={true}

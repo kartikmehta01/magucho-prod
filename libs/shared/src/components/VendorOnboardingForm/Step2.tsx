@@ -75,6 +75,7 @@ export default function VendorOnboardingFormStep2({
   };
 
   useEffect(() => {
+    console.log(editableFeilds)
     if (user?.contactNumber) {
       handleOnNumberChange(user?.contactNumber);
     } else {

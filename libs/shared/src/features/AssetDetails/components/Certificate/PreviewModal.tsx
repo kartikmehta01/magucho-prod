@@ -123,6 +123,7 @@ const PreviewModal = ({
             setImagePath={handleAddLogo}
             showModal={setShowModal}
             UploadCategory={UploadCategory.CERTIFICATE_LOGO}
+            isFirstImage={true}
           />
         )}
       </Modal.Body>

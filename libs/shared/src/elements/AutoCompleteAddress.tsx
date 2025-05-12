@@ -24,6 +24,7 @@ interface LocationPropsType extends InputProps {
   typeOfAssest?: AssestTypes;
   defaultLocationName?: string;
   defaultAddressName?: string;
+  onMapButtonClick?: () => void;
 }
 
 const AutoCompleteAddress = ({
@@ -46,6 +47,7 @@ const AutoCompleteAddress = ({
   index = 1,
   defaultLocationName = 'locationName',
   defaultAddressName = 'addressDetails',
+  onMapButtonClick,
 }: LocationPropsType) => {
   const [address, setAddress] = useState<GoogleAddressType | null>(null);
   const [locationName, setLocationName] = useState<string | null>(null);
@@ -169,6 +171,7 @@ const AutoCompleteAddress = ({
           defaultValue={defaultValue as string}
           required={required}
           typeOfAssest={typeOfAssest}
+          onMapButtonClick={onMapButtonClick}
         />
       </Col>
     </>

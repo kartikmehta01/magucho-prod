@@ -339,6 +339,7 @@ const UploadImages = memo(
               { ...item, actionType: ActionType.CREATE },
             ]);
           }}
+          isFirstImage={true}
         />
       </>
     );

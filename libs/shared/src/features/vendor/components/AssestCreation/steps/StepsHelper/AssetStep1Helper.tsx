@@ -2,7 +2,7 @@
 
 import { AssestTypes, LocationWithAddress, UploadCategory } from '@/types';
 import { AssetCreateStepPageProps, buttonTypes } from '@/features/vendor/types';
-import { Col, Form, Row } from '@/React-Bootstrap';
+import { Col, Form, Row, Modal, Button } from '@/React-Bootstrap';
 import { FilterSearchUrls, mappedInfoDescription } from 'constants/static';
 import Select, { OptionsProps } from '@/elements/Select';
 import {
@@ -11,7 +11,7 @@ import {
   hasValidationRules,
   removePreviewBeforeUploadCall,
 } from 'lib/helper/functional';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import {
   useCreateUpdateAssetStepOneMutation,
   useGetTaxSlabOptionsQuery,
@@ -36,6 +36,80 @@ import { useGetOptionsDataQuery } from '@/service/tagsApi';
 import useResponse from 'hooks/useResponse';
 import { useSearchParams } from 'next/navigation';
 import { yupResolver } from '@hookform/resolvers/yup';
+import Icon from '@/components/Icon';
+import dynamic from 'next/dynamic';
+import Script from 'next/script';
+import GoogleAddress from 'elements/GoogleAddress';
+
+// Define the libraries type for Google Maps
+const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = ["places", "geometry"];
+
+// Map container style
+const mapContainerStyle = {
+  width: '100%',
+  height: '400px',
+};
+
+// Default center for India
+const DEFAULT_CENTER = {
+  lat: 20.5937,
+  lng: 78.9629
+};
+
+// Load Google Maps dynamically to avoid SSR issues
+const GoogleMap = dynamic(() => 
+  import('./GoogleMap').then(mod => mod.default), { 
+    ssr: false,
+    loading: () => (
+      <div className="text-center p-4">
+        <div className="spinner-border text-primary" role="status"></div>
+        <p className="mt-2">Loading map...</p>
+      </div>
+    )
+  }
+);
+
+// Define API Key - ensure it's properly formatted with billing enabled
+const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || 'AIzaSyD4YHs4GGV3cDEvys9147C4FiO2bRv7In8';
+
+// Interactive Map Component using Google Maps
+const InteractiveMap = ({ 
+  initialLat, 
+  initialLng, 
+  onLocationChange 
+}: { 
+  initialLat: string, 
+  initialLng: string, 
+  onLocationChange: (lat: string, lng: string) => void 
+}) => {
+  // Convert string coordinates to numbers, or use default values
+  const position = {
+    lat: parseFloat(initialLat || "0") || DEFAULT_CENTER.lat,
+    lng: parseFloat(initialLng || "0") || DEFAULT_CENTER.lng
+  };
+
+  // Force position to be within a valid range
+  if (position.lat < -90 || position.lat > 90) {
+    position.lat = DEFAULT_CENTER.lat;
+  }
+  if (position.lng < -180 || position.lng > 180) {
+    position.lng = DEFAULT_CENTER.lng;
+  }
+
+  console.log("Map position:", position);
+
+  return (
+    <div>
+      <GoogleMap 
+        position={position} 
+        onPositionChange={(pos) => {
+          onLocationChange(pos.lat.toString(), pos.lng.toString());
+        }}
+        apiKey={GOOGLE_MAPS_API_KEY}
+      />
+    </div>
+  );
+};
 
 export default function AssetStep1Helper({
   next,
@@ -74,6 +148,9 @@ export default function AssetStep1Helper({
   const [taxSlabOptions, setTaxSlabOptions] = useState<OptionsProps[]>([]);
   const [debouncedInputValue, setDebouncedInputValue] = useState<string>('');
   const [searchText, setSearchText] = useState<string>('');
+  const [showMapModal, setShowMapModal] = useState<boolean>(false);
+  const [locationCoords, setLocationCoords] = useState<{ lat?: string, long?: string } | null>(null);
+
   useEffect(() => {
     if (taxSlabOptions.length) {
       const filteredItem = taxSlabOptions.find((item: OptionsProps) =>
@@ -290,209 +367,493 @@ export default function AssetStep1Helper({
     trigger('images');
   }, []);
 
-  return (
-    <Form className="form-card" onSubmit={OnSubmitHandler}>
-      <div className="inner-title">Basic Information</div>
-      <Row>
-        <Col md={4}>
-          <Input
-            label={`${typeOfAssest} Name`}
-            name="name"
-            placeholder="Name"
-            type="text"
-            register={register}
-            errors={errors}
-            hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.NAME.replace(
-              'asset',
-              typeOfAssest,
-            )}
-            disabled={isDisabled}
-            required={hasValidationRules('name', CREATE_ASSET_STEP_1)}
-          />
-        </Col>
-        <Col md={8}>
-          <AssetImageUpload
-            isForcedJpeg={true}
-            errors={errors}
-            getValues={getValues}
-            setImageData={handleImageChange}
-            isViewOnly={isDisabled}
-            name="images"
-            required={hasValidationRules('images', CREATE_ASSET_STEP_1)}
-            imageList={assetDetails?.images}
-            UploadCategory={UploadCategory.ASSET_IMAGE}
-          />
-        </Col>
-        <Col md={4}>
-          <CategoryDropDown
-            disabled={isDisabled}
-            register={register}
-            errors={errors}
-            typeOfAsset={typeOfAssest}
-            schema={CREATE_ASSET_STEP_1}
-          />
-        </Col>
-        <Col md={8}>
-          <MultiTagInput
-            maxCharLength={30}
-            name="tags"
-            register={register}
-            errors={errors}
-            disabled={isDisabled}
-            setValue={setValue}
-            onInput={(e: string) => handleSearch(e)}
-            required={hasValidationRules('tags', CREATE_ASSET_STEP_1)}
-            suggestions={listOfSuggestionsTags ?? []}
-            label="Tags"
-            placeholder={'Add upto 5 tags'}
-            hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.TAGS.replace(
-              'asset',
-              typeOfAssest,
-            )}
-            defaultTags={createLabelsFromValues(assetDetails?.tags ?? [])}
-            allowNew={true}
-            maxLength={5}
-          />
-        </Col>
-        <Col md={12}>
-          <Input
-            label="Short description"
-            name="shortDescription"
-            placeholder="Short Description"
-            type="text"
-            register={register}
-            errors={errors}
-            hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.SHORT_DESCRIPTION.replace(
-              'asset',
-              typeOfAssest,
-            )}
-            disabled={isDisabled}
-            required={hasValidationRules(
-              'shortDescription',
-              CREATE_ASSET_STEP_1,
-            )}
-          />
-        </Col>
-        <Col md={12}>
-          <TextEditor
-            handleContentChange={handleDescriptionChange}
-            label="Description"
-            defaultValue={assetDetails?.description}
-            name="description"
-            errors={errors}
-            externalError={errors?.description?.message}
-            hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.DESCRIPTION.replace(
-              'asset',
-              typeOfAssest,
-            )}
-            disabled={isDisabled}
-            required={hasValidationRules('description', CREATE_ASSET_STEP_1)}
-          />
-        </Col>
-      </Row>
-
-      <div className="divider" />
-      <div className="inner-title">Additonal Information</div>
-      <Row>
-        <Col md={12}>
-          <Row>
-            <AutoCompleteAddress
-              register={register}
-              setValue={(_: string, value: any) => {
-                handlePrimaryLocation(value);
-              }}
-              label="Location address (select or manually add)"
-              name="primaryLocation"
-              placeholder="Location address"
-              type="text"
-              errors={locationError}
-              hoverTitleName={mappedInfoDescription.ASSET_CREATION_INFO.HOME.PRIMARY_LOCATION_NAME.replace(
-                'asset',
-                typeOfAssest,
-              )}
-              hoverTitleAddress={mappedInfoDescription.ASSET_CREATION_INFO.HOME.PRIMARY_LOCATION_ADDRESS.replace(
-                'asset',
-                typeOfAssest,
-              )}
-              md={8}
-              disabled={isDisabled}
-              item={assetDetails?.primaryLocation}
-              required={true}
-              defaultLocationName="locationname"
-              defaultAddressName="addressdetails"
-            />
-          </Row>
-        </Col>
-        <Col md={4}>
-          <Input
-            label="Regular Booking Price"
-            name="bookingPrice"
-            placeholder="Booking Price In rupees"
-            type="number"
-            min={0}
-            max={NUMBER.TEN_MILLION}
-            register={register}
-            errors={errors}
-            hoverTitle={
-              mappedInfoDescription.ASSET_CREATION_INFO.HOME.BOOKING_PRICE
+  const handleShowMapClick = () => {
+    const locationValue = getValues('primaryLocation');
+    
+    if (locationValue?.lat && locationValue?.long) {
+      setLocationCoords({
+        lat: String(locationValue.lat),
+        long: String(locationValue.long)
+      });
+      setShowMapModal(true);
+    } else if (locationValue?.address) {
+      // If we have an address but no coordinates, geocode the address to get coordinates
+      if (window.google && window.google.maps) {
+        const geocoder = new window.google.maps.Geocoder();
+        geocoder.geocode({ address: locationValue.address }, 
+          (results: any, status: any) => {
+            if (status === 'OK' && results && results.length > 0) {
+              const location = results[0].geometry.location;
+              setLocationCoords({
+                lat: String(location.lat()),
+                long: String(location.lng())
+              });
+              setShowMapModal(true);
+            } else {
+              // If geocoding fails, fall back to default
+              setLocationCoords({
+                lat: String(DEFAULT_CENTER.lat),
+                long: String(DEFAULT_CENTER.lng)
+              });
+              setShowMapModal(true);
             }
-            disabled={isDisabled}
-            required={hasValidationRules('bookingPrice', CREATE_ASSET_STEP_1)}
-          />
-        </Col>
-        <Col md={4}>
-          <Input
-            label="Quantity"
-            name="quantity"
-            placeholder="Quantity"
-            type="number"
-            register={register}
-            errors={errors}
-            required={hasValidationRules('quantity', CREATE_ASSET_STEP_1)}
-            hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.QUANTITY}
-            disabled={isDisabled}
-          />
-        </Col>
-        <Col md={4}>
-          <Select
-            label="Select a Tax Slab"
-            name="taxSlabId"
-            register={register}
-            errors={errors}
-            defaultValue={''}
-            disabledOption={''}
-            options={[
-              { label: 'Select Tax Slab', value: '' },
-              ...taxSlabOptions,
-            ]}
-            required={hasValidationRules('taxSlabId', CREATE_ASSET_STEP_1)}
-            hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.TAX_SLAB}
-            disabled={isDisabled}
-          />
-        </Col>
-      </Row>
-      <StepperFooter<AssetCreateStepPageProps>
-        typeOfAssest={typeOfAssest}
-        isUpdate={!!assetDetails?.id}
-        disabled={isLoading}
-        type={buttonTypes.submit}
-        cancle={cancle}
-      />
-      <ConfirmationModal
-        title={APPROVED_MODAL_MESSAGES.title}
-        content={APPROVED_MODAL_MESSAGES.content}
-        open={modalOpen}
-        onClose={() => {
-          setModalOpen(false);
-        }}
-        onYes={() => {
-          // setModalOpen(false);
-          OnSubmitHandler();
-        }}
-        onNoClick={() => {
-          setModalOpen(false);
-        }}
-      />
-    </Form>
+          });
+      } else {
+        // Google Maps not loaded yet, use default
+        setLocationCoords({
+          lat: String(DEFAULT_CENTER.lat),
+          long: String(DEFAULT_CENTER.lng)
+        });
+        setShowMapModal(true);
+      }
+    } else {
+      // No location info at all, use default
+      setLocationCoords({
+        lat: String(DEFAULT_CENTER.lat),
+        long: String(DEFAULT_CENTER.lng)
+      });
+      setShowMapModal(true);
+    }
+  };
+
+  const handleLocationChange = (lat: string, lng: string) => {
+    // Store the coordinates in state for later use
+    const newCoords = {
+      lat,
+      long: lng
+    };
+    setLocationCoords(newCoords);
+    
+    // Optionally, you could immediately fetch address info here too, 
+    // but for performance reasons we'll do that only when saving
+  };
+
+  const handleSaveLocation = () => {
+    if (locationCoords?.lat && locationCoords?.long) {
+      // Use Google Maps Geocoding API to get address from coordinates
+      if (window.google && window.google.maps) {
+        const geocoder = new window.google.maps.Geocoder();
+        const latLng = new window.google.maps.LatLng(
+          parseFloat(locationCoords.lat || "0"), 
+          parseFloat(locationCoords.long || "0")
+        );
+        
+        geocoder.geocode({ location: latLng }, 
+          (results: any, status: any) => {
+            if (status === 'OK' && results && results.length > 0) {
+              // Extract address components
+              const addressComponents = results[0].address_components;
+              let city = '';
+              let state = '';
+              let placeName = '';
+              
+              // Extract city, state and place name from address components
+              for (const component of addressComponents) {
+                if (component.types.includes('locality')) {
+                  city = component.long_name;
+                } else if (component.types.includes('administrative_area_level_1')) {
+                  state = component.long_name;
+                } else if (component.types.includes('sublocality_level_1') || 
+                           component.types.includes('neighborhood')) {
+                  placeName = component.long_name;
+                }
+              }
+              
+              // If we don't have a place name, try to use the first part of the formatted address
+              if (!placeName && results[0].formatted_address) {
+                const addressParts = results[0].formatted_address.split(',');
+                if (addressParts.length > 0) {
+                  placeName = addressParts[0].trim();
+                }
+              }
+              
+              // Update the form fields with the geocoded address
+              const currentLocation = getValues('primaryLocation') || {};
+              const humanReadableAddress = results[0].formatted_address || 'Selected location';
+              
+              const updatedLocation = {
+                ...currentLocation,
+                lat: parseFloat(locationCoords.lat || "0"),
+                long: parseFloat(locationCoords.long || "0"),
+                address: humanReadableAddress,
+                city: city || currentLocation.city || '',
+                state: state || currentLocation.state || '',
+                name: placeName || currentLocation.name || 'Selected location',
+              };
+              
+              // Update both the primaryLocation object and the visible form fields
+              setValue('primaryLocation', updatedLocation);
+              setValue('addressdetails', humanReadableAddress);
+              setValue('locationname', updatedLocation.name);
+              
+              // Trigger validation
+              trigger('primaryLocation');
+              setShowMapModal(false);
+            } else {
+              // If first geocoding attempt fails, try again with a different approach
+              geocoder.geocode(
+                { 
+                  location: {
+                    lat: parseFloat(locationCoords.lat || "0"),
+                    lng: parseFloat(locationCoords.long || "0")
+                  }
+                }, 
+                (retryResults: any, retryStatus: any) => {
+                  if (retryStatus === 'OK' && retryResults && retryResults.length > 0) {
+                    // Successfully got address on second attempt
+                    const addressComponents = retryResults[0].address_components;
+                    let placeName = '';
+                    let city = '';
+                    let state = '';
+                    let pincode = '';
+                    
+                    // Extract detailed address components
+                    for (const component of addressComponents) {
+                      if (component.types.includes('sublocality_level_1') || 
+                          component.types.includes('neighborhood') ||
+                          component.types.includes('locality')) {
+                        placeName = component.long_name;
+                      } else if (component.types.includes('administrative_area_level_2')) {
+                        city = component.long_name;
+                      } else if (component.types.includes('administrative_area_level_1')) {
+                        state = component.long_name;
+                      } else if (component.types.includes('postal_code')) {
+                        pincode = component.long_name;
+                      }
+                    }
+                    
+                    // If city not found, try to use locality as city
+                    if (!city) {
+                      for (const component of addressComponents) {
+                        if (component.types.includes('locality')) {
+                          city = component.long_name;
+                          break;
+                        }
+                      }
+                    }
+                    
+                    // If we still don't have a place name, use first component or point of interest
+                    if (!placeName) {
+                      for (const component of addressComponents) {
+                        if (component.types.includes('point_of_interest') || 
+                            component.types.includes('route')) {
+                          placeName = component.long_name;
+                          break;
+                        }
+                      }
+                      
+                      // Last resort: use first component if available
+                      if (!placeName && addressComponents.length > 0) {
+                        placeName = addressComponents[0].long_name;
+                      }
+                    }
+                    
+                    // Create a formatted address
+                    const currentLocation = getValues('primaryLocation') || {};
+                    const humanReadableAddress = retryResults[0].formatted_address;
+                    
+                    const updatedLocation = {
+                      ...currentLocation,
+                      lat: parseFloat(locationCoords.lat || "0"),
+                      long: parseFloat(locationCoords.long || "0"),
+                      address: humanReadableAddress,
+                      name: placeName || 'Selected location',
+                      city: city || '',
+                      state: state || '',
+                      pincode: pincode || ''
+                    };
+                    
+                    setValue('primaryLocation', updatedLocation);
+                    setValue('addressdetails', humanReadableAddress);
+                    setValue('locationname', updatedLocation.name);
+                    trigger('primaryLocation');
+                    setShowMapModal(false);
+                  } else {
+                    // Both geocoding attempts failed, format in a readable way
+                    const currentLocation = getValues('primaryLocation') || {};
+                    const lat = parseFloat(locationCoords.lat || "0").toFixed(6);
+                    const lng = parseFloat(locationCoords.long || "0").toFixed(6);
+                    const humanReadableAddress = `Location at coordinates ${lat}, ${lng}`;
+                    
+                    const updatedLocation = {
+                      ...currentLocation,
+                      lat: parseFloat(locationCoords.lat || "0"),
+                      long: parseFloat(locationCoords.long || "0"),
+                      address: humanReadableAddress,
+                      name: currentLocation.name || 'Map location',
+                    };
+                    
+                    setValue('primaryLocation', updatedLocation);
+                    setValue('addressdetails', humanReadableAddress);
+                    setShowMapModal(false);
+                  }
+                }
+              );
+            }
+          });
+      } else {
+        // If Google Maps is not available, just use the coordinates
+        const currentLocation = getValues('primaryLocation') || {};
+        // Format the coordinates with fewer decimal places
+        const lat = parseFloat(locationCoords.lat || "0").toFixed(6);
+        const lng = parseFloat(locationCoords.long || "0").toFixed(6);
+        const humanReadableAddress = `Location at coordinates ${lat}, ${lng}`;
+        
+        const updatedLocation = {
+          ...currentLocation,
+          lat: parseFloat(locationCoords.lat || "0"),
+          long: parseFloat(locationCoords.long || "0"),
+          address: humanReadableAddress,
+        };
+        
+        setValue('primaryLocation', updatedLocation);
+        setValue('addressdetails', humanReadableAddress);
+        setShowMapModal(false);
+      }
+    } else {
+      // If no coordinates, just close the modal
+      setShowMapModal(false);
+    }
+  };
+
+  return (
+    <>
+      <Form className="form-card" onSubmit={OnSubmitHandler}>
+        <div className="inner-title">Basic Information</div>
+        <Row>
+          <Col md={4}>
+            <Input
+              label={`${typeOfAssest} Name`}
+              name="name"
+              placeholder="Name"
+              type="text"
+              register={register}
+              errors={errors}
+              hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.NAME.replace(
+                'asset',
+                typeOfAssest,
+              )}
+              disabled={isDisabled}
+              required={hasValidationRules('name', CREATE_ASSET_STEP_1)}
+            />
+          </Col>
+          <Col md={8}>
+            <AssetImageUpload
+              isForcedJpeg={true}
+              errors={errors}
+              getValues={getValues}
+              setImageData={handleImageChange}
+              isViewOnly={isDisabled}
+              name="images"
+              required={hasValidationRules('images', CREATE_ASSET_STEP_1)}
+              imageList={assetDetails?.images}
+              UploadCategory={UploadCategory.ASSET_IMAGE}
+            />
+          </Col>
+          <Col md={4}>
+            <CategoryDropDown
+              disabled={isDisabled}
+              register={register}
+              errors={errors}
+              typeOfAsset={typeOfAssest}
+              schema={CREATE_ASSET_STEP_1}
+            />
+          </Col>
+          <Col md={8}>
+            <MultiTagInput
+              maxCharLength={30}
+              name="tags"
+              register={register}
+              errors={errors}
+              disabled={isDisabled}
+              setValue={setValue}
+              onInput={(e: string) => handleSearch(e)}
+              required={hasValidationRules('tags', CREATE_ASSET_STEP_1)}
+              suggestions={listOfSuggestionsTags ?? []}
+              label="Tags"
+              placeholder={'Add upto 5 tags'}
+              hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.TAGS.replace(
+                'asset',
+                typeOfAssest,
+              )}
+              defaultTags={createLabelsFromValues(assetDetails?.tags ?? [])}
+              allowNew={true}
+              maxLength={5}
+            />
+          </Col>
+          <Col md={12}>
+            <Input
+              label="Short description"
+              name="shortDescription"
+              placeholder="Short Description"
+              type="text"
+              register={register}
+              errors={errors}
+              hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.SHORT_DESCRIPTION.replace(
+                'asset',
+                typeOfAssest,
+              )}
+              disabled={isDisabled}
+              required={hasValidationRules(
+                'shortDescription',
+                CREATE_ASSET_STEP_1,
+              )}
+            />
+          </Col>
+          <Col md={12}>
+            <TextEditor
+              handleContentChange={handleDescriptionChange}
+              label="Description"
+              defaultValue={assetDetails?.description}
+              name="description"
+              errors={errors}
+              externalError={errors?.description?.message}
+              hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.DESCRIPTION.replace(
+                'asset',
+                typeOfAssest,
+              )}
+              disabled={isDisabled}
+              required={hasValidationRules('description', CREATE_ASSET_STEP_1)}
+            />
+          </Col>
+        </Row>
+
+        <div className="divider" />
+        <div className="inner-title">Additonal Information</div>
+        <Row>
+          <Col md={12}>
+            <Row className="position-relative">
+              <AutoCompleteAddress
+                register={register}
+                setValue={(_: string, value: any) => {
+                  handlePrimaryLocation(value);
+                }}
+                label="Location address (select or manually add)"
+                name="primaryLocation"
+                placeholder="Location address"
+                type="text"
+                errors={locationError}
+                hoverTitleName={mappedInfoDescription.ASSET_CREATION_INFO.HOME.PRIMARY_LOCATION_NAME.replace(
+                  'asset',
+                  typeOfAssest,
+                )}
+                hoverTitleAddress={mappedInfoDescription.ASSET_CREATION_INFO.HOME.PRIMARY_LOCATION_ADDRESS.replace(
+                  'asset',
+                  typeOfAssest,
+                )}
+                md={8}
+                disabled={isDisabled}
+                item={assetDetails?.primaryLocation}
+                required={true}
+                defaultLocationName="locationname"
+                defaultAddressName="addressdetails"
+                onMapButtonClick={handleShowMapClick}
+              />
+            </Row>
+          </Col>
+          <Col md={4}>
+            <Input
+              label="Regular Booking Price"
+              name="bookingPrice"
+              placeholder="Booking Price In rupees"
+              type="number"
+              min={0}
+              max={NUMBER.TEN_MILLION}
+              register={register}
+              errors={errors}
+              hoverTitle={
+                mappedInfoDescription.ASSET_CREATION_INFO.HOME.BOOKING_PRICE
+              }
+              disabled={isDisabled}
+              required={hasValidationRules('bookingPrice', CREATE_ASSET_STEP_1)}
+            />
+          </Col>
+          <Col md={4}>
+            <Input
+              label="Quantity"
+              name="quantity"
+              placeholder="Quantity"
+              type="number"
+              register={register}
+              errors={errors}
+              required={hasValidationRules('quantity', CREATE_ASSET_STEP_1)}
+              hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.QUANTITY}
+              disabled={isDisabled}
+            />
+          </Col>
+          <Col md={4}>
+            <Select
+              label="Select a Tax Slab"
+              name="taxSlabId"
+              register={register}
+              errors={errors}
+              defaultValue={''}
+              disabledOption={''}
+              options={[
+                { label: 'Select Tax Slab', value: '' },
+                ...taxSlabOptions,
+              ]}
+              required={hasValidationRules('taxSlabId', CREATE_ASSET_STEP_1)}
+              hoverTitle={mappedInfoDescription.ASSET_CREATION_INFO.HOME.TAX_SLAB}
+              disabled={isDisabled}
+            />
+          </Col>
+        </Row>
+        <StepperFooter<AssetCreateStepPageProps>
+          typeOfAssest={typeOfAssest}
+          isUpdate={!!assetDetails?.id}
+          disabled={isLoading}
+          type={buttonTypes.submit}
+          cancle={cancle}
+        />
+        <ConfirmationModal
+          title={APPROVED_MODAL_MESSAGES.title}
+          content={APPROVED_MODAL_MESSAGES.content}
+          open={modalOpen}
+          onClose={() => {
+            setModalOpen(false);
+          }}
+          onYes={() => {
+            OnSubmitHandler();
+          }}
+          onNoClick={() => {
+            setModalOpen(false);
+          }}
+        />
+
+        <Modal show={showMapModal} onHide={() => setShowMapModal(false)} size="lg" centered backdrop="static">
+          <Modal.Header closeButton>
+            <Modal.Title>Select Location</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            {locationCoords && showMapModal && (
+              <>
+                <div className="mb-3">
+                  <h6 className="mb-2 fw-bold">How to select your location:</h6>
+                  <ul className="mb-3">
+                    <li>Search for a location using the search box</li>
+                    <li>Click anywhere on the map to place the marker</li>
+                    <li>Fine-tune by dragging the marker to the exact position</li>
+                  </ul>
+                </div>
+                <InteractiveMap 
+                  initialLat={locationCoords.lat || '0'}
+                  initialLng={locationCoords.long || '0'}
+                  onLocationChange={handleLocationChange}
+                />
+              </>
+            )}
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="secondary" onClick={() => setShowMapModal(false)}>
+              Cancel
+            </Button>
+            <Button variant="primary" onClick={handleSaveLocation}>
+              Save Location
+            </Button>
+          </Modal.Footer>
+        </Modal>
+      </Form>
+    </>
   );
 }

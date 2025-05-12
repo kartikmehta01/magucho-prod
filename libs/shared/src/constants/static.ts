@@ -79,7 +79,7 @@ export const FILE_UPLOAD_SUPPORTED_EXTENSION = [
   'odt',
 ];
 export const COMPANY_TYPE_MESSAGE =
-  'Upon clicking next on this step the company type will be saved and can’t be edited';
+  "Upon clicking next on this step the company type will be saved and can't be edited";
 export const UNLIST_WARNING_MESSAGE =
   'No further bookings will be accepted for this asset, and existing bookings would remain as it is.';
 export const RemarkUrls: RefundUrlsProps = {
@@ -498,7 +498,7 @@ export const name_Descending = 'NAME_DESCENDING';
 export const SUPPORT_MENU = [
   {
     path: APPLICATION_ENDPOINTS.FAQS,
-    label: 'FAQ’s',
+    label: "FAQ's",
   },
   {
     path: APPLICATION_ENDPOINTS.CONTACT_US,
@@ -927,6 +927,10 @@ export const CATEGORY_ACTION_CONTENT = {
     title: 'Delete',
     content: 'Are you sure you want to delete?',
   },
+  ENABLE: {
+    title: 'Enable/Disable Category',
+    content: 'Are you sure you want to change the status of this category?',
+  },
 };
 export const EmptyImage = '/random-image';
 export const KYC_ACTION_CONTENT = {
@@ -1159,6 +1163,8 @@ export const ButtonTexts = {
   VERIFY: 'Verify',
   CONFIRM: 'Confirm',
   CLOSE: 'Close',
+  ENABLE: 'Enable',
+  DISABLE: 'Disable',
 };
 export const statusColors = {
   approved: {
