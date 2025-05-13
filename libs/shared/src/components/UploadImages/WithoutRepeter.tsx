@@ -192,7 +192,6 @@ const UploadImagesWithoutRepeter = ({
         hide={() => setShowUploadModal(false)}
         setImagePath={addUpdateImageData}
         UploadCategory={UploadCategory}
-        isFirstImage={position === 1}
       />
     </Form.Group>
   );
