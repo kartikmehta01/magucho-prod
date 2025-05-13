@@ -89,17 +89,33 @@ $gray-800: #212529;
       .daysDropdown, .hoursDropdown {
         flex-basis: auto;
         position: relative;
-        min-width: 110px
-        
+        min-width: 140px;
         
         select {
-          width: 40%;
+          width: 100%;
           appearance: none;
           background-color: white !important;
           color: black;
           padding: 8px 12px;
           border: 1px solid #ced4da;
           border-radius: 4px;
+          height: 38px;
+          line-height: 1.5;
+          
+          &:focus {
+            box-shadow: none;
+          }
+          
+          option {
+            padding: 8px;
+            cursor: pointer;
+            max-height: 150px;
+            overflow-y: auto;
+            
+            &:hover {
+              background-color: #f8f9fa;
+            }
+          }
         }
       }
     }
@@ -138,5 +154,62 @@ $gray-800: #212529;
   &:focus {
     border-color: $primary-color;
     box-shadow: 0 0 0 0.25rem rgba($primary-color, 0.25);
+  }
+}
+
+/* Custom Dropdown Styles */
+.customDropdown {
+  position: relative;
+  width: 100%;
+  
+  .dropdownHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: white;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    cursor: pointer;
+    color: black;
+    
+    &:hover {
+      border-color: $primary-color;
+    }
+    
+    .dropdownArrow {
+      font-size: 12px;
+      color: $gray-600;
+    }
+  }
+  
+  .dropdownList {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    margin-top: 4px;
+    max-height: 180px; // Height for approximately 6 items
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    .dropdownItem {
+      padding: 8px 12px;
+      cursor: pointer;
+      color: black;
+      
+      &:hover {
+        background-color: $gray-200;
+      }
+      
+      &.selected {
+        background-color: $primary-color;
+        color: white;
+      }
+    }
   }
 } 

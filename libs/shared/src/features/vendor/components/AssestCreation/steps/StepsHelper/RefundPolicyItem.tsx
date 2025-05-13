@@ -6,6 +6,7 @@ import { PolicyDetail } from '@/features/vendor/types';
 import Icon from '@/components/Icon';
 import styles from './RefundPolicyItem.module.scss';
 import './RefundPolicyGlobal.css';
+import CustomDropdown from './CustomDropdown';
 
 interface IRefundPolicyItemProps {
   item: PolicyDetail;
@@ -45,35 +46,27 @@ const RefundPolicyItem = ({
 
   // Generate options for days dropdown (0-31)
   const daysOptions = [
-    <option key="days-label" value="" disabled>
-      Select Days
-    </option>,
-    ...Array.from({ length: 32 }, (_, i) => (
-      <option key={i} value={i}>
-        {i} {i === 1 ? 'Day' : 'Days'}
-      </option>
-    ))
+    { value: 0, label: 'Select Days' },
+    ...Array.from({ length: 32 }, (_, i) => ({
+      value: i,
+      label: `${i} ${i === 1 ? 'Day' : 'Days'}`
+    }))
   ];
 
-  // Generate options for hours dropdown (0-24)
+  // Generate options for hours dropdown (0-23)
   const hoursOptions = [
-    <option key="hours-label" value="" disabled>
-      Select Hours
-    </option>,
-    ...Array.from({ length: 25 }, (_, i) => (
-      <option key={i} value={i}>
-        {i} {i === 1 ? 'Hour' : 'Hours'}
-      </option>
-    ))
+    { value: 0, label: 'Select Hours' },
+    ...Array.from({ length: 24 }, (_, i) => ({
+      value: i,
+      label: `${i} ${i === 1 ? 'Hour' : 'Hours'}`
+    }))
   ];
 
-  const handleDaysChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const value = parseInt(e.target.value, 10);
+  const handleDaysChange = (value: number) => {
     setSelectedDays(value);
   };
 
-  const handleHoursChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const value = parseInt(e.target.value, 10);
+  const handleHoursChange = (value: number) => {
     setSelectedHours(value);
   };
 
@@ -114,29 +107,25 @@ const RefundPolicyItem = ({
         
         <div className={styles.timeInputs}>
           <div className={styles.daysDropdown}>
-            <Form.Select
-              name={`policies[${item.order - 1}].days`}
-              {...register(`policies[${item.order - 1}].days`)}
-              defaultValue={item.days || 0}
+            <CustomDropdown
+              options={daysOptions}
+              value={selectedDays}
               onChange={handleDaysChange}
-              className="form-select"
-              style={{ backgroundColor: 'white', color: 'black' }}
-            >
-              {daysOptions}
-            </Form.Select>
+              placeholder="Select Days"
+              name={`policies[${item.order - 1}].days`}
+              register={register}
+            />
           </div>
           
           <div className={styles.hoursDropdown}>
-            <Form.Select
-              name={`policies[${item.order - 1}].hours`}
-              {...register(`policies[${item.order - 1}].hours`)}
-              defaultValue={item.hours || 0}
+            <CustomDropdown
+              options={hoursOptions}
+              value={selectedHours}
               onChange={handleHoursChange}
-              className="form-select"
-              style={{ backgroundColor: 'white', color: 'black' }}
-            >
-              {hoursOptions}
-            </Form.Select>
+              placeholder="Select Hours"
+              name={`policies[${item.order - 1}].hours`}
+              register={register}
+            />
           </div>
         </div>
       </div>
