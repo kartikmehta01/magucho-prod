@@ -4,6 +4,7 @@ import { memo, useEffect, useMemo, useState } from 'react';
 
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import { Editor } from '@ckeditor/ckeditor5-core';
 import { FieldErrors } from 'react-hook-form';
 import { Form } from '@/React-Bootstrap';
 import { INFO } from '@/assets/images';
@@ -94,7 +95,7 @@ function TextEditor({
           editor={ClassicEditor as any}
           config={editorConfiguration}
           data={defaultValue}
-          onChange={(e, editor) => {
+          onChange={(event, editor: any) => {
             if (startEditing) {
               const data = editor.getData();
               handleContentChange(name, data);

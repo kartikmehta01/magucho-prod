@@ -370,14 +370,16 @@ export default function AssetStep1Helper({
   const handleShowMapClick = () => {
     const locationValue = getValues('primaryLocation');
     
+    // Check if we have coordinates in the location value
     if (locationValue?.lat && locationValue?.long) {
       setLocationCoords({
         lat: String(locationValue.lat),
         long: String(locationValue.long)
       });
       setShowMapModal(true);
-    } else if (locationValue?.address) {
-      // If we have an address but no coordinates, geocode the address to get coordinates
+    } 
+    // If we have an address but no coordinates, try to geocode it
+    else if (locationValue?.address) {
       if (window.google && window.google.maps) {
         const geocoder = new window.google.maps.Geocoder();
         geocoder.geocode({ address: locationValue.address }, 
@@ -390,28 +392,52 @@ export default function AssetStep1Helper({
               });
               setShowMapModal(true);
             } else {
-              // If geocoding fails, fall back to default
-              setLocationCoords({
-                lat: String(DEFAULT_CENTER.lat),
-                long: String(DEFAULT_CENTER.lng)
-              });
+              // If geocoding fails, use the coordinates from assetDetails if available
+              if (assetDetails?.primaryLocation?.lat && assetDetails?.primaryLocation?.long) {
+                setLocationCoords({
+                  lat: String(assetDetails.primaryLocation.lat),
+                  long: String(assetDetails.primaryLocation.long)
+                });
+              } else {
+                // Fall back to default center
+                setLocationCoords({
+                  lat: String(DEFAULT_CENTER.lat),
+                  long: String(DEFAULT_CENTER.lng)
+                });
+              }
               setShowMapModal(true);
             }
           });
       } else {
-        // Google Maps not loaded yet, use default
+        // If Google Maps is not loaded, use coordinates from assetDetails if available
+        if (assetDetails?.primaryLocation?.lat && assetDetails?.primaryLocation?.long) {
+          setLocationCoords({
+            lat: String(assetDetails.primaryLocation.lat),
+            long: String(assetDetails.primaryLocation.long)
+          });
+        } else {
+          // Fall back to default center
+          setLocationCoords({
+            lat: String(DEFAULT_CENTER.lat),
+            long: String(DEFAULT_CENTER.lng)
+          });
+        }
+        setShowMapModal(true);
+      }
+    } else {
+      // No location info at all, use coordinates from assetDetails if available
+      if (assetDetails?.primaryLocation?.lat && assetDetails?.primaryLocation?.long) {
+        setLocationCoords({
+          lat: String(assetDetails.primaryLocation.lat),
+          long: String(assetDetails.primaryLocation.long)
+        });
+      } else {
+        // Fall back to default center
         setLocationCoords({
           lat: String(DEFAULT_CENTER.lat),
           long: String(DEFAULT_CENTER.lng)
         });
-        setShowMapModal(true);
       }
-    } else {
-      // No location info at all, use default
-      setLocationCoords({
-        lat: String(DEFAULT_CENTER.lat),
-        long: String(DEFAULT_CENTER.lng)
-      });
       setShowMapModal(true);
     }
   };
@@ -845,10 +871,10 @@ export default function AssetStep1Helper({
             )}
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="secondary" onClick={() => setShowMapModal(false)}>
+            <Button variant="secondary" onClick={() => setShowMapModal(false)} className="py-0 px-3" style={{ height: '41px', lineHeight: '1', fontSize: '16px' }}>
               Cancel
             </Button>
-            <Button variant="primary" onClick={handleSaveLocation}>
+            <Button variant="primary" onClick={handleSaveLocation} className="py-0 px-3" style={{ height: '41px', lineHeight: '1', fontSize: '16px' }}>
               Save Location
             </Button>
           </Modal.Footer>

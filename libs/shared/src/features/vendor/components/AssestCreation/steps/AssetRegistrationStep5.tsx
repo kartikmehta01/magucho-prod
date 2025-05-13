@@ -269,7 +269,7 @@ export default function AssetRegistrationStep5({
           
             <div className="example-rules mb-0">
               <h6 className="example-title">Example Refund Rules</h6>
-              <ul className="mb-0">
+              <ul className="mb-0" style={{ paddingLeft: '0', listStyle: 'none' }}>
                 <li>Rule 1: Cancel at least 10 days before = 50% refund</li>
                 <li>Rule 2: Cancel within 5 days = 25% refund</li>
                 <li>Rule 3: Cancel within 24 hours = 10% refund</li>

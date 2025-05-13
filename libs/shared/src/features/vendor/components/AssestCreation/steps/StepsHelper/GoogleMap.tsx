@@ -89,8 +89,21 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ position, onPositionChan
       };
       setMarkerPosition(newPosition);
       onPositionChange(newPosition);
+
+      // Add reverse geocoding to update address
+      if (map) {
+        const geocoder = new google.maps.Geocoder();
+        geocoder.geocode({ location: e.latLng }, (results, status) => {
+          if (status === 'OK' && results && results.length > 0) {
+            const address = results[0].formatted_address;
+            if (searchInputRef.current) {
+              searchInputRef.current.value = address;
+            }
+          }
+        });
+      }
     }
-  }, [onPositionChange]);
+  }, [onPositionChange, map]);
 
   // Handle map click
   const onMapClick = useCallback((e: google.maps.MapMouseEvent) => {
@@ -101,8 +114,21 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ position, onPositionChan
       };
       setMarkerPosition(newPosition);
       onPositionChange(newPosition);
+
+      // Add reverse geocoding to update address
+      if (map) {
+        const geocoder = new google.maps.Geocoder();
+        geocoder.geocode({ location: e.latLng }, (results, status) => {
+          if (status === 'OK' && results && results.length > 0) {
+            const address = results[0].formatted_address;
+            if (searchInputRef.current) {
+              searchInputRef.current.value = address;
+            }
+          }
+        });
+      }
     }
-  }, [onPositionChange]);
+  }, [onPositionChange, map]);
 
   // Render loading state
   if (loadError) {
