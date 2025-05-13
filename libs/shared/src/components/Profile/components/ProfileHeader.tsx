@@ -79,7 +79,7 @@ const ProfileHeader = () => {
           hideIsPrimary={true}
           hideName={true}
           UploadCategory={UploadCategory.PROFILE_IMAGE}
-          isFirstImage={false}
+          isFirstImage={true}
         />
       </div>
     </Card>

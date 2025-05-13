@@ -247,6 +247,7 @@ export default function AssetMultiImageUpload({
             { ...item, actionType: ActionType.CREATE },
           ]);
         }}
+        isFirstImage={true}
       />
     </Row>
   );

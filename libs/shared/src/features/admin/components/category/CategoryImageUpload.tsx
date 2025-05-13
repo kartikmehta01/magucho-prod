@@ -179,6 +179,7 @@ export default function CategoryImageUpload({
         hideIsPrimary={true}
         hideName={true}
         UploadCategory={UploadCategory}
+        isFirstImage={true}
       />
     </Col>
   );

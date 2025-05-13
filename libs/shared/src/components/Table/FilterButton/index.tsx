@@ -47,7 +47,7 @@ const FilterButton: React.FC<Props> = ({
       if (val && prefixExist(val)) {
         setFilterValue(val.substring(5));
       } else {
-        setFilterValue(val || '');
+        setFilterValue(val ?? '');
       }
     },
     [setFilterValue],
