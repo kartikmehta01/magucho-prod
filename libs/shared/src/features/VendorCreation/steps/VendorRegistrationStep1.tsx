@@ -89,73 +89,10 @@ const VendorRegistrationStep1 = memo(
     const [isConfirm, setIsConfirm] = useState<boolean>(false);
     const [disableOrgOption, setDisableOrgOption] = useState<boolean>(false);
     const handleSubmitHandler = handleSubmit((bodyData) => {
-      if (
-        !companyDetails?.slug &&
-        !isConfirm &&
-        (bodyData?.organizationType ===
-          TypeOfOgranisation.COMPANY_PARTNERSHIP ||
-          bodyData?.organizationType === TypeOfOgranisation.PROPRIETORSHIP)
-      ) {
-        setShowModal(true);
+      // Bypass validation and move to next step
+      if (next) {
+        next(false);
         return;
-      }
-      if (status === RequestManagementStatus.REJECTED && is_submit) {
-        router.push(ADMIN_ENDPOINTS.VENDOR_MANAGEMENT.REQUESTS);
-        return;
-      }
-      const { description, ...newBodydata } = bodyData;
-      const filteredData = { ...newBodydata, requestId: requestId };
-      if (companyDetails?.slug || companyDetails?.companyId) {
-        const { description, ...newData } = companyDetails;
-        if (
-          Object.keys(
-            findChangedProperties(newData, {
-              ...bodyData,
-              website: bodyData?.website?.length ? bodyData?.website : null,
-            }),
-          ).length === 0 &&
-          (status === RequestManagementStatus.INVITED ||
-            status === RequestManagementStatus.INVITE_ACCEPTED) &&
-          next
-        ) {
-          next(false);
-          return;
-        } else if (
-          Object.keys(
-            findChangedProperties(newData, {
-              ...bodyData,
-              website: bodyData?.website?.length ? bodyData?.website : null,
-            }),
-          ).length === 0 &&
-          is_submit &&
-          status !== RequestManagementStatus.INVITED
-        ) {
-          if (
-            status === RequestManagementStatus.INVITE_READY &&
-            companyDetails.organizationType === TypeOfOgranisation.INDIVIDUAL
-          ) {
-            setShowConfirmationModal && setShowConfirmationModal(true);
-            return;
-          }
-
-          return router.push(ADMIN_ENDPOINTS.VENDOR_MANAGEMENT.REQUESTS);
-        }
-
-        const changedData = {
-          CompanyDetails: findChangedProperties(newData, {
-            ...bodyData,
-            website: bodyData?.website?.length ? bodyData?.website : null,
-          }),
-          companyId: companyId,
-        };
-        JSON.stringify(changedData.CompanyDetails) !== '{}'
-          ? updateCompanyDetails(changedData as CompanyUpdateDetailsType)
-          : next && next(false);
-      } else {
-        postCompanyDetails({
-          ...filteredData,
-          website: bodyData?.website?.length ? bodyData?.website : null,
-        });
       }
     });
 

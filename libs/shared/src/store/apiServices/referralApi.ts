@@ -66,10 +66,10 @@ export const referralAPI = createApi({
       Response<ReferralAssetResp>,
       MakeAssetReferral
     >({
-      query: ({ url, isRequestOnly, whitelistedEmails }) => ({
+      query: ({ url, isRequestOnly, whitelistedEmails, isPublic, all }) => ({
         url: url,
         method: 'PATCH',
-        body: { isRequestOnly, whitelistedEmails },
+        body: { isRequestOnly, whitelistedEmails, isPublic, all },
         headers: {
           'Content-type': 'application/json; charset=UTF-8',
         },

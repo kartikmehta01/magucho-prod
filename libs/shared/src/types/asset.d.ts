@@ -183,6 +183,8 @@ export interface MakeAssetReferral {
   url: string;
   isRequestOnly: boolean;
   whitelistedEmails?: string[];
+  isPublic?: boolean;
+  all?: boolean;
 }
 
 export interface ReferralCreate {
