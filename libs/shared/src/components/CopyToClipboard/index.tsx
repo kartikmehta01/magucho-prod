@@ -28,16 +28,22 @@ const CopyToClipboardButton: React.FC<CopyToClipboardButtonProps> = ({
 
   return (
     <div className="copy-link">
-      <p className="label-text">Copy link to share this product</p>
-      <div className="d-flex align-items-center">
-        <p className="url-text">
-          <span>{label}:</span> {textToCopy}
+      <div className="d-flex align-items-center" style={{
+        border: '1px dashed #ced4da',
+        borderRadius: '4px',
+        padding: '8px 12px',
+        margin: 0,
+        flex: 1
+      }}>
+        <p className="url-text" style={{ margin: 0, flex: 1 }}>
+          {textToCopy}
         </p>
         <p
           onClick={handleCopyClick}
           style={{
             cursor: 'pointer',
             opacity: copied ? 0 : 1,
+            marginLeft: '8px'
           }}
         >
           <CustomImage

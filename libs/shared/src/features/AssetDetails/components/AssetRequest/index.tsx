@@ -273,6 +273,15 @@ export default function AssetRequest({
                   </div>
                 )}
 
+                {accessType === 'link' && (
+                  <div className="mb-3">
+                    <CopyToClipboardButton
+                      textToCopy={referralUrl || ''}
+                      label="Share Link"
+                    />
+                  </div>
+                )}
+
                 <Form.Group className="mb-3" style={{ marginTop: '2rem' }}>
                   <div className="d-flex align-items-center mb-2">
                     <Button
