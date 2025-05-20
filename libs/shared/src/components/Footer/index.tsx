@@ -39,7 +39,7 @@ const Footer = () => {
     <footer
       className={`footer ${
         isBlack ? 'black-footer' : ''
-      } ${getFooterClassForSorts(path)}`}
+      } ${getFooterClassForSorts(path || "")}`}
     >
       <Container>
         {USER_FOOTER_LINKS.map((item) => (

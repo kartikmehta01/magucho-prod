@@ -31,7 +31,7 @@ interface BookingProps {
 const ConformBooking: React.FC<BookingProps> = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const bookingNo = searchParams.get("bookingNo");
+  const bookingNo = searchParams?.get("bookingNo");
 
   // const formatDate = (dateString: string) => {
   //   return moment(new Date(dateString)).format("DD MMM YYYY, hh:mm A");
@@ -46,7 +46,7 @@ const ConformBooking: React.FC<BookingProps> = () => {
       <p className={styles.subHeading}>
       Thank you for your interest!
       <br /> <br />
-      Please note we don’t guarantee serviceability in the requested pincode. <br /> We will notify you if this experience becomes available in your area.
+      Please note we don't guarantee serviceability in the requested pincode. <br /> We will notify you if this experience becomes available in your area.
       </p>
       <div
         className={styles.goBackButton}

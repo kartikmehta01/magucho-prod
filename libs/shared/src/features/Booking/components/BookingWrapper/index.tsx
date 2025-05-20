@@ -35,11 +35,11 @@ const BookingWrapper = memo(
     const params = useSearchParams();
 
     useEffect(() => {
-      const toRemove = params.get('edit');
+      const toRemove = params?.get('edit');
       if (toRemove === null || toRemove === 'false') {
         dispatch(removeBookingData());
       }
-    }, [params.get('edit')]);
+    }, [params?.get('edit'), dispatch]);
 
     const { selectedSlot, slotPriceOptionSelected } = useAppSelector(
       (state) => state.bookingSlice,

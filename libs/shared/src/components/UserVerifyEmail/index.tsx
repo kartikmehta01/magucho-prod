@@ -20,7 +20,7 @@ import { useVerifyEmailMutation } from '@/features/authentication/services/authA
 
 export default function UserVerifyEmail() {
   const searchParams = useSearchParams();
-  const token = searchParams.get('token');
+  const token = searchParams?.get('token');
   const router = useRouter();
 
   const [verifyEmail, response] = useVerifyEmailMutation();

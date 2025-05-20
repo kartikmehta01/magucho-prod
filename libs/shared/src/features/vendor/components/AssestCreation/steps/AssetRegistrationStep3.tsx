@@ -57,13 +57,13 @@ export default function AssetRegistrationStep3({
   const searchParams = useSearchParams();
   useEffect(() => {
     if (
-      (searchParams.get('assetId') === null ||
-        searchParams.get('assetId') === undefined) &&
+      (searchParams?.get('assetId') === null ||
+        searchParams?.get('assetId') === undefined) &&
       setActiveStep
     ) {
       setActiveStep(Steps.step1);
     }
-  }, [searchParams.get('assetId'), setActiveStep]);
+  }, [searchParams?.get('assetId'), setActiveStep]);
 
   const [createAssetStep3ApiRequest, response] =
     useCreateUpdateAssetStepThreeMutation();

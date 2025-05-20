@@ -18,8 +18,8 @@ const ProfileParent = ({ tabs }: { tabs: tabsDetails[] }) => {
   };
 
   useEffect(() => {
-    if (SearchParams.get('activeTab')) {
-      handleMenuItem(SearchParams.get('activeTab') ?? ProfilInfoTabs.PERSONAL);
+    if (SearchParams?.get('activeTab')) {
+      handleMenuItem(SearchParams?.get('activeTab') ?? ProfilInfoTabs.PERSONAL);
     }
   }, [SearchParams]);
 

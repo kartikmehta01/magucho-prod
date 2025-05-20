@@ -19,9 +19,9 @@ export default function Stepper({
   const searchParams = useSearchParams();
   const pagePath = usePathname();
   const router = useRouter();
-  const currentStep = searchParams.get('step');
-  const vendorId = searchParams.get('vendorId');
-  const assetId = searchParams.get('assetId');
+  const currentStep = searchParams?.get('step');
+  const vendorId = searchParams?.get('vendorId');
+  const assetId = searchParams?.get('assetId');
   const indexOfCurrentStep = steps.indexOf(currentStep || 'STEP1');
   if (currentStep && !steps?.includes(currentStep)) {
     const queryParams = vendorId

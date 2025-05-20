@@ -70,7 +70,7 @@ export default function Sidebar({
   }, [STEPPER_DATA]);
 
   useEffect(() => {
-    const typeofOrganisation = searchParams.get('typeofOrganisation');
+    const typeofOrganisation = searchParams?.get('typeofOrganisation');
     const indexOf = stepDataToUse?.steps.indexOf('STEP2');
     if (typeofOrganisation === TypeOfOgranisation.INDIVIDUAL && indexOf >= 0) {
       setStepDataToUse((pre) => {
@@ -86,7 +86,7 @@ export default function Sidebar({
     ) {
       setStepDataToUse(STEPPER_DATA);
     }
-  }, [searchParams.get('typeofOrganisation')]);
+  }, [searchParams?.get('typeofOrganisation')]);
 
   const pathCheck = () => {
     if (SIDE_BAR_DATA) {

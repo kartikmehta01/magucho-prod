@@ -50,9 +50,10 @@ export default function AssetCreate({
   const pagePath = usePathname();
   const searchParams = useSearchParams();
 
+  const step = searchParams?.get('step');
+  const activeSlug = searchParams?.get('assetId');
+
   useEffect(() => {
-    const step = searchParams.get('step');
-    const activeSlug = searchParams.get('assetId');
     if (step) {
       setActiveStep(step);
     }
@@ -72,8 +73,8 @@ export default function AssetCreate({
   }, [searchParams]);
 
   useEffect(() => {
-    const step = searchParams.get('step');
-    const activeSlug = searchParams.get('assetId');
+    const step = searchParams?.get('step');
+    const activeSlug = searchParams?.get('assetId');
     if (callAgain) {
       if (step) {
         setActiveStep(step);

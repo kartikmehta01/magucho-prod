@@ -35,7 +35,7 @@ const Header = () => {
   }, [getAppCookie('authOptions:token')]);
 
   useEffect(() => {
-    if (pathname === '/reset-password' && params.get('token')) {
+    if (pathname === '/reset-password' && params?.get('token')) {
       showModal(ModalName.RESET_PASSWORD);
     }
   }, [pathname]);

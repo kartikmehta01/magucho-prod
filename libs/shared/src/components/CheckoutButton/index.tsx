@@ -66,7 +66,7 @@ export default function CheckoutButton({
   };
 
   useEffect(() => {
-    const ref = params.get('ref');
+    const ref = params?.get('ref');
     if (ref) {
       setRefId(ref);
     }

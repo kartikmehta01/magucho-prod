@@ -37,8 +37,10 @@ export default function AdminVendorBookingDetails({
   const params = useSearchParams();
 
   useEffect(() => {
-    refetch();
-  }, [params.get('activeTab'), refetch]);
+    if (params?.get('activeTab')) {
+      refetch();
+    }
+  }, [params?.get('activeTab'), refetch]);
 
   if (isLoading) {
     return <LoadingSpinner extraClass="listing-spinner" />;

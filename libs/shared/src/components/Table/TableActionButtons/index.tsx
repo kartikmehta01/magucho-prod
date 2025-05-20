@@ -46,11 +46,11 @@ export const TableActionButton: React.FC<Props> = ({
   const [urlToGo, setUrlToGo] = useState<string>('');
   useEffect(() => {
     let symbol = '&';
-    if (searchParams.get('activeTab') === '') {
+    if (searchParams?.get('activeTab') === '') {
       symbol = '?';
-    } else if (!searchParams.get('activeTab')) {
+    } else if (!searchParams?.get('activeTab')) {
       symbol = '?';
-    } else if (searchParams.get('activeTab')) {
+    } else if (searchParams?.get('activeTab')) {
       symbol = '?';
     }
     if (paramkey) {

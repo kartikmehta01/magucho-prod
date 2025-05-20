@@ -26,7 +26,7 @@ const BookingDetails = ({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
-  const bookingNo = searchParams.get("bookingNo");
+  const bookingNo = searchParams?.get("bookingNo") || '';
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { setCampaignCode } = useAppContext();
 

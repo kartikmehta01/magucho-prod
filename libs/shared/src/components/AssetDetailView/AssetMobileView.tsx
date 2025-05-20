@@ -27,7 +27,7 @@ export default function AssetDetailMobileView({
   const pathName = usePathname();
   const BaseURL = String(process.env.NEXT_PUBLIC_APP_URL);
   const shareToSocial = useShare({
-    pathName: pathName,
+    pathName: pathName || "",
     baseUrl: BaseURL,
     callBack: setShareUrl,
   });

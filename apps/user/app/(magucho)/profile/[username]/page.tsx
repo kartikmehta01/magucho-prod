@@ -40,11 +40,12 @@ export default function AboutUs() {
     useState<PersonalRatings[]>();
 
   useEffect(() => {
-    if (params.username) {
-      getProfileInfo(params.username);
-      getProfileInfoAttributes(params.username);
+    const username = params?.username;
+    if (typeof username === 'string') {
+      getProfileInfo(username);
+      getProfileInfoAttributes(username);
     }
-  }, [params.username]);
+  }, [params?.username]);
 
   useEffect(() => {
     if (response.isSuccess) {

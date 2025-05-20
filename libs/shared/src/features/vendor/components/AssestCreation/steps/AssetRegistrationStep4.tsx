@@ -58,13 +58,13 @@ export default function AssetRegistrationStep4({
 
   useEffect(() => {
     if (
-      (searchParams.get('assetId') === null ||
-        searchParams.get('assetId') === undefined) &&
+      (searchParams?.get('assetId') === null ||
+        searchParams?.get('assetId') === undefined) &&
       setActiveStep
     ) {
       setActiveStep(Steps.step1);
     }
-  }, [searchParams.get('assetId'), setActiveStep]);
+  }, [searchParams?.get('assetId'), setActiveStep]);
 
   useEffect(() => {
     if (StatusValidator(assetDetails?.status)) {

@@ -33,7 +33,7 @@ export default function useFilteredUrlParams(objects: ObjectFilteredItem[]) {
 
   const currentUrl = useSearchParams();
   const searchParams = useMemo(
-    () => new URLSearchParams(currentUrl.toString()),
+    () => new URLSearchParams(currentUrl ? currentUrl.toString() : ''),
     [currentUrl],
   );
 

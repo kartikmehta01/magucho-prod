@@ -156,7 +156,7 @@ export default function UrlFilterParser() {
   }, [urlValue, pathName]);
 
   useEffect(() => {
-    paramsUrl ? router.push(pathName + '?' + paramsUrl) : router.push(pathName);
+    paramsUrl ? router.push((pathName ?? '') + '?' + paramsUrl) : router.push(pathName ?? '');
   }, [paramsUrl, router, pathName]);
   return <></>;
 }

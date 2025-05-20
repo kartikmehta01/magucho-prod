@@ -15,7 +15,7 @@ interface BookingProps {
 const ConformBooking: React.FC<BookingProps> = ({isRescheduled=false}) => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const bookingNo = searchParams.get("bookingNo");
+  const bookingNo = searchParams?.get("bookingNo") || '';
 
   // const formatDate = (dateString: string) => {
   //   return moment(new Date(dateString)).format("DD MMM YYYY, hh:mm A");
@@ -29,7 +29,7 @@ const ConformBooking: React.FC<BookingProps> = ({isRescheduled=false}) => {
       <p className={styles.subHeading}>
         Hold tight, your dedicated drive manager will be in touch!
         <br />
-        Your ‘Wonder on Wheels’ awaits you!
+        Your 'Wonder on Wheels' awaits you!
         </p>
       ) : (
         <p className={styles.subHeading}>

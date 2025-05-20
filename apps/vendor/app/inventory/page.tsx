@@ -10,7 +10,7 @@ import { useSearchParams } from 'next/navigation';
 export default function InventoryPage() {
   const searchParams = useSearchParams();
   const [activeView, setActiveView] = useState<InventoryViewType>(() => {
-    const viewParam = searchParams.get('view')?.toUpperCase();
+    const viewParam = searchParams?.get('view')?.toUpperCase();
     return viewParam && Object.values(InventoryViewType).includes(viewParam as InventoryViewType) 
       ? viewParam as InventoryViewType 
       : InventoryViewType.LIST;

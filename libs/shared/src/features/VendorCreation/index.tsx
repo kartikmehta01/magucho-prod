@@ -70,11 +70,11 @@ export default function VendorRegistration() {
     }
   }, [reFetch]);
 
-  const step = searchParams.get('step');
-  const activeId = searchParams.get('vendorId');
-  const activeRequestId = searchParams.get('requestId');
-  const activeTypeOfOrganisation = searchParams.get('typeofOrganisation');
-  const statuskyc = searchParams.get('kycstatus');
+  const step = searchParams?.get('step');
+  const activeId = searchParams?.get('vendorId');
+  const activeRequestId = searchParams?.get('requestId');
+  const activeTypeOfOrganisation = searchParams?.get('typeofOrganisation');
+  const statuskyc = searchParams?.get('kycstatus');
   useEffect(() => {
     if (step) {
       setActiveStep(step);

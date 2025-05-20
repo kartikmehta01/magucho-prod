@@ -85,7 +85,7 @@ export default function ReferralMessage({
       if ('data' in response.error) {
         showToast(response.error.data.message, 'error');
         setIsRaised(false);
-        router.push(pathName);
+        router.push(pathName || "/");
         handleClose();
         return;
       }
@@ -94,7 +94,7 @@ export default function ReferralMessage({
       if ('message' in response.data && response.data.message) {
         refetchServerCalls(`${typeOfAsset}-${slug}`);
         setIsRaised(true);
-        router.push(pathName);
+        router.push(pathName || "/");
         handleClose();
       }
     }

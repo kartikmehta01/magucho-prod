@@ -10,7 +10,7 @@ interface PageCheckProps {
 export default function PageCheckAdmin({ children }: PageCheckProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  if (searchParams.get('kycstatus')) {
+  if (searchParams?.get('kycstatus')) {
     return (
       <Sidebar
         wantStepper={pathname.includes('/vendor/registration')}

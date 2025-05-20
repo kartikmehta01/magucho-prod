@@ -19,16 +19,18 @@ export default function InviteCode({ onValidation }: InviteCodeProps) {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    const codeFromParams = searchParams.get("code");
-    if (codeFromParams) {
-      const formattedCode = codeFromParams.split("?")[0].toUpperCase().split("").slice(0, 6);
-      setCode(formattedCode);
-      
-      if (formattedCode.length === 6) {
-        trackCodeVisit(formattedCode.join(""));
+    if (searchParams) {
+      const codeFromParams = searchParams.get("code");
+      if (codeFromParams) {
+        const formattedCode = codeFromParams.split("?")[0].toUpperCase().split("").slice(0, 6);
+        setCode(formattedCode);
+        
+        if (formattedCode.length === 6) {
+          trackCodeVisit(formattedCode.join(""));
+        }
       }
     }
-  }, []);
+  }, [searchParams]);
 
   const trackCodeVisit = async (codeString: string) => {
     try {

@@ -12,10 +12,10 @@ import { toast, ToastContainer } from "react-toastify";
 const ContactSuccess: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const bookingNo = searchParams.get("bookingNo");
-  const generatedLink = localStorage.getItem("generatedLink");
-  const state = searchParams.get("state");
-  const name = searchParams.get("name");
+  const bookingNo = searchParams?.get("bookingNo") || '';
+  const generatedLink = localStorage.getItem("generatedLink") || '';
+  const state = searchParams?.get("state") || '';
+  const name = searchParams?.get("name") || '';
   useEffect(() => {
     if (state !== "101") {
       toast("Booking link copied to clipboard", {
@@ -32,7 +32,7 @@ const ContactSuccess: React.FC = () => {
       });
     }
     else if(state === "101"){
-      toast(`Booking link shared with ${name ? name?.charAt(0).toUpperCase() + name?.slice(1).toLowerCase() : "office"} over WhatsApp `, {
+      toast(`Booking link shared with ${name ? name.charAt(0).toUpperCase() + name.slice(1).toLowerCase() : "office"} over WhatsApp `, {
         type: "success",
         autoClose: 5000,
         hideProgressBar: false,
@@ -45,7 +45,7 @@ const ContactSuccess: React.FC = () => {
         theme: "dark",
       });
     }
-  }, []);
+  }, [state, name]);
   // const formatDate = (dateString: string) => {
   //   return moment(new Date(dateString)).format("DD MMM YYYY, hh:mm A");
   // };

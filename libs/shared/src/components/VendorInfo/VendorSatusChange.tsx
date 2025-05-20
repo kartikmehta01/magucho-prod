@@ -24,7 +24,7 @@ export default function VendorStatusChange({
     useUpdateRequestStatusMutation();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const requestId = getCookie('requestId') || searchParams.get('requestId');
+  const requestId = getCookie('requestId') || searchParams?.get('requestId') || '';
   const [title, setTitle] = useState<string>('');
   const [content, setContent] = useState<string>('');
   const [changeStatusTo, setChangeStatusTo] = useState<string>('');

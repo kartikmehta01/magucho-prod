@@ -35,8 +35,8 @@ const UserAddresses = ({ role }: { role: ROLES }) => {
   const [showAddressForm, setShowAddressForm] = useState<boolean>(false);
   const [actionType, setActionType] = useState<string>('');
   const [item, setItem] = useState<UserAddressDto | null>(null);
-  const isBooking = SearchParams.get('isBooking');
-  const addressId = SearchParams.get('addressId');
+  const isBooking = SearchParams?.get('isBooking');
+  const addressId = SearchParams?.get('addressId');
   const { data, isLoading } = useGetUserAddressesQuery({});
   const [deleteUserAddress, responseDelete] = useDeleteUserAddressMutation();
 
@@ -154,7 +154,7 @@ const UserAddresses = ({ role }: { role: ROLES }) => {
         onCancel={onClose}
         role={role}
         isBooking={isBooking ?? ''}
-        addressId={addressId}
+        addressId={addressId ?? null}
       />
 
       <ConfirmationModal

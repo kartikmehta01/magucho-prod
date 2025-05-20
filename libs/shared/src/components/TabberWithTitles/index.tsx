@@ -44,13 +44,14 @@ export default function TabberWithTitles({
       setActiveTab(eventKey);
       router.push(`${baseLink}?activeTab=${eventKey}`);
     }
-  }, []);
+  }, [baseLink, router]);
 
   useEffect(() => {
-    if (SearchParams.get('activeTab')) {
-      handleTabChange(SearchParams.get('activeTab'));
+    const activeTabParam = SearchParams?.get('activeTab');
+    if (activeTabParam) {
+      handleTabChange(activeTabParam);
     }
-  }, [SearchParams.get('activeTab')]);
+  }, [SearchParams?.get('activeTab'), handleTabChange]);
 
   return (
     <>

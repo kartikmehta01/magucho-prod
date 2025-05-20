@@ -46,9 +46,9 @@ const VendorInfo = ({ role }: { role: ROLES }) => {
   const [activeTab, setActiveTab] = useState<string>(VendorInfoTabs.INFO);
   const searchParams = useSearchParams();
   const compId =
-    getAppCookie('authOptions:companyId') || searchParams.get('companyId');
+    getAppCookie('authOptions:companyId') || searchParams?.get('companyId');
   const [vendorId, setVendorId] = useState<string>();
-  const requestId = getCookie('requestId') || searchParams.get('requestId');
+  const requestId = getCookie('requestId') || searchParams?.get('requestId');
   const [companyDetails, setCompanyDetails] = useState<CompanyType>();
   const [companyEdit, setCompanyEdit] = useState<boolean>(false);
   const [vendorEdit, setVendorEdit] = useState<boolean>(false);
@@ -61,10 +61,10 @@ const VendorInfo = ({ role }: { role: ROLES }) => {
   const pagePath = usePathname();
 
   useEffect(() => {
-    if (!vendorId && searchParams.get('vendorId')) {
-      setVendorId(searchParams.get('vendorId') as string);
+    if (!vendorId && searchParams?.get('vendorId')) {
+      setVendorId(searchParams?.get('vendorId') as string);
     }
-  }, [router, searchParams.get('vendorId')]);
+  }, [router, searchParams?.get('vendorId')]);
 
   useEffect(() => {
     if (companyDetails?.vendorId) {
@@ -259,10 +259,10 @@ const VendorInfo = ({ role }: { role: ROLES }) => {
     [pagePath, requestId, companyId, activeTab, vendorId],
   );
   useEffect(() => {
-    if (SearchParams.get('activeTab')) {
-      handleTabChange(SearchParams.get('activeTab'));
+    if (SearchParams?.get('activeTab')) {
+      handleTabChange(SearchParams?.get('activeTab'));
     }
-  }, [SearchParams.get('activeTab')]);
+  }, [SearchParams?.get('activeTab')]);
   if (responseCompany?.isLoading || response?.isLoading) {
     return <LoadingSpinner extraClass="listing-spinner" />;
   }

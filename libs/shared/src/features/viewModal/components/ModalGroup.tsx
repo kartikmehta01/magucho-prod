@@ -60,7 +60,7 @@ const ModalGroup = () => {
       )}
       {modalName === ModalName.RESET_PASSWORD && (
         <ResetPasswordModal
-          token={params.get('token')}
+          token={params?.get('token') || ''}
           showModal={showModal}
           setTitle={setMessageText}
           setSubTitle={setSubMessageText}

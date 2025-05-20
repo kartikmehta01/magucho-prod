@@ -38,8 +38,8 @@ export default function ReviewRatingListing({
   const [totalReviews, setTotalReviews] = useState<number>(0);
   const [getRatings, response] = useGetRatingsMutation();
   const [getReviews, responseOfReviews] = useGetReviewsMutation();
-  const pathParts = pathName.split('/');
-  const firstPathSegment = pathParts[1];
+  const pathParts = (pathName ?? '').split('/');
+  const firstPathSegment = pathParts[1] || '';
 
   const filterArgs = useMemo(() => {
     let url;
@@ -57,14 +57,14 @@ export default function ReviewRatingListing({
       pageSize: 5,
       page: 1,
     };
-  }, [pathName, firstPathSegment]);
+  }, [pathName, firstPathSegment, id, isVendor]);
 
   const { pageInfo, setPageInfo, setFuncArgs, next } =
     usePagination<RatingRequest>(getReviews, filterArgs);
 
   useEffect(() => {
     if (id) {
-      const urlTemplate = getRatingUrlTemplate(pathName);
+      const urlTemplate = getRatingUrlTemplate(pathName ?? '');
       if (isVendor) {
         getRatings({
           url: APIS_ENDPOINTS.vendorApiEndpoints.userRatingsVendor.GET_ALL_RATINGS.replace(

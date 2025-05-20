@@ -102,9 +102,9 @@ export const UseEffectController = (
   }, [response]);
 
   useEffect(() => {
-    const step = searchParams.get('step');
+    const step = searchParams?.get('step');
     const vendorId = getCookie('requestId') as string;
-    const activeTypeOfOrganisation = searchParams.get('typeofOrganisation');
+    const activeTypeOfOrganisation = searchParams?.get('typeofOrganisation');
     if (step) {
       setActiveStep(step);
     }
@@ -117,7 +117,7 @@ export const UseEffectController = (
   }, [searchParams]);
 
   useEffect(() => {
-    const step = searchParams.get('step');
+    const step = searchParams?.get('step');
     if (step !== null) {
       setActiveStep(step);
     } else {
