@@ -4,6 +4,7 @@ import {
   useGetReferralAssetCodeMutation,
   useMakeReferralAssetMutation,
 } from '@/service/referralApi';
+import { useCreateDigiLockerUrlMutation, useVerifyEAadhaarMutation } from '@/service/digiLockerApi';
 
 import ConfirmationModal from '@/components/ConfirmationModal';
 import CopyToClipboardButton from '@/components/CopyToClipboard';
@@ -11,6 +12,7 @@ import MultiEmailInput from '@/elements/MultiEmailInput';
 import { ROLES } from '@/features/authentication/types';
 import { ReferralAssetUrl } from '../../types';
 import { showToast } from '@/toast';
+import KYCButton from '../KYCButton';
 
 enum RadioType {
   REFERRAL = 'referral',
@@ -30,6 +32,8 @@ export default function AssetRequest({
 }: AssetRequestProp) {
   const [makeReferralAsset, response] = useMakeReferralAssetMutation();
   const [getReferralAssetCode, getResponse] = useGetReferralAssetCodeMutation();
+  const [createDigiLockerUrl, digiLockerResponse] = useCreateDigiLockerUrlMutation();
+  const [verifyEAadhaar, verifyResponse] = useVerifyEAadhaarMutation();
   const [referralUrl, setReferralUrl] = useState<string>();
   const [changeToReferral, setChangeToReferral] = useState<boolean>(false);
   const [showConfirmation, setShowConfirmation] = useState<boolean>(false);
@@ -39,6 +43,8 @@ export default function AssetRequest({
   const [isPublic, setIsPublic] = useState<boolean>(true);
   const [isAll, setIsAll] = useState<boolean>(true);
   const [accessType, setAccessType] = useState<string>('email');
+  const [digiLockerWindow, setDigiLockerWindow] = useState<Window | null>(null);
+  const [lastRequestId, setLastRequestId] = useState<string>('');
 
   const handleRequest = (val: boolean) => {
     if (val) {
@@ -124,6 +130,52 @@ export default function AssetRequest({
       }
     }
   }, [getResponse]);
+
+  useEffect(() => {
+    // Check if the DigiLocker window was closed
+    const checkWindow = setInterval(() => {
+      if (digiLockerWindow && digiLockerWindow.closed) {
+        console.log('DigiLocker tab was closed');
+        console.log('Calling verify API');
+        
+        if (lastRequestId) {
+          verifyEAadhaar({
+            requestId: lastRequestId,
+            consent: true,
+            timestamp: new Date().toISOString()
+          }).unwrap()
+            .then((response) => {
+              console.log('Verification response:', response);
+              showToast('KYC verification successful', 'success');
+            })
+            .catch((error) => {
+              console.error('Verification error:', error);
+              showToast('Failed to verify KYC details', 'error');
+            });
+        }
+        
+        setDigiLockerWindow(null);
+        clearInterval(checkWindow);
+      }
+    }, 1000);
+
+    return () => {
+      clearInterval(checkWindow);
+    };
+  }, [digiLockerWindow, lastRequestId, verifyEAadhaar]);
+
+  const handleDigiLockerKYC = async () => {
+    try {
+      const response = await createDigiLockerUrl().unwrap();
+      if (response.data?.data?.url) {
+        setLastRequestId(response.data.data.requestId);
+        const newWindow = window.open(response.data.data.url, '_blank');
+        setDigiLockerWindow(newWindow);
+      }
+    } catch (error) {
+      showToast('Failed to initiate KYC process', 'error');
+    }
+  };
 
   return (
     <Container fluid className="product-table form-card">
@@ -345,6 +397,10 @@ export default function AssetRequest({
                     Magucho website. Anyone will be able to request access through the
                     site.
                   </p>
+                  <KYCButton 
+                    disabled={role === ROLES.admin}
+                    className="mt-3"
+                  />
                 </Form.Group>
 
               </Col>

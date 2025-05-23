@@ -54,6 +54,7 @@ import { VendorInventoryAPI } from './apiServices/vendorInventoryApi';
 import { productExperienceAPI } from './apiServices/productExperienceApi';
 import { mentorApi } from './apiServices/mentorApi';
 import { driveExperienceApi } from './apiServices/driveExperienceApi';
+import { digiLockerApi } from './apiServices/digiLockerApi';
 
 
 const rootReducer = combineReducers({
@@ -106,6 +107,7 @@ const rootReducer = combineReducers({
   [userAddressAPI.reducerPath]: userAddressAPI.reducer,
   [mentorApi.reducerPath]: mentorApi.reducer,
   [driveExperienceApi.reducerPath]: driveExperienceApi.reducer,
+  [digiLockerApi.reducerPath]: digiLockerApi.reducer,
 });
 
 const persistConfig = {
@@ -210,7 +212,8 @@ export const setupStore = () => {
         .concat(VendorInventoryAPI.middleware)
         .concat(productExperienceAPI.middleware)
         .concat(mentorApi.middleware)
-        .concat(driveExperienceApi.middleware),
+        .concat(driveExperienceApi.middleware)
+        .concat(digiLockerApi.middleware),
   });
 };
 

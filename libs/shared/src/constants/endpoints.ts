@@ -38,7 +38,9 @@ export const APIS_ENDPOINTS = {
     addBankAccount: '/companies/bank-accounts',
     verifyBankAccount: '/kyc/verifications/bank-account',
   },
-
+  digiLocker: {
+    createUrl: '/digilocker/createUrl'
+  },
   trainingListing: '/trainings',
   allCategories: '/home/categories',
   allCategoriesOptions: '/home/categories-list',
