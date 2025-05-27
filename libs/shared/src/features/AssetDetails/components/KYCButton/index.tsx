@@ -6,9 +6,10 @@ import { showToast } from '@/toast';
 interface KYCButtonProps {
   disabled?: boolean;
   className?: string;
+  style?: React.CSSProperties;
 }
 
-export default function KYCButton({ disabled = false, className = '' }: KYCButtonProps) {
+export default function KYCButton({ disabled = false, className = '', style }: KYCButtonProps) {
   const [createDigiLockerUrl, digiLockerResponse] = useCreateDigiLockerUrlMutation();
   const [verifyEAadhaar, verifyResponse] = useVerifyEAadhaarMutation();
   const [digiLockerWindow, setDigiLockerWindow] = useState<Window | null>(null);
@@ -71,7 +72,10 @@ export default function KYCButton({ disabled = false, className = '' }: KYCButto
         backgroundColor: '#0d6efd',
         border: 'none',
         color: 'white',
-        fontWeight: '500'
+        fontWeight: '500',
+        marginTop: '10px',
+        display: 'block',
+        ...style
       }}
       disabled={disabled || digiLockerResponse.isLoading}
       onClick={handleDigiLockerKYC}

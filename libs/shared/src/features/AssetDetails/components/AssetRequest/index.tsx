@@ -12,7 +12,6 @@ import MultiEmailInput from '@/elements/MultiEmailInput';
 import { ROLES } from '@/features/authentication/types';
 import { ReferralAssetUrl } from '../../types';
 import { showToast } from '@/toast';
-import KYCButton from '../KYCButton';
 
 enum RadioType {
   REFERRAL = 'referral',
@@ -397,10 +396,6 @@ export default function AssetRequest({
                     Magucho website. Anyone will be able to request access through the
                     site.
                   </p>
-                  <KYCButton 
-                    disabled={role === ROLES.admin}
-                    className="mt-3"
-                  />
                 </Form.Group>
 
               </Col>

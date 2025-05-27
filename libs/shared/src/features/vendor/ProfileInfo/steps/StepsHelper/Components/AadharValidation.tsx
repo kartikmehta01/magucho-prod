@@ -19,6 +19,7 @@ import { ROLES } from '@/features/authentication/types';
 import { VALIDATION_MESSAGES } from 'constants/message';
 import { showToast } from '@/toast';
 import { testAadhaar } from '../../../constants';
+import KYCButton from '@/features/AssetDetails/components/KYCButton';
 
 interface AadharValidationPropsType extends ValidationType {
   setIsIdentityVerified?: (value: boolean) => void;
@@ -255,15 +256,10 @@ const AadharValidation = ({
           required={hasValidationRules('aadhaarNumber', schema)}
         />
         {!isOtp && (
-          <Button
-            disabled={
-              (isIdentityVerified && isAddressVerified) || loadingOtpCall
-            }
+          <KYCButton
+            disabled={(isIdentityVerified && isAddressVerified) || loadingOtpCall}
             className={role === ROLES.user ? 'user-btn' : 'modal-btn'}
-            onClick={handleGetOtp}
-          >
-            {loadingOtpCall ? 'Sending...' : 'Send OTP'}
-          </Button>
+          />
         )}
       </div>
 
