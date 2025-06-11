@@ -26,6 +26,7 @@ const VendorRegistrationStep3 = memo(
     const [show, setShow] = useState(false);
     const [refetch, setTableRefetch] = useState<boolean>(false);
     const router = useRouter();
+
     const handleSubmit = (e: any) => {
       e.preventDefault();
       showToast('Submitted Successfully', 'success');
@@ -34,20 +35,17 @@ const VendorRegistrationStep3 = memo(
       }
       router.push(ADMIN_ENDPOINTS.VENDOR_MANAGEMENT.REQUESTS);
     };
+
     const handleRefetch = (e: boolean) => {
       setTableRefetch(e);
     };
+
+    // Show KYC form by default if verification flags are not set
+    const showKycForm = !companyDetails?.isAddressVerified || !companyDetails?.isIdentityVerified;
+
     return (
       <Form className="form-card" onSubmit={handleSubmit}>
-        {companyDetails &&
-        companyDetails?.isAddressVerified &&
-        companyDetails?.isIdentityVerified ? (
-          <ProfileInfoStep3
-            cancle={() => {}}
-            companyId={companyDetails?.id}
-            companyDetails={companyDetails}
-          />
-        ) : (
+        {showKycForm ? (
           <>
             <div>
               <KycModal
@@ -64,7 +62,7 @@ const VendorRegistrationStep3 = memo(
                 }
               />
             </div>
-            {companyId ? (
+            {companyId && (
               <VendorKycTableListing
                 refetch={refetch}
                 setTableRefetch={handleRefetch}
@@ -72,10 +70,14 @@ const VendorRegistrationStep3 = memo(
                 url={APIS_ENDPOINTS.kyc.KYC_DATA}
                 resetUrl={APIS_ENDPOINTS.kyc.RESET_COUNT}
               />
-            ) : (
-              <></>
             )}
           </>
+        ) : (
+          <ProfileInfoStep3
+            cancle={() => {}}
+            companyId={companyDetails?.id}
+            companyDetails={companyDetails}
+          />
         )}
         <StepperFooter<VendorCreateStepPageProps>
           type={buttonTypes.submit}

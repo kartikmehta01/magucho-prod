@@ -41,7 +41,11 @@ const StepRenderer: React.FC<StepRendererProps> = memo(
         return (
           <ProfileInfoStep1
             typeofOrganisation={typeofOrganisation}
-            next={() => setActiveStep(Steps.step2)}
+            next={() =>
+              typeofOrganisation === TypeOfOgranisation.INDIVIDUAL
+                ? setActiveStep(Steps.step3)
+                : setActiveStep(Steps.step2)
+            }
             vendorId={vendorId}
             companyId={companyId}
             setRefetch={setRefetch}
@@ -51,19 +55,22 @@ const StepRenderer: React.FC<StepRendererProps> = memo(
           />
         );
       case Steps.step2:
-        return (
-          <ProfileInfoStep2
-            vendorId={vendorId}
-            companyId={companyId}
-            setRefetch={setRefetch}
-            companyDetails={companyDetails}
-            vendorDetails={vendorDetails}
-            cancle={cancle}
-            is_submit={true}
-            next={() => setActiveStep(Steps.step3)}
-            pre={() => setActiveStep(Steps.step1)}
-          />
-        );
+        if (typeofOrganisation !== TypeOfOgranisation.INDIVIDUAL) {
+          return (
+            <ProfileInfoStep2
+              vendorId={vendorId}
+              companyId={companyId}
+              setRefetch={setRefetch}
+              companyDetails={companyDetails}
+              vendorDetails={vendorDetails}
+              cancle={cancle}
+              is_submit={true}
+              next={() => setActiveStep(Steps.step3)}
+              pre={() => setActiveStep(Steps.step1)}
+            />
+          );
+        }
+        break;
       case Steps.step3:
         return (
           <ProfileInfoStep3
