@@ -258,8 +258,7 @@ export default function VendorRegistration() {
         }`}
         status={RequestManagementAction.SEND_INVITE}
       />
-      {typeofOrganisation !== TypeOfOgranisation.INDIVIDUAL &&
-        activeStep === Steps.step2 && (
+      {activeStep === Steps.step2 && (
           <VendorRegistrationStep2
             cancle={Cancel}
             vendorId={vendorId}
