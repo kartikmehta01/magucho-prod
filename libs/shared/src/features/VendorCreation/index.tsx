@@ -195,18 +195,15 @@ export default function VendorRegistration() {
 
   const nextWithStatus = (status: string) => {
     if (activeStep === Steps.step1) {
-      if (
-        status === RequestManagementStatus.INVITE_READY &&
-        typeofOrganisation === TypeOfOgranisation.INDIVIDUAL
-      ) {
+      if (typeofOrganisation === TypeOfOgranisation.INDIVIDUAL) {
+        setActiveStep(Steps.step3);
+        return;
+      }
+      if (status === RequestManagementStatus.INVITE_READY) {
         setShowConfirmationModal && setShowConfirmationModal(true);
         return;
       }
-      (status === RequestManagementStatus.INVITED ||
-        status === RequestManagementStatus.INVITE_ACCEPTED) &&
-      typeofOrganisation === TypeOfOgranisation.INDIVIDUAL
-        ? setActiveStep(Steps.step3)
-        : setActiveStep(Steps.step2);
+      setActiveStep(Steps.step2);
     } else if (activeStep === Steps.step2) {
       if (status === RequestManagementStatus.INVITE_READY) {
         setShowConfirmationModal && setShowConfirmationModal(true);
@@ -258,7 +255,8 @@ export default function VendorRegistration() {
         }`}
         status={RequestManagementAction.SEND_INVITE}
       />
-      {activeStep === Steps.step2 && (
+      {typeofOrganisation !== TypeOfOgranisation.INDIVIDUAL &&
+        activeStep === Steps.step2 && (
           <VendorRegistrationStep2
             cancle={Cancel}
             vendorId={vendorId}
