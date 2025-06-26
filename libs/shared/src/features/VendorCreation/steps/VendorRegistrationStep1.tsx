@@ -89,7 +89,40 @@ const VendorRegistrationStep1 = memo(
     const [isConfirm, setIsConfirm] = useState<boolean>(false);
     const [disableOrgOption, setDisableOrgOption] = useState<boolean>(false);
     const handleSubmitHandler = handleSubmit((bodyData) => {
-      // Bypass validation and move to next step
+      // For individual vendors, ensure backend is updated/created before moving to next step
+      if (
+        typeofOrganisation === TypeOfOgranisation.INDIVIDUAL &&
+        !companyId
+      ) {
+        // Create company for individual
+        postCompanyDetails({
+          ...bodyData,
+          website: bodyData?.website?.length ? bodyData?.website : null,
+          requestId: requestId,
+        });
+        return;
+      }
+      if (
+        typeofOrganisation === TypeOfOgranisation.INDIVIDUAL &&
+        companyId &&
+        companyDetails
+      ) {
+        // Update company for individual
+        const changedData = {
+          CompanyDetails: findChangedProperties(companyDetails, {
+            ...bodyData,
+            website: bodyData?.website?.length ? bodyData?.website : null,
+          }),
+          companyId: companyId,
+        };
+        if (JSON.stringify(changedData.CompanyDetails) !== '{}') {
+          updateCompanyDetails(changedData as CompanyUpdateDetailsType);
+        } else if (next) {
+          next(true);
+        }
+        return;
+      }
+      // For other org types or fallback
       if (next) {
         next(false);
         return;
