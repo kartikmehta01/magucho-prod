@@ -98,7 +98,6 @@ const VendorRegistrationStep1 = memo(
         postCompanyDetails({
           ...bodyData,
           website: bodyData?.website?.length ? bodyData?.website : null,
-          requestId: requestId,
         });
         return;
       }
