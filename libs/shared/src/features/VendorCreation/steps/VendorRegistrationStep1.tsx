@@ -95,10 +95,13 @@ const VendorRegistrationStep1 = memo(
         !companyId
       ) {
         // Create company for individual
+        // TypeScript does not allow requestId in CompanyDetailsType, but backend expects it for associating the request.
+        // We cast to 'any' to allow passing requestId.
         postCompanyDetails({
           ...bodyData,
           website: bodyData?.website?.length ? bodyData?.website : null,
-        });
+          requestId: requestId,
+        } as any);
         return;
       }
       if (
